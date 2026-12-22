@@ -1,0 +1,5 @@
+name: Agent 与 Harness 工程
+description: 围绕受控工具隔离、语法门控 Code ACI、上下文管理与 Dual-Gate 离线策略自进化的工程设计笔记。
+icon: cpu
+color: "#0f766e"
+order: 1
