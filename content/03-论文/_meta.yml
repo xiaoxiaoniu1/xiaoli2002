@@ -1,0 +1,6 @@
+name: 论文
+slug: papers
+order: 3
+icon: paper
+color: "#b45309"
+description: Agent 自进化、递归自我改进（RSI）、AIOps 根因诊断基准以及大模型经典论文与技术报告精读。

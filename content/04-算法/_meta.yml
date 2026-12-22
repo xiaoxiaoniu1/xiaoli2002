@@ -1,0 +1,6 @@
+name: 算法
+slug: algorithms
+order: 4
+icon: code
+color: "#0284c7"
+description: 算法专题教程、阶段训练计划、复杂度与不变量推导，以及已完成复盘的 LeetCode / ACM 题解笔记。

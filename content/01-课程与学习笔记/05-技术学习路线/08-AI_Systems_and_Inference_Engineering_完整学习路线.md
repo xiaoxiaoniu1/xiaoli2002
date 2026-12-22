@@ -1,0 +1,858 @@
+# 08 · AI Systems & Inference Engineering｜本轮部署与长期路线
+
+[[00-学习路线与求职/00-学习导航|本轮学习安排]] · [[00-学习路线与求职/05-Agent学习与笔记入口|Agent 两门课]] · [[00-学习路线与求职/后端学习/00-路线与进度|后端并行学习]] · [[00-学习路线与求职/04-投递准备与记录|投递准备]]
+
+## 本轮部署与推理实验
+
+**2026.12.15–2027.02.14** 以 [[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk 多轮客服任务]] 为例，回答“多轮上下文预算折叠后，响应能快多少，还能保留关键约束吗？”2 月 15 日按时投递，系统课程按下方长期顺序继续。
+
+| 什么时候 | 做什么 | 记录什么 |
+| --- | --- | --- |
+| 12.15–12.28 | 跟一条请求经过应用、检索、模型和工具，复用 [[00-学习路线与求职/后端学习/01-Python与通用后端#JD补充：模型服务与上线运维\|服务日志与启动步骤]] | 请求 ID、总耗时和能单独测到的各段耗时。无法拆分的部分标未知 |
+| 12.29–01.11 | 选下方的一种部署方式，固定模型、商品快照与生成配置，先跑一次原始请求 | 服务版本、启动方式、健康检查、模型来源和运行资源。沿用 [[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始\|07]] 的版本和分组方法 |
+| 01.12–01.25 | 在测试环境触发一次超时，检查取消、重试和恢复。恢复后再请求一次 | 区分模型调用失败与检索无结果，确认没有重复提交本地意向单 |
+| 01.26–02.08 | 同一组购物问题交替使用完整历史和短摘要。两组都保留最新预算、数量、币种。对照 [[00-学习路线与求职/05-Agent学习与笔记入口#大模型原理\|Attention 与推理笔记]] | 样本数、输入和输出 token 数、首个内容片段的等待时间、总耗时、错误数、预算违规数。非流式只记可测耗时，超时单列 |
+
+**部署方式**　优先选一个能在现有设备上启动的小模型服务。设备合适时选本地 llama.cpp 或 MLX，已有可用 GPU 环境时也可选 vLLM，课程见 [[#四、阶段三：AI Deployment Engineering（模型部署工程）|部署工程]]。若目前只能调用远程 API，先完成应用容器化、接口测量和故障演练，并将自托管模型标为待验证。模拟响应只检查程序流程。
+
+**本轮交付**　把启动、重启、回退步骤和一张带运行条件的结果表放进 [[02-项目实战笔记/OmniDesk/00-学习路线与进度#学习与实验记录|OmniDesk 运行记录]]。用 [[02-项目实战笔记/PulseFeed/02-Go与原版逐集实践#D11 请求慢在哪|Murmur D11]] 对照后端耗时，用 [[00-学习路线与求职/06-SFT与RL学习路线#用一次超时学后训练|06 的独立核验思路]] 判定结果是否可信。
+
+## 方向选择
+
+- 短期职业入口：AI 应用开发、Agent 开发、Go 后端开发。
+- 中期发展方向：Agent Infra、AI Platform、模型部署与推理服务。
+- 长期发展方向：云端推理引擎、端侧推理引擎、嵌入式 AI、端云协同。
+
+Agent 以 CS329Z 和 CMU 11-768 为共同基础。模型原理沿 DIY-LLM 和 CS336 笔记学习。CS329A、训练实验和各门作业按项目需要选读。
+
+# 一、完整学习路线总览
+
+```mermaid
+flowchart TD
+    A["并行方向一 · Agent 与大模型<br/>AIOps · GLOBex<br/>Python · DIY-LLM · CS336 · CS329Z · CMU 11-768"]
+    B["并行方向二 · 后端与算法<br/>Murmur · AIOps · GLOBex<br/>Go · FastAPI · SQL · Redis · 并发 · 算法"]
+    C["阶段三 · 投递前先做单项部署，后续深入<br/>AI Deployment Engineering<br/>Linux · Docker · vLLM 专项课程 · Microsoft Edge AI<br/>llama.cpp · MLX · ONNX Runtime<br/>先学会在云端和本地设备部署模型"]
+    D["阶段四<br/>Computer Systems<br/>C/C++ · Stanford CS106L · CSAPP · OSTEP · MIT 6.1810 · CS144<br/>理解程序、内存、操作系统与硬件的关系"]
+    E["阶段五 A<br/>分布式系统<br/>DDIA<br/>MIT 6.5840<br/>Kubernetes<br/>可靠性、资源调度与分布式服务"]
+    F["阶段五 B<br/>并行与异构计算<br/>CMU 15-418<br/>CUDA / GPU MODE<br/>CS336 Systems<br/>计算、访存与性能优化"]
+    G["阶段六<br/>Efficient AI & LLM Inference<br/>MIT 6.5940 · 量化 · 蒸馏 · 剪枝 · KV Cache · Runtime<br/>云端与端侧推理的共同专业基础"]
+    H["云端 AI Infra<br/>CS349E<br/>vLLM<br/>SGLang<br/>NCCL<br/>分布式推理"]
+    I["端侧 AI Infra<br/>TinyChatEngine<br/>llama.cpp<br/>MLX / Metal<br/>ARM / NEON<br/>低比特推理"]
+    J["嵌入式 AI<br/>Bootlin<br/>Embedded Linux<br/>Jetson AI Lab<br/>TensorRT<br/>NPU SDK"]
+    K["AI Systems & Inference Engineer<br/>AI 应用 · 系统软件 · 高效推理 · 端云协同"]
+    A & B --> C --> D
+    D --> E & F
+    E & F --> G
+    G --> H & I & J
+    H & I & J --> K
+```
+
+相比之前的路线，我做了一个重要调整：**先学习模型部署，再系统学习推理引擎和底层优化。**
+
+你不必等 C++、CSAPP、并行计算全部学完，才第一次接触 vLLM 或 llama.cpp。先学会使用它们，知道真实的部署过程和性能问题是什么，再带着问题深入计算机系统，学习效率会更高。
+
+# 二、并行方向一 · AI 应用开发与 Agent 工程
+
+以 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard]] 与 [[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk]] 为主，Murmur-Pro 用现有帖子练引用、草稿与确认。
+
+下列主题与 Go 后端同步学习，课程作业可选做。
+
+### 1. 大模型原理
+
+| 课程 | 学习内容 | 学习要求 |
+|---|---|---|
+| [DIY-LLM](https://datawhalechina.github.io/diy-llm/) | 大模型中文理论教材 | 主线 |
+| [Stanford CS336](https://cs336.stanford.edu/) | 从零实现大模型 | 核心章节与 Basics 笔记，作业选做 |
+| PyTorch | 张量、自动微分、模型实现 | 随课程学习 |
+
+DIY-LLM 和 CS336 合并学习，不需要重复实现相同内容。
+
+CS336 的作业分配如下：
+
+| 作业 | 学习阶段 |
+|---|---|
+| Assignment 1：Basics | 对照笔记，按项目需要选做 |
+| Assignment 2：Systems | 高性能计算阶段 |
+| Assignment 3：Scaling | 后续选学 |
+| Assignment 4：Data | 配合 07 查数据清洗与去重，作业选做 |
+| Assignment 5：Alignment | 配合 06 理解后训练与评测，作业选做 |
+
+CS336 本身既涉及大模型实现，也涉及 GPU 性能优化与多机训练，因此需要拆成不同阶段学习，而不是一次性完成。
+<!-- 原回复引用：turn746690view2 -->
+
+### 2. Agent 工程与算法
+
+| 课程 | 核心定位 |
+|---|---|
+| [Stanford CS329Z](https://cs329z.stanford.edu/) | Agent 工程主线 |
+| [Stanford CS329A](https://cs329a.stanford.edu/) | Agent 自进化、反馈、搜索与验证 |
+| [CMU 11-768](https://www.cmu-agents.com/) | Agent 规划与交互主线 |
+| [Datawhale Agentic RL Lab](https://github.com/datawhalechina/agentic-rl-lab) | Agent 强化学习进阶选修 |
+
+测 GLOBex 长短上下文时读 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 大模型与上下文工程]] 与 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]]。演练超时恢复时读 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] 与 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]，区分重新生成和重复写入。CS329A 作拓展。
+<!-- 原回复引用：turn746690view3、turn746690view4 -->
+
+需要建立的知识体系：
+
+| 模块 | 知识点 |
+|---|---|
+| Agent 基础 | Agent Loop、ReAct、Tool Calling |
+| Agent Harness | Hooks、Middleware、工具管理 |
+| Context Engineering | 上下文压缩、Offload、Token Budget |
+| Memory | 短期记忆、长期记忆、检索 |
+| RAG | Embedding、召回、重排序、生成 |
+| MCP | Host、Client、Server、Transport |
+| Skills | 技能加载、复用、渐进式披露 |
+| Agent Runtime | 状态管理、Sandbox、Checkpoint |
+| Agent Eval | Benchmark、Trajectory、任务成功率 |
+| Agent Training | SFT、RL、Rollout、Reward、Advantage |
+
+优先工程、Harness 和 Eval。Agent Training 与自进化算法按需选读。
+
+### 3. Python 后端与软件工程
+
+| 学习顺序 | 学习内容 | 推荐资源 |
+|---|---|---|
+| 01 | Python 进阶、类型注解、装饰器 | Python 官方教程 |
+| 02 | asyncio、线程、进程、GIL | 《流畅的 Python》相关章节 |
+| 03 | HTTP、REST API、SSE | MDN |
+| 04 | FastAPI、Pydantic | [FastAPI](https://fastapi.tiangolo.com/zh/) |
+| 05 | SQL、MySQL、事务、索引 | MySQL 官方文档 |
+| 06 | ORM、连接池 | SQLAlchemy |
+| 07 | Redis、缓存、限流 | Redis 官方文档 |
+| 08 | MQ、异步任务 | RabbitMQ、Celery |
+| 09 | RPC、Protobuf | gRPC Python |
+| 10 | Linux、Shell、Git | [MIT Missing Semester](https://missing.csail.mit.edu/) |
+| 11 | Docker、Docker Compose | [Docker 官方教程](https://docs.docker.com/get-started/) |
+| 12 | 测试、日志、异常处理 | pytest、Logging |
+
+Missing Semester 主要解决开发工具、命令行、调试、性能分析及代码交付问题。Docker 需要结合官方教程和实际项目继续学习，不必再找一门大型运维课程。
+<!-- 原回复引用：turn746690view1 -->
+
+### 4. 计算机基础（第一轮）
+
+这一轮以理解原理、满足应用开发和求职为目标。
+
+| 学科 | 推荐课程 | 当前学习重点 |
+|---|---|---|
+| 数据结构与算法 | 灵茶山艾府、Hello 算法 | 使用 Python 刷题、Hot 100 |
+| 操作系统 | [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) | 进程、线程、锁、调度、虚拟内存、I/O |
+| 计算机网络 | 《计算机网络：自顶向下方法》 | HTTP、TCP、UDP、DNS、HTTPS |
+| 数据库 | MySQL | 事务、索引、隔离级别 |
+| 分布式系统 | 基础概念 | 超时、重试、幂等、负载均衡 |
+| 软件安全 | 结合后端 | 鉴权、授权、密钥管理、容器隔离 |
+
+不需要先学习 CSAPP 和计算机组成原理才能开始这些知识。
+
+**实践项目**　同步推进 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|Murmur]]、[OpsGuard-Agent](https://github.com/xiaoxiaoniu1/opsguard-agent) 和 [GLOBex](https://github.com/xiaoxiaoniu1/GLOBex)，重点提升工程架构、模型效果、评测与后端能力。
+
+# 三、并行方向二 · Go 后端与基础设施开发
+
+按 [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线|GoClub 视频与 GoGuide 章节对照]] 选分集，练习和进度用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|Murmur]]。[GoClub](https://goclub.space/docs/blog/go-backend-roadmap/) 定视频顺序，[GoGuide](https://github.com/Weikezi-AI/GoGuide) 查语法和并发。
+
+| 顺序 | 课程重点 | 在 Murmur 验证 |
+| --- | --- | --- |
+| 1 | 刘丹冰的函数、指针、切片、map、结构体和接口 | D01–02 中文正文边界和有序去重 |
+| 2 | 七米的 Gin 与 GORM、GeekHour 的 MySQL | D03–05 沿 net/http、pgx 和 PostgreSQL 追到分页查询。D15、D17 再选一个接口或草稿表对照 |
+| 3 | GeekHour 的 Redis、枫枫知道的 RabbitMQ | D06–07 比较时间线、回源与 PG 任务表。D19 选做通知迁移 |
+| 4 | 回看刘丹冰的并发分集，用 GoGuide 查同步和 channel | D08 旧 Worker 迟到，D11 指标与性能，D21 按已实现范围复现 |
+
+深入时沿同一案例补 MySQL 的 MVCC 和锁、缓存一致性、任务幂等、GMP 与 GC。需要跨语言调用时再看 RPC。性能分析和模型推理分开计时。
+
+2027 年 2 月 15 日开始按实际项目证据投递，后续岗位以各自的开放和截止日期为准。
+
+---
+
+# 四、阶段三：AI Deployment Engineering（模型部署工程）
+
+投递前先完成 [[#本轮部署与推理实验|一项部署与测量]]。后续再按硬件与岗位需要深入端云协同、模型格式和服务优化。两门课先选当前环境能实践的一门。
+
+**云端部署入门**
+
+**DeepLearning.AI**
+
+[Fast & Efficient LLM Inference with vLLM](https://www.deeplearning.ai/courses/fast-and-efficient-llm-inference-with-vllm)
+
+官方课程约1小时38分钟
+
+- 模型部署
+- Continuous Batching
+- PagedAttention
+- Prefix Caching
+- 模型量化
+- Benchmark
+
+**端侧部署入门**
+
+**Microsoft**
+
+[Edge AI for Beginners](https://github.com/microsoft/edgeai-for-beginners)
+
+官方提供中文学习材料
+
+- SLM 小语言模型
+- 本地模型部署
+- 模型格式转换
+- llama.cpp / MLX
+- 模型优化
+- 端侧 Agent
+
+这两门课分别介绍云端推理服务和端侧 AI 部署的基本流程，非常适合从 AI 应用过渡到 AI Systems。
+<!-- 原回复引用：turn854250search4、turn854250search5、turn854250search6 -->
+
+### 需要掌握的部署技术
+
+| 技术 | 作用 |
+|---|---|
+| Hugging Face Transformers | 模型加载与基础推理 |
+| Ollama | 快速运行本地大模型 |
+| llama.cpp | 本地高效推理与模型服务 |
+| MLX-LM | Apple Silicon 本地推理 |
+| vLLM | 高吞吐量推理服务 |
+| ONNX Runtime | 通用模型跨平台部署 |
+| Safetensors | 模型张量存储格式 |
+| GGUF | llama.cpp 等生态使用的模型文件格式 |
+| ONNX | 模型计算图交换格式 |
+| Docker | 模型服务部署 |
+| OpenAI-compatible API | 统一模型调用接口 |
+
+这几种模型格式用途不同，并不是所有模型都需要先转换成 ONNX 或 GGUF。
+
+### 第一个端云协同项目
+
+```mermaid
+flowchart TD
+    A["现有 Python / Go Agent"] --> B["Model Gateway / Router<br/>统一接口、模型选择、超时、Fallback"]
+    B --> C["云端 GPU<br/>vLLM"]
+    B --> D["Mac mini<br/>llama.cpp / MLX"]
+    C & D --> E["Benchmark：延迟、吞吐量、内存、准确率"]
+```
+
+完成这个项目，你就已经接触到了端侧 AI 和云端 AI 的应用及部署层。
+
+但这还不代表你掌握了推理引擎研发，后面才开始深入系统底层。
+
+# 五、阶段四：Computer Systems（计算机系统）
+
+这是你作为非计算机本科学生，需要重点补齐的知识体系。
+
+## 4.1 C/C++ 编程
+
+**推荐主线课程：[Stanford CS106L — Standard C++ Programming](https://web.stanford.edu/class/cs106l/)**。
+
+2026年秋季版涵盖现代 C++ 的容器、迭代器、指针、模板、移动语义、RAII 和智能指针等知识。
+<!-- 原回复引用：turn854250search1 -->
+
+| 顺序 | 内容 |
+|---|---|
+| 1 | C 基本语法、指针、结构体、malloc/free |
+| 2 | C++ 基本语法、类、引用 |
+| 3 | STL、Container、Iterator |
+| 4 | RAII、智能指针 |
+| 5 | 模板、Lambda、移动语义 |
+| 6 | 多线程、Mutex、Atomic |
+| 7 | CMake、Clang、GCC |
+| 8 | GDB、LLDB、系统调试 |
+
+CS106L 并不是零基础编程课。遇到不熟悉的 C++ 基础时，可以使用 [LearnCpp](https://www.learncpp.com/) 补充。
+
+## 4.2 计算机核心课程（第二轮）
+
+| 顺序 | 课程 | 重点内容 |
+|---|---|---|
+| 1 | [CMU CSAPP / 15-213](https://csapp.cs.cmu.edu/) | 数据表示、汇编、Cache、内存、并发、程序性能 |
+| 2 | [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) | 操作系统原理深化 |
+| 3 | [MIT 6.1810](https://pdos.csail.mit.edu/6.S081/) | 操作系统实现、xv6 |
+| 4 | [Stanford CS144](https://cs144.github.io/) | TCP/IP、网络编程、协议栈 |
+| 5 | [CMU 15-445](https://15445.courses.cs.cmu.edu/) | 数据库系统实现，选修 |
+
+其中 CSAPP 尤其重要。
+
+| CSAPP 章节 | 对推理工程的价值 |
+|---|---|
+| Ch 2：数据表示 | 浮点数、整数、模型量化 |
+| Ch 3：机器级表示 | C/C++ 如何被转换成机器指令 |
+| Ch 5：程序性能优化 | 算子优化 |
+| Ch 6：存储器层次结构 | Cache、内存带宽 |
+| Ch 7：链接 | 推理框架编译与动态库 |
+| Ch 8：异常控制流 | 进程、信号 |
+| Ch 9：虚拟内存 | 权重加载、mmap |
+| Ch 10–11：I/O 与网络 | 模型服务、数据传输 |
+| Ch 12：并发编程 | 多线程、运行时调度 |
+
+优先完成 Data Lab、Cache Lab、Shell Lab、Malloc Lab。
+
+操作系统和网络课程的完整实验可以逐步完成，不需要把所有实验做完才进入推理系统学习。
+
+**计算机组成原理不单独作为必修课**，其必要内容由 CSAPP、并行计算和 GPU 体系结构课程补充。
+
+---
+# 六、阶段五：分布式系统、并行计算、异构计算
+
+这一阶段是整个学习路线中最重要的系统能力分叉点。
+
+| 系统软件路线 | 高性能计算路线 |
+|---|---|
+| Go 为主 | C++ / Python 为主 |
+| 操作系统 | 计算机体系结构 |
+| 计算机网络 | 并行计算 |
+| 分布式系统 | GPU 编程 |
+| 云原生 | 异构计算 |
+| 集群管理 | 算子优化 |
+| 解决多台机器如何可靠协作的问题。 | 解决如何充分利用计算硬件的问题。 |
+
+## 5A. 分布式系统
+
+学习顺序：
+
+| 课程或资源 | 学习内容 |
+|---|---|
+| 《数据密集型应用系统设计》DDIA | 可靠性、可扩展性、一致性 |
+| [MIT 6.5840](https://pdos.csail.mit.edu/6.5840/) | MapReduce、Raft、复制、容错、分片 |
+| [etcd](https://github.com/etcd-io/etcd) | 分布式一致性实践 |
+| [Kubernetes](https://kubernetes.io/docs/tutorials/) | 容器编排、资源管理、服务调度 |
+
+MIT 6.5840 是核心课程，其重点包括容错、复制和一致性，配套实验使用 Go。
+<!-- 原回复引用：turn433844search2、turn433844search7 -->
+
+这部分可以直接承接你的 Go 后端知识，不需要等待 C++ 学完。
+
+分布式系统主要服务于云端 AI Platform、Agent Infra 和大规模推理服务。**它不是学习本地推理引擎的必要前置条件。**
+
+## 5B. 并行计算与计算机体系结构
+
+主线课程：[CMU 15-418 / 15-618 — Parallel Computer Architecture and Programming](https://www.cs.cmu.edu/~418/)。
+
+这门课以 CSAPP 为先修基础，研究并行硬件和高效并行程序设计。
+<!-- 原回复引用：turn854250search2 -->
+
+需要重点掌握：
+
+- 多核 CPU、GPU 架构、Cache 一致性、内存层次结构。
+- SIMD、SIMT、向量化、OpenMP、多线程。
+- 并行任务调度、同步、负载均衡、MPI。
+- CUDA 基础、内存访问模式、带宽与性能分析。
+
+Stanford CS149 可以作为替代课程，不需要两门都完整学习。
+
+## 5C. GPU 编程与高性能计算
+
+| 学习顺序 | 资源 | 内容 |
+|---|---|---|
+| 1 | [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/) | Thread、Block、Grid、Warp |
+| 2 | [GPU MODE](https://github.com/gpu-mode/lectures) | GPU 性能分析与算子开发 |
+| 3 | [Triton Tutorials](https://triton-lang.org/main/getting-started/tutorials/) | 使用 Triton 实现 GPU 算子 |
+| 4 | Stanford CS336 Systems | FlashAttention、性能分析、分布式训练 |
+
+建议亲自实现以下算子，而不是只看课程：
+
+| 算子 | 学习目的 |
+|---|---|
+| Vector Add | GPU 编程基础 |
+| Reduction | 并行归约 |
+| Softmax | 数值稳定性与访存优化 |
+| Matrix Multiplication | 分块、并行计算 |
+| RMSNorm | LLM 常用算子 |
+| Attention | 综合计算与内存优化 |
+
+对于高性能推理岗位，你至少应该具备实现和优化简单算子的能力，但不必将专业 CUDA Kernel 研发作为唯一目标。
+
+## 5D. 异构计算
+
+异构计算不必再寻找一套非常庞大的独立课程，可以在前面的并行计算基础上，按照目标硬件分别学习。
+
+| 硬件平台 | 专项知识 |
+|---|---|
+| 通用 CPU | C++、多线程、Cache |
+| ARM CPU | NEON、SIMD |
+| NVIDIA GPU | CUDA、Triton |
+| Apple GPU | Metal、MLX |
+| NPU | 厂商 Runtime、SDK、模型转换 |
+| 多 GPU 集群 | NCCL、PCIe、NVLink、RDMA |
+
+你要理解硬件的计算特征、内存结构及软件接口，不需要设计硬件电路。
+
+---
+
+# 七、阶段六：Efficient AI & LLM Inference Engineering
+
+这是连接前面的通用计算机系统知识与 AI 专业知识的核心阶段。
+
+## 核心课程：MIT 6.5940
+
+**MIT 6.5940**
+
+**TinyML and Efficient AI Computing**
+
+2026 Fall
+
+[课程官网、视频、讲义与实验](https://hanlab.mit.edu/course)
+
+研究高效 AI 计算、模型压缩、模型部署以及训练和推理系统优化。
+
+这门课最重要的作用，就是帮助你把已经学过的 C++、计算机体系结构、并行计算和大模型原理结合起来。
+
+| 课程模块 | 学习优先级 |
+|---|---|
+| GPU Basics | 必学 |
+| Pruning | 建议学 |
+| Quantization | 必学 |
+| Neural Architecture Search | 选修 |
+| Knowledge Distillation | 建议学 |
+| MCUNet / TinyML | 嵌入式方向选修 |
+| TinyEngine | 重点学习 |
+| LLM Quantization and Deployment | 必学 |
+| Long Context LLM | 必学 |
+| Distributed Training | 云端重点 |
+| Efficient Inference in Production | 云端重点 |
+
+2026 年版正式设置了五项实验。
+<!-- 原回复引用：turn854250search0 -->
+
+**MIT 6.5940 实验清单**（0/5）
+
+- [ ] **Lab 1 · GPU Basics** — 优先完成
+- [ ] **Lab 2 · Pruning** — 建议完成
+- [ ] **Lab 3 · Neural Architecture Search** — 选做
+- [ ] **Lab 4 · Quantization** — 优先完成
+- [ ] **Lab 5 · LLM Deployment on Laptop** — 优先完成
+
+## 需要建立的 AI 推理知识体系
+
+| 模块 | 核心知识 |
+|---|---|
+| 模型架构 | Transformer、GQA、MQA、MoE |
+| 推理流程 | Prefill、Decode、Sampling |
+| Attention 优化 | FlashAttention |
+| 缓存优化 | KV Cache、Prefix Cache、KV Cache Quantization |
+| 数值精度 | FP32、FP16、BF16、FP8、INT8、INT4 |
+| 量化算法 | PTQ、QAT、AWQ、GPTQ、SmoothQuant |
+| 模型压缩 | 剪枝、稀疏化、蒸馏 |
+| 推理加速 | Speculative Decoding |
+| 内存管理 | mmap、内存池、内存布局、零拷贝 |
+| 性能模型 | Roofline、Compute-bound、Memory-bound |
+| 性能指标 | TTFT、TPOT、Tokens/s、Peak Memory |
+
+完成这一阶段之后，你才真正拥有云端推理和端侧推理的共同专业基础。
+
+---
+
+# 八、阶段七 A：云端 AI Systems 与 AI Infra
+
+云端 AI Infra 里面，我建议你优先发展两个方向。
+
+## 7A.1 AI Platform & Agent Infrastructure
+
+这部分是你从 Go 后端自然延伸的方向。
+
+| 技术模块 | 技术栈 |
+|---|---|
+| 模型网关 | LiteLLM、Higress |
+| Agent Runtime | Harness、任务编排、Worker |
+| 持久化执行 | Temporal、Checkpoint |
+| 安全隔离 | Docker、Agent Sandbox、Cgroups |
+| 模型服务化 | KServe、Ray Serve |
+| 资源调度 | Kubernetes、GPU Scheduling |
+| 弹性扩缩容 | Autoscaling、HPA |
+| 可观测性 | Prometheus、Grafana、OpenTelemetry |
+| 高可用 | 负载均衡、故障恢复、容灾 |
+
+推荐项目：
+
+[Higress](https://github.com/higress-group/higress)、[Temporal](https://github.com/temporalio/temporal)、[Ray](https://github.com/ray-project/ray)、[Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox)。
+
+这部分可以在你还没有深入 CUDA 和 C++ 的时候开始学习。
+
+## 7A.2 云端大模型推理系统
+
+核心课程：[Stanford CS349E — Efficient ML Inference at Scale](https://cs349e.github.io/)。
+
+这是2026年秋季开设的研究生课程，主要研究大规模分离式推理系统、异构硬件、低延迟和高吞吐服务。
+<!-- 原回复引用：turn433844search5 -->
+
+| 学习模块 | 具体知识 |
+|---|---|
+| 请求调度 | Continuous Batching、Chunked Prefill |
+| 内存管理 | PagedAttention、KV Cache |
+| 缓存复用 | Prefix Caching |
+| 推理并行 | Tensor Parallelism、Pipeline Parallelism |
+| MoE 推理 | Expert Parallelism |
+| GPU 通信 | NCCL、AllReduce、AllGather |
+| 高速互联 | PCIe、NVLink、RDMA |
+| 分离式推理 | Prefill/Decode Disaggregation |
+| 在线服务 | 高并发、限流、负载均衡 |
+| 性能优化 | 延迟、吞吐量、服务成本 |
+
+源码学习顺序：
+
+1. **Nano-vLLM**：轻量化推理引擎，理解调度与缓存。[GitHub](https://github.com/GeeeekExplorer/nano-vllm)
+2. **vLLM**：工业级推理系统。[GitHub](https://github.com/vllm-project/vllm)
+3. **SGLang**：缓存复用、结构化生成、推理优化。[GitHub](https://github.com/sgl-project/sglang)
+4. **TensorRT-LLM**：NVIDIA GPU 高性能推理。[GitHub](https://github.com/NVIDIA/TensorRT-LLM)
+5. **vLLM Production Stack**：生产环境模型服务与资源管理。[GitHub](https://github.com/vllm-project/production-stack)
+
+其中 Nano-vLLM 和 vLLM 作为主线，其他框架作为对照与进阶资源。
+
+# 九、阶段七 B：端侧 AI Systems
+
+这一阶段首先以你的 Mac mini 作为实验平台。
+
+```mermaid
+flowchart TD
+    A["Mac mini / Apple Silicon（假设为 M 系列）<br/>端侧 AI 实验设备"]
+    B["CPU<br/>ARM · NEON · SIMD"]
+    C["GPU<br/>Metal · MLX"]
+    D["推理引擎<br/>llama.cpp · GGML · TinyChatEngine"]
+    E["性能优化<br/>量化 · KV Cache · 内存 · 多线程 · 算子"]
+    A --> B & C
+    B & C --> D --> E
+```
+
+## 开源项目学习顺序
+
+| 项目 | 学习目的 |
+|---|---|
+| [MLX-LM](https://github.com/ml-explore/mlx-lm) | 本地模型部署与量化 |
+| [llama2.c](https://github.com/karpathy/llama2.c) | 从最小 C 实现理解完整 Transformer 推理 |
+| [TinyChat Tutorial](https://github.com/mit-han-lab/tinychat-tutorial) | 矩阵乘法、循环展开、多线程、SIMD |
+| [TinyChatEngine](https://github.com/mit-han-lab/TinyChatEngine) | 低比特推理引擎 |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | 成熟的端侧推理 Runtime |
+| [MLX](https://github.com/ml-explore/mlx) | Apple Silicon 计算框架 |
+| [Metal 官方示例](https://developer.apple.com/documentation/metal/metal-sample-code-library) | GPU 算子与计算后端 |
+
+TinyChat Tutorial 尤其适合将前面的 CSAPP、C/C++ 和并行计算应用到实际推理优化中。它要求实现多线程、循环展开与 SIMD 优化，并观察端到端推理性能的变化。
+<!-- 原回复引用：turn433844search4 -->
+
+## 实践项目路线
+
+| 版本 | 项目内容 |
+|---|---|
+| V1 | 部署本地量化大模型 |
+| V2 | 对比 CPU、GPU 和不同量化精度 |
+| V3 | 从零实现 Mini Inference Engine |
+| V4 | 优化 CPU 矩阵乘法 |
+| V5 | 实现基础 KV Cache 或缓存量化 |
+| V6 | 修改 llama.cpp 某一模块并验证性能 |
+| V7 | 集成到端云协同 Agent 系统 |
+
+到这一阶段，你主要对应的岗位就是端侧推理引擎工程师、端侧 AI Infra 工程师、模型部署与优化工程师。
+
+---
+
+# 十、阶段七 C：嵌入式 AI
+
+这就是今天讨论的另一条路线需要额外加入的部分。
+
+端侧 AI 和嵌入式 AI 有很大交集，但不完全相同。Mac 上的本地大模型属于端侧 AI，却不一定属于通常意义上的嵌入式开发。
+
+如果未来希望进入汽车、机器人、工业设备和智能硬件公司，那么还需要补充设备端软件系统。
+
+```mermaid
+flowchart TD
+    A["已有端侧 AI 基础<br/>C++ · 模型部署 · 量化 · Runtime"]
+    B["Embedded Linux<br/>Bootlin Embedded Linux"]
+    C["设备端推理与硬件适配<br/>Jetson · TensorRT · NPU SDK"]
+    D["嵌入式 AI 应用<br/>机器人 · 智能汽车 · 工业视觉 · 智能终端"]
+    A & B --> C --> D
+```
+
+## 7C.1 Bootlin Embedded Linux
+
+**Embedded Linux System Development**
+
+[课程官网及公开实验材料](https://bootlin.com/training/embedded-linux/)
+
+Bootlin 提供嵌入式 Linux 的课程讲义、实验说明及实验数据，正式培训是付费的，但公开材料可以用于自学。
+<!-- 原回复引用：turn746690view0 -->
+
+| 知识 | 你的学习深度 |
+|---|---|
+| ARM 体系结构 | 掌握软件相关基础 |
+| 交叉编译 | 熟练 |
+| Toolchain | 掌握 |
+| Linux Kernel | 理解内核与用户空间关系 |
+| U-Boot | 理解设备启动流程 |
+| Root Filesystem | 掌握基本构建 |
+| Buildroot | 能够构建简单系统 |
+| Device Tree | 能够理解和修改基本配置 |
+| Embedded Linux 调试 | 重点掌握 |
+| Linux 驱动 | 基础概念，按需深入 |
+| Yocto | 根据实际岗位选学 |
+| BSP | 了解作用即可 |
+
+你不必成为嵌入式 Linux 内核或驱动工程师。学习这些知识的目的，是具备在真实设备上部署、适配和调试 AI 模型的能力。
+
+## 7C.2 NVIDIA Jetson AI Lab
+
+**Jetson AI Lab**
+
+[官方学习教程](https://www.jetson-ai-lab.com/tutorials/)
+
+面向机器人与边缘设备的实际 AI 部署，涵盖本地语言模型、视觉语言模型、性能测试、TensorRT 和量化优化。
+<!-- 原回复引用：turn433844search0；原回复配图：NVIDIA Jetson Orin Nano Super developer kit embedded AI board -->
+
+学习顺序：
+
+| 模块 | 技术栈 |
+|---|---|
+| 设备环境 | JetPack、Embedded Linux |
+| 工程部署 | SSH、Docker、设备环境管理 |
+| 通用模型部署 | PyTorch、ONNX Runtime |
+| GPU 推理 | CUDA、TensorRT |
+| 大模型推理 | llama.cpp、TensorRT Edge-LLM 等 |
+| 视觉模型 | Detection、Segmentation、VLM |
+| 摄像头与视频 | OpenCV、GStreamer |
+| 多模态应用 | ASR、LLM、VLM、TTS |
+| 性能优化 | 延迟、内存、功耗、温度 |
+
+这部分建议以后有真实 Jetson 开发板或远程设备时再完成实验。现在不需要为了学习路线而购买硬件。
+
+## 7C.3 其他嵌入式平台
+
+| 目标设备 | 需要额外学习 |
+|---|---|
+| NVIDIA Jetson | JetPack、CUDA、TensorRT |
+| 瑞芯微设备 | RKNN、RKLLM、NPU Runtime |
+| 高通移动平台 | QNN、Android NDK、JNI |
+| Apple 设备 | Core ML、Metal、MLX |
+| 工业物联网 | MQTT、Modbus、OPC UA |
+| 机器人 | ROS2、传感器数据、任务通信 |
+| MCU | FreeRTOS、CMSIS-NN、TinyML |
+
+不需要同时掌握这些设备。选定一类硬件后再学习对应的 SDK。
+
+尤其是 MCU、FreeRTOS 和单片机，不属于你当前以大模型推理为主的必修路线。
+
+---
+
+# 十一、长期进阶选修
+
+| 方向 | 推荐课程或项目 | 是否必修 |
+|---|---|---|
+| AI Compiler | [Machine Learning Compilation](https://mlc.ai/summer22-zh/) | 否 |
+| 深度学习框架 | [CMU 10-414 / 10-714](https://dlsyscourse.org/) | 否 |
+| 分布式训练 | PyTorch Distributed、Megatron、DeepSpeed | 根据岗位 |
+| 高级 CUDA 算子 | GPU MODE、PMPP 教材 | 根据岗位 |
+| Agent Training | CMU 11-768、Agentic RL Lab | 根据研究兴趣 |
+| 端云协同 | KubeEdge、模型路由、边缘计算 | 综合进阶 |
+| TinyML | MIT 6.5940 相关专题 | 根据设备 |
+
+AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬件的适配。如果未来确定做 MLIR、TVM 或 NPU 编译器，再系统深入。
+
+电子工程、模拟电路、数字电路、PCB、FPGA、芯片设计都不纳入你的主线。
+
+# 十二、完整课程学习 Checklist
+
+下面这份可以作为你的长期课程总目录，而不是秋招前必须完成的清单。
+
+**AI Systems & Inference Engineering**（0 / 62）
+
+**并行方向一 · AI 应用与 Agent**（0/11）
+
+与下方 Go 同步，课程列表供选读。
+
+- [ ] Python 工程化
+- [ ] DIY-LLM
+- [ ] Stanford CS336 Basics 笔记
+- [ ] Stanford CS329Z
+- [ ] Stanford CS329A 专题（选读）
+- [ ] CMU 11-768
+- [ ] FastAPI + MySQL + Redis + MQ + RPC
+- [ ] OSTEP 第一轮
+- [ ] 计算机网络：自顶向下方法
+- [ ] 灵茶山艾府 + LeetCode
+- [ ] MIT Missing Semester + Docker
+
+**并行方向二 · Go 后端**（0/6）
+
+与上方 Python 和 Agent 同步，实践跟 Murmur。
+
+- [ ] 按 GoClub 视频学语法，用 GoGuide 核对类型与方法
+- [ ] 七米 Gin、GORM 与原版 net/http、pgx 的对应关系
+- [ ] 用 SQL 验证分页与索引，比较 Redis 时间线
+- [ ] 理解 RabbitMQ 与原版任务表，验证失败恢复
+- [ ] Go 并发、运行时与 Worker 故障实验
+- [ ] Murmur 与 Python 项目对照
+
+**Stage 3 · AI Deployment**（0/6）
+
+投递前先做 [[#本轮部署与推理实验|服务复现和推理测量]]，下面六项按长期进度记录。
+
+- [ ] DeepLearning.AI vLLM 专项课程
+- [ ] Microsoft Edge AI for Beginners
+- [ ] Hugging Face 模型部署
+- [ ] llama.cpp / MLX-LM 基础
+- [ ] ONNX Runtime 基础
+- [ ] 端云模型部署实验
+
+**Stage 4 · Computer Systems**（0/6）
+
+系统基础
+
+- [ ] C 基础 + Stanford CS106L
+- [ ] CMU CSAPP
+- [ ] OSTEP 第二轮
+- [ ] MIT 6.1810 核心实验
+- [ ] Stanford CS144
+- [ ] CMU 15-445 选修
+
+**Stage 5A · 分布式系统**（0/4）
+
+系统软件专项
+
+- [ ] DDIA
+- [ ] MIT 6.5840
+- [ ] etcd
+- [ ] Kubernetes
+
+**Stage 5B · 并行与异构计算**（0/5）
+
+高性能计算专项
+
+- [ ] CMU 15-418
+- [ ] CUDA Programming
+- [ ] GPU MODE
+- [ ] Triton
+- [ ] CS336 Systems
+
+**Stage 6 · Efficient AI**（0/4）
+
+推理共同基础
+
+- [ ] MIT 6.5940
+- [ ] 模型量化、剪枝、蒸馏
+- [ ] KV Cache 与推理优化
+- [ ] 性能评估与 Benchmark
+
+**Stage 7A · 云端 AI Infra**（0/6）
+
+专业方向
+
+- [ ] Stanford CS349E
+- [ ] Nano-vLLM
+- [ ] vLLM / SGLang
+- [ ] PyTorch Distributed / NCCL
+- [ ] Ray / KServe
+- [ ] 高并发推理服务项目
+
+**Stage 7B · 端侧 AI Infra**（0/7）
+
+专业方向
+
+- [ ] llama2.c
+- [ ] TinyChat Tutorial
+- [ ] TinyChatEngine
+- [ ] llama.cpp / GGML
+- [ ] MLX / Metal
+- [ ] ARM / NEON
+- [ ] Mac mini 推理优化项目
+
+**Stage 7C · 嵌入式 AI**（0/7）
+
+设备端专项
+
+- [ ] Bootlin Embedded Linux
+- [ ] 交叉编译 / Buildroot / Device Tree
+- [ ] NVIDIA Jetson AI Lab
+- [ ] ONNX / TensorRT
+- [ ] 视觉与多模态部署
+- [ ] NPU SDK（按设备）
+- [ ] 真实设备 AI 项目
+
+# 十三、课程的知识依赖关系
+
+这张图与前面的求职时间线不同，它表示各门课程之间的知识关系。
+
+```mermaid
+flowchart TD
+    A["Python + LLM + Agent<br/>DIY-LLM · CS336 · CS329Z · CMU 11-768"]
+    B["Backend Engineering<br/>FastAPI · Go · SQL · Redis · MQ · RPC"]
+    C["AI Deployment<br/>vLLM Course · Microsoft Edge AI"]
+    D["Computer Systems<br/>CS106L · CSAPP · OS · Network"]
+    E["Distributed Systems<br/>MIT 6.5840 · DDIA<br/>Kubernetes"]
+    F["Parallel Computing<br/>CMU 15-418 · CUDA<br/>CS336 Systems"]
+    G["Efficient AI Systems<br/>MIT 6.5940"]
+    H["Cloud AI Infra<br/>CS349E · vLLM<br/>NCCL · Serving"]
+    I["On-device AI<br/>llama.cpp · MLX<br/>Runtime · Metal"]
+    J["Embedded AI<br/>Bootlin · Jetson<br/>TensorRT · NPU"]
+    A & B --> C --> D
+    D --> E & F
+    F --> G
+    E --> H
+    G --> H & I & J
+```
+
+推荐的学习依赖关系。分布式系统可以在学完 Go、操作系统与网络后提前学习，并不要求等待整个 CSAPP 完成。
+
+# 十四、秋招前与工作后的时间安排
+
+| 时间节点 | 优先目标 |
+| --- | --- |
+| 2026.12.15–2027.02.14 | 三项目与算法并行，完成 07 数据处理、06 后训练样例和 08 部署测量，准备演示和简历 |
+| 2027.02.15 起 | 开始投递，按面试反馈继续改进项目 |
+| 获得暑期实习 Offer 后 | 深入端云部署，继续 C++、CSAPP |
+| 2027年秋招前 | 尽可能完成一个有深度的推理优化项目 |
+| 工作后第一阶段 | 并行计算、MIT 6.5940、推理引擎 |
+| 工作后第二阶段 | 云端分布式推理或嵌入式 AI 专业化 |
+
+实际上，暑期实习期间能够投入自学的时间可能有限。因此秋招之前不应该同时要求自己精通 vLLM、llama.cpp、CUDA、Embedded Linux 和 Jetson。
+
+**选择一个框架、一个平台、一个性能问题深入研究，比完成十个框架的部署 Demo 更有价值。**
+
+# 十五、最终课程精简版
+
+如果将整个学习路线中最重要的课程提取出来，得到以下核心书单和课单。
+
+| 阶段 | 核心课程 | 领域 |
+|---|---|---|
+| 1 | DIY-LLM | 大模型理论 |
+| 1 | Stanford CS336 | 大模型实现 |
+| 1 | Stanford CS329Z | Agent 工程 |
+| 1 | Stanford CS329A | 选读 Agent 自进化 |
+| 1 | CMU 11-768 | Agent 算法 |
+| 1 | FastAPI | Python 后端 |
+| 1 | OSTEP | 操作系统 |
+| 1 | 计算机网络：自顶向下方法 | 网络基础 |
+| 1 | MIT Missing Semester | 开发工具与工程化 |
+| 2 | [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线\|GoClub 视频主线，GoGuide 文档辅助]] | Go 后端与 Murmur 实践 |
+| 3 | DeepLearning.AI vLLM | 云端部署 |
+| 3 | Microsoft Edge AI | 端侧部署 |
+| 4 | Stanford CS106L | C++ |
+| 4 | CMU CSAPP | 计算机系统 |
+| 4 | MIT 6.1810 | 操作系统实现 |
+| 4 | Stanford CS144 | 网络实现 |
+| 5 | MIT 6.5840 | 分布式系统 |
+| 5 | CMU 15-418 | 并行计算 |
+| 5 | GPU MODE | GPU 编程 |
+| 6 | MIT 6.5940 | 高效 AI 计算 |
+| 7 | Stanford CS349E | 云端推理系统 |
+| 7 | TinyChat Tutorial | 端侧推理优化 |
+| 7 | Bootlin Embedded Linux | 嵌入式系统 |
+| 7 | Jetson AI Lab | 嵌入式 AI 部署 |
+| 选修 | Machine Learning Compilation | AI Compiler |
+
+---
+
+# 十六、最终职业定位
+
+```mermaid
+flowchart TD
+    A["Python<br/>AI Application / Agent Engineer"]
+    B["Go + Python<br/>Backend Engineer / Agent Infra / AI Platform"]
+    C["Python + Go + C++<br/>AI Systems & Inference Engineer"]
+    D["云端 AI<br/>分布式推理、AI Infra"]
+    E["端侧 AI<br/>推理引擎、异构计算"]
+    F["嵌入式 AI<br/>智能硬件、设备部署"]
+    A & B --> C
+    C --> D & E & F
+```
+
+这份整合路线的主要调整，是增加了模型部署过渡阶段、现代 C++ 专项课程，以及 Embedded Linux 和 Jetson 实战路线；同时保留了原有的分布式系统、并行计算、高性能推理与 Agent 课程。
+
+我核对了主要新增课程的公开教学安排，但没有实际运行全部实验。Mac mini 的具体配置仍未确定，CUDA、多 GPU 和真实嵌入式设备实验需要额外环境，部分高校课程的作业也可能限制校外访问。
+
+**我建议你把这份规划作为未来两到三年的技术发展总纲。**
+
+近期用三个项目并行学习 Agent、大模型、Python、Go 和算法。之后按岗位需要深入模型部署、计算机系统与高效推理，再选云端、端侧或嵌入式方向。
+
+这样既保留了你当前的就业机会，也能够逐渐建立从 AI 应用层一直到 AI 计算层的完整软件系统研发能力。

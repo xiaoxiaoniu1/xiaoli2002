@@ -1,0 +1,93 @@
+# Python 与通用后端工程
+
+在 AIOps 和 GLOBex 里练 Python，用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|Murmur]] 对照 Go 实现。[[00-学习路线与求职/后端学习/00-路线与进度|总路线]] · [[00-学习路线与求职/04-投递准备与记录|学习与验收记录]]
+
+目标：看懂并独立实现一条“HTTP请求→校验／权限→业务→数据库／缓存→必要时提交任务→响应”的调用链，并能测试、启动和排查失败。课程按以下依赖推进，已经会的部分通过小练习后跳过；不重学一整套Python入门语法。
+
+## 跟哪些材料学
+
+### 主线一 Python 工程能力
+
+| 学习顺序 | 主读文档 | 在项目里做一次 |
+| --- | --- | --- |
+| 基础与进阶语法 | 函数、容器、模块与包，类与组合，装饰器、迭代器与生成器。[Python 官方教程](https://docs.python.org/zh-cn/3/tutorial/) | 用类封装一个工具，用装饰器加日志或计时，用生成器按需处理数据，并解释调用顺序 |
+| 类型、资源与错误处理 | 类型注解、`Protocol`、异常链、`with` 与上下文管理器。[typing](https://docs.python.org/zh-cn/3/library/typing.html#typing.Protocol) · [异常](https://docs.python.org/zh-cn/3/tutorial/errors.html) · [contextlib](https://docs.python.org/zh-cn/3/library/contextlib.html) | 为工具或模型客户端定义接口。给失败路径写测试，确认 API 客户端或数据库会话能关闭 |
+| 异步与并发 | `asyncio`、事件循环、`async/await`、任务、并发限制、超时与取消，再看线程、进程与常见 CPython 构建中的 GIL。[协程与任务](https://docs.python.org/zh-cn/3.11/library/asyncio-task.html) · [threading](https://docs.python.org/zh-cn/3/library/threading.html) · [multiprocessing](https://docs.python.org/zh-cn/3/library/multiprocessing.html) | 并发调用两项模拟 I/O，验证超时和取消。对照线程与进程的用途，解释阻塞调用放在事件循环里的影响 |
+| 工程与调试 | 项目目录、虚拟环境、依赖配置、pytest、logging、Mock。[pytest 入门](https://docs.pytest.org/en/stable/getting-started.html) · [logging 教程](https://docs.python.org/zh-cn/3/howto/logging.html) | 用 AIOps 的测试生成或工具执行链补一个 pytest 失败用例。按请求或任务 ID 串起日志，能从错误回到代码和输入 |
+
+先沿这四步读 Python 文档，遇到不懂的机制让 AI 出反例，再在 AIOps 或 GLOBex 修改一处并运行测试。API 和 ORM 的具体实现放在下方通用后端章节。按照项目使用的 Python 版本核对 API。
+
+### 主线二 通用后端工程
+
+从 **HTTP／REST → FastAPI／Pydantic → SQL 与持久化 → 缓存 → 异步任务与服务通信 → 部署** 依次做下去。先按下表用 Python 实现。缓存、消息队列、数据库和部署原理有缺口时，按问题查 [[00-学习路线与求职/后端学习/00-路线与进度#通用后端查漏|原 Java 路线的通用选段]]。
+
+| 学习顺序 | 文档与视频 | 在项目里怎么练 |
+| --- | --- | --- |
+| HTTP、REST、FastAPI 与 Pydantic | [FastAPI 教程](https://fastapi.tiangolo.com/zh/tutorial/)按路径／查询参数、请求体、响应模型、状态码与错误处理阅读。协议概念回查[[01-课程与知识笔记/CS/后端面试/06-计算机网络\|网络问答]] | 用 GLOBex 会话接口或 AIOps 任务接口练输入校验、分页和错误响应 |
+| SQL、MySQL、SQLAlchemy 与迁移 | [MySQL 官方教程](https://dev.mysql.com/doc/refman/8.4/en/tutorial.html) · [原路线黑马 MySQL 视频](https://www.bilibili.com/video/BV1Kr4y1i7ru/)，看 DML、DQL、JOIN，事务选基础篇第 51–56 节。应用层读 [SQLAlchemy 2.0](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)与 [Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html) | 先手写一条带关联或聚合的 SQL，再在 GLOBex 的会话查询对照 ORM 与 Session。MySQL 有独立练习环境时验证建表、事务与迁移 |
+| 索引、事务与排查 | [小林 MySQL](https://xiaolincoding.com/mysql/)读索引、事务隔离和锁，原黑马课选看索引与 `EXPLAIN`。自测查[[01-课程与知识笔记/CS/后端面试/04-MySQL与SQL\|MySQL 问答]] | 用一条真实查询比较索引前后的执行计划，制造写入失败观察回滚。B+ 树、MVCC 等机制随计算机基础复习 |
+| Redis 与缓存 | [小林 Redis](https://xiaolincoding.com/redis/)读数据类型、TTL、缓存更新和常见故障。按需看 [[00-学习路线与求职/后端学习/00-路线与进度#Redis 与缓存\|黑马 Redis 分集与缓存实验]]。[redis-py 文档](https://redis.io/docs/latest/develop/clients/redis-py/)用于 Python 实现 | 在练习环境用一份项目数据测试回源、TTL 和缓存失效。准备面试时复述[[01-课程与知识笔记/CS/后端面试/05-Redis与缓存\|Redis 问答]] |
+| SSE、WebSocket 与鉴权 | [MDN SSE](https://developer.mozilla.org/zh-CN/docs/Web/API/Server-sent_events/Using_server-sent_events) · [FastAPI 流式响应](https://fastapi.tiangolo.com/advanced/custom-response/) · [WebSocket](https://fastapi.tiangolo.com/advanced/websockets/) · [FastAPI 安全入门](https://fastapi.tiangolo.com/zh/tutorial/security/) | 对照 GLOBex 流式事件链练 SSE。用小例子理解 WebSocket 双向通信。通过现有接口区分认证和授权，验证无权限的访问 |
+| 后台任务、RabbitMQ、重试与幂等 | [Celery 初步](https://docs.celeryq.dev/en/stable/getting-started/first-steps-with-celery.html)对照 AIOps 的任务状态和 Worker。[RabbitMQ Python Work Queues](https://www.rabbitmq.com/tutorials/tutorial-two-python)学生产者、消费者、ACK 和重新投递。再按需查 [[00-学习路线与求职/后端学习/00-路线与进度#消息队列与任务可靠性\|消息可靠性、死信和积压选段]] | 现有项目先验证任务超时、有限重试与重复提交。RabbitMQ 用一发一收的小实验验证 ACK 与幂等，Docker 启动时按本地练习依赖管理 |
+| 限流、RPC 与 gRPC | 从 HTTP 服务间调用复习连接超时、返回错误与重试边界。[gRPC Python 基础](https://grpc.io/docs/languages/python/basics/)选 Protobuf、单次 RPC 与客户端超时。限流从一个用户、一个时间窗和 429 响应理解 | 演示限流和依赖超时。用模拟上游做一个 gRPC 调用，以请求与响应字段、超时行为作验收 |
+| Linux、Git、Docker 与上线排错 | 旧路线的 [Pro Git 中文版](https://git-scm.com/book/zh/v2)读提交、分支和合并，[Linux 手册](https://man7.org/linux/man-pages/)按需查进程、端口、权限与日志。[Docker Compose 快速入门](https://docs.docker.com/compose/gettingstarted/)练应用及依赖启动 | 从干净环境启动现有项目，检查环境变量、端口、日志与健康检查，复现一次依赖失败 |
+
+SQLAlchemy 版本和项目数据库按实际依赖核对。SQL 练习可用旧计划的 [牛客 SQL 入门](https://www.nowcoder.com/exam/oj/ta?tpId=199)。RabbitMQ 和 gRPC 先理解使用场景，按需选做小实验，现有项目继续用各自的任务、队列和数据库实现。
+
+复用出处见 [[99-资料归档/后端原资料/月如风与另附路线视频索引|月如风与另附路线视频索引]] 和 [[99-资料归档/后端原资料/原02-第二阶段-后端与计算机基础|原计算机基础资料]]。需要看执行计划、锁或容器配置时，直接查 [[00-学习路线与求职/后端学习/00-路线与进度#SQL 与部署|SQL 与部署分集]]。FastAPI、SQLAlchemy、redis-py、RabbitMQ 和 gRPC 的代码练习以表内 Python 文档为准，视频可在需要时点播。计算机原理按 [[00-学习路线与求职/01-算法与计算机基础|计算机基础]]，数据库和网络共用同一次练习记录。
+
+## JD补充：模型服务与上线运维
+
+2026-11-26对照近期JD补充。先分清两层：**应用部署**是把FastAPI／Agent服务、数据库和任务worker稳定运行；**模型部署**是把模型权重加载为可调用的推理服务。只调用云端模型API能证明应用集成，不能写成“独立部署了模型”。下列练习直接放进AIOps的接口集成、部署复现或已有项目模块，不另开日程。
+
+| 顺序 | 文档入口 | 在现有项目中做到什么才算会 |
+| --- | --- | --- |
+| 1 应用可复现启动 | [Docker Compose Quickstart](https://docs.docker.com/compose/gettingstarted/)、上表FastAPI部署文档 | 给已有FastAPI服务和实际使用的依赖写容器配置；从空环境启动，确认环境变量、持久化目录、健康检查、重启和查看日志；故意断开一个依赖，记录表现与恢复步骤。不要为演示另造一套业务系统。 |
+| 2 测试与运行可观测 | [GitHub Actions Python CI](https://docs.github.com/en/actions/tutorials/build-and-test-code/python)、[OpenTelemetry Python入门](https://opentelemetry.io/docs/languages/python/getting-started/) | 提交时自动跑现有测试；至少把一次请求的request_id、错误、耗时和任务状态串起来。需要跨服务追踪时再加trace；做一次超时／失败排查，留下日志和处理记录。 |
+| 3 自托管模型推理（有合适GPU时） | [vLLM Online Serving](https://docs.vllm.ai/en/latest/serving/online_serving/)、[vLLM Production Metrics](https://docs.vllm.ai/en/latest/usage/metrics/) | 用可用硬件承载的小模型启动推理API，让现有应用调用它；验证正常、超时和并发请求，记录模型版本、显存、延迟与服务指标。尚无GPU时先用现有模型API完成应用侧练习，等算力合适时再做这项实验。 |
+
+投递前以第1项和第2项的实际证据为优先；Kubernetes、多机高可用和推理性能调优留给明确要求相关能力的岗位继续深入。配套练习见 [[00-学习路线与求职/07-大模型数据学习路线#JD补充：数据流转与存储建设|07 数据入库与索引更新]]、[[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线#本轮部署与推理实验|08 部署与推理测量]]。
+
+### GitHub项目与博客怎么选
+
+以下星数是2026-11-26核对的约数，方便筛选已有社区实践；**每项只选与当前项目缺口对应的一份材料动手**，不按星数从头读仓库源码。
+
+| 能力 | GitHub学习路径／项目 | 文档或博客与最小练习 |
+| --- | --- | --- |
+| 应用容器化 | [docker/awesome-compose](https://github.com/docker/awesome-compose)（约4.7万星）与[Made With ML](https://github.com/GokuMohandas/Made-With-ML)（约5.0万星，后续看生产ML完整案例） | 先照[Docker Compose Quickstart](https://docs.docker.com/compose/gettingstarted/)给**现有**FastAPI服务及依赖写配置；借鉴一个样例的服务、环境变量和持久化写法，不额外做完一套课程。 |
+| 模型推理 | [vLLM](https://github.com/vllm-project/vllm)（约9.8万星）；[MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp)（约1.6万星，部署／监控章节后续选读） | 用[vLLM服务文档](https://docs.vllm.ai/en/latest/serving/online_serving/)核对API与模型加载；有GPU后才做自托管实践。先把应用侧超时、重试、并发限制与成本记录做对。 |
+| 观测与排障 | [Langfuse](https://github.com/langfuse/langfuse)（约3.8万星，LLM／Agent轨迹），[Prometheus](https://github.com/prometheus/prometheus)（约6.8万星，服务指标） | 先读[Google SRE监控章节](https://sre.google/sre-book/monitoring-distributed-systems/)分清请求量、错误、延迟、资源和用户可见故障；当前项目先加日志／请求ID与一组指标，需要时再接入其中一种工具。 |
+
+FDE岗位还要把需求和环境约束转成可交付方案：用当前项目写一页“使用者目标→接入的数据／接口→部署拓扑→权限与失败处理→验收方法”。这份交付说明和部署记录比再跑一个无业务背景的模型Demo更能说明能力。
+
+## 网络与系统先懂这些
+
+- HTTP方法、请求／响应、常见状态码、JSON、Header；知道DNS、TCP与HTTPS在请求中各做什么。
+- 进程、线程、协程与阻塞；知道ASGI服务、worker、线程池分别是什么角色。
+- 知道SQL事务、连接与缓存各自解决什么问题，能区分业务失败、依赖失败与超时。
+
+网络分层、进程与线程、虚拟内存及 I/O 的首轮文档见 [[00-学习路线与求职/01-算法与计算机基础|计算机基础]]。跨到应用层时，复用同一个 HTTP 请求或数据库实验。
+
+从 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard 实验]] 或 [[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk 路线]] 继续。阅读和验证计入对应项目的时间。
+
+## 用现有项目练
+
+| 练习位置 | 用来验证的内容 |
+| --- | --- |
+| [[02-项目实战笔记/OmniDesk/00-学习路线与进度\|OmniDesk AI 引擎]] | Python 异步 gRPC 流式服务、LangGraph 编排、PGVector 检索与上下文级联取消 |
+| [[02-项目实战笔记/OpsGuard-Agent/01-项目学习主线\|AIOps]] | 异步执行封装、结构化数据、超时／预算、工具边界、日志与错误结果；HTTP与持久状态属于本轮新增，完成后以证据验收 |
+
+按当前知识点选最相关的项目做一次验证，再用另一项目对照。GLOBex已有Redis Streams时沿源码理解；GLOBex原队列不替换；OpsGuard 新任务服务设计可选 Redis/Celery。遇到流式接口时再区分SSE与WebSocket，不并行搭两套通信框架。
+
+## 后端自测
+
+以下由你实际验证后填写，不预填完成状态。
+
+- [ ] 从空白实现一个带输入校验和权限检查的接口，并解释请求与响应。
+- [ ] 完成关系数据库增删改查与一次JOIN；演示事务失败后的回滚。
+- [ ] 使用Redis保存缓存或任务状态，正确处理TTL与未命中。
+- [ ] 提交独立后台任务并查询状态；说明超时、重试与重复执行怎样处理。
+- [ ] 从终端启动服务，查看进程／端口／日志；用容器还原服务与依赖。
+- [ ] 有正常路径与代表性失败路径的测试记录，能定位一次真实遇到的问题。
+- [ ] 能用5—10分钟讲清项目架构、自己的代码、一个技术选择与一个失败案例。
+- [ ] 把可以复现的运行步骤放进[[00-学习路线与求职/04-投递准备与记录|项目演示材料]]。

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1700" viewBox="0 0 1400 1700" role="img" aria-labelledby="title desc">
+  <title id="title">nanoGPT Decoder-only GPT 架构图</title>
+  <desc id="desc">展示 nanoGPT model.py 中从 token ids 输入、embedding、Transformer blocks、final layer norm、lm head 到训练和生成输出的完整架构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334E68"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif; fill: #102A43; }
+      .subtitle { font: 500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif; fill: #52606D; }
+      .box-title { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif; fill: #102A43; }
+      .box-text { font: 500 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif; fill: #334E68; }
+      .small { font: 500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif; fill: #334E68; }
+      .tiny { font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif; fill: #52606D; }
+      .arrow { stroke: #334E68; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #7B8794; stroke-width: 1.8; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrow); }
+      .input { fill: #EAF4FF; stroke: #1F77B4; stroke-width: 2; }
+      .embed { fill: #EAF8EF; stroke: #2E7D32; stroke-width: 2; }
+      .norm { fill: #FFF7E6; stroke: #B7791F; stroke-width: 2; }
+      .attn { fill: #F3E8FF; stroke: #7B2CBF; stroke-width: 2; }
+      .mlp { fill: #FFECEC; stroke: #C53030; stroke-width: 2; }
+      .out { fill: #F0F4F8; stroke: #52606D; stroke-width: 2; }
+      .note { fill: #FFFFFF; stroke: #9AA5B1; stroke-width: 2; stroke-dasharray: 7 5; }
+      .group { fill: #FAFBFC; stroke: #CBD2D9; stroke-width: 2.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="1700"/>
+
+  <text class="title" x="700" y="58" text-anchor="middle">nanoGPT / Decoder-only GPT 架构</text>
+  <text class="subtitle" x="700" y="90" text-anchor="middle">对应 karpathy/nanoGPT 的 model.py：从 idx 到 logits、loss 与 generate</text>
+
+  <rect class="note" x="70" y="130" width="270" height="170" rx="10"/>
+  <text class="box-title" x="95" y="165">维度说明</text>
+  <text class="box-text" x="95" y="200">B = batch size</text>
+  <text class="box-text" x="95" y="228">T = sequence length</text>
+  <text class="box-text" x="95" y="256">C = n_embd / hidden size</text>
+  <text class="box-text" x="95" y="284">head_size = C / n_head</text>
+
+  <rect class="input" x="510" y="130" width="380" height="90" rx="10"/>
+  <text class="box-title" x="700" y="164" text-anchor="middle">Input token ids: idx</text>
+  <text class="box-text" x="700" y="194" text-anchor="middle">shape = (B, T)</text>
+
+  <line class="arrow" x1="700" y1="220" x2="700" y2="260"/>
+
+  <rect class="input" x="350" y="270" width="300" height="86" rx="10"/>
+  <text class="box-title" x="500" y="303" text-anchor="middle">Token ids</text>
+  <text class="box-text" x="500" y="332" text-anchor="middle">idx: (B, T)</text>
+
+  <rect class="input" x="750" y="270" width="300" height="86" rx="10"/>
+  <text class="box-title" x="900" y="303" text-anchor="middle">Position ids</text>
+  <text class="box-text" x="900" y="332" text-anchor="middle">pos = 0..T-1, shape = (T)</text>
+
+  <line class="arrow" x1="500" y1="356" x2="500" y2="405"/>
+  <line class="arrow" x1="900" y1="356" x2="900" y2="405"/>
+
+  <rect class="embed" x="320" y="405" width="360" height="100" rx="10"/>
+  <text class="box-title" x="500" y="440" text-anchor="middle">Token Embedding wte</text>
+  <text class="box-text" x="500" y="470" text-anchor="middle">(B, T) -> (B, T, C)</text>
+
+  <rect class="embed" x="720" y="405" width="360" height="100" rx="10"/>
+  <text class="box-title" x="900" y="440" text-anchor="middle">Position Embedding wpe</text>
+  <text class="box-text" x="900" y="470" text-anchor="middle">(T) -> (T, C)</text>
+
+  <path class="arrow" d="M500 505 C500 545 610 550 650 580"/>
+  <path class="arrow" d="M900 505 C900 545 790 550 750 580"/>
+
+  <rect class="embed" x="470" y="580" width="460" height="105" rx="10"/>
+  <text class="box-title" x="700" y="617" text-anchor="middle">tok_emb + pos_emb</text>
+  <text class="box-text" x="700" y="647" text-anchor="middle">广播相加 -> x: (B, T, C)</text>
+  <text class="tiny" x="700" y="671" text-anchor="middle">pos_emb: (T, C) 会广播到 (B, T, C)</text>
+
+  <line class="arrow" x1="700" y1="685" x2="700" y2="728"/>
+
+  <rect class="out" x="570" y="728" width="260" height="72" rx="10"/>
+  <text class="box-title" x="700" y="758" text-anchor="middle">Dropout</text>
+  <text class="box-text" x="700" y="784" text-anchor="middle">x: (B, T, C)</text>
+
+  <line class="arrow" x1="700" y1="800" x2="700" y2="850"/>
+
+  <rect class="group" x="180" y="850" width="1040" height="490" rx="16"/>
+  <text class="box-title" x="700" y="890" text-anchor="middle">Transformer Blocks × n_layer</text>
+  <text class="small" x="700" y="918" text-anchor="middle">每个 Block 输入输出形状都保持为 (B, T, C)</text>
+
+  <rect class="norm" x="250" y="945" width="210" height="70" rx="9"/>
+  <text class="box-title" x="355" y="974" text-anchor="middle">LayerNorm</text>
+  <text class="small" x="355" y="998" text-anchor="middle">对最后一维 C 归一化</text>
+
+  <rect class="attn" x="535" y="935" width="330" height="120" rx="9"/>
+  <text class="box-title" x="700" y="965" text-anchor="middle">Causal Self-Attention</text>
+  <text class="small" x="700" y="991" text-anchor="middle">Q,K,V: (B, n_head, T, head_size)</text>
+  <text class="small" x="700" y="1015" text-anchor="middle">scores: (B, n_head, T, T)</text>
+  <text class="small" x="700" y="1039" text-anchor="middle">causal mask: 只能看当前位置和左侧历史</text>
+
+  <rect class="out" x="940" y="945" width="210" height="70" rx="9"/>
+  <text class="box-title" x="1045" y="974" text-anchor="middle">Residual Add</text>
+  <text class="small" x="1045" y="998" text-anchor="middle">x = x + attention</text>
+
+  <line class="arrow" x1="460" y1="980" x2="535" y2="980"/>
+  <line class="arrow" x1="865" y1="980" x2="940" y2="980"/>
+
+  <rect class="norm" x="250" y="1115" width="210" height="70" rx="9"/>
+  <text class="box-title" x="355" y="1144" text-anchor="middle">LayerNorm</text>
+  <text class="small" x="355" y="1168" text-anchor="middle">Pre-LN</text>
+
+  <rect class="mlp" x="535" y="1095" width="330" height="112" rx="9"/>
+  <text class="box-title" x="700" y="1125" text-anchor="middle">MLP / FFN</text>
+  <text class="small" x="700" y="1151" text-anchor="middle">Linear: C -> 4C</text>
+  <text class="small" x="700" y="1175" text-anchor="middle">GELU</text>
+  <text class="small" x="700" y="1199" text-anchor="middle">Linear: 4C -> C</text>
+
+  <rect class="out" x="940" y="1115" width="210" height="70" rx="9"/>
+  <text class="box-title" x="1045" y="1144" text-anchor="middle">Residual Add</text>
+  <text class="small" x="1045" y="1168" text-anchor="middle">x = x + mlp</text>
+
+  <line class="arrow" x1="1045" y1="1015" x2="1045" y2="1078"/>
+  <path class="arrow" d="M1045 1078 C1045 1100 480 1100 460 1149"/>
+  <line class="arrow" x1="460" y1="1150" x2="535" y2="1150"/>
+  <line class="arrow" x1="865" y1="1150" x2="940" y2="1150"/>
+
+  <text class="tiny" x="700" y="1265" text-anchor="middle">Block 结构：x -> LN -> Attention -> Residual -> LN -> MLP -> Residual</text>
+  <text class="tiny" x="700" y="1292" text-anchor="middle">重复 n_layer 次后输出 x: (B, T, C)</text>
+
+  <line class="arrow" x1="700" y1="1340" x2="700" y2="1385"/>
+
+  <rect class="norm" x="535" y="1385" width="330" height="75" rx="10"/>
+  <text class="box-title" x="700" y="1416" text-anchor="middle">Final LayerNorm</text>
+  <text class="box-text" x="700" y="1442" text-anchor="middle">x: (B, T, C)</text>
+
+  <line class="arrow" x1="700" y1="1460" x2="700" y2="1498"/>
+
+  <rect class="out" x="535" y="1498" width="330" height="80" rx="10"/>
+  <text class="box-title" x="700" y="1530" text-anchor="middle">LM Head Linear</text>
+  <text class="box-text" x="700" y="1557" text-anchor="middle">C -> vocab_size</text>
+
+  <line class="arrow" x1="700" y1="1578" x2="700" y2="1615"/>
+
+  <rect class="out" x="510" y="1615" width="380" height="70" rx="10"/>
+  <text class="box-title" x="700" y="1643" text-anchor="middle">logits</text>
+  <text class="box-text" x="700" y="1668" text-anchor="middle">(B, T, vocab_size)</text>
+
+  <path class="arrow" d="M510 1650 C405 1650 370 1605 340 1555"/>
+  <rect class="out" x="80" y="1485" width="300" height="110" rx="10"/>
+  <text class="box-title" x="230" y="1520" text-anchor="middle">Training</text>
+  <text class="box-text" x="230" y="1550" text-anchor="middle">CrossEntropy(logits, targets)</text>
+  <text class="box-text" x="230" y="1580" text-anchor="middle">-> loss</text>
+
+  <path class="arrow" d="M890 1650 C995 1650 1030 1605 1060 1555"/>
+  <rect class="out" x="1020" y="1470" width="320" height="140" rx="10"/>
+  <text class="box-title" x="1180" y="1505" text-anchor="middle">Generation</text>
+  <text class="box-text" x="1180" y="1535" text-anchor="middle">取最后位置 logits</text>
+  <text class="box-text" x="1180" y="1565" text-anchor="middle">softmax -> sample next token</text>
+  <text class="box-text" x="1180" y="1595" text-anchor="middle">append 到 idx</text>
+
+  <path class="dash" d="M340 230 C410 280 445 450 470 625"/>
+  <path class="dash" d="M340 280 C435 360 540 860 610 1000"/>
+</svg>

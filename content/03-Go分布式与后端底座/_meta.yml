@@ -1,5 +1,0 @@
-name: Go 分布式与后端底座
-description: 高并发 WebSocket / gRPC 实时网关、Transactional Outbox 消息一致性与防旧回填缓存设计。
-icon: server
-color: "#0284c7"
-order: 3

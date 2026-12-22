@@ -617,12 +617,67 @@ kbd {
 }
 
 .sub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 2px 8px;
   border: 1px solid var(--border);
   border-radius: 5px;
   background: var(--bg-subtle);
   color: var(--text-secondary);
   font-size: 0.75rem;
+}
+
+.sub-pill em {
+  color: var(--text-faint);
+  font-style: normal;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+}
+
+.feed-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.feed-more-wrap[hidden] {
+  display: none;
+}
+
+.local-asset-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+.diff-badge {
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.diff-badge.is-easy {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+
+.diff-badge.is-medium {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+}
+
+.diff-badge.is-hard {
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
 }
 
 .card-note-list {

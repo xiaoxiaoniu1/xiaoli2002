@@ -1,5 +1,0 @@
-name: 大模型原理与推理
-description: 从 BPE 分词、RoPE / Transformer 架构推导，到 vLLM / SGLang 连续批处理与量化推理引擎底层。
-icon: sparkles
-color: "#4f46e5"
-order: 2

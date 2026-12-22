@@ -1,0 +1,6 @@
+name: 项目笔记
+slug: projects
+order: 2
+icon: cpu
+color: "#4f46e5"
+description: OpsGuard-Agent、OmniDesk、PulseFeed、ModelScope 5.1 与 WSDM 2027 的系统架构演进、验证与工程复盘。
