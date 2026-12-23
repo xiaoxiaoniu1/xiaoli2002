@@ -26,5 +26,5 @@ SQLAlchemy 的 `Session` 管理一次工作单元的对象状态和事务，不�
 
 我最容易混淆的问题：  
 我自己的 60 秒回答：  
-AIOps／GLOBex 中对应的代码或日志：  
+OpsGuard-Agent／OmniDesk (`ai-python`) 中对应的代码或日志：  
 下次追问：  

@@ -9,13 +9,13 @@
 | 什么时候 | 做什么 | 记录什么 |
 | --- | --- | --- |
 | 12.15–12.28 | 跟一条请求经过应用、检索、模型和工具，复用 [[00-学习路线与求职/后端学习/01-Python与通用后端#JD补充：模型服务与上线运维\|服务日志与启动步骤]] | 请求 ID、总耗时和能单独测到的各段耗时。无法拆分的部分标未知 |
-| 12.29–01.11 | 选下方的一种部署方式，固定模型、商品快照与生成配置，先跑一次原始请求 | 服务版本、启动方式、健康检查、模型来源和运行资源。沿用 [[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始\|07]] 的版本和分组方法 |
-| 01.12–01.25 | 在测试环境触发一次超时，检查取消、重试和恢复。恢复后再请求一次 | 区分模型调用失败与检索无结果，确认没有重复提交本地意向单 |
-| 01.26–02.08 | 同一组购物问题交替使用完整历史和短摘要。两组都保留最新预算、数量、币种。对照 [[00-学习路线与求职/05-Agent学习与笔记入口#大模型原理\|Attention 与推理笔记]] | 样本数、输入和输出 token 数、首个内容片段的等待时间、总耗时、错误数、预算违规数。非流式只记可测耗时，超时单列 |
+| 12.29–01.11 | 选下方的一种部署方式，固定模型、知识库快照与生成配置，先跑一次原始请求 | 服务版本、启动方式、健康检查、模型来源和运行资源。沿用 [[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始\|07]] 的版本和分组方法 |
+| 01.12–01.25 | 在测试环境触发一次超时，检查 gRPC 流式取消、重试和恢复。恢复后再请求一次 | 区分模型调用失败与检索无结果，确认 `operation_id` 幂等保护没有重复创建工单 |
+| 01.26–02.08 | 同一组多轮客服排障问题交替使用完整历史和 `context_compactor` 预算折叠摘要（保留报错截图与工单关键参数）。对照 [[00-学习路线与求职/05-Agent学习与笔记入口#大模型原理与多模态底座（CS336 + 飞书「大模型研习社」）\|Attention 与推理笔记]] | 样本数、输入和输出 token 数、首个内容片段的等待时间、总耗时、错误数、关键约束丢失数。非流式只记可测耗时，超时单列 |
 
 **部署方式**　优先选一个能在现有设备上启动的小模型服务。设备合适时选本地 llama.cpp 或 MLX，已有可用 GPU 环境时也可选 vLLM，课程见 [[#四、阶段三：AI Deployment Engineering（模型部署工程）|部署工程]]。若目前只能调用远程 API，先完成应用容器化、接口测量和故障演练，并将自托管模型标为待验证。模拟响应只检查程序流程。
 
-**本轮交付**　把启动、重启、回退步骤和一张带运行条件的结果表放进 [[02-项目实战笔记/OmniDesk/00-学习路线与进度#学习与实验记录|OmniDesk 运行记录]]。用 [[02-项目实战笔记/PulseFeed/02-Go与原版逐集实践#D11 请求慢在哪|Murmur D11]] 对照后端耗时，用 [[00-学习路线与求职/06-SFT与RL学习路线#用一次超时学后训练|06 的独立核验思路]] 判定结果是否可信。
+**本轮交付**　把启动、重启、回退步骤和一张带运行条件的结果表放进 [[02-项目实战笔记/OmniDesk/00-学习路线与进度#学习与实验打卡记录|OmniDesk 运行记录]]。用 [[02-项目实战笔记/PulseFeed/01-Stage1-原版视频逐集跟练#D11 请求慢在哪（指标与可观测选读）|PulseFeed D11]] 与 `Part 5-04` 对照后端耗时，用 [[00-学习路线与求职/06-SFT与RL学习路线#用一次超时学后训练|06 的独立核验思路]] 判定结果是否可信。
 
 ## 方向选择
 
@@ -29,8 +29,8 @@ Agent 以 CS329Z 和 CMU 11-768 为共同基础。模型原理沿 DIY-LLM 和 CS
 
 ```mermaid
 flowchart TD
-    A["并行方向一 · Agent 与大模型<br/>AIOps · GLOBex<br/>Python · DIY-LLM · CS336 · CS329Z · CMU 11-768"]
-    B["并行方向二 · 后端与算法<br/>Murmur · AIOps · GLOBex<br/>Go · FastAPI · SQL · Redis · 并发 · 算法"]
+    A["并行方向一 · Agent 与大模型<br/>OmniDesk · OpsGuard-Agent · WSDM 2027 · ModelScope 5.1<br/>Python · CS336 · 飞书 LLM/多模态 · CS329Z · CMU 11-768"]
+    B["并行方向二 · Go 后端与算法<br/>PulseFeed · OmniDesk (backend-go)<br/>Go · Gin · SQL · Redis · MQ · gRPC · 并发 · 算法"]
     C["阶段三 · 投递前先做单项部署，后续深入<br/>AI Deployment Engineering<br/>Linux · Docker · vLLM 专项课程 · Microsoft Edge AI<br/>llama.cpp · MLX · ONNX Runtime<br/>先学会在云端和本地设备部署模型"]
     D["阶段四<br/>Computer Systems<br/>C/C++ · Stanford CS106L · CSAPP · OSTEP · MIT 6.1810 · CS144<br/>理解程序、内存、操作系统与硬件的关系"]
     E["阶段五 A<br/>分布式系统<br/>DDIA<br/>MIT 6.5840<br/>Kubernetes<br/>可靠性、资源调度与分布式服务"]
@@ -53,7 +53,7 @@ flowchart TD
 
 # 二、并行方向一 · AI 应用开发与 Agent 工程
 
-以 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard]] 与 [[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk]] 为主，Murmur-Pro 用现有帖子练引用、草稿与确认。
+以 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk]] 与两项赛事（`WSDM 2027`、`ModelScope 5.1`）为主，`PulseFeed` 用现有公开帖子练只读引用核验、乐观锁草稿与幂等发布。
 
 下列主题与 Go 后端同步学习，课程作业可选做。
 
@@ -89,7 +89,7 @@ CS336 本身既涉及大模型实现，也涉及 GPU 性能优化与多机训练
 | [CMU 11-768](https://www.cmu-agents.com/) | Agent 规划与交互主线 |
 | [Datawhale Agentic RL Lab](https://github.com/datawhalechina/agentic-rl-lab) | Agent 强化学习进阶选修 |
 
-测 GLOBex 长短上下文时读 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 大模型与上下文工程]] 与 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]]。演练超时恢复时读 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] 与 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]，区分重新生成和重复写入。CS329A 作拓展。
+测 `OmniDesk` 长短上下文折叠（或 `ModelScope 5.1` 事件增量归约）时读 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 大模型与上下文工程]] 与 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]]。演练超时恢复时读 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] 与 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]，区分重新生成和重复写入。CS329A 作拓展。
 <!-- 原回复引用：turn746690view3、turn746690view4 -->
 
 需要建立的知识体系：
@@ -144,13 +144,13 @@ Missing Semester 主要解决开发工具、命令行、调试、性能分析及
 
 不需要先学习 CSAPP 和计算机组成原理才能开始这些知识。
 
-**实践项目**　同步推进 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|Murmur]]、[OpsGuard-Agent](https://github.com/xiaoxiaoniu1/opsguard-agent) 和 [GLOBex](https://github.com/xiaoxiaoniu1/GLOBex)，重点提升工程架构、模型效果、评测与后端能力。
+**实践项目**　同步推进 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk]]、[[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]] 以及 `WSDM 2027`、`ModelScope 5.1`，重点提升工程架构、模型效果、评测与后端能力。
 
 # 三、并行方向二 · Go 后端与基础设施开发
 
-按 [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线|GoClub 视频与 GoGuide 章节对照]] 选分集，练习和进度用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|Murmur]]。[GoClub](https://goclub.space/docs/blog/go-backend-roadmap/) 定视频顺序，[GoGuide](https://github.com/Weikezi-AI/GoGuide) 查语法和并发。
+按 [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线|GoClub 视频与 GoGuide 章节对照]] 选分集，练习和进度用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed（分两部分推进）]] 与 `OmniDesk (backend-go)`。[GoClub](https://goclub.space/docs/blog/go-backend-roadmap/) 定视频顺序，离线 `GoGuide` / `golang-guide` 查语法和并发。
 
-| 顺序 | 课程重点 | 在 Murmur 验证 |
+| 顺序 | 课程重点 | 在 PulseFeed 验证 |
 | --- | --- | --- |
 | 1 | 刘丹冰的函数、指针、切片、map、结构体和接口 | D01–02 中文正文边界和有序去重 |
 | 2 | 七米的 Gin 与 GORM、GeekHour 的 MySQL | D03–05 沿 net/http、pgx 和 PostgreSQL 追到分页查询。D15、D17 再选一个接口或草稿表对照 |
@@ -665,14 +665,14 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 
 **并行方向二 · Go 后端**（0/6）
 
-与上方 Python 和 Agent 同步，实践跟 Murmur。
+与上方 Python 和 Agent 同步，实践跟 `PulseFeed` 与 `OmniDesk (backend-go)`。
 
 - [ ] 按 GoClub 视频学语法，用 GoGuide 核对类型与方法
 - [ ] 七米 Gin、GORM 与原版 net/http、pgx 的对应关系
 - [ ] 用 SQL 验证分页与索引，比较 Redis 时间线
 - [ ] 理解 RabbitMQ 与原版任务表，验证失败恢复
 - [ ] Go 并发、运行时与 Worker 故障实验
-- [ ] Murmur 与 Python 项目对照
+- [ ] `PulseFeed` / `OmniDesk` Go 侧与 Python 侧对照
 
 **Stage 3 · AI Deployment**（0/6）
 
@@ -814,7 +814,7 @@ flowchart TD
 | 1 | OSTEP | 操作系统 |
 | 1 | 计算机网络：自顶向下方法 | 网络基础 |
 | 1 | MIT Missing Semester | 开发工具与工程化 |
-| 2 | [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线\|GoClub 视频主线，GoGuide 文档辅助]] | Go 后端与 Murmur 实践 |
+| 2 | [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线\|GoClub 视频主线，GoGuide 文档辅助]] | Go 后端与 `PulseFeed` / `OmniDesk` 实践 |
 | 3 | DeepLearning.AI vLLM | 云端部署 |
 | 3 | Microsoft Edge AI | 端侧部署 |
 | 4 | Stanford CS106L | C++ |
