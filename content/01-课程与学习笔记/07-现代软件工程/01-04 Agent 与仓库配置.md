@@ -2,7 +2,7 @@
 
 Stanford CS146S · Fall 2026 · 10 月 13 日、15 日（斯坦福当地日期）
 
-本周笔记依据 10 月 13 日 Mihail Eric 课堂课件、官方课表与公开指定阅读。10 月 15 日课表安排 Claude Code 创建者 Boris Cherny 客座分享，目前仅核实到讲次与讲者。配套 A4 借用本周方法，官方日历排在第 5 个教学周截止。 [10 月 13 日课件](https://docs.google.com/presentation/d/152VaUifBKH4T6hxd6fCKKM9kJTSAuBmkF8zSYwuTYAo/edit?usp=sharing) · [课程官网](https://themodernsoftware.dev/) · [官方作业日历](https://docs.google.com/document/d/1W11sWBigWIsi9wVIhhFx3wajIEnP0Qfb-ei8Ecf5VKU/edit)
+本周笔记依据 10 月 13 日 Mihail Eric 课堂课件、官方课表与公开指定阅读。10 月 15 日 Boris Cherny 的分享依据授课教师的课后回顾整理，另附嘉宾在 12 月发表的工程复盘。配套 A4 借用本周方法，官方日历排在第 5 个教学周截止。 [10 月 13 日课件](https://docs.google.com/presentation/d/152VaUifBKH4T6hxd6fCKKM9kJTSAuBmkF8zSYwuTYAo/edit?usp=sharing) · [课程官网](https://themodernsoftware.dev/) · [官方作业日历](https://docs.google.com/document/d/1W11sWBigWIsi9wVIhhFx3wajIEnP0Qfb-ei8Ecf5VKU/edit)
 
 ## 10 月 13 日课件 · 一条仓库规则该放在哪里
 
@@ -29,6 +29,27 @@ Stanford CS146S · Fall 2026 · 10 月 13 日、15 日（斯坦福当地日期�
 | MCP | 给模型可调用的结构化工具连接 | `get_alert_summary` 返回经过限权的告警摘要 |
 
 以 Claude Code 的指定阅读为例，根 `CLAUDE.md` 在会话起点读入，Skills 可以只先暴露名称和描述，必要时再加载正文。Hook 由事件触发，命令型 Handler 可以实现确定行为，提示词型或 Agent 型 Handler 本身仍有模型判断。子 Agent 用独立窗口做工作，主会话接收结果。要让一次流程既可学习又可执行，可以用 Skill 写明“什么时候查哪些证据”，用 MCP 提供只读访问，最后用测试脚本判定产物结构是否合格。 [Anthropic 指定阅读《Steering Claude Code》](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more) · [MCP 与 Skills 的指定阅读](https://david.coffee/i-still-prefer-mcp-over-skills/)
+
+## 10 月 15 日客座｜Boris Cherny 怎样从失败轨迹找到下一项改进
+
+[授课教师的课后回顾](https://x.com/mihail_eric/status/2113277483701395508)记录了一个过程。代码产出增加之后，评审者逐渐从逐行读变成快速扫过，团队便把一部分审查工作自动化，接下来再研究审批。**发现问题和批准变更是两项责任。** 先提高发现问题的能力，仍要明确谁可以承担合并后的风险。文中有关产量和未来团队规模的说法属于讲者经验与判断。
+
+这能解释为什么课上还要读失败会话。先定位 Agent 第一次偏离要求的时刻，再决定要不要追加一条长期规则。找不到测试入口，可以修仓库说明。测试根本覆盖不到错误行为，就补有区分力的用例。若相同材料已齐全，模型仍反复选错，再把这个场景留给下一版模型回放。长时间任务还需要把中间结果、重试上限和人工接管点留在执行环境中。至于“什么行为值得保证”，仍要由熟悉用户场景的人定义。
+
+### 课后案例｜一次性动作为什么会在每一轮重复
+
+Boris 在 [12 月 21 日文章](https://borischerny.com/ai/2026/12/21/software-singularity.html)中重新提到一次评审遗漏。[Anthropic 事故复盘第 2 节](https://www.anthropic.com/research/april-23-postmortem)解释了根因。会话闲置一小时以上，恢复时缓存已经失效，团队希望只在恢复首轮裁掉早期思考内容，降低这一轮的开销。实际执行中后续请求也持续裁剪，模型反复做事，后面的缓存也无法正常复用。Boris 记述，在完整代码上下文下回放此次评审，Opus 4.6 仍然漏掉，4.7 发现了问题。一次回放只能说明这个样本的结果。
+
+**自拟回归测试。** 用可控时钟推进 61 分钟，记录“本轮是否执行这项裁剪”，无需查看模型的私有内容。
+
+| 观察点 | 期望执行裁剪 | 旧故障会怎样 |
+|---|---|---|
+| 正常活跃的一轮 | 否 | 否 |
+| 闲置后首轮 | 是 | 是 |
+| 紧接着第二轮 | 否 | 是，首次能区分正确与错误实现 |
+| 紧接着第三轮 | 否 | 是，确认错误持续 |
+
+只测到恢复首轮，两份实现都会通过。迁移到后台任务时，给“恢复后补发一次通知”也加下一轮断言，再测第二次独立中断能否重新触发。前者查重复，后者查漏发。
 
 ## 从 A4 试验仓库说明是否有用
 

@@ -60,6 +60,21 @@ flowchart LR
 
 9 月 24 日课件第 6 页将生产 harness 拆成不同职责，第 8–15 页解释工具清单、系统提示、仓库配置、计划、Skills、子代理、Hooks 和压缩。学这两堂课时，先把它们标到一次具体请求上。工具错误由执行器返回，项目约定跟着仓库配置进入会话，测试或文件保护可以放到 Hook，压缩前后用持久记录保留工作状态。对照同一条 A1 轨迹，记录每一项能力是否实际介入、介入前后哪条消息变了。存在于配置中的能力需要实际请求和事件来证明本次生效。 [9 月 24 日讲义 pp. 6–16](https://docs.google.com/presentation/d/1RZu-p18Qybbgm8WVP2RH04ESc4Bn377B-T9j5-TBFdQ/edit)
 
+## 9 月 24 日材料实读｜在六份文件里追踪同一次请求
+
+在[课程的 Prompts 目录](https://drive.google.com/drive/folders/1c6_atVW0RrqEBWsNIscG2KNwCiuPxWQG?usp=drive_link)里，按一个具体问题去找材料会更容易看懂。假设要解释“这个待办应用的命令行为什么慢”，谁规定调查范围、谁能读代码、谁来认定结论成立？
+
+| 先打开哪份材料 | 实际负责什么 | 一眼看不出的限制 |
+|---|---|---|
+| [system_prompt.md](https://drive.google.com/file/d/1iABC8ZEqDrazIBxOuZkQeDXjWWhyXuw9/view) 和 [tool_list.md](https://drive.google.com/file/d/1hWpX0oyNa_APSatFZH4-Re3MXpRNv8xb/view) | 前者说明会话工作方式与上下文管理，后者把读文件、检索、规划、委派等能力列给模型 | 看到工具名只能证明有该项描述。要认定调用成功，还得对上请求与返回 |
+| [config_files.md](https://drive.google.com/file/d/1o_mswpLvqwOvIg1oafFi01xx2NU4WkM0/view) 和 [plan_mode.md](https://drive.google.com/file/d/1ben7eiAjEre_6lNl_QrIVyJZF9X3hPKZ/view) | 仓库说明列出 Python 命令行、FastAPI 和 TypeScript 前端，计划模式把调查、设计、复核与确认分开 | 仓库有三个入口。测一个入口的启动延迟，无法直接解释另一入口的请求时间 |
+| [subagent_prompt.md](https://drive.google.com/file/d/17HypCtg5px_B_RwoqOWJ27OhoQGQKZdK/view) | 交给子 Agent 一项有边界的性能调查。使用临时数据，分别记录进程启动、存储操作和数据规模，交回测量与推断 | 文件中的 100、1,000、10,000、50,000 项是建议测试规模。要得到跑分还得查看实际的测量记录 |
+| [compaction_prompt.md](https://drive.google.com/file/d/1RU5Gi9olltNQV-qs2_MEwzmYfRiY2_FC/view) | 按原始需求、关键文件、错误修复与未完事项等整理交接材料 | 摘要可以丢细节。下轮仍应能找到原始测量与用户纠正 |
+
+**练习｜如何确认慢在存储层。** 固定机器和解释器，先在同一进程里用临时数据计时，再对相同数据计入进程启动时间。各规模重复测量，另记读取次数和文件大小。如果整条命令一直较慢、存储时间却随数据量变化很小，就先排查启动或其他固定开销。若两者随数据量同步增长，再沿加载和反序列化路径逐项测量。这是依据课堂任务设计的验证方法。
+
+**交接时保留一句可以推翻的判断。** 例如“完结命令可能重复读取文件，依据是调用路径里先查找再更新。下一步用读取计数验证，尚无耗时数据”。这样即使对话压缩，下一轮也能分清已经读到的事实、推测和待做实验。
+
 ## 自检
 
 1. 模型输出了一个工具调用，但结果显示路径不存在。谁负责执行？下一轮应该收到什么？
