@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="471" viewBox="0 0 760 471" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>为什么擦掉的蓝线又回来了？</title>
+<rect x="0" y="0" width="760" height="471" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">为什么擦掉的蓝线又回来了？</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 2</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="127" y="114.1" text-anchor="middle" font-weight="620" font-size="21" fill="#143340">画线</text>
+<text x="365" y="114.1" text-anchor="middle" font-weight="620" font-size="21" fill="#143340">擦掉中间</text>
+<text x="618" y="114.1" text-anchor="middle" font-weight="620" font-size="21" fill="#143340">重开保存的图片</text>
+<rect x="36" y="140" width="182" height="86" rx="10" fill="#FFFFFF" stroke="#D9E4E9" stroke-width="2"/>
+<path d="M62 183 L192 183" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<rect x="274" y="140" width="182" height="86" rx="10" fill="#FFFFFF" stroke="#D9E4E9" stroke-width="2"/>
+<path d="M300 183 L348 183" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<path d="M382 183 L430 183" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<rect x="527" y="140" width="182" height="86" rx="10" fill="#FFFFFF" stroke="#B25420" stroke-width="2"/>
+<path d="M553 183 L683 183" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<rect x="600" y="167" width="36" height="32" rx="3" fill="none" stroke="#B25420" stroke-width="2"/>
+<path d="M228 183 L262 183" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M262 183 L252.39981041589672 188.36994971571198" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M262 183 L252.39981041589672 177.63005028428802" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M466 183 L513 183" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M513 183 L503.39981041589675 188.36994971571198" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M513 183 L503.39981041589675 177.63005028428802" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="365" y="257.8" text-anchor="middle" font-weight="640" font-size="20" fill="#B25420">从旧快照导出</text>
+<text x="618" y="257.8" text-anchor="middle" font-weight="640" font-size="20" fill="#B25420">擦除丢失</text>
+<text x="127" y="257.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">初次验收</text>
+<rect x="36" y="275" width="182" height="86" rx="10" fill="#FFFFFF" stroke="#D9E4E9" stroke-width="2"/>
+<path d="M62 318 L192 318" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<rect x="274" y="275" width="182" height="86" rx="10" fill="#FFFFFF" stroke="#D9E4E9" stroke-width="2"/>
+<path d="M300 318 L348 318" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<path d="M382 318 L430 318" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<rect x="527" y="275" width="182" height="86" rx="10" fill="#FFFFFF" stroke="#00756C" stroke-width="2"/>
+<path d="M553 318 L601 318" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<path d="M635 318 L683 318" stroke="#2463A5" fill="none" stroke-width="7" stroke-dasharray="none"/>
+<path d="M228 318 L262 318" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M262 318 L252.39981041589672 323.369949715712" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M262 318 L252.39981041589672 312.630050284288" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M466 318 L513 318" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M513 318 L503.39981041589675 323.369949715712" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M513 318 L503.39981041589675 312.630050284288" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="365" y="392.8" text-anchor="middle" font-weight="640" font-size="20" fill="#00756C">从当前画布导出</text>
+<text x="618" y="392.8" text-anchor="middle" font-weight="640" font-size="20" fill="#00756C">保留缺口</text>
+<text x="127" y="392.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">修改后复测</text>
+<path d="M28 417 L732 417" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="450.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">教学示例 · 画板需求来自 GLM-5 附录 B.4.1，第 40 页 · 故障与修复为假设</text>
+</svg>

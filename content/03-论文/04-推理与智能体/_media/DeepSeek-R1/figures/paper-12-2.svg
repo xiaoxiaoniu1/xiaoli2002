@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="518" viewBox="0 0 760 518" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>三次从 V3-Base 出发，哪些东西传了下去？</title>
+<rect x="0" y="0" width="760" height="518" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">三次从 V3-Base 出发，哪些东西传了下去？</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 2</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M35 103 L97 103" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M97 103 L87.39981041589674 108.36994971571198" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M97 103 L87.39981041589674 97.63005028428802" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="112" y="109.5" text-anchor="start" font-weight="500" font-size="19" fill="#143340">从已有参数继续训练</text>
+<path d="M387 103 L449 103" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="6 5"/>
+<path d="M449 103 L439.39981041589675 108.36994971571198" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M449 103 L439.39981041589675 97.63005028428802" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="464" y="109.5" text-anchor="start" font-weight="500" font-size="19" fill="#143340">筛选回答，传递示范数据</text>
+<rect x="28" y="137" width="144" height="54" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="100.0" y="171.5" text-anchor="middle" font-weight="630" font-size="22" fill="#143340">V3-Base</text>
+<path d="M174 164 L298 164" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M298 164 L288.39981041589675 169.36994971571198" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M298 164 L288.39981041589675 158.63005028428802" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="28" y="264" width="144" height="54" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="100.0" y="298.5" text-anchor="middle" font-weight="630" font-size="22" fill="#143340">V3-Base</text>
+<path d="M174 291 L298 291" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M298 291 L288.39981041589675 296.369949715712" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M298 291 L288.39981041589675 285.630050284288" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="28" y="391" width="144" height="54" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="100.0" y="425.5" text-anchor="middle" font-weight="630" font-size="22" fill="#143340">V3-Base</text>
+<path d="M174 418 L298 418" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M298 418 L288.39981041589675 423.369949715712" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M298 418 L288.39981041589675 412.630050284288" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="235" y="153.5" text-anchor="middle" font-weight="500" font-size="19" fill="#2463A5">规则强化</text>
+<rect x="306" y="137" width="138" height="54" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="375.0" y="171.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">R1-Zero</text>
+<path d="M375 194 L375 256" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="6 5"/>
+<path d="M375 256 L369.630050284288 246.39981041589672" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M375 256 L380.369949715712 246.39981041589672" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="394" y="231.8" text-anchor="start" font-weight="610" font-size="20" fill="#B25420">筛选整理冷启动示范</text>
+<text x="235" y="280.5" text-anchor="middle" font-weight="500" font-size="19" fill="#2463A5">监督微调</text>
+<rect x="306" y="264" width="138" height="54" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="375.0" y="298.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">Dev1</text>
+<path d="M447 291 L586 291" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M586 291 L576.3998104158967 296.369949715712" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M586 291 L576.3998104158967 285.630050284288" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="515" y="280.5" text-anchor="middle" font-weight="500" font-size="19" fill="#2463A5">推理强化</text>
+<rect x="594" y="264" width="138" height="54" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="663.0" y="298.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">Dev2</text>
+<text x="235" y="407.5" text-anchor="middle" font-weight="500" font-size="19" fill="#2463A5">监督微调</text>
+<rect x="306" y="391" width="138" height="54" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="375.0" y="425.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">Dev3</text>
+<path d="M447 418 L586 418" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M586 418 L576.3998104158967 423.369949715712" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M586 418 L576.3998104158967 412.630050284288" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="515" y="407.5" text-anchor="middle" font-weight="500" font-size="19" fill="#2463A5">混合强化</text>
+<rect x="594" y="391" width="138" height="54" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="663.0" y="425.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">R1</text>
+<path d="M663 319 L663 368" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="6 5"/>
+<path d="M663 368 L375 368" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="6 5"/>
+<path d="M375 368 L375 387" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="6 5"/>
+<path d="M375 387 L369.630050284288 377.39981041589675" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M375 387 L380.369949715712 377.39981041589675" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="644" y="352.8" text-anchor="end" font-weight="610" font-size="20" fill="#B25420">约 60 万条推理示范 ＋ 约 20 万条通用样本</text>
+<path d="M28 464 L732 464" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="497.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 DeepSeek-R1 图 2 与附录 B.3.3 重绘 · 省略部分采样与筛选细节</text>
+</svg>

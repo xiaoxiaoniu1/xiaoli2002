@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="432" viewBox="0 0 760 432" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>八张卡并行，每张卡长期保留多少？</title>
+<rect x="0" y="0" width="760" height="432" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">八张卡并行，每张卡长期保留多少？</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 1</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="32" y="91" width="18" height="18" rx="3" fill="#2463A5" stroke="none" stroke-width="1.5"/>
+<text x="59" y="106.8" text-anchor="start" font-weight="500" font-size="20" fill="#143340">计算权重</text>
+<rect x="199" y="91" width="18" height="18" rx="3" fill="#B25420" stroke="none" stroke-width="1.5"/>
+<text x="226" y="106.8" text-anchor="start" font-weight="500" font-size="20" fill="#143340">梯度</text>
+<rect x="314" y="91" width="18" height="18" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="341" y="106.8" text-anchor="start" font-weight="500" font-size="20" fill="#143340">优化器状态</text>
+<text x="730" y="106.8" text-anchor="end" font-weight="500" font-size="20" fill="#496472">单卡 GB</text>
+<text x="29" y="161.1" text-anchor="start" font-weight="600" font-size="21" fill="#143340">普通并行</text>
+<rect x="160" y="140" width="480" height="28" rx="0" fill="#EDF2F5" stroke="none" stroke-width="1.5"/>
+<rect x="160" y="140" width="60" height="28" rx="0" fill="#2463A5" stroke="none" stroke-width="1.5"/>
+<rect x="220" y="140" width="60" height="28" rx="0" fill="#B25420" stroke="none" stroke-width="1.5"/>
+<rect x="280" y="140" width="360" height="28" rx="0" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="732" y="161.5" text-anchor="end" font-weight="650" font-size="22" fill="#143340">120</text>
+<text x="29" y="213.1" text-anchor="start" font-weight="600" font-size="21" fill="#143340">ZeRO-1</text>
+<rect x="160" y="192" width="480" height="28" rx="0" fill="#EDF2F5" stroke="none" stroke-width="1.5"/>
+<rect x="160" y="192" width="60" height="28" rx="0" fill="#2463A5" stroke="none" stroke-width="1.5"/>
+<rect x="220" y="192" width="60" height="28" rx="0" fill="#B25420" stroke="none" stroke-width="1.5"/>
+<rect x="280" y="192" width="45.0" height="28" rx="0" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="732" y="213.5" text-anchor="end" font-weight="650" font-size="22" fill="#143340">41.25</text>
+<text x="29" y="265.1" text-anchor="start" font-weight="600" font-size="21" fill="#143340">ZeRO-2</text>
+<rect x="160" y="244" width="480" height="28" rx="0" fill="#EDF2F5" stroke="none" stroke-width="1.5"/>
+<rect x="160" y="244" width="60" height="28" rx="0" fill="#2463A5" stroke="none" stroke-width="1.5"/>
+<rect x="220" y="244" width="7.5" height="28" rx="0" fill="#B25420" stroke="none" stroke-width="1.5"/>
+<rect x="227.5" y="244" width="45.0" height="28" rx="0" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="732" y="265.5" text-anchor="end" font-weight="650" font-size="22" fill="#143340">28.13</text>
+<text x="29" y="317.1" text-anchor="start" font-weight="600" font-size="21" fill="#143340">ZeRO-3</text>
+<rect x="160" y="296" width="480" height="28" rx="0" fill="#EDF2F5" stroke="none" stroke-width="1.5"/>
+<rect x="160" y="296" width="7.5" height="28" rx="0" fill="#2463A5" stroke="none" stroke-width="1.5"/>
+<rect x="167.5" y="296" width="7.5" height="28" rx="0" fill="#B25420" stroke="none" stroke-width="1.5"/>
+<rect x="175.0" y="296" width="45.0" height="28" rx="0" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="732" y="317.5" text-anchor="end" font-weight="650" font-size="22" fill="#143340">15</text>
+<path d="M288 123 L288 333" stroke="#143340" fill="none" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="288" y="357.5" text-anchor="middle" font-weight="500" font-size="19" fill="#143340">32 GB 容量线</text>
+<text x="730" y="357.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">未计激活、临时缓冲</text>
+<path d="M28 378 L732 378" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="411.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">八卡教学改算 · 75 亿参数，混合精度 Adam · 据 ZeRO 图 1</text>
+</svg>

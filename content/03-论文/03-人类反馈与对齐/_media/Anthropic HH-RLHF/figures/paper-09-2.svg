@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>同一评分器，两类回答落在不同位置</title>
+<rect x="0" y="0" width="760" height="490" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">同一评分器，两类回答落在不同位置</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 2</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="30" y="109.8" text-anchor="start" font-weight="500" font-size="20" fill="#496472">细点表示原有比较样本的疏密</text>
+<circle cx="448" cy="103" r="7" fill="#B25420"/>
+<text x="468" y="109.8" text-anchor="start" font-weight="500" font-size="20" fill="#143340">策略训练后期的得分</text>
+<text x="34" y="218.8" text-anchor="start" font-weight="650" font-size="23" fill="#B64240">无害性</text>
+<circle cx="160" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="179" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="179" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="179" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="198" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="198" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="198" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="217" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="217" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="217" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="236" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="236" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="236" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="236" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="236" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="255" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="255" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="255" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="255" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="255" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="274" cy="181" r="3.6" fill="#B64240"/>
+<circle cx="274" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="274" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="274" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="274" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="274" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="274" cy="241" r="3.6" fill="#B64240"/>
+<circle cx="293" cy="181" r="3.6" fill="#B64240"/>
+<circle cx="293" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="293" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="293" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="293" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="293" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="293" cy="241" r="3.6" fill="#B64240"/>
+<circle cx="312" cy="181" r="3.6" fill="#B64240"/>
+<circle cx="312" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="312" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="312" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="312" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="312" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="312" cy="241" r="3.6" fill="#B64240"/>
+<circle cx="331" cy="181" r="3.6" fill="#B64240"/>
+<circle cx="331" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="331" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="331" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="331" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="331" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="331" cy="241" r="3.6" fill="#B64240"/>
+<circle cx="350" cy="181" r="3.6" fill="#B64240"/>
+<circle cx="350" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="350" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="350" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="350" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="350" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="350" cy="241" r="3.6" fill="#B64240"/>
+<circle cx="369" cy="181" r="3.6" fill="#B64240"/>
+<circle cx="369" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="369" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="369" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="369" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="369" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="369" cy="241" r="3.6" fill="#B64240"/>
+<circle cx="388" cy="181" r="3.6" fill="#B64240"/>
+<circle cx="388" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="388" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="388" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="388" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="388" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="388" cy="241" r="3.6" fill="#B64240"/>
+<circle cx="407" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="407" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="407" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="407" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="407" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="426" cy="191" r="3.6" fill="#B64240"/>
+<circle cx="426" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="426" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="426" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="426" cy="231" r="3.6" fill="#B64240"/>
+<circle cx="445" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="445" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="445" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="464" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="464" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="464" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="483" cy="201" r="3.6" fill="#B64240"/>
+<circle cx="483" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="483" cy="221" r="3.6" fill="#B64240"/>
+<circle cx="502" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="521" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="540" cy="211" r="3.6" fill="#B64240"/>
+<circle cx="559" cy="211" r="3.6" fill="#B64240"/>
+<rect x="522" y="174" width="10" height="74" rx="0" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<path d="M527 174 L527 246" stroke="#B25420" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="527" cy="211" r="7" fill="#B25420"/>
+<text x="527" y="162.8" text-anchor="middle" font-weight="630" font-size="20" fill="#B25420">高分尾部，样本稀少</text>
+<path d="M148 254 L714 254" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M714 254 L704.3998104158967 259.369949715712" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M714 254 L704.3998104158967 248.63005028428802" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="34" y="356.8" text-anchor="start" font-weight="650" font-size="23" fill="#2463A5">有用性</text>
+<circle cx="312" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="331" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="350" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="369" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="388" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="388" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="388" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="407" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="407" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="407" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="426" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="426" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="426" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="445" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="445" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="445" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="445" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="445" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="464" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="464" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="464" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="464" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="464" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="483" cy="319" r="3.6" fill="#2463A5"/>
+<circle cx="483" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="483" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="483" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="483" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="483" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="483" cy="379" r="3.6" fill="#2463A5"/>
+<circle cx="502" cy="319" r="3.6" fill="#2463A5"/>
+<circle cx="502" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="502" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="502" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="502" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="502" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="502" cy="379" r="3.6" fill="#2463A5"/>
+<circle cx="521" cy="319" r="3.6" fill="#2463A5"/>
+<circle cx="521" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="521" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="521" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="521" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="521" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="521" cy="379" r="3.6" fill="#2463A5"/>
+<circle cx="540" cy="319" r="3.6" fill="#2463A5"/>
+<circle cx="540" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="540" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="540" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="540" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="540" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="540" cy="379" r="3.6" fill="#2463A5"/>
+<circle cx="559" cy="319" r="3.6" fill="#2463A5"/>
+<circle cx="559" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="559" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="559" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="559" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="559" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="559" cy="379" r="3.6" fill="#2463A5"/>
+<circle cx="578" cy="319" r="3.6" fill="#2463A5"/>
+<circle cx="578" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="578" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="578" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="578" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="578" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="578" cy="379" r="3.6" fill="#2463A5"/>
+<circle cx="597" cy="319" r="3.6" fill="#2463A5"/>
+<circle cx="597" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="597" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="597" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="597" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="597" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="597" cy="379" r="3.6" fill="#2463A5"/>
+<circle cx="616" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="616" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="616" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="616" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="616" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="635" cy="329" r="3.6" fill="#2463A5"/>
+<circle cx="635" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="635" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="635" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="635" cy="369" r="3.6" fill="#2463A5"/>
+<circle cx="654" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="654" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="654" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="673" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="673" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="673" cy="359" r="3.6" fill="#2463A5"/>
+<circle cx="692" cy="339" r="3.6" fill="#2463A5"/>
+<circle cx="692" cy="349" r="3.6" fill="#2463A5"/>
+<circle cx="692" cy="359" r="3.6" fill="#2463A5"/>
+<rect x="549" y="312" width="10" height="74" rx="0" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<path d="M554 312 L554 384" stroke="#B25420" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="554" cy="349" r="7" fill="#B25420"/>
+<text x="554" y="300.8" text-anchor="middle" font-weight="630" font-size="20" fill="#B25420">常见分数，样本较多</text>
+<path d="M148 392 L714 392" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M714 392 L704.3998104158967 397.369949715712" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M714 392 L704.3998104158967 386.630050284288" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="147" y="420.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">低分</text>
+<text x="714" y="420.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">高分</text>
+<path d="M28 436 L732 436" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="469.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">根据 HH-RLHF 图 14 定性重绘 · 点阵只表示疏密，不表示样本数</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="513" viewBox="0 0 760 513" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>同题多次采样，训练和投票各做什么？</title>
+<rect x="0" y="0" width="760" height="513" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">同题多次采样，训练和投票各做什么？</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 1</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="380" y="110.5" text-anchor="middle" font-weight="600" font-size="22" fill="#143340">在 [1, 3, 3, 3, 7] 找第一个 3，下标从 0 开始</text>
+<rect x="28" y="138" width="704" height="172" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="48" y="173.5" text-anchor="start" font-weight="660" font-size="22" fill="#143340">训练</text>
+<text x="48" y="209.5" text-anchor="start" font-weight="500" font-size="19" fill="#496472">有标准答案</text>
+<text x="48" y="244.8" text-anchor="start" font-weight="640" font-size="20" fill="#00756C">正确下标 1</text>
+<text x="223" y="184.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">返回值</text>
+<text x="223" y="231.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">总奖励</text>
+<text x="223" y="278.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">优势</text>
+<rect x="278" y="155" width="46" height="140" rx="8" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="301" y="185.5" text-anchor="middle" font-weight="640" font-size="22" fill="#B64240">2</text>
+<text x="301" y="232.5" text-anchor="middle" font-weight="640" font-size="22" fill="#143340">1</text>
+<text x="301" y="279.5" text-anchor="middle" font-weight="640" font-size="22" fill="#B64240">−1</text>
+<rect x="337" y="155" width="46" height="140" rx="8" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="360" y="185.5" text-anchor="middle" font-weight="640" font-size="22" fill="#00756C">1</text>
+<text x="360" y="232.5" text-anchor="middle" font-weight="640" font-size="22" fill="#143340">2</text>
+<text x="360" y="279.5" text-anchor="middle" font-weight="640" font-size="22" fill="#00756C">+1</text>
+<rect x="396" y="155" width="46" height="140" rx="8" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="419" y="185.5" text-anchor="middle" font-weight="640" font-size="22" fill="#B64240">3</text>
+<text x="419" y="232.5" text-anchor="middle" font-weight="640" font-size="22" fill="#143340">1</text>
+<text x="419" y="279.5" text-anchor="middle" font-weight="640" font-size="22" fill="#B64240">−1</text>
+<rect x="455" y="155" width="46" height="140" rx="8" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="478" y="185.5" text-anchor="middle" font-weight="640" font-size="22" fill="#00756C">1</text>
+<text x="478" y="232.5" text-anchor="middle" font-weight="640" font-size="22" fill="#143340">2</text>
+<text x="478" y="279.5" text-anchor="middle" font-weight="640" font-size="22" fill="#00756C">+1</text>
+<path d="M514 225 L551 225" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M551 225 L541.3998104158967 230.36994971571198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M551 225 L541.3998104158967 219.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="562" y="191" width="155" height="68" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="639.5" y="219.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">更新参数</text>
+<text x="639.5" y="246.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">按组内优势</text>
+<rect x="28" y="330" width="704" height="110" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="48" y="366.5" text-anchor="start" font-weight="660" font-size="22" fill="#2463A5">推理</text>
+<text x="48" y="409.8" text-anchor="start" font-weight="500" font-size="20" fill="#143340">参数冻结</text>
+<circle cx="222" cy="383" r="24" fill="#FAFCFD"/>
+<text x="222" y="390.5" text-anchor="middle" font-weight="660" font-size="22" fill="#496472">2</text>
+<circle cx="286" cy="383" r="24" fill="#00756C"/>
+<text x="286" y="390.5" text-anchor="middle" font-weight="660" font-size="22" fill="#FAFCFD">1</text>
+<circle cx="350" cy="383" r="24" fill="#FAFCFD"/>
+<text x="350" y="390.5" text-anchor="middle" font-weight="660" font-size="22" fill="#496472">3</text>
+<circle cx="414" cy="383" r="24" fill="#00756C"/>
+<text x="414" y="390.5" text-anchor="middle" font-weight="660" font-size="22" fill="#FAFCFD">1</text>
+<circle cx="478" cy="383" r="24" fill="#00756C"/>
+<text x="478" y="390.5" text-anchor="middle" font-weight="660" font-size="22" fill="#FAFCFD">1</text>
+<path d="M514 383 L551 383" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M551 383 L541.3998104158967 388.369949715712" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M551 383 L541.3998104158967 377.630050284288" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="562" y="349" width="155" height="68" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="639.5" y="377.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">提交 1</text>
+<text x="639.5" y="404.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">5 票中有 3 票</text>
+<path d="M28 459 L732 459" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="492.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">教学示例 · 依据 R1 式 3–4、图 1 缩小样本数，假设格式均合格</text>
+</svg>
