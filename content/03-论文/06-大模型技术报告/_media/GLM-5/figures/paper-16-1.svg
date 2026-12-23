@@ -1,26 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>React 项目的三种验收口径</title>
-<rect x="0" y="0" width="760" height="430" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>GLM-5 怎样从读代码走到执行与纠错</title>
+<rect x="0" y="0" width="760" height="500" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
 <rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">React 项目的三种验收口径</text>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">GLM-5 怎样从读代码走到执行与纠错</text>
 <text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 1</text>
 <path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="31" y="108.8" text-anchor="start" font-weight="610" font-size="20" fill="#496472">指标与统计对象</text>
-<text x="730" y="108.8" text-anchor="end" font-weight="610" font-size="20" fill="#496472">GLM-5 通过率</text>
-<text x="32" y="152.5" text-anchor="start" font-weight="620" font-size="22" fill="#143340">构建成功率</text>
-<text x="32" y="181.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">BSR · 构建测试项目</text>
-<rect x="250" y="146.0" width="365" height="26" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="250" y="146.0" width="365.0" height="26" rx="2" fill="#2463A5" stroke="none" stroke-width="1.5"/>
-<text x="730" y="167.2" text-anchor="end" font-weight="700" font-size="24" fill="#2463A5">100%</text>
-<text x="32" y="237.5" text-anchor="start" font-weight="620" font-size="22" fill="#143340">检查项通过率</text>
-<text x="32" y="266.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">CSR · 每条功能要求</text>
-<rect x="250" y="231.0" width="365" height="26" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="250" y="231.0" width="259.15" height="26" rx="2" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="730" y="252.2" text-anchor="end" font-weight="700" font-size="24" fill="#00756C">71.0%</text>
-<text x="32" y="322.5" text-anchor="start" font-weight="620" font-size="22" fill="#143340">完整任务通过率</text>
-<text x="32" y="351.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">ISR · 每份完整任务</text>
-<rect x="250" y="316.0" width="365" height="26" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="250" y="316.0" width="126.29" height="26" rx="2" fill="#B25420" stroke="none" stroke-width="1.5"/>
-<text x="730" y="337.2" text-anchor="end" font-weight="700" font-size="24" fill="#B25420">34.6%</text>
-<path d="M28 376 L732 376" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="30" y="409.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 GLM-5 表 8 重绘 · PDF 第 25 页 · CC-Bench-V2 的 React 测试</text>
+<rect x="28" y="84" width="179" height="46" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="117.5" y="113.5" text-anchor="middle" font-weight="630" font-size="19" fill="#2463A5">预训练与中期训练</text>
+<path d="M117.5 131 L117.5 142" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 142 L112.13005028428802 132.39981041589672" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 142 L122.86994971571198 132.39981041589672" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="222" y="113.5" text-anchor="start" font-weight="630" font-size="19" fill="#143340">语言、代码与长历史</text>
+<text x="731" y="113.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">扩至 200K，再适应稀疏注意力</text>
+<rect x="28" y="144" width="179" height="46" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="117.5" y="173.5" text-anchor="middle" font-weight="630" font-size="19" fill="#00756C">监督微调</text>
+<path d="M117.5 191 L117.5 202" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 202 L112.13005028428802 192.39981041589672" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 202 L122.86994971571198 192.39981041589672" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="222" y="173.5" text-anchor="start" font-weight="630" font-size="19" fill="#143340">模仿多轮交互</text>
+<text x="731" y="173.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">读入失败记录，学习修正动作</text>
+<rect x="28" y="204" width="179" height="46" rx="8" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<text x="117.5" y="233.5" text-anchor="middle" font-weight="630" font-size="19" fill="#6550A7">推理强化学习</text>
+<path d="M117.5 251 L117.5 262" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 262 L112.13005028428802 252.39981041589672" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 262 L122.86994971571198 252.39981041589672" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="222" y="233.5" text-anchor="start" font-weight="630" font-size="19" fill="#143340">按同题的答案比较</text>
+<text x="731" y="233.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">数学、科学、代码与工具推理</text>
+<rect x="28" y="264" width="179" height="46" rx="8" fill="#FFF0DC" stroke="none" stroke-width="1.5"/>
+<text x="117.5" y="293.5" text-anchor="middle" font-weight="630" font-size="19" fill="#B25420">智能体强化学习</text>
+<path d="M117.5 311 L117.5 322" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 322 L112.13005028428802 312.39981041589675" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 322 L122.86994971571198 312.39981041589675" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="222" y="293.5" text-anchor="start" font-weight="630" font-size="19" fill="#143340">异步收集执行轨迹</text>
+<text x="731" y="293.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">代码测试与搜索结果提供反馈</text>
+<rect x="28" y="324" width="179" height="46" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="117.5" y="353.5" text-anchor="middle" font-weight="630" font-size="19" fill="#00756C">通用强化学习</text>
+<path d="M117.5 371 L117.5 382" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 382 L112.13005028428802 372.39981041589675" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M117.5 382 L122.86994971571198 372.39981041589675" stroke="#496472" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="222" y="353.5" text-anchor="start" font-weight="630" font-size="19" fill="#143340">调整回答行为</text>
+<text x="731" y="353.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">规则、模型评分与人类示范</text>
+<rect x="28" y="384" width="179" height="46" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="117.5" y="413.5" text-anchor="middle" font-weight="630" font-size="19" fill="#2463A5">跨阶段蒸馏</text>
+<text x="222" y="413.5" text-anchor="start" font-weight="630" font-size="19" fill="#143340">汇合前面阶段的能力</text>
+<text x="731" y="413.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">教师评价学生生成的后续内容</text>
+<path d="M28 446 L732 446" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="479.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 GLM-5 图 5、图 7 与第 2–4 节绘制 · PDF 第 4–19 页</text>
 </svg>

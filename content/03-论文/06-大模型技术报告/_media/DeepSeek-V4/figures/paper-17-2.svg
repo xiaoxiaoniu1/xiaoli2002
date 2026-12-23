@@ -1,54 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="467" viewBox="0 0 760 467" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>输入词元越多，八条目标还找得准吗？</title>
-<rect x="0" y="0" width="760" height="467" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="518" viewBox="0 0 760 518" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>同一段长历史，两种压缩和读取方式</title>
+<rect x="0" y="0" width="760" height="518" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
 <rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">输入词元越多，八条目标还找得准吗？</text>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">同一段长历史，两种压缩和读取方式</text>
 <text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 2</text>
 <path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="30" y="109.8" text-anchor="start" font-weight="640" font-size="20" fill="#496472">平均 MMR</text>
-<path d="M350 103 L383 103" stroke="#00756C" fill="none" stroke-width="3" stroke-dasharray="none"/>
-<circle cx="366" cy="103" r="5" fill="#00756C"/>
-<text x="394" y="109.8" text-anchor="start" font-weight="630" font-size="20" fill="#00756C">Pro-Max</text>
-<path d="M538 103 L571 103" stroke="#2463A5" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
-<circle cx="554" cy="103" r="5" fill="#2463A5"/>
-<text x="582" y="109.8" text-anchor="start" font-weight="630" font-size="20" fill="#2463A5">Flash-Max</text>
-<path d="M86 352 L712 352" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="66" y="358.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">0.0</text>
-<path d="M86 313 L712 313" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="66" y="319.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">0.2</text>
-<path d="M86 274 L712 274" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="66" y="280.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">0.4</text>
-<path d="M86 235 L712 235" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="66" y="241.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">0.6</text>
-<path d="M86 196 L712 196" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="66" y="202.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">0.8</text>
-<path d="M86 157 L712 157" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="66" y="163.1" text-anchor="end" font-weight="500" font-size="18" fill="#496472">1.0</text>
-<text x="130" y="386.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">128K</text>
-<text x="308" y="386.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">256K</text>
-<text x="486" y="386.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">512K</text>
-<text x="664" y="386.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">1024K</text>
-<circle cx="130" cy="172.6" r="5" fill="#00756C"/>
-<text x="130" y="157.4" text-anchor="middle" font-weight="670" font-size="20" fill="#00756C">0.92</text>
-<path d="M130 172.6 L308 192.10000000000002" stroke="#00756C" fill="none" stroke-width="3" stroke-dasharray="none"/>
-<circle cx="308" cy="192.10000000000002" r="5" fill="#00756C"/>
-<text x="308" y="176.9" text-anchor="middle" font-weight="670" font-size="20" fill="#00756C">0.82</text>
-<path d="M308 192.10000000000002 L486 223.29999999999998" stroke="#00756C" fill="none" stroke-width="3" stroke-dasharray="none"/>
-<circle cx="486" cy="223.29999999999998" r="5" fill="#00756C"/>
-<text x="486" y="208.1" text-anchor="middle" font-weight="670" font-size="20" fill="#00756C">0.66</text>
-<path d="M486 223.29999999999998 L664 236.95" stroke="#00756C" fill="none" stroke-width="3" stroke-dasharray="none"/>
-<circle cx="664" cy="236.95" r="5" fill="#00756C"/>
-<text x="664" y="221.8" text-anchor="middle" font-weight="670" font-size="20" fill="#00756C">0.59</text>
-<circle cx="130" cy="182.35" r="5" fill="#2463A5"/>
-<text x="130" y="213.2" text-anchor="middle" font-weight="670" font-size="20" fill="#2463A5">0.87</text>
-<path d="M130 182.35 L308 203.8" stroke="#2463A5" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
-<circle cx="308" cy="203.8" r="5" fill="#2463A5"/>
-<text x="308" y="234.6" text-anchor="middle" font-weight="670" font-size="20" fill="#2463A5">0.76</text>
-<path d="M308 203.8 L486 235.0" stroke="#2463A5" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
-<circle cx="486" cy="235.0" r="5" fill="#2463A5"/>
-<text x="486" y="265.8" text-anchor="middle" font-weight="670" font-size="20" fill="#2463A5">0.60</text>
-<path d="M486 235.0 L664 256.45" stroke="#2463A5" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
-<circle cx="664" cy="256.45" r="5" fill="#2463A5"/>
-<text x="664" y="287.2" text-anchor="middle" font-weight="670" font-size="20" fill="#2463A5">0.49</text>
-<path d="M28 413 L732 413" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="30" y="446.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 DeepSeek-V4 图 9 重绘 · PDF 第 40 页 · MRCR 八条目标，截取 128K 起四档</text>
+<text x="74" y="124.8" text-anchor="middle" font-weight="700" font-size="23" fill="#00756C">CSA</text>
+<rect x="133" y="87" width="274" height="60" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="270.0" y="123.8" text-anchor="middle" font-weight="630" font-size="20" fill="#00756C">每 4 个位置生成 1 条</text>
+<path d="M420 117 L457 117" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M457 117 L447.39981041589675 122.36994971571198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M457 117 L447.39981041589675 111.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="469" y="87" width="263" height="60" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="600.5" y="123.8" text-anchor="middle" font-weight="630" font-size="20" fill="#00756C">选至多 1024 条</text>
+<text x="74" y="203.8" text-anchor="middle" font-weight="700" font-size="23" fill="#2463A5">HCA</text>
+<rect x="133" y="166" width="274" height="60" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="270.0" y="202.8" text-anchor="middle" font-weight="630" font-size="20" fill="#2463A5">每 128 个位置生成 1 条</text>
+<path d="M420 196 L457 196" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M457 196 L447.39981041589675 201.36994971571198" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M457 196 L447.39981041589675 190.63005028428802" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="469" y="166" width="263" height="60" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="600.5" y="202.8" text-anchor="middle" font-weight="630" font-size="20" fill="#2463A5">读取全部压缩条目</text>
+<rect x="28" y="245" width="704" height="47" rx="8" fill="#EBF0F3" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="275.3" text-anchor="middle" font-weight="630" font-size="20" fill="#496472">两类层都额外读取最近 128 个位置的未压缩键值</text>
+<text x="33" y="334.1" text-anchor="start" font-weight="640" font-size="21" fill="#143340">百万词元时的相对开销</text>
+<text x="729" y="333.8" text-anchor="end" font-weight="500" font-size="20" fill="#496472">V3.2 为 100%</text>
+<text x="32" y="385.1" text-anchor="start" font-weight="500" font-size="21" fill="#143340">单词元推理运算量</text>
+<rect x="242" y="367.5" width="360" height="21" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="242" y="367.5" width="97.2" height="21" rx="2" fill="#6550A7" stroke="none" stroke-width="1.5"/>
+<text x="729" y="385.8" text-anchor="end" font-weight="680" font-size="23" fill="#6550A7">约 27%</text>
+<text x="32" y="436.1" text-anchor="start" font-weight="500" font-size="21" fill="#143340">累计 KV 缓存</text>
+<rect x="242" y="418.5" width="360" height="21" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="242" y="418.5" width="36.0" height="21" rx="2" fill="#6550A7" stroke="none" stroke-width="1.5"/>
+<text x="729" y="436.8" text-anchor="end" font-weight="680" font-size="23" fill="#6550A7">约 10%</text>
+<path d="M28 464 L732 464" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="497.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">DeepSeek-V4-Pro 预览版 · 据摘要、图 1、图 3–4 及第 25 页配置绘制</text>
 </svg>

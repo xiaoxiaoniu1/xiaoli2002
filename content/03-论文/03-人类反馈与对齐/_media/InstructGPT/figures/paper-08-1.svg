@@ -1,55 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>同一条超时记录，三种训练信号</title>
-<rect x="0" y="0" width="760" height="470" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="464" viewBox="0 0 760 464" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>人工示范、排序和强化学习分别教会模型什么</title>
+<rect x="0" y="0" width="760" height="464" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
 <rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">同一条超时记录，三种训练信号</text>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">人工示范、排序和强化学习分别教会模型什么</text>
 <text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 1</text>
 <path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="28" y="86" width="704" height="49" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
-<text x="48" y="116.8" text-anchor="start" font-weight="500" font-size="20" fill="#496472">可见记录</text>
-<text x="197" y="117.5" text-anchor="start" font-weight="620" font-size="22" fill="#143340">发出重启请求，等待超时，没有回执</text>
-<text x="118" y="170.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">谁提供信息</text>
-<text x="372" y="170.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">用什么做反馈</text>
-<text x="629" y="170.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">更新谁</text>
-<rect x="28" y="189" width="179" height="58" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
-<text x="117.5" y="225.1" text-anchor="middle" font-weight="630" font-size="21" fill="#143340">人写示范</text>
-<path d="M214 218 L242 218" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M242 218 L232.39981041589672 223.36994971571198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M242 218 L232.39981041589672 212.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<rect x="249" y="189" width="246" height="58" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="372.0" y="225.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">恢复状态待核验</text>
-<path d="M501 218 L527 218" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M527 218 L517.3998104158967 223.36994971571198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M527 218 L517.3998104158967 212.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<rect x="534" y="187" width="198" height="62" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="633.0" y="212.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">回答模型</text>
-<text x="633.0" y="239.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">监督微调 SFT</text>
-<rect x="28" y="262" width="179" height="58" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
-<text x="117.5" y="298.1" text-anchor="middle" font-weight="630" font-size="21" fill="#143340">人排候选</text>
-<path d="M214 291 L242 291" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M242 291 L232.39981041589672 296.369949715712" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M242 291 L232.39981041589672 285.630050284288" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<rect x="249" y="262" width="246" height="58" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
-<text x="372.0" y="298.1" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">待核验  优于  已恢复</text>
-<path d="M501 291 L527 291" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M527 291 L517.3998104158967 296.369949715712" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M527 291 L517.3998104158967 285.630050284288" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<rect x="534" y="260" width="198" height="62" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
-<text x="633.0" y="285.5" text-anchor="middle" font-weight="630" font-size="22" fill="#2463A5">奖励模型</text>
-<text x="633.0" y="312.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">学习偏好 RM</text>
-<rect x="28" y="335" width="179" height="58" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
-<text x="117.5" y="371.1" text-anchor="middle" font-weight="630" font-size="21" fill="#143340">策略试答</text>
-<path d="M214 364 L242 364" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M242 364 L232.39981041589672 369.369949715712" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M242 364 L232.39981041589672 358.630050284288" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<rect x="249" y="333" width="246" height="62" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
-<text x="372.0" y="358.1" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">固定评分器打分</text>
-<text x="372.0" y="385.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">参考模型提供约束</text>
-<path d="M501 364 L527 364" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M527 364 L517.3998104158967 369.369949715712" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M527 364 L517.3998104158967 358.630050284288" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<rect x="534" y="333" width="198" height="62" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="633.0" y="358.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">回答策略</text>
-<text x="633.0" y="385.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">策略优化 PPO</text>
-<path d="M28 416 L732 416" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="30" y="449.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">教学示例 · 根据 InstructGPT 图 2、式 2 重绘</text>
+<text x="126" y="113.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">请求</text>
+<text x="368" y="113.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">反馈从哪里来</text>
+<text x="626" y="113.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">更新哪个模型</text>
+<rect x="28" y="139" width="196" height="72" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="126.0" y="169.5" text-anchor="middle" font-weight="630" font-size="22" fill="#143340">解释登月</text>
+<text x="126.0" y="196.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">讲给六岁孩子听</text>
+<path d="M228 175 L251 175" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M251 175 L241.39981041589672 180.36994971571198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M251 175 L241.39981041589672 169.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="255" y="139" width="226" height="72" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="368.0" y="169.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">人写出示范</text>
+<text x="368.0" y="196.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">有人去了月球……</text>
+<path d="M485 175 L515 175" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M515 175 L505.39981041589675 180.36994971571198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M515 175 L505.39981041589675 169.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="520" y="139" width="212" height="72" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="626.0" y="169.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">回答模型</text>
+<text x="626.0" y="196.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">监督微调 SFT</text>
+<rect x="28" y="231" width="196" height="72" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="126.0" y="261.5" text-anchor="middle" font-weight="630" font-size="22" fill="#143340">解释登月</text>
+<text x="126.0" y="288.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">讲给六岁孩子听</text>
+<path d="M228 267 L251 267" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M251 267 L241.39981041589672 272.369949715712" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M251 267 L241.39981041589672 261.630050284288" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="255" y="231" width="226" height="72" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="368.0" y="261.5" text-anchor="middle" font-weight="630" font-size="22" fill="#2463A5">人排序模型候选</text>
+<text x="368.0" y="288.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">D &gt; C &gt; A = B</text>
+<path d="M485 267 L515 267" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M515 267 L505.39981041589675 272.369949715712" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M515 267 L505.39981041589675 261.630050284288" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="520" y="231" width="212" height="72" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="626.0" y="261.5" text-anchor="middle" font-weight="630" font-size="22" fill="#2463A5">奖励模型</text>
+<text x="626.0" y="288.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">学习偏好 RM</text>
+<rect x="28" y="323" width="196" height="72" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="126.0" y="353.5" text-anchor="middle" font-weight="630" font-size="22" fill="#143340">写青蛙故事</text>
+<text x="126.0" y="380.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">没有人工答案</text>
+<path d="M228 359 L251 359" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M251 359 L241.39981041589672 364.369949715712" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M251 359 L241.39981041589672 353.630050284288" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="255" y="323" width="226" height="72" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="368.0" y="353.5" text-anchor="middle" font-weight="630" font-size="22" fill="#2463A5">模型尝试写故事</text>
+<text x="368.0" y="380.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">奖励模型打分</text>
+<path d="M485 359 L515 359" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M515 359 L505.39981041589675 364.369949715712" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M515 359 L505.39981041589675 353.630050284288" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="520" y="323" width="212" height="72" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="626.0" y="353.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">回答模型</text>
+<text x="626.0" y="380.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">强化学习 PPO</text>
+<path d="M28 410 L732 410" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="443.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 InstructGPT 图 2 重绘，问题取自原图，回复为意译</text>
 </svg>

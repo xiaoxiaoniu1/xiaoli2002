@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="510" viewBox="0 0 760 510" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>一次交叉注意力，三个位置合成一行向量</title>
+<rect x="0" y="0" width="760" height="510" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">一次交叉注意力，三个位置合成一行向量</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 4</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="34" y="87" width="692" height="44" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="115.8" text-anchor="middle" font-weight="630" font-size="20" fill="#2463A5">查询 q = (√2, 0)     ·     来自处理过 Ich 的解码器</text>
+<text x="73" y="166.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">原句</text>
+<text x="209" y="166.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">键 k</text>
+<text x="366" y="166.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">缩放分数</text>
+<text x="502" y="166.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">权重</text>
+<text x="651" y="166.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">值 v</text>
+<text x="73" y="208.1" text-anchor="middle" font-weight="500" font-size="21" fill="#143340">I</text>
+<rect x="140" y="179" width="138" height="44" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="209.0" y="208.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">(0, 1)</text>
+<path d="M281 201 L311 201" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M311 201 L301.39981041589675 206.36994971571198" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M311 201 L301.39981041589675 195.63005028428802" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="366" y="208.8" text-anchor="middle" font-weight="500" font-size="23" fill="#143340">0</text>
+<text x="502" y="199.8" text-anchor="middle" font-weight="500" font-size="20" fill="#B25420">0.212</text>
+<rect x="444" y="211.0" width="116" height="8" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="444" y="211.0" width="40.986666666666665" height="8" rx="2" fill="#B25420" stroke="none" stroke-width="1.5"/>
+<rect x="585" y="179" width="132" height="44" rx="8" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<text x="651.0" y="208.1" text-anchor="middle" font-weight="630" font-size="21" fill="#6550A7">(1, 0)</text>
+<text x="73" y="269.1" text-anchor="middle" font-weight="500" font-size="21" fill="#143340">love</text>
+<rect x="140" y="240" width="138" height="44" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="209.0" y="269.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">(1, 0)</text>
+<path d="M281 262 L311 262" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M311 262 L301.39981041589675 267.369949715712" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M311 262 L301.39981041589675 256.630050284288" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="366" y="269.8" text-anchor="middle" font-weight="500" font-size="23" fill="#143340">1</text>
+<text x="502" y="260.8" text-anchor="middle" font-weight="500" font-size="20" fill="#B25420">0.576</text>
+<rect x="444" y="272.0" width="116" height="8" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="444" y="272.0" width="111.35999999999999" height="8" rx="2" fill="#B25420" stroke="none" stroke-width="1.5"/>
+<rect x="585" y="240" width="132" height="44" rx="8" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<text x="651.0" y="269.1" text-anchor="middle" font-weight="630" font-size="21" fill="#6550A7">(0, 2)</text>
+<text x="73" y="330.1" text-anchor="middle" font-weight="500" font-size="21" fill="#143340">you</text>
+<rect x="140" y="301" width="138" height="44" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="209.0" y="330.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">(0, −1)</text>
+<path d="M281 323 L311 323" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M311 323 L301.39981041589675 328.369949715712" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M311 323 L301.39981041589675 317.630050284288" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="366" y="330.8" text-anchor="middle" font-weight="500" font-size="23" fill="#143340">0</text>
+<text x="502" y="321.8" text-anchor="middle" font-weight="500" font-size="20" fill="#B25420">0.212</text>
+<rect x="444" y="333.0" width="116" height="8" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="444" y="333.0" width="40.986666666666665" height="8" rx="2" fill="#B25420" stroke="none" stroke-width="1.5"/>
+<rect x="585" y="301" width="132" height="44" rx="8" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<text x="651.0" y="330.1" text-anchor="middle" font-weight="630" font-size="21" fill="#6550A7">(1, 1)</text>
+<path d="M501 351 L501 378" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M501 378 L495.630050284288 368.39981041589675" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M501 378 L506.369949715712 368.39981041589675" stroke="#B25420" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M651 351 L651 378" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M651 378 L645.630050284288 368.39981041589675" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M651 378 L656.369949715712 368.39981041589675" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="34" y="380" width="692" height="51" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="412.3" text-anchor="middle" font-weight="630" font-size="20" fill="#143340">求加权和    0.212 v₁ + 0.576 v₂ + 0.212 v₃ ≈ (0.424, 1.364)</text>
+<path d="M28 456 L732 456" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="489.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">手算示例 · 原文式 1 · 下方结果用未取整的权重计算后保留三位小数</text>
+</svg>

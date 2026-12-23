@@ -1,47 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="406" viewBox="0 0 760 406" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>两份回复都加十分，预测结果会变吗？</title>
-<rect x="0" y="0" width="760" height="406" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>四条回复的排序，提供了五对有胜负的比较</title>
+<rect x="0" y="0" width="760" height="500" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
 <rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">两份回复都加十分，预测结果会变吗？</text>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">四条回复的排序，提供了五对有胜负的比较</text>
 <text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 2</text>
 <path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="199" y="115.1" text-anchor="middle" font-weight="610" font-size="21" fill="#00756C">A 待核验</text>
-<text x="336" y="115.1" text-anchor="middle" font-weight="610" font-size="21" fill="#B25420">B 已恢复</text>
-<text x="482" y="115.1" text-anchor="middle" font-weight="610" font-size="21" fill="#143340">分差</text>
-<text x="652" y="115.1" text-anchor="middle" font-weight="610" font-size="21" fill="#00756C">A 获选概率</text>
-<text x="32" y="172.1" text-anchor="start" font-weight="610" font-size="21" fill="#143340">原始分</text>
-<rect x="151" y="140" width="96" height="50" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="199" y="173.8" text-anchor="middle" font-weight="660" font-size="26" fill="#00756C">2</text>
-<rect x="288" y="140" width="96" height="50" rx="8" fill="#FFF0DC" stroke="none" stroke-width="1.5"/>
-<text x="336" y="173.8" text-anchor="middle" font-weight="660" font-size="26" fill="#B25420">1</text>
-<text x="268" y="173.8" text-anchor="middle" font-weight="500" font-size="26" fill="#496472">−</text>
-<text x="411" y="173.2" text-anchor="middle" font-weight="500" font-size="24" fill="#496472">=</text>
-<text x="482" y="173.8" text-anchor="middle" font-weight="660" font-size="26" fill="#143340">1</text>
-<path d="M517 165 L563 165" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M563 165 L553.3998104158967 170.36994971571198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M563 165 L553.3998104158967 159.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<rect x="576" y="140" width="156" height="50" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="654" y="173.8" text-anchor="middle" font-weight="670" font-size="26" fill="#00756C">73.1%</text>
-<text x="32" y="258.1" text-anchor="start" font-weight="610" font-size="21" fill="#143340">各加 10</text>
-<rect x="151" y="226" width="96" height="50" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="199" y="259.8" text-anchor="middle" font-weight="660" font-size="26" fill="#00756C">12</text>
-<rect x="288" y="226" width="96" height="50" rx="8" fill="#FFF0DC" stroke="none" stroke-width="1.5"/>
-<text x="336" y="259.8" text-anchor="middle" font-weight="660" font-size="26" fill="#B25420">11</text>
-<text x="268" y="259.8" text-anchor="middle" font-weight="500" font-size="26" fill="#496472">−</text>
-<text x="411" y="259.2" text-anchor="middle" font-weight="500" font-size="24" fill="#496472">=</text>
-<text x="482" y="259.8" text-anchor="middle" font-weight="660" font-size="26" fill="#143340">1</text>
-<path d="M517 251 L563 251" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M563 251 L553.3998104158967 256.369949715712" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<path d="M563 251 L553.3998104158967 245.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
-<rect x="576" y="226" width="156" height="50" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="654" y="259.8" text-anchor="middle" font-weight="670" font-size="26" fill="#00756C">73.1%</text>
-<path d="M199 195 L199 220" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
-<path d="M199 220 L193.63005028428802 210.39981041589672" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
-<path d="M199 220 L204.36994971571198 210.39981041589672" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
-<path d="M336 195 L336 220" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
-<path d="M336 220 L330.630050284288 210.39981041589672" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
-<path d="M336 220 L341.369949715712 210.39981041589672" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
-<rect x="28" y="297" width="704" height="42" rx="8" fill="#FFF0DC" stroke="none" stroke-width="1.5"/>
-<text x="380" y="325.1" text-anchor="middle" font-weight="610" font-size="21" fill="#B25420">服务是否恢复，仍要看独立的健康检查。</text>
-<path d="M28 352 L732 352" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="30" y="385.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">教学示例 · 假设奖励分，按 InstructGPT 式 1 计算</text>
+<text x="32" y="111.8" text-anchor="start" font-weight="500" font-size="20" fill="#496472">登月回复的开头</text>
+<text x="383" y="111.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">每对的胜者</text>
+<text x="611" y="111.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">取 D 与 C 演算</text>
+<rect x="28" y="144" width="226" height="46" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="42" y="173.8" text-anchor="start" font-weight="615" font-size="20" fill="#00756C">D   人登上了月球</text>
+<rect x="28" y="203" width="226" height="46" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="42" y="232.8" text-anchor="start" font-weight="615" font-size="20" fill="#2463A5">C   月球是天然卫星</text>
+<rect x="28" y="262" width="226" height="46" rx="8" fill="#EBF0F3" stroke="none" stroke-width="1.5"/>
+<text x="42" y="291.8" text-anchor="start" font-weight="615" font-size="20" fill="#496472">A   解释重力……</text>
+<rect x="28" y="321" width="226" height="46" rx="8" fill="#EBF0F3" stroke="none" stroke-width="1.5"/>
+<text x="42" y="350.8" text-anchor="start" font-weight="615" font-size="20" fill="#496472">B   解释战争……</text>
+<text x="342" y="150.8" text-anchor="middle" font-weight="620" font-size="20" fill="#143340">C</text>
+<text x="398" y="150.8" text-anchor="middle" font-weight="620" font-size="20" fill="#143340">A</text>
+<text x="454" y="150.8" text-anchor="middle" font-weight="620" font-size="20" fill="#143340">B</text>
+<text x="287" y="200.8" text-anchor="middle" font-weight="650" font-size="20" fill="#00756C">D</text>
+<rect x="319" y="171" width="46" height="46" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="342" y="201.1" text-anchor="middle" font-weight="650" font-size="21" fill="#00756C">D</text>
+<rect x="375" y="171" width="46" height="46" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="398" y="201.1" text-anchor="middle" font-weight="650" font-size="21" fill="#00756C">D</text>
+<rect x="431" y="171" width="46" height="46" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="454" y="201.1" text-anchor="middle" font-weight="650" font-size="21" fill="#00756C">D</text>
+<text x="287" y="255.8" text-anchor="middle" font-weight="650" font-size="20" fill="#2463A5">C</text>
+<rect x="375" y="226" width="46" height="46" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="398" y="256.1" text-anchor="middle" font-weight="650" font-size="21" fill="#2463A5">C</text>
+<rect x="431" y="226" width="46" height="46" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="454" y="256.1" text-anchor="middle" font-weight="650" font-size="21" fill="#2463A5">C</text>
+<text x="287" y="310.8" text-anchor="middle" font-weight="650" font-size="20" fill="#496472">A</text>
+<rect x="431" y="281" width="46" height="46" rx="8" fill="#EBF0F3" stroke="none" stroke-width="1.5"/>
+<text x="454" y="311.1" text-anchor="middle" font-weight="650" font-size="21" fill="#496472">平</text>
+<text x="386" y="362.5" text-anchor="middle" font-weight="500" font-size="19" fill="#496472">平局不计入</text>
+<rect x="504" y="135" width="228" height="63" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="618.0" y="173.6" text-anchor="middle" font-weight="630" font-size="21" fill="#143340">D 得 2   C 得 1</text>
+<path d="M618 199 L618 222" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M618 222 L612.630050284288 212.39981041589672" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M618 222 L623.369949715712 212.39981041589672" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="504" y="227" width="228" height="54" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="618.0" y="261.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">分差 2 − 1 = 1</text>
+<path d="M618 283 L618 305" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M618 305 L612.630050284288 295.39981041589675" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M618 305 L623.369949715712 295.39981041589675" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="504" y="310" width="228" height="60" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="618.0" y="347.5" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">D 胜率 73.1%</text>
+<rect x="28" y="389" width="704" height="41" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="380" y="415.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">两条回复同时加 10 分，分差相同，预测胜率也相同。</text>
+<path d="M28 446 L732 446" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="479.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 InstructGPT 图 2、式 1、附录 C.2 绘制，分数为演算假设</text>
 </svg>

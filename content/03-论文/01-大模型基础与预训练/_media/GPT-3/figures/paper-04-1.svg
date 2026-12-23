@@ -1,30 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>只多给一道答案，输入变了哪里？</title>
-<rect x="0" y="0" width="760" height="430" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="452" viewBox="0 0 760 452" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>示范通过哪条路径改变答案？</title>
+<rect x="0" y="0" width="760" height="452" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
 <rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">只多给一道答案，输入变了哪里？</text>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">示范通过哪条路径改变答案？</text>
 <text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 1</text>
 <path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="28" y="85" width="228" height="230" rx="12" fill="white" stroke="#D9E4E9" stroke-width="1.5"/>
-<text x="142" y="119.5" text-anchor="middle" font-weight="650" font-size="22" fill="#143340">零条示范</text>
-<text x="142" y="160.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">写出作者的国家</text>
-<text x="142" y="290.1" text-anchor="middle" font-weight="620" font-size="21" fill="#2463A5">《百年孤独》→ ？</text>
-<rect x="266" y="85" width="228" height="230" rx="12" fill="white" stroke="#D9E4E9" stroke-width="1.5"/>
-<text x="380" y="119.5" text-anchor="middle" font-weight="650" font-size="22" fill="#143340">一条示范</text>
-<text x="380" y="160.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">写出作者的国家</text>
-<rect x="274" y="176" width="212" height="36" rx="6" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="380" y="200.8" text-anchor="middle" font-weight="650" font-size="20" fill="#00756C">《悲惨世界》→ FR</text>
-<text x="380" y="290.1" text-anchor="middle" font-weight="620" font-size="21" fill="#2463A5">《百年孤独》→ ？</text>
-<rect x="504" y="85" width="228" height="230" rx="12" fill="white" stroke="#D9E4E9" stroke-width="1.5"/>
-<text x="618" y="119.5" text-anchor="middle" font-weight="650" font-size="22" fill="#143340">两条示范</text>
-<text x="618" y="160.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">写出作者的国家</text>
-<rect x="512" y="176" width="212" height="36" rx="6" fill="#EDF2F5" stroke="none" stroke-width="1.5"/>
-<text x="618" y="200.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">《悲惨世界》→ FR</text>
-<rect x="512" y="217" width="212" height="36" rx="6" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
-<text x="618" y="241.8" text-anchor="middle" font-weight="650" font-size="20" fill="#00756C">《老人与海》→ US</text>
-<text x="618" y="290.1" text-anchor="middle" font-weight="620" font-size="21" fill="#2463A5">《百年孤独》→ ？</text>
-<rect x="82" y="336" width="24" height="22" rx="4" fill="#DCF3EB" stroke="#00756C" stroke-width="1.5"/>
-<text x="120" y="353.8" text-anchor="start" font-weight="500" font-size="20" fill="#00756C">本次新增的示范</text>
-<text x="408" y="353.8" text-anchor="start" font-weight="500" font-size="20" fill="#143340">接口期望收到 CO</text>
-<path d="M28 376 L732 376" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="30" y="409.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">教学示例 · 据原文图 2.1（PDF 第 7 页）设计，未实际运行。</text>
+<rect x="195" y="86" width="370" height="51" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="119.0" text-anchor="middle" font-weight="630" font-size="22" fill="#143340">预训练语言模型　参数 θ</text>
+<text x="85" y="218.8" text-anchor="middle" font-weight="650" font-size="20" fill="#2463A5">传统微调</text>
+<rect x="154" y="174" width="177" height="76" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="242.5" y="218.5" text-anchor="middle" font-weight="630" font-size="19" fill="#2463A5">用示范算损失</text>
+<path d="M332 212 L352 212" stroke="#2463A5" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M352 212 L342.39981041589675 217.36994971571198" stroke="#2463A5" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M352 212 L342.39981041589675 206.63005028428802" stroke="#2463A5" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="354" y="174" width="177" height="76" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="442.5" y="218.5" text-anchor="middle" font-weight="630" font-size="19" fill="#2463A5">更新参数 θ → θ′</text>
+<path d="M532 212 L552 212" stroke="#2463A5" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M552 212 L542.3998104158967 217.36994971571198" stroke="#2463A5" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M552 212 L542.3998104158967 206.63005028428802" stroke="#2463A5" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="554" y="174" width="177" height="76" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="642.5" y="218.5" text-anchor="middle" font-weight="630" font-size="19" fill="#2463A5">用 θ′ 回答新题</text>
+<rect x="145" y="166" width="594" height="92" rx="9" fill="none" stroke="#E2EDFC" stroke-width="1.6"/>
+<text x="85" y="337.8" text-anchor="middle" font-weight="650" font-size="20" fill="#00756C">上下文学习</text>
+<rect x="154" y="293" width="177" height="76" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="242.5" y="337.5" text-anchor="middle" font-weight="630" font-size="19" fill="#00756C">示范和新题拼接</text>
+<path d="M332 331 L352 331" stroke="#00756C" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M352 331 L342.39981041589675 336.369949715712" stroke="#00756C" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M352 331 L342.39981041589675 325.630050284288" stroke="#00756C" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="354" y="293" width="177" height="76" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="442.5" y="337.5" text-anchor="middle" font-weight="630" font-size="19" fill="#00756C">参数 θ 保持不变</text>
+<path d="M532 331 L552 331" stroke="#00756C" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M552 331 L542.3998104158967 336.369949715712" stroke="#00756C" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M552 331 L542.3998104158967 325.630050284288" stroke="#00756C" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="554" y="293" width="177" height="76" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="642.5" y="337.5" text-anchor="middle" font-weight="630" font-size="19" fill="#00756C">据整段输入作答</text>
+<rect x="145" y="285" width="594" height="92" rx="9" fill="none" stroke="#DCF3EB" stroke-width="1.6"/>
+<path d="M28 398 L732 398" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="431.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据原文图 2.1 · 两种方案都使用已经完成预训练的模型</text>
 </svg>

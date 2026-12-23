@@ -1,32 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="389" viewBox="0 0 760 389" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>给模型加上检索，两项任务的结果不同</title>
-<rect x="0" y="0" width="760" height="389" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>检索路径相同，提交的答案却不同</title>
+<rect x="0" y="0" width="760" height="490" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
 <rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">给模型加上检索，两项任务的结果不同</text>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">检索路径相同，提交的答案却不同</text>
 <text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 2</text>
 <path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="268" y="115.8" text-anchor="middle" font-weight="650" font-size="20" fill="#143340">HotpotQA · 精确匹配率</text>
-<text x="29" y="173.5" text-anchor="start" font-weight="600" font-size="22" fill="#143340">Act</text>
-<rect x="136" y="152.5" width="197" height="27" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="136" y="152.5" width="50.629" height="27" rx="2" fill="#496472" stroke="none" stroke-width="1.5"/>
-<text x="415" y="173.1" text-anchor="end" font-weight="630" font-size="21" fill="#143340">25.7%</text>
-<text x="29" y="237.5" text-anchor="start" font-weight="600" font-size="22" fill="#143340">CoT</text>
-<rect x="136" y="216.5" width="197" height="27" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="136" y="216.5" width="57.91799999999999" height="27" rx="2" fill="#2463A5" stroke="none" stroke-width="1.5"/>
-<text x="415" y="237.1" text-anchor="end" font-weight="630" font-size="21" fill="#143340">29.4%</text>
-<text x="29" y="301.5" text-anchor="start" font-weight="600" font-size="22" fill="#143340">ReAct</text>
-<rect x="136" y="280.5" width="197" height="27" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="136" y="280.5" width="53.977999999999994" height="27" rx="2" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="415" y="301.1" text-anchor="end" font-weight="630" font-size="21" fill="#143340">27.4%</text>
-<text x="578" y="115.8" text-anchor="middle" font-weight="650" font-size="20" fill="#143340">FEVER · 分类准确率</text>
-<rect x="446" y="152.5" width="197" height="27" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="446" y="152.5" width="116.03299999999999" height="27" rx="2" fill="#496472" stroke="none" stroke-width="1.5"/>
-<text x="725" y="173.1" text-anchor="end" font-weight="630" font-size="21" fill="#143340">58.9%</text>
-<rect x="446" y="216.5" width="197" height="27" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="446" y="216.5" width="110.91099999999999" height="27" rx="2" fill="#2463A5" stroke="none" stroke-width="1.5"/>
-<text x="725" y="237.1" text-anchor="end" font-weight="630" font-size="21" fill="#143340">56.3%</text>
-<rect x="446" y="280.5" width="197" height="27" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
-<rect x="446" y="280.5" width="119.973" height="27" rx="2" fill="#00756C" stroke="none" stroke-width="1.5"/>
-<text x="725" y="301.1" text-anchor="end" font-weight="630" font-size="21" fill="#143340">60.9%</text>
-<path d="M28 335 L732 335" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
-<text x="30" y="368.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">PaLM-540B · 据 ReAct 表 1 · 每栏从 0 到 100%，越高越好</text>
+<rect x="32" y="87" width="287" height="50" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="175.5" y="119.1" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">Apple Remote</text>
+<path d="M326 112 L366 112" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M366 112 L356.39981041589675 117.36994971571198" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M366 112 L356.39981041589675 106.63005028428802" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="373" y="87" width="354" height="50" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="550.0" y="118.8" text-anchor="middle" font-weight="630" font-size="20" fill="#143340">确认程序名为 Front Row</text>
+<path d="M 550 138 v10 H175" stroke-linejoin="round" fill="none" stroke="#496472" stroke-width="1.8"/>
+<path d="M175 147 L175 158" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M175 158 L169.63005028428802 148.39981041589672" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M175 158 L180.36994971571198 148.39981041589672" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="32" y="161" width="287" height="50" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="175.5" y="193.1" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">Front Row</text>
+<path d="M326 186 L366 186" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M366 186 L356.39981041589675 191.36994971571198" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M366 186 L356.39981041589675 180.63005028428802" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="373" y="161" width="354" height="50" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="550.0" y="192.8" text-anchor="middle" font-weight="630" font-size="20" fill="#143340">未命中，候选中有软件条目</text>
+<path d="M 550 212 v10 H175" stroke-linejoin="round" fill="none" stroke="#496472" stroke-width="1.8"/>
+<path d="M175 221 L175 232" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M175 232 L169.63005028428802 222.39981041589672" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M175 232 L180.36994971571198 222.39981041589672" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="32" y="235" width="287" height="50" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="175.5" y="267.1" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">Front Row (software)</text>
+<path d="M326 260 L366 260" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M366 260 L356.39981041589675 265.369949715712" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M366 260 L356.39981041589675 254.63005028428802" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="373" y="235" width="354" height="50" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="550.0" y="266.8" text-anchor="middle" font-weight="630" font-size="20" fill="#143340">命中软件页，原图省略后文</text>
+<path d="M380 291 L198 326" stroke="#B25420" fill="none" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M198 326 L206.41334705598143 318.91370397770396" stroke="#B25420" fill="none" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M198 326 L208.4415490716703 329.46035445928607" stroke="#B25420" fill="none" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M380 291 L562 326" stroke="#00756C" fill="none" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M562 326 L551.5584509283296 329.46035445928607" stroke="#00756C" fill="none" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M562 326 L553.5866529440186 318.91370397770396" stroke="#00756C" fill="none" stroke-width="2.5" stroke-dasharray="none"/>
+<rect x="32" y="334" width="330" height="81" rx="8" fill="#FFF0DC" stroke="none" stroke-width="1.5"/>
+<text x="197.0" y="369.0" text-anchor="middle" font-weight="630" font-size="22" fill="#B25420">Act　提交“是”</text>
+<text x="197.0" y="395.6" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">仍没给出另一种控制方式</text>
+<rect x="398" y="334" width="330" height="81" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="563.0" y="368.6" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">ReAct　提交键盘功能键</text>
+<text x="563.0" y="395.6" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">排除题里已经给出的遥控器</text>
+<path d="M28 436 L732 436" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="469.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">保留关键动作与观察 · 据 ReAct 图 1 的 HotpotQA 示例重绘</text>
 </svg>
