@@ -1,0 +1,104 @@
+---
+tags: [项目/Murmur, Go后端, 视频精讲]
+---
+# ep08 · 并发 Worker 与优雅停机
+
+[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/00-原版学习地图与进度|原版学习地图]] · [[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/01-Go热身与跟练任务#D08 两个 Worker 同时干活|D08 练习]] · [官网第 9 节](https://www.fiston.dev/learn/go-system-design-build-a-social-network-backend/many-workers-and-the-queue-s-limit) · [集末代码 b5abe9d](https://github.com/xiaoxiaoniu1/Murmur-Original/tree/ep08) · [对照上集](https://github.com/xiaoxiaoniu1/Murmur-Original/compare/ep07...ep08) · [先读 `internal/jobs/jobs.go`](https://github.com/xiaoxiaoniu1/Murmur-Original/blob/ep08/internal/jobs/jobs.go)
+
+> [!abstract] [播放本集](https://www.youtube.com/watch?v=FxtqnipBDFo&t=19144s)　05:19:04 – 06:09:21　·　50 分 17 秒
+> [05:19:04 并发目标](https://www.youtube.com/watch?v=FxtqnipBDFo&t=19144s) · [05:20:03 两项指标](https://www.youtube.com/watch?v=FxtqnipBDFo&t=19203s) · [05:31:12 多个消费循环](https://www.youtube.com/watch?v=FxtqnipBDFo&t=19872s) · [05:40:06 带任务退出](https://www.youtube.com/watch?v=FxtqnipBDFo&t=20406s) · [05:52:16 寻找吞吐上限](https://www.youtube.com/watch?v=FxtqnipBDFo&t=21136s)
+
+食堂午高峰只开一个窗口，队伍一直变长。再开三个窗口通常有帮助。可如果所有人都要从同一个锅里盛饭，开三十二个窗口还能让出餐速度翻八倍吗？上一集的 Worker 一次做一个任务。这一集先学怎么让多个任务同时推进，再学怎么判断增加人手还有没有用。
+
+## 先给「处理得快」一个能验证的定义
+
+从 [5:20:03](https://www.youtube.com/watch?v=FxtqnipBDFo&t=19203s) 看作者加的两种观测。打开 `Makefile` 的 `watch` 和 `internal/jobs/jobs.go` 的 `report`，注意两边取样的对象。
+
+| 在哪里看 | 哪些任务被统计 | 能回答什么 |
+| --- | --- | --- |
+| `make watch` 每两秒打印 | 数据库里还在的任务 | 有多少在等、多少在跑、最老的非死亡任务已经存在多久 |
+| Worker 的 `jobs done` 日志 | 这段时间已成功处理并删掉的任务 | 每秒完成量，以及从创建到完成的中间值和最大时长 |
+
+上次重试前等待过 3 秒、处理花了 20 毫秒的任务，完成时的 `wait` 至少包含这两段。`RunOne` 用 `w.now().Sub(j.queued)` 计算，`j.queued` 来自 `created_at`，所以它包含排队、重试和执行用时。失败后一直未完成的任务不会进入这份耗时统计。若完成日志很好看，`oldest` 却一直增长，应去查还没完成的那批。
+
+## 多个 goroutine 怎么安全地共用一份统计
+
+`cmd/worker/main.go` 默认读取 `WORKERS=4`。一次 `make worker` 启动一个进程，在这个进程里运行四个 Go 调度的并发执行单元，叫 goroutine。每个循环反复调用 `RunOne`。数据库通过 `FOR UPDATE SKIP LOCKED` 分配不同任务，进程内还有另一处需要协调，多个循环都在向同一个切片记录时长。
+
+打开 `internal/jobs/tally.go`。`add` 给切片追加一项时先 `Lock`，再用 `defer` 确保返回前解锁。`take` 负责把刚才收集的一批交给统计代码。
+
+```go
+func (t *tally) take() []time.Duration {
+    t.mu.Lock()
+    waits := t.waits
+    t.waits = nil
+    t.mu.Unlock()
+    slices.Sort(waits)
+    return waits
+}
+```
+
+`waits := t.waits` 复制的是切片的描述信息，底层数组依然是同一份。关键在下一行，`t.waits = nil` 让后续追加从新的存储开始。于是旧数组只归本轮统计使用，可以解锁后再排序，其他循环不用等排序完成。若仅改成 `t.waits = t.waits[:0]`，旧数组可能被后续 `append` 复用，造成一边写一边排序的数据竞争。
+
+练习算一遍。收到了 8、2、9、4 毫秒，排序后是 `[2, 4, 8, 9]`。`report` 取 `waits[n/2]`，即下标 2 的 8，偶数个数据时取靠上的中间项。最大值取 `waits[n-1]`。默认每五秒报告一批，退出前还会报告尾批。
+
+## 按下 Ctrl+C 后，为什么还要等一会儿
+
+[5:40:06](https://www.youtube.com/watch?v=FxtqnipBDFo&t=20406s) 中，作者在任务处理中按下 Ctrl+C，早期版本报出 `closed pool`，表里还留着七条 `running`。主程序先结束，连接池已经关闭，后台的 goroutine 还没来得及删掉做完的任务。
+
+读 `internal/jobs/jobs.go` 的 `Worker.Run` 后半段。
+
+```go
+var loops sync.WaitGroup
+for range n {
+    loops.Go(func() { w.loop(ctx, work, poll) })
+}
+idle := make(chan struct{})
+go func() {
+    loops.Wait()
+    close(idle)
+}()
+w.tend(work, idle, timeout)
+```
+
+- `for range n` 表示重复 n 次。`loops.Go` 启动一个 goroutine 并追踪它，匿名函数返回时，这个循环才算结束。
+- `loops.Wait()` 等全部循环退出。这里单独开一个 goroutine 等待，让主流程还能进入 `tend`，继续定时扫描和打印统计。
+- `chan struct{}` 是只用来传递信号的通道。`close(idle)` 让 `tend` 中的 `case <-idle` 可以继续，最后报告一次再返回。这里的 `idle` 表示循环全退出，队列中仍可能留着未领取的工作。
+
+再往上读两种上下文。`ctx` 接到停止信号，循环下一次判断时不再接新活。`work` 通过 `WithoutCancel` 与外层取消信号分开，再用 `WithCancel` 提供独立的停止函数 `cut`。手里的任务先争取做完，超过 `JOB_GRACE` 默认 20 秒才通知取消。处理函数需要配合检查上下文，取消不会强制终止任意 Go 代码。`JOB_TIMEOUT` 默认一分钟，决定回收器何时怀疑领取者失联，两种时间用途不同。
+
+## 动手，靠通道控制测试顺序
+
+先打开 `internal/jobs/run_test.go` 中的 `TestRunFinishesTheJobInHand`。在纸上给 `started、finish、stopped` 分别画一条时间线。处理函数关闭 `started` 表示自己已经开工，然后停在 `<-finish`。测试这时才调用 `cancel()`。紧接着的 `select` 带 `default`，用来检查 Worker 有没有过早退出。最后测试关闭 `finish` 放行，等 `stopped` 后查询表内还剩几条任务。
+
+> [!warning] 只在可清空的课程测试库运行
+> 以下集成测试会清空本机 5432 的 `murmur_test` 相关表。先确认是独占练习库，避免同时运行其他使用同一测试库的测试包。也可以只阅读断言，按纸上时间线核对。
+
+```bash
+make up
+go test -race -count=1 -v ./internal/jobs -run '^TestRun(FinishesTheJobInHand|CutsOffAfterGrace)$'
+```
+
+预期两个用例都通过。第一个收尾成功，表里剩 0 行。第二个故意让任务等到取消，宽限期只有 1 毫秒，留下 `running` 行待回收。`-race` 检查本次运行暴露的数据竞争，并不能证明所有调度顺序都安全。
+
+## 到底要开几个循环
+
+视频里有两轮不同的实验，分别回答「能跟上吗」和「最快能到哪」。
+
+1. [5:29:29](https://www.youtube.com/watch?v=FxtqnipBDFo&t=19769s) 的 `load/storm.js` 按固定到达速率发帖，目标每秒 400 次，持续 20 秒。若每秒只完成 120 个，预计积压 `(400−120)×20 = 5600` 个。作者的单循环观测接近这个数，八个循环时结束后没有积压。固定速率脚本仍要核对实际到达量和失败数。
+2. [5:52:16](https://www.youtube.com/watch?v=FxtqnipBDFo&t=21136s) 换成预先放好的待办，排除发帖请求本身的干扰。作者的八个循环约每秒完成 750 个，十六个约 900 个。扩大连接池后，三十二个约 1,130 个。`postgres.Connect` 用 `max` 把连接数上限至少调到 `workers+2`，不代表启动时就开满连接。
+
+![[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/attachments/ep08-loops.jpg|720]]
+
+*[05:39:50–05:40:00](https://www.youtube.com/watch?v=FxtqnipBDFo&t=20390s) · 作者在固定每秒 400 次发帖的实验中，把并发循环从 1 增到 8，结束时积压从 5,572 降至 0。这张表对应上面的第一轮实验，不能用它判断机器的最大吞吐。*
+
+看 [5:56:02](https://www.youtube.com/watch?v=FxtqnipBDFo&t=21362s) 的排查顺序。Redis 执行脚本已经占用约一核，PostgreSQL 也在等待预写日志落盘。换成不需要向 Redis 推送的大账号任务，十六个循环约每秒能做 1,500 个。再看 [6:02:48](https://www.youtube.com/watch?v=FxtqnipBDFo&t=21768s)，持有旧快照的长事务让旧版本暂时不能回收，领取任务时要越过更多无效记录。这里说的旧版本和业务状态 `dead` 是两件事。
+
+> [!question]- 既然三十二个循环最快，为什么不直接用三十二个？
+> 后台分发和读首页争用同一套 Redis、数据库资源。视频里增加循环后，前台读吞吐下降。优先选能跟上繁忙时段、略有余量的并发度，再看读者耗时。短时积压可以消化，长期入队快于完成才需要重新评估。作者还讨论了批量领取、通知唤醒和需要事件回放时换队列的选择，本集代码仍使用单条领取和轮询。
+
+目前谁都可以连续发帖，把队列填满。下一集回到 API 入口，看看如何给每个调用者分配有限的请求额度。
+
+---
+
+[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep07-重试、退避与任务回收|← ep07 重试、退避与任务回收]]　·　[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/00-原版学习地图与进度#逐集进度|回到进度]]　·　[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep09-令牌桶与并发互斥|ep09 令牌桶与并发互斥 →]]
