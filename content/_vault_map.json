@@ -951,6 +951,10 @@
     "02-项目实战笔记/OpsGuard-Agent/08-后端与测试生成改造设计",
     "08-后端与测试生成改造设计"
   ],
+  "02-项目笔记/03-PulseFeed/01-Stage1-原版视频逐集跟练.md": [
+    "02-项目实战笔记/PulseFeed/01-Stage1-原版视频逐集跟练",
+    "01-Stage1-原版视频逐集跟练"
+  ],
   "02-项目笔记/03-PulseFeed/01-pgx连接池-Redis-Lua与RabbitMQ仲裁队列基础导读.md": [
     "02-项目实战笔记/PulseFeed/Part 0-前置导读/01-pgx连接池-Redis-Lua与RabbitMQ仲裁队列基础导读",
     "01-pgx连接池-Redis-Lua与RabbitMQ仲裁队列基础导读"
