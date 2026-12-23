@@ -24,13 +24,13 @@
 - 中期发展方向：Agent Infra、AI Platform、模型部署与推理服务。
 - 长期发展方向：云端推理引擎、端侧推理引擎、嵌入式 AI、端云协同。
 
-当期课程按 [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#八周并行学习表|八周并行学习表]]。同一条请求，模型原理查 CS336 或飞书笔记，Agent 实现查 CS329Z 对应讲次。CMU 11-768、CS329A 和训练作业按需查阅。以下路线保留长期学习顺序，投递前无需逐项完成。
+当期课程按 [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#八周并行学习表|八周并行学习表]]。同一条请求，模型原理和 Agent 都先看 [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#模型原理与推理|飞书主教材]]，再核对项目代码。CS336、CS329Z、CMU 11-768、CS329A 和训练作业均按需查阅。以下路线保留长期学习顺序，投递前无需逐项完成。
 
 # 一、完整学习路线总览
 
 ```mermaid
 flowchart TD
-    A["并行方向一 · Agent 与大模型<br/>OmniDesk · OpsGuard-Agent · WSDM 2027 · ModelScope 5.1<br/>Python · CS336 · 飞书 LLM/多模态 · CS329Z · CMU 11-768 选查"]
+    A["并行方向一 · Agent 与大模型<br/>OmniDesk · OpsGuard-Agent · WSDM 2027 · ModelScope 5.1<br/>Python · 飞书 LLM、Agent 与多模态<br/>CS336、CS329Z、CMU 11-768 选查"]
     B["并行方向二 · Go 后端与算法<br/>PulseFeed · OmniDesk (backend-go)<br/>Go · Gin · SQL · Redis · MQ · gRPC · 并发 · 算法"]
     C["阶段三 · 随 OmniDesk 做一次对照，后续深入部署<br/>AI Deployment Engineering<br/>Linux · Docker · vLLM 专项课程 · Microsoft Edge AI<br/>llama.cpp · MLX · ONNX Runtime<br/>先学会在云端和本地设备部署模型"]
     D["阶段四<br/>Computer Systems<br/>C/C++ · Stanford CS106L · CSAPP · OSTEP · MIT 6.1810 · CS144<br/>理解程序、内存、操作系统与硬件的关系"]
@@ -62,8 +62,8 @@ flowchart TD
 
 | 课程 | 学习内容 | 学习要求 |
 |---|---|---|
-| [Stanford CS336](https://cs336.stanford.edu/) | 从零实现大模型 | 前 4 讲和 A1 笔记为主，作业实现选做 |
-| 飞书「大模型研习社」 | LLM 与多模态 | LLM 补充原理，多模态读 Ch0–3 |
+| [Stanford CS336](https://cs336.stanford.edu/) | 从零实现大模型 | 按需查前 4 讲与 A1 的实现，作业选做 |
+| [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图\|飞书「大模型研习社」]] | LLM、Agent 与多模态主教材 | 根据项目选一节，在原书阅读 |
 | [DIY-LLM](https://datawhalechina.github.io/diy-llm/) | 大模型中文理论教材 | 按需查阅 |
 | PyTorch | 张量、自动微分、模型实现 | 卡在基础时查阅 |
 
@@ -86,9 +86,9 @@ CS336 本身既涉及大模型实现，也涉及 GPU 性能优化与多机训练
 
 | 课程 | 核心定位 |
 |---|---|
-| [Stanford CS329Z](https://cs329z.stanford.edu/) | Agent 工程，核心八讲见 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#课程资料\|Agent 课程索引]] |
+| [Stanford CS329Z](https://cs329z.stanford.edu/) | 按需查 Agent 工程案例，见 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#课程资料\|Agent 课程索引]] |
 | [Stanford CS329A](https://cs329a.stanford.edu/) | 选查 Agent 自进化、反馈、搜索与验证 |
-| [CMU 11-768](https://www.cmu-agents.com/) | 按需补规划与交互，优先查 L02、03、04、05、15、20 |
+| [CMU 11-768](https://www.cmu-agents.com/) | 按问题查规划、执行和验证案例 |
 | [Datawhale Agentic RL Lab](https://github.com/datawhalechina/agentic-rl-lab) | Agent 强化学习进阶选修 |
 
 测 `OmniDesk` 长短上下文折叠（或 `ModelScope 5.1` 事件增量归约）时可查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 大模型与上下文工程]]，需要补充时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]]。演练超时恢复时可查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]]，需要补充时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]，区分重新生成和重复写入。CS329A 作拓展。
@@ -654,9 +654,9 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 与下方 Go 同步，课程列表供选读。
 
 - [ ] Python 工程化
-- [ ] 飞书 LLM 补充与多模态 Ch0–3（DIY-LLM 选查）
-- [ ] Stanford CS336 前 4 讲与 A1 笔记
-- [ ] Stanford CS329Z 核心 8 讲（已学先自测）
+- [ ] 飞书 LLM、Agent 与多模态按项目选读（DIY-LLM 选查）
+- [ ] Stanford CS336 前 4 讲与 A1 笔记（按需查实现）
+- [ ] Stanford CS329Z（按需查案例）
 - [ ] Stanford CS329A 专题（选读）
 - [ ] CMU 11-768（按需选查）
 - [ ] FastAPI + MySQL + Redis + MQ + RPC
@@ -767,7 +767,7 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 
 ```mermaid
 flowchart TD
-    A["Python + LLM + Agent<br/>CS336 · 飞书 LLM/多模态 · CS329Z · CMU 选查"]
+    A["Python + LLM + Agent<br/>飞书主读 · CS336、CS329Z、CMU 选查"]
     B["Backend Engineering<br/>FastAPI · Go · SQL · Redis · MQ · RPC"]
     C["AI Deployment<br/>vLLM Course · Microsoft Edge AI"]
     D["Computer Systems<br/>CS106L · CSAPP · OS · Network"]
@@ -807,9 +807,9 @@ flowchart TD
 
 | 阶段 | 核心课程 | 领域 |
 |---|---|---|
-| 1 | Stanford CS336 前 4 讲与 A1 笔记 | 大模型实现 |
-| 1 | 飞书 LLM 与多模态 Ch0–3，DIY-LLM 按需查 | 大模型与多模态原理 |
-| 1 | Stanford CS329Z 核心 8 讲 | Agent 工程 |
+| 1 | 飞书 LLM、Agent 与多模态 | 主教材，按项目选读 |
+| 1 | Stanford CS336 与 A1，DIY-LLM | 按需查大模型实现 |
+| 1 | Stanford CS329Z | 选查 Agent 工程案例 |
 | 1 | Stanford CS329A | 选读 Agent 自进化 |
 | 1 | CMU 11-768 | 按需选查 Agent 算法 |
 | 1 | FastAPI | Python 后端 |
