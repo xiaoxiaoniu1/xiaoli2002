@@ -276,8 +276,8 @@ kbd {
   margin: 0 auto;
   padding: 46px 28px 90px;
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 38px 6%;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 38px 5%;
 }
 .section-hero { grid-column: 1 / -1; padding-bottom: 32px; border-bottom: 1px solid var(--border-strong); }
 .section-hero-top { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--text-3); }
@@ -306,6 +306,11 @@ kbd {
 .jump-chip:hover { background: var(--bg-soft); }
 .jump-chip.is-active { background: var(--link-bg); color: var(--link); }
 .jump-chip em { font: 12px var(--mono); }
+.jump-chip em, .side-group-count, .collection small {
+  flex: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .topics-stack { display: grid; gap: 46px; min-width: 0; }
 .topic-block { min-width: 0; }
 .topic-block-head {
@@ -1220,7 +1225,7 @@ details.callout > summary.callout-title::-webkit-details-marker {
   .section-hero p { font-size: 15px; }
   .jump-bar { position: static; display: flex; flex-wrap: wrap; gap: 7px; overflow: visible; max-height: none; margin-bottom: 10px; }
   .jump-bar h2 { display: none; }
-  .jump-chip { padding: 6px 10px; background: var(--bg-soft); font-size: 13px; }
+  .jump-chip { padding: 6px 10px; max-width: 100%; background: var(--bg-soft); font-size: 13px; }
   .home-intro { padding: 42px 0; }
   .home-intro p { font-size: 15px; }
   .project-link { gap: 8px; padding-inline: 15px; }

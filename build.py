@@ -998,7 +998,7 @@ def page_shell(
     }})();
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='monospace' font-weight='700' font-size='26'%3Exli%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="{root}static/css/style.css?v=folio1">
+  <link rel="stylesheet" href="{root}static/css/style.css?v=folio2">
   {math_css}
 </head>
 <body data-base="{root}" class="{'reading-page' if has_sidebar else 'index-page'}">
