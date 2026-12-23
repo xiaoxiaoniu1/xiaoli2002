@@ -4,6 +4,7 @@ summary: 为什么将故障取证诊断、沙箱代码修复与外部独立验�
 created: 2026-12-20
 updated: 2026-12-22
 order: 10
+featured: true
 tags:
   - agent-harness
   - code-aci
@@ -54,4 +55,4 @@ def verify_python_syntax(path: Path, candidate_source: str) -> str | None:
     return None
 ```
 
-关于网关侧如何与高并发业务系统解耦工具回调，可进一步对照 [[04-Go-Python异构Agent网关与Outbox可靠性]]。
+关于网关侧如何与高并发业务系统解耦工具回调，可进一步对照 [[34-Go-Python异构Agent网关与Outbox可靠性]]。

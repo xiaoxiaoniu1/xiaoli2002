@@ -1,24 +1,19 @@
 #!/usr/bin/env python3
 """
-Sync & organize local Obsidian notes into xiaoli2002's 4 public website sections:
-  1. 01-课程与学习笔记 (courses)
-  2. 02-项目笔记       (projects)
-  3. 03-论文           (papers)
-  4. 04-算法           (algorithms)
+Sync & curate local Obsidian notes into xiaoli2002's 4 minimalist sections
+with a strict 2-level hierarchy (Section -> Topic Group -> Note.md):
+  1. 01-课程与学习笔记 (/courses/)
+  2. 02-项目笔记       (/projects/)
+  3. 03-论文           (/papers/)
+  4. 04-算法           (/algorithms/)
 
-Safety & Performance Guarantees:
-  - Keeps the local Obsidian vault (/Users/xx/学习内容/学习资料) strictly READ-ONLY.
-  - Excludes private job-hunting logs, server environment configs, raw archives,
-    0-byte stubs, and untouched LeetCode template shells.
-  - Compresses referenced .png / .jpg / .jpeg figures into crisp .webp (max 1440px,
-    quality 80) in parallel so 1,350+ figures fit comfortably in Git & load fast.
-  - Writes content/_vault_map.json so cross-folder [[wikilinks]] and relative .md
-    links resolve identically to Obsidian.
-
-Usage:
-  python3 sync_obsidian.py --sync-all --build
-  python3 sync_obsidian.py --list
-  python3 sync_obsidian.py --select "02-项目实战笔记/OpsGuard-Agent" --to "02-项目笔记/01-OpsGuard-Agent" --build
+Guarantees:
+  - Local Obsidian vault (/Users/xx/学习内容/学习资料) is strictly READ-ONLY.
+  - Filters out private job-hunting logs, daily sprint check-in trackers,
+    scratch drafts (杂七杂八, 素材说明), 0-byte stubs, and blank LC30 templates.
+  - Flattens deep 4-5 level folders into clean 1-level Topic Groups while isolating
+    each note's images under `_media/<note_stem>/` to prevent filename collisions.
+  - Incrementally compresses referenced .png/.jpg/.jpeg figures to .webp (mtime cached).
 """
 
 from __future__ import annotations
@@ -43,12 +38,34 @@ BLOCKED_SUBSTRINGS = (
     "03-项目与学习对照.md",
     "04-投递准备与记录.md",
     "学习配置.md",
-    "Part 6-简历写法.md",
-    "Part 7-项目八股.md",
+    "Part 6-简历写法",
+    "Part 7-项目八股",
     "03-服务器与复现条件.md",
     "09-验收与投递材料.md",
     "90-模板",
     "旧30天题组归档",
+    # Clutter / personal check-in trackers / raw scratch drafts
+    "杂七杂八.md",
+    "素材说明.md",
+    "学习和开发顺序.md",
+    "湖科大and中科大计网课程.md",
+    "课程目录-截至2026-10-30.md",
+    "10 团队治理与软件判断力（预习）.md",
+    "00-学习导航.md",
+    "00-路线与进度.md",
+    "00-学习路线与进度.md",
+    "05-学习记录.md",
+    "00-从这里开始.md",
+    "00 章节总览.md",
+    "01-阶段与周计划",
+    "04-复习看板",
+    "00-开始这里.md",
+    "LC30-30天路线.md",
+    "LC30-使用说明.md",
+    "LC30-参考来源.md",
+    "LC30-新题与记录说明.md",
+    "LC30-本轮不做的Hard.md",
+    "编程入门.md",
 )
 
 WIKI_EMBED_RE = re.compile(r"!\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
@@ -62,55 +79,57 @@ slug: courses
 order: 1
 icon: book
 color: "#0f766e"
-description: Stanford CS329Z、CMU 11-768、CS336、动手学深度学习、现代软件工程与计算机系统基础学习笔记。
+description: Stanford CS329Z、CMU 11-768、CS336、动手学深度学习、现代软件工程与计算机系统基础。
 """,
-    "01-课程与学习笔记/01-Agent与大模型系统/_meta.yml": "name: Agent 与大模型系统\norder: 1\n",
-    "01-课程与学习笔记/02-CS336与从零构建LLM/_meta.yml": "name: CS336 与从零构建 LLM\norder: 2\n",
-    "01-课程与学习笔记/03-深度学习与数学基础/_meta.yml": "name: 深度学习与数学基础\norder: 3\n",
-    "01-课程与学习笔记/04-软件工程与计算机基础/_meta.yml": "name: 软件工程与计算机基础\norder: 4\n",
-    "01-课程与学习笔记/05-技术学习路线/_meta.yml": "name: 技术学习路线\norder: 5\n",
+    "01-课程与学习笔记/01-Stanford-CS329Z/_meta.yml": "name: Stanford CS329Z · 生产级 Agent\norder: 1\n",
+    "01-课程与学习笔记/02-CMU-11-768/_meta.yml": "name: CMU 11-768 · 大模型智能体系统\norder: 2\n",
+    "01-课程与学习笔记/03-Coding-Agent与Claude-Code/_meta.yml": "name: Coding Agent 与 Claude Code 拆解\norder: 3\n",
+    "01-课程与学习笔记/04-Agent框架与多智能体实战/_meta.yml": "name: Agent 框架与多智能体工程\norder: 4\n",
+    "01-课程与学习笔记/05-CS336与大模型训练推理/_meta.yml": "name: Stanford CS336 · 从零构建与推理\norder: 5\n",
+    "01-课程与学习笔记/06-动手学深度学习与PyTorch/_meta.yml": "name: 动手学深度学习与 PyTorch\norder: 6\n",
+    "01-课程与学习笔记/07-现代软件工程/_meta.yml": "name: 现代软件工程（CS146S & 生成式软工）\norder: 7\n",
+    "01-课程与学习笔记/08-计算机系统与后端基础/_meta.yml": "name: 计算机系统与后端核心机制\norder: 8\n",
     "02-项目笔记/_meta.yml": """name: 项目笔记
 slug: projects
 order: 2
 icon: cpu
 color: "#4f46e5"
-description: OpsGuard-Agent、OmniDesk、PulseFeed、ModelScope 5.1 与 WSDM 2027 的系统架构演进、验证与工程复盘。
+description: OpsGuard-Agent、OmniDesk、PulseFeed 与 Agent 赛事项目的架构设计、边界验证与工程复盘。
 """,
-    "02-项目笔记/01-OpsGuard-Agent/_meta.yml": "name: OpsGuard-Agent\norder: 1\n",
-    "02-项目笔记/02-OmniDesk/_meta.yml": "name: OmniDesk\norder: 2\n",
-    "02-项目笔记/03-PulseFeed/_meta.yml": "name: PulseFeed\norder: 3\n",
-    "02-项目笔记/04-ModelScope-5.1/_meta.yml": "name: ModelScope 5.1\norder: 4\n",
-    "02-项目笔记/05-WSDM-2027/_meta.yml": "name: WSDM 2027\norder: 5\n",
+    "02-项目笔记/01-OpsGuard-Agent/_meta.yml": "name: OpsGuard-Agent · AIOps 诊断与自进化\norder: 1\n",
+    "02-项目笔记/02-OmniDesk/_meta.yml": "name: OmniDesk · Go + Python 异构智能客服\norder: 2\n",
+    "02-项目笔记/03-PulseFeed/_meta.yml": "name: PulseFeed · 高并发信息流与创作系统\norder: 3\n",
+    "02-项目笔记/04-Agent算法与系统赛事/_meta.yml": "name: Agent 赛事实践（ModelScope & WSDM）\norder: 4\n",
     "03-论文/_meta.yml": """name: 论文
 slug: papers
 order: 3
 icon: paper
 color: "#b45309"
-description: Agent 自进化、递归自我改进（RSI）、AIOps 根因诊断基准以及大模型经典论文与技术报告精读。
+description: Agent 评测基准、递归自我改进（RSI）与大模型经典论文及前沿技术报告精读。
 """,
-    "03-论文/01-Agent与自进化精读/_meta.yml": "name: Agent 与自进化精读\norder: 1\n",
-    "03-论文/02-大模型经典与技术报告/_meta.yml": "name: 大模型经典与技术报告\norder: 2\n",
+    "03-论文/01-Agent与自进化精读/_meta.yml": "name: Agent 评测与递归自进化（RSI）\norder: 1\n",
+    "03-论文/02-大模型经典与技术报告/_meta.yml": "name: 大模型核心文献与技术报告\norder: 2\n",
     "04-算法/_meta.yml": """name: 算法
 slug: algorithms
 order: 4
 icon: code
 color: "#0284c7"
-description: 算法专题教程、阶段训练计划、复杂度与不变量推导，以及已完成复盘的 LeetCode / ACM 题解笔记。
+description: 16 大核心算法专题推导、复杂度与不变量方法论，以及已完成图解复盘的 LeetCode / ACM 题解。
 """,
-    "04-算法/01-路线与阶段计划/_meta.yml": "name: 路线与阶段计划\norder: 1\n",
-    "04-算法/02-专题教程/_meta.yml": "name: 16 大专题教程\norder: 2\n",
-    "04-算法/03-题目推导笔记/_meta.yml": "name: 题目推导与图解\norder: 3\n",
-    "04-算法/04-训练规范与ACM表达/_meta.yml": "name: 训练规范与 ACM 表达\norder: 4\n",
+    "04-算法/01-核心算法专题/_meta.yml": "name: 16 大核心算法专题\norder: 1\n",
+    "04-算法/02-题目推导与图解/_meta.yml": "name: LeetCode 题目推导与图解\norder: 2\n",
+    "04-算法/03-ACM模式与方法论/_meta.yml": "name: ACM 模式与复杂度方法论\norder: 3\n",
 }
 
 
 SUPPLEMENTAL_NOTES: dict[str, str] = {
-    "01-课程与学习笔记/02-CS336与从零构建LLM/Transformer分词与RoPE位置编码推导.md": """---
-title: BPE 分词、GQA 与 RoPE 旋转位置编码核心推导
+    "01-课程与学习笔记/05-CS336与大模型训练推理/90-Transformer分词与RoPE位置编码推导.md": """---
+title: BPE 分词、GQA 与 RoPE 旋转位置编码推导
 summary: 从字节级 BPE 词表合并到旋转位置编码的相对距离内积不变性，串联现代 Decoder-only 大模型的关键结构演进。
 created: 2026-12-10
 updated: 2026-12-22
 order: 90
+featured: true
 tags:
   - llm-principles
   - transformer
@@ -119,9 +138,9 @@ tags:
 
 ## Byte-Level BPE 为什么能消灭 `<unk>`
 
-以 `minbpe` 与 [[L01-概述与分词|CS336 第1讲：概述与分词]] 的实现为参照，字节级 BPE（Byte-Level Byte Pair Encoding）直接以 UTF-8 的 $256$ 个基础字节（$0 \\dots 255$）作为初始词表，并在预分词（Pre-tokenization 正则切分，防止跨标点/换行错误合并）后的词块内迭代统计最高频相邻 token 对 $(u, v) \\to w$：
+以 `minbpe` 与 [[Lec01&02-分词器|CS336 概述与分词]] 的实现为参照，字节级 BPE（Byte-Level Byte Pair Encoding）直接以 UTF-8 的 $256$ 个基础字节（$0 \\dots 255$）作为初始词表，并在预分词（Pre-tokenization 正则切分，防止跨标点/换行错误合并）后的词块内迭代统计最高频相邻 token 对 $(u, v) \\to w$：
 
-- **词表大小与序列长度的权衡**：词表 $V$ 越大，单 token 压缩率越高（同样文本对应的序列长度 $S$ 更短，直接降低 [[PagedAttention与vLLM显存吞吐折中]] 中的注意力计算与 KV Cache 长度），但 Embedding / LM Head 参数矩阵 $2 \\times V \\times d_{\\text{model}}$ 的显存与 Softmax 开销随之线性增长。
+- **词表大小与序列长度的权衡**：词表 $V$ 越大，单 token 压缩率越高（同样文本对应的序列长度 $S$ 更短，直接降低 [[91-PagedAttention与vLLM显存吞吐折中]] 中的注意力计算与 KV Cache 长度），但 Embedding / LM Head 参数矩阵 $2 \\times V \\times d_{\\text{model}}$ 的显存与 Softmax 开销随之线性增长。
 
 ## RoPE（旋转位置编码）的相对位置内积性质
 
@@ -136,12 +155,13 @@ $$
 > [!TIP]- GQA（Grouped-Query Attention）在训练与解码期的双重收益
 > 将 $H_q$ 个查询头分为 $G$ 组共享 $H_{kv} = G$ 组键值头（介于 MHA 的 $H_{kv}=H_q$ 与 MQA 的 $H_{kv}=1$ 之间），在几乎不损失多头表达能力的前提下，把解码阶段的内存带宽瓶颈（Memory-bound KV 读取量）直接压缩为原来的 $H_{kv} / H_q$。
 """,
-    "01-课程与学习笔记/02-CS336与从零构建LLM/PagedAttention与vLLM显存吞吐折中.md": """---
+    "01-课程与学习笔记/05-CS336与大模型训练推理/91-PagedAttention与vLLM显存吞吐折中.md": """---
 title: PagedAttention 与 vLLM 本地推理显存—吞吐折中
 summary: 推导多轮 Agent 场景下的 KV Cache 显存开销，梳理无 NVLink 多卡与异构架构下部署 Qwen / Gemma 的实战参数。
 created: 2026-12-18
 updated: 2026-12-22
 order: 91
+featured: true
 tags:
   - llm-infra
   - vllm
@@ -150,7 +170,7 @@ tags:
 
 ## 多轮 Agent 评测中的 KV Cache 显存计算
 
-在运行 [[Dual-Gate离线自进化与OpenRCA评测]] 或 SWE-bench 多轮工具调用时，单条轨迹上下文常达 $8\\text{K} \\sim 32\\text{K}$ tokens。设模型层数为 $L$、KV 头数为 $H_{kv}$（GQA 架构下 $H_{kv} \\ll H_q$，具体结构见 [[Transformer分词与RoPE位置编码推导]]）、单头维度为 $d_h$、精度字节数为 $b$（FP16/BF16 为 $2$），则序列长度 $S$ 的 KV Cache 占用为：
+在运行 [[Dual-Gate离线自进化与OpenRCA评测]] 或 SWE-bench 多轮工具调用时，单条轨迹上下文常达 $8\\text{K} \\sim 32\\text{K}$ tokens。设模型层数为 $L$、KV 头数为 $H_{kv}$（GQA 架构下 $H_{kv} \\ll H_q$，具体结构见 [[90-Transformer分词与RoPE位置编码推导]]）、单头维度为 $d_h$、精度字节数为 $b$（FP16/BF16 为 $2$），则序列长度 $S$ 的 KV Cache 占用为：
 
 $$
 M_{\\text{KV}}(S) = 2 \\times L \\times H_{kv} \\times d_h \\times S \\times b
@@ -188,6 +208,7 @@ summary: 为什么将故障取证诊断、沙箱代码修复与外部独立验�
 created: 2026-12-20
 updated: 2026-12-22
 order: 10
+featured: true
 tags:
   - agent-harness
   - code-aci
@@ -238,14 +259,15 @@ def verify_python_syntax(path: Path, candidate_source: str) -> str | None:
     return None
 ```
 
-关于网关侧如何与高并发业务系统解耦工具回调，可进一步对照 [[04-Go-Python异构Agent网关与Outbox可靠性]]。
+关于网关侧如何与高并发业务系统解耦工具回调，可进一步对照 [[34-Go-Python异构Agent网关与Outbox可靠性]]。
 """,
-    "02-项目笔记/02-OmniDesk/Part 3-整体架构设计/04-Go-Python异构Agent网关与Outbox可靠性.md": """---
-title: Go + Python 异构 Agent 网关与 Transactional Outbox 可靠性
+    "02-项目笔记/02-OmniDesk/34-Go-Python异构Agent网关与Outbox可靠性.md": """---
+title: 3.4 Go + Python 异构网关与 Outbox 可靠性总结
 summary: 总结 OmniDesk 与 PulseFeed 中为什么用 Go 独占长连接与事务边界、用 Python 承载多步 Agent 编排，以及如何消除双写不一致。
 created: 2026-12-16
 updated: 2026-12-22
-order: 4
+order: 34
+featured: true
 tags:
   - golang
   - distributed-systems
@@ -257,7 +279,7 @@ repo: https://github.com/xiaoxiaoniu1/OmniDesk
 
 在实时交互型智能体系统（如 `OmniDesk` 智能客服与 `PulseFeed` 实时动态流）中，若用纯 Python 既跑高并发 WebSocket 长连接网关、又跑业务数据库事务与重 CPU/IO 混合检索，极易在流量突发时出现事件循环饥饿或慢连接拖垮推理流。
 
-更清晰的职责切分（参见 [[Part 3.1-微服务拆分逻辑：为什么是Go+Python异构架构]]）是：
+更清晰的职责切分（参见 [[31-整体架构与分层设计]]）是：
 
 | 层级 | 技术选型 | 独占职责与隔离边界 |
 | :--- | :--- | :--- |
@@ -305,11 +327,12 @@ func PublishPostWithOutbox(ctx context.Context, db *sql.DB, post Post, evt Outbo
 > 在多实例实时推送中，必须在冲刷 `HTTP 101 Switching Protocols` 响应头**之前**完成在线路由预注册（若升级失败再执行 `defer` 回滚注销），否则握手刚完成的极短窗口内异步下行消息会出现路由空洞。
 """,
     "03-论文/01-Agent与自进化精读/Dual-Gate离线自进化与OpenRCA评测.md": """---
-title: Dual-Gate 离线自进化与 OpenRCA 无故障基线论文精读
+title: Dual-Gate 离线自进化与 OpenRCA 无故障基线精读
 summary: 结合 OpenRCA (ICLR 2025)、Dynamic Cheatsheet 与 SkillCraft 思想，设计无泄漏 Fault-Free Profiles Z-score 抑制与双门控离线策略进化闭环。
 created: 2026-12-21
 updated: 2026-12-22
 order: 2
+featured: true
 tags:
   - paper-notes
   - self-evolution
@@ -333,7 +356,7 @@ $$
 排序时优先对齐最早异常起点 $t_{\\text{onset}}$，其次按 $|Z_{\\text{peak}}|$ 降序排列，从而把**最早失稳的根因组件**排到下游被拖累组件之前。
 
 > [!TIP]+ 5.24 亿行遥测数据的 202 倍读取提速
-> 实测单日 `2.5 GB` 原始 `trace_span.csv` 若用纯 Python `csv.DictReader` 流式扫描耗时 **88.34 秒**；将其无损转换为按时间戳稳定排序的 Zstd Parquet（行组大小 `65,536`）并在适配器层利用行组 `min/max` 统计量做时间窗下推后，逐字节输出完全一致，单次 Trace 查询降至 **0.44 秒**（磁盘占用从 `68.65 GB` 降至 `8.01 GB`）。本地 vLLM 推理吞吐配置详见 [[PagedAttention与vLLM显存吞吐折中]]。
+> 实测单日 `2.5 GB` 原始 `trace_span.csv` 若用纯 Python `csv.DictReader` 流式扫描耗时 **88.34 秒**；将其无损转换为按时间戳稳定排序的 Zstd Parquet（行组大小 `65,536`）并在适配器层利用行组 `min/max` 统计量做时间窗下推后，逐字节输出完全一致，单次 Trace 查询降至 **0.44 秒**（磁盘占用从 `68.65 GB` 降至 `8.01 GB`）。本地 vLLM 推理吞吐配置详见 [[91-PagedAttention与vLLM显存吞吐折中]]。
 
 ## 2. 结合 *Dynamic Cheatsheet* 与 *ADAS* 的双门控离线策略自进化
 
@@ -357,52 +380,52 @@ flowchart TD
 - [x] 每次晋升保留父版本 SHA-256 指纹，支持 `python -m agent.evolution.cli rollback` 一键原子回滚。
 """,
     "03-论文/02-大模型经典与技术报告/00-本地论文库阅读索引与脉络.md": """---
-title: 本地 Obsidian 论文库阅读索引与技术演进脉络
+title: 大模型核心文献与技术报告阅读脉络
 summary: 梳理本地知识库归档的 16 篇大模型基础架构、对齐强化学习、Agent 推理及前沿技术报告的核心贡献与对应课程/项目联动入口。
 created: 2026-12-15
 updated: 2026-12-22
 order: 1
+featured: true
 tags:
   - paper-reading
   - llm
   - agent
-  - rlhf
 ---
 
-> [!NOTE] 阅读与同步约定
-> 本页汇总本地 Obsidian `01-课程与知识笔记/论文/` 书架中的核心文献与技术报告，并将其与站内 [[00-Agent系统与生产工程总纲|课程笔记]] 及 [[01-项目学习主线|项目实战]] 建立双向锚点。每当在本地 `论文/` 目录补完单篇精读 `.md` 后，运行 `python3 sync_obsidian.py --sync-all --build` 即可自动增量发布到本专栏。
+> [!NOTE] 阅读与自动同步说明
+> 本页汇总本地 Obsidian `01-课程与知识笔记/论文/` 书架中的核心文献与技术报告。每当在本地 `论文/` 目录补完单篇精读笔记保存后，后台自动同步服务会将其增量发布到本专栏。
 
 ## 一、Transformer 架构、扩展定律与多模态基石
 
-| 文献 / 本地馆藏 | 年份与机构 | 核心突破与关注问题 | 站内联动笔记 |
+| 文献 | 年份与机构 | 核心突破与关注问题 | 站内关联笔记 |
 | :--- | :--- | :--- | :--- |
-| **Attention Is All You Need** | NeurIPS 2017 · Google | 提出纯自注意力编码器-解码器架构、Scaled Dot-Product Attention 与多头并行表示 | [[Transformer分词与RoPE位置编码推导]] · [[L01-概述与分词]] |
-| **Scaling Laws for Neural Language Models** | 2020 · OpenAI | 揭示交叉熵损失随参数量 $N$、数据量 $D$ 与算力 $C$ 的幂律下降关系，奠定预训练资源分配范式 | [[L02-张量核心机制]] · [[07-大模型数据学习路线]] |
-| **CLIP: Learning Transferable Visual Models From Natural Language Supervision** | ICML 2021 · OpenAI | 大规模图文对比学习实现零样本跨模态对齐，成为现代 VLM 视觉编码器底座 | [[00-学习导航]] |
+| **Attention Is All You Need** | NeurIPS 2017 · Google | 提出纯自注意力编码器-解码器架构、Scaled Dot-Product Attention 与多头并行表示 | [[90-Transformer分词与RoPE位置编码推导]] · [[Lec01&02-分词器]] |
+| **Scaling Laws for Neural Language Models** | 2020 · OpenAI | 揭示交叉熵损失随参数量 $N$、数据量 $D$ 与算力 $C$ 的幂律下降关系 | [[Lec03-Pytorch 与资源核算]] · [[07-大模型数据学习路线]] |
+| **CLIP** | ICML 2021 · OpenAI | 大规模图文对比学习实现零样本跨模态对齐，成为现代 VLM 视觉编码器底座 | [[13 注意力机制]] |
 | **A Survey of Large Language Models** | RUC Survey | 系统梳理预训练数据清洗、架构变体（RoPE/GQA/SwiGLU）、指令微调与评测基准全貌 | [[08-AI_Systems_and_Inference_Engineering_完整学习路线]] |
 
-## 二、指令微调、RLHF 对齐与推理强化学习（Reasoning RL）
+## 二、指令微调、RLHF 对齐与推理强化学习
 
-| 文献 / 本地馆藏 | 年份与机构 | 核心突破与关注问题 | 站内联动笔记 |
+| 文献 | 年份与机构 | 核心突破与关注问题 | 站内关联笔记 |
 | :--- | :--- | :--- | :--- |
-| **Training Language Models to Follow Instructions (InstructGPT)** | NeurIPS 2022 · OpenAI | 确立 `SFT -> Reward Model -> PPO` 三阶段人类反馈强化学习（RLHF）对齐流水线 | [[06-SFT与RL学习路线]] |
-| **Training a Helpful and Harmless Assistant with RLHF** | 2022 · Anthropic | 探讨有用性（Helpfulness）与无害性（Harmlessness）的帕累托权衡与偏好数据构建 | [[06-SFT与RL学习路线]] |
-| **DeepSeek-R1 Technical Report (`DS R1`)** | 2025 · DeepSeek | 基于纯可验证奖励与 `GRPO` 激发长思维链涌现（自我反思、验证与回溯），并通过蒸馏迁移推理能力 | [[06-SFT与RL学习路线]] · [[Dual-Gate离线自进化与OpenRCA评测]] |
+| **InstructGPT** | NeurIPS 2022 · OpenAI | 确立 `SFT -> Reward Model -> PPO` 三阶段人类反馈强化学习（RLHF）对齐流水线 | [[06-SFT与RL学习路线]] |
+| **Helpful and Harmless Assistant with RLHF** | 2022 · Anthropic | 探讨有用性与无害性的帕累托权衡与偏好数据构建 | [[06-SFT与RL学习路线]] |
+| **DeepSeek-R1 Technical Report** | 2025 · DeepSeek | 基于纯可验证奖励与 `GRPO` 激发长思维链涌现，并通过蒸馏迁移推理能力 | [[11-Agentic-RL]] · [[Dual-Gate离线自进化与OpenRCA评测]] |
 
 ## 三、Agent 推理工具协同与递归自我改进（RSI）
 
-| 文献 / 本地馆藏 | 年份与机构 | 核心突破与关注问题 | 站内联动笔记 |
+| 文献 | 年份与机构 | 核心突破与关注问题 | 站内关联笔记 |
 | :--- | :--- | :--- | :--- |
-| **Chain-of-Thought Prompting Elicits Reasoning in LLMs** | NeurIPS 2022 · Google | 证明显式中间推理步骤能显著解锁大模型在多步算术、符号与常识推理上的能力 | [[Prompt备忘]] |
-| **ReAct: Synergizing Reasoning and Acting in Language Models** | ICLR 2023 · Princeton & Google | 将显式推理轨迹（Thought）与外部环境交互动作（Action / Observation）交织闭环，消除纯 CoT 事实幻觉 | [[00-Agent系统与生产工程总纲]] · [[10-OpsGuard双阶段架构与Code-ACI]] |
-| **The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement** | arXiv 2609.11873 | 系统界定真正递归自我改进（RSI）的四维判据与安全验证边界（**已完成全文精读**） | [[The Last AI Built by Humans Toward Genuine Recursive Self-Improvement]] |
+| **Chain-of-Thought Prompting** | NeurIPS 2022 · Google | 证明显式中间推理步骤能显著解锁大模型在多步推理上的能力 | [[02-Prompt工程备忘]] |
+| **ReAct: Synergizing Reasoning and Acting** | ICLR 2023 · Princeton & Google | 将显式推理轨迹（Thought）与外部环境交互动作（Action / Observation）交织闭环 | [[10-OpsGuard双阶段架构与Code-ACI]] |
+| **The Last AI Built by Humans: Toward Genuine RSI** | arXiv 2609.11873 | 系统界定真正递归自我改进（RSI）的四维判据与安全验证边界（**已完成全文精读**） | [[The Last AI Built by Humans Toward Genuine Recursive Self-Improvement]] |
 
-## 四、前沿旗舰基座技术报告（Technical Reports）
+## 四、前沿旗舰基座技术报告
 
-| 技术报告 / 本地馆藏 | 工程与系统关注重点 | 站内联动笔记 |
+| 技术报告 | 工程与系统关注重点 | 站内关联笔记 |
 | :--- | :--- | :--- |
 | **GPT-4 Technical Report** | 可预测扩展基础设施（Predictable Scaling）与多模态安全对齐评测体系 | [[08-AI_Systems_and_Inference_Engineering_完整学习路线]] |
-| **The Llama 3 Herd of Models (`LlaMA 3.1`)** | $15\\text{T}+$ 高质量语料管线、GQA 128K 长上下文扩展、大规模 4D 并行稳定性与后训练防幻觉合成数据 | [[PagedAttention与vLLM显存吞吐折中]] |
+| **The Llama 3 Herd of Models (`LlaMA 3.1`)** | $15\\text{T}+$ 高质量语料管线、GQA 128K 长上下文扩展与后训练防幻觉合成数据 | [[91-PagedAttention与vLLM显存吞吐折中]] |
 | **DeepSeek-V4 & GLM-5 Technical Reports** | 稀疏 MoE 负载均衡、MLA 低秩键值压缩与原生 Agentic 工具调用/代码修复后训练流水线 | [[10-OpsGuard双阶段架构与Code-ACI]] |
 """,
 }
@@ -417,7 +440,6 @@ def is_blocked_path(rel: Path) -> bool:
 
 
 def is_completed_lc_problem(text: str) -> bool:
-    """Return True only when an LC30 problem note contains real user derivations, images, or solution code."""
     front, body = split_front_matter(text)
     if "![" in body:
         return True
@@ -446,8 +468,17 @@ def is_completed_lc_problem(text: str) -> bool:
     return len(text) > 1350
 
 
+def flat_note_filename(rel: Path, prefix: str = "") -> str:
+    """Turn nested `.../01-智能体系统导论/note.md` into flat `01-智能体系统导论.md`."""
+    if rel.stem.lower() in {"note", "index", "readme"} and len(rel.parts) >= 2:
+        base = rel.parts[-2] + ".md"
+    else:
+        base = rel.name
+    return f"{prefix}{base}" if prefix else base
+
+
 def map_vault_note_to_section(rel: Path, raw_text: str) -> Path | None:
-    """Map a relative Obsidian vault .md path to its clean 4-section destination path under content/."""
+    """Strictly 2-level mapping: `<01-Section>/<01-TopicGroup>/<FlatNote.md>`."""
     if is_blocked_path(rel):
         return None
     _, body = split_front_matter(raw_text)
@@ -457,73 +488,139 @@ def map_vault_note_to_section(rel: Path, raw_text: str) -> Path | None:
     parts = rel.parts
     top = parts[0]
 
-    # 1. 00-学习路线与求职 -> split between 算法 and 课程与学习笔记/05-技术学习路线
+    # 1. 00-学习路线与求职 (technical roadmaps only; progress trackers already blocked)
     if top == "00-学习路线与求职":
         if rel.name == "01-算法与计算机基础.md":
-            return Path("04-算法/01-路线与阶段计划/01-算法与计算机基础.md")
-        sub = Path(*parts[1:])
-        return Path("01-课程与学习笔记/05-技术学习路线") / sub
+            return Path("04-算法/03-ACM模式与方法论/01-算法与计算机基础总纲.md")
+        if rel.name == "05-Agent学习与笔记入口.md":
+            return Path("01-课程与学习笔记/04-Agent框架与多智能体实战/03-Agent学习与问题选课指南.md")
+        if parts[1] == "后端学习":
+            return Path("01-课程与学习笔记/08-计算机系统与后端基础") / f"90-{rel.name}"
+        return Path("01-课程与学习笔记/05-CS336与大模型训练推理") / f"95-{rel.name}"
 
     # 2. 01-课程与知识笔记
     if top == "01-课程与知识笔记" and len(parts) >= 2:
         domain = parts[1]
 
         if domain == "论文":
-            return Path("03-论文/02-大模型经典与技术报告") / Path(*parts[2:])
+            return Path("03-论文/02-大模型经典与技术报告") / flat_note_filename(rel)
 
         if domain == "算法与ACM" and len(parts) >= 3:
             sub_cat = parts[2]
-            rest = Path(*parts[3:]) if len(parts) > 3 else Path(rel.name)
-            if sub_cat == "00-开始这里.md":
-                return Path("04-算法/01-路线与阶段计划/00-算法训练总览与开始这里.md")
-            if sub_cat in {"01-阶段与周计划", "04-复习看板"}:
-                return Path("04-算法/01-路线与阶段计划") / rest
             if sub_cat == "03-专题教程":
-                return Path("04-算法/02-专题教程") / rest
+                return Path("04-算法/01-核心算法专题") / rel.name
             if sub_cat == "02-题目笔记":
                 if not is_completed_lc_problem(raw_text):
                     return None
-                return Path("04-算法/03-题目推导笔记") / rest
+                return Path("04-算法/02-题目推导与图解") / rel.name
             if sub_cat == "99-使用说明":
-                return Path("04-算法/04-训练规范与ACM表达") / rest
+                return Path("04-算法/03-ACM模式与方法论") / rel.name
             return None
 
         if domain == "LLM" and len(parts) >= 3:
             sub_llm = parts[2]
             if sub_llm == "RSI":
-                return Path("03-论文/01-Agent与自进化精读") / Path(*parts[3:])
-            if sub_llm == "Agent":
-                return Path("01-课程与学习笔记/01-Agent与大模型系统") / Path(*parts[3:])
+                return Path("03-论文/01-Agent与自进化精读") / flat_note_filename(rel)
+
+            if sub_llm == "Agent" and len(parts) >= 4:
+                ag_sub = parts[3]
+                if ag_sub == "CS329Z × CMU 11-768":
+                    if len(parts) >= 5 and parts[4] == "Stanford CS329Z":
+                        if rel.name == "课程目录.md":
+                            return Path("01-课程与学习笔记/01-Stanford-CS329Z/00-Stanford-CS329Z课程导览.md")
+                        return Path("01-课程与学习笔记/01-Stanford-CS329Z") / flat_note_filename(rel)
+                    if len(parts) >= 5 and parts[4] == "CMU 11-768":
+                        return Path("01-课程与学习笔记/02-CMU-11-768") / flat_note_filename(rel)
+                    return Path("01-课程与学习笔记/02-CMU-11-768/00-CS329Z与CMU11-768双课对照导览.md")
+
+                if ag_sub == "Coding Agent Harness":
+                    return Path("01-课程与学习笔记/03-Coding-Agent与Claude-Code") / f"01-{rel.name}"
+                if ag_sub == "learn-claude-code":
+                    return Path("01-课程与学习笔记/03-Coding-Agent与Claude-Code") / f"10-{rel.name}"
+                if ag_sub == "Hello-agent":
+                    chap_prefix = ""
+                    if len(parts) >= 5 and parts[4].startswith("第四章"):
+                        chap_prefix = "04-"
+                    elif len(parts) >= 5 and parts[4].startswith("第六章"):
+                        chap_prefix = "06-"
+                    elif len(parts) >= 5 and parts[4].startswith("第七章"):
+                        chap_prefix = "07-"
+                    return Path("01-课程与学习笔记/04-Agent框架与多智能体实战") / f"20-{chap_prefix}{flat_note_filename(rel)}"
+                return Path("01-课程与学习笔记/04-Agent框架与多智能体实战") / f"01-{flat_note_filename(rel)}"
+
             if sub_llm == "Prompt备忘.md":
-                return Path("01-课程与学习笔记/01-Agent与大模型系统/Prompt工程备忘.md")
-            if sub_llm in {"CS336", "Andrej karpathy：从零构建GPT"}:
-                return Path("01-课程与学习笔记/02-CS336与从零构建LLM") / Path(*parts[2:])
+                return Path("01-课程与学习笔记/04-Agent框架与多智能体实战/02-Prompt工程备忘.md")
+            if sub_llm == "CS336":
+                prefix = "10-" if "课程" in parts else "20-Assignment1-"
+                return Path("01-课程与学习笔记/05-CS336与大模型训练推理") / f"{prefix}{flat_note_filename(rel)}"
+            if sub_llm == "Andrej karpathy：从零构建GPT":
+                return Path("01-课程与学习笔记/05-CS336与大模型训练推理/30-Karpathy-nanoGPT-model逐行解析.md")
             if sub_llm == "动手学深度学习章节笔记":
-                return Path("01-课程与学习笔记/03-深度学习与数学基础/动手学深度学习") / Path(*parts[3:])
+                return Path("01-课程与学习笔记/06-动手学深度学习与PyTorch") / rel.name
             if sub_llm == "数学基础与Pytorch.md":
-                return Path("01-课程与学习笔记/03-深度学习与数学基础/00-数学基础与PyTorch.md")
-            return Path("01-课程与学习笔记/01-Agent与大模型系统") / Path(*parts[2:])
+                return Path("01-课程与学习笔记/06-动手学深度学习与PyTorch/00-数学基础与PyTorch.md")
+            return Path("01-课程与学习笔记/04-Agent框架与多智能体实战") / flat_note_filename(rel)
 
         if domain == "CS" and len(parts) >= 3:
             sub_cs = parts[2]
-            if sub_cs == "leetcode":
-                return Path("04-算法/01-路线与阶段计划") / Path(*parts[3:])
-            if sub_cs == "后端面试":
-                return Path("01-课程与学习笔记/04-软件工程与计算机基础/后端与系统核心机制") / Path(*parts[3:])
-            return Path("01-课程与学习笔记/04-软件工程与计算机基础") / Path(*parts[2:])
+            if sub_cs == "斯坦福 CS146S 现代软件开发":
+                if "视频补充" in parts or "课堂录像" in parts:
+                    return Path("01-课程与学习笔记/03-Coding-Agent与Claude-Code") / f"30-{flat_note_filename(rel)}"
+                if rel.name == "课程目录.md":
+                    return Path("01-课程与学习笔记/07-现代软件工程/00-Stanford-CS146S课程导览.md")
+                if rel.name == "两门课的作业与工作应用.md":
+                    return Path("01-课程与学习笔记/07-现代软件工程/15-CS146S与生成式软工作业对照.md")
+                return Path("01-课程与学习笔记/07-现代软件工程") / f"01-{flat_note_filename(rel)}"
 
-    # 3. 02-项目实战笔记 -> 02-项目笔记
+            if sub_cs == "生成式软件工程":
+                if rel.name == "课程目录.md":
+                    return Path("01-课程与学习笔记/07-现代软件工程/20-南大生成式软件工程课程导览.md")
+                return Path("01-课程与学习笔记/07-现代软件工程") / f"21-{flat_note_filename(rel)}"
+
+            if sub_cs == "后端面试":
+                return Path("01-课程与学习笔记/08-计算机系统与后端基础") / rel.name
+            if sub_cs == "FastAPI":
+                return Path("01-课程与学习笔记/08-计算机系统与后端基础") / f"20-FastAPI-{rel.name}"
+            if sub_cs == "计算机网络":
+                return Path("01-课程与学习笔记/08-计算机系统与后端基础") / f"30-计网-{flat_note_filename(rel)}"
+            if sub_cs == "操作系统":
+                return Path("01-课程与学习笔记/08-计算机系统与后端基础") / f"40-OS-{flat_note_filename(rel)}"
+            return Path("01-课程与学习笔记/08-计算机系统与后端基础") / f"50-{flat_note_filename(rel)}"
+
+    # 3. 02-项目实战笔记 -> strictly 1 subfolder level under 02-项目笔记/
     if top == "02-项目实战笔记" and len(parts) >= 2:
         proj = parts[1]
-        proj_order_map = {
-            "OpsGuard-Agent": "01-OpsGuard-Agent",
-            "OmniDesk": "02-OmniDesk",
-            "PulseFeed": "03-PulseFeed",
-            "ModelScope-5.1": "04-ModelScope-5.1",
-            "WSDM-2027": "05-WSDM-2027",
-        }
-        mapped_proj = proj_order_map.get(proj, proj)
-        return Path("02-项目笔记") / mapped_proj / Path(*parts[2:])
+        if proj == "OpsGuard-Agent":
+            return Path("02-项目笔记/01-OpsGuard-Agent") / flat_note_filename(rel)
+        if proj == "OmniDesk":
+            # Flatten Part 1..Part 5 cleanly in numeric order (11, 12, 20, 31..33, 41..43, 51..57)
+            if len(parts) == 3:
+                if rel.name.startswith("Part 0"):
+                    return Path("02-项目笔记/02-OmniDesk/00-前置导读-gRPC与LangGraph双栈基础.md")
+                if rel.name.startswith("Part 2"):
+                    return Path("02-项目笔记/02-OmniDesk/20-项目本地与容器化运行指南.md")
+                return Path("02-项目笔记/02-OmniDesk") / rel.name
+            part_folder = parts[2]
+            part_m = re.match(r"Part\s*(\d+)", part_folder)
+            p_num = part_m.group(1) if part_m else "9"
+            sub_m = re.match(r"0?(\d+)[-_](.+)$", rel.name)
+            if sub_m:
+                return Path("02-项目笔记/02-OmniDesk") / f"{p_num}{sub_m.group(1)}-{sub_m.group(2)}"
+            return Path("02-项目笔记/02-OmniDesk") / f"{p_num}0-{rel.name}"
+        if proj == "PulseFeed":
+            if len(parts) == 3:
+                return Path("02-项目笔记/03-PulseFeed") / flat_note_filename(rel)
+            part_folder = parts[2]
+            part_m = re.match(r"Part\s*(\d+)", part_folder)
+            p_num = part_m.group(1) if part_m else "9"
+            sub_m = re.match(r"0?(\d+)[-_](.+)$", rel.name)
+            if sub_m:
+                return Path("02-项目笔记/03-PulseFeed") / f"{p_num}{sub_m.group(1)}-{sub_m.group(2)}"
+            return Path("02-项目笔记/03-PulseFeed") / f"{p_num}0-{rel.name}"
+        if proj == "ModelScope-5.1":
+            return Path("02-项目笔记/04-Agent算法与系统赛事/01-ModelScope-5.1-个人智能体评测基准.md")
+        if proj == "WSDM-2027":
+            return Path("02-项目笔记/04-Agent算法与系统赛事/02-WSDM-2027-Agentic-Search赛事与实验.md")
 
     return None
 
@@ -539,8 +636,8 @@ def index_vault_assets(vault: Path) -> dict[str, Path]:
     return by_name
 
 
-def find_note_assets(src_md: Path, body: str, vault: Path, asset_map: dict[str, Path]) -> list[tuple[Path, Path]]:
-    """Return list of (src_asset_path, relative_dest_under_dst_md_parent) pairs."""
+def find_note_assets(src_md: Path, body: str, vault: Path, asset_map: dict[str, Path], note_stem: str) -> list[tuple[Path, Path]]:
+    """Scope each note's assets under `_media/<note_stem>/...` so flattened lectures never collide."""
     pairs: list[tuple[Path, Path]] = []
     seen: set[Path] = set()
     raw_refs = [*WIKI_EMBED_RE.findall(body), *MD_IMG_RE.findall(body)]
@@ -553,15 +650,15 @@ def find_note_assets(src_md: Path, body: str, vault: Path, asset_map: dict[str, 
         if local.is_file() and local.is_relative_to(vault) and local.suffix.lower() in ASSET_EXTS:
             try:
                 rel_to_note = local.relative_to(src_md.parent.resolve())
-                dest_sub = rel_to_note
+                dest_sub = Path("_media") / note_stem / rel_to_note
             except ValueError:
-                dest_sub = Path("assets") / local.name
+                dest_sub = Path("_media") / note_stem / local.name
         else:
             fallback = asset_map.get(Path(target).name.casefold())
             if not fallback or not fallback.is_file():
                 continue
             local = fallback
-            dest_sub = Path("assets") / local.name
+            dest_sub = Path("_media") / note_stem / local.name
 
         if local.suffix.lower() in RASTER_TO_WEBP:
             dest_sub = dest_sub.with_suffix(".webp")
@@ -573,7 +670,6 @@ def find_note_assets(src_md: Path, body: str, vault: Path, asset_map: dict[str, 
 
 
 def sanitize_public_markdown(text: str) -> str:
-    """Redact local macOS home path /Users/xx/ -> ~/ and lab server path /data1/xli -> /workspace."""
     text = re.sub(r"/Users/xx(?=/|$|\s|\"|'|`)", "~", text)
     text = re.sub(r"/data1/xli(?=/|$|\s|\"|'|`)", "/workspace", text)
     return text
@@ -604,7 +700,7 @@ def _convert_or_copy_one(job: tuple[str, str]) -> int:
     return dst.stat().st_size
 
 
-def sync_all_four_sections(vault: Path, dry_run: bool = False) -> None:
+def sync_all_four_sections(vault: Path, dry_run: bool = False) -> tuple[int, int]:
     asset_map = index_vault_assets(vault)
     note_plan: list[tuple[Path, Path, str]] = []
     vault_map: dict[str, list[str]] = {}
@@ -624,29 +720,33 @@ def sync_all_four_sections(vault: Path, dry_run: bool = False) -> None:
 
         note_plan.append((src_md, dst_rel, sanitize_public_markdown(raw_text)))
         orig_no_ext = rel.with_suffix("").as_posix()
-        keys = [orig_no_ext]
+        keys = [orig_no_ext, src_md.stem]
         if src_md.stem.lower() in {"note", "index", "readme"} and len(rel.parts) >= 2:
             keys.append(rel.parent.as_posix())
+            keys.append(rel.parts[-2])
         vault_map[dst_rel.as_posix()] = keys
 
-        for src_asset, dest_sub in find_note_assets(src_md, body, vault, asset_map):
+        for src_asset, dest_sub in find_note_assets(src_md, body, vault, asset_map, dst_rel.stem):
             dst_asset = CONTENT_DIR / dst_rel.parent / dest_sub
             image_jobs[str(dst_asset)] = str(src_asset)
 
-    sec_counts: dict[str, int] = {}
+    group_counts: dict[str, int] = {}
     for _, dst_rel, _ in note_plan:
-        sec_counts[dst_rel.parts[0]] = sec_counts.get(dst_rel.parts[0], 0) + 1
+        gk = f"{dst_rel.parts[0]}/{dst_rel.parts[1]}"
+        group_counts[gk] = group_counts.get(gk, 0) + 1
     for sup_rel in SUPPLEMENTAL_NOTES:
-        sec = Path(sup_rel).parts[0]
-        sec_counts[sec] = sec_counts.get(sec, 0) + 1
+        sp = Path(sup_rel).parts
+        gk = f"{sp[0]}/{sp[1]}"
+        group_counts[gk] = group_counts.get(gk, 0) + 1
 
+    total_notes = len(note_plan) + len(SUPPLEMENTAL_NOTES)
     print(f"Obsidian Vault: {vault} (read-only)")
-    for sec in sorted(sec_counts):
-        print(f"  • {sec}: {sec_counts[sec]} notes")
-    print(f"  Total notes: {len(note_plan) + len(SUPPLEMENTAL_NOTES)}, unique referenced figures: {len(image_jobs)}")
+    for gk in sorted(group_counts):
+        print(f"  • {gk}: {group_counts[gk]} notes")
+    print(f"  Total curated notes: {total_notes}, referenced figures: {len(image_jobs)}")
 
     if dry_run:
-        return
+        return total_notes, len(image_jobs)
 
     CONTENT_DIR.mkdir(parents=True, exist_ok=True)
     expected_files: set[Path] = {CONTENT_DIR / "_vault_map.json"}
@@ -659,7 +759,6 @@ def sync_all_four_sections(vault: Path, dry_run: bool = False) -> None:
     for dst_asset_str in image_jobs:
         expected_files.add(Path(dst_asset_str))
 
-    # Prune stale files/dirs in content/ while keeping cached WebP images untouched
     for existing in sorted(CONTENT_DIR.rglob("*"), reverse=True):
         if existing.is_file() and existing not in expected_files:
             existing.unlink()
@@ -695,7 +794,13 @@ def sync_all_four_sections(vault: Path, dry_run: bool = False) -> None:
         for sz in pool.map(_convert_or_copy_one, jobs_list, chunksize=32):
             total_bytes += sz
 
+    # Clean up any empty directories remaining after pruning
+    for existing in sorted(CONTENT_DIR.rglob("*"), reverse=True):
+        if existing.is_dir() and not any(existing.iterdir()):
+            existing.rmdir()
+
     print(f"Synced & compressed {len(jobs_list)} figures -> {total_bytes / (1024 * 1024):.2f} MB WebP assets.")
+    return total_notes, len(jobs_list)
 
 
 def list_vault(vault: Path) -> None:
@@ -711,11 +816,8 @@ def list_vault(vault: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--vault", type=Path, default=DEFAULT_VAULT, help="Local Obsidian vault root (read-only)")
-    parser.add_argument("--sync-all", action="store_true", help="Sync all 4 structured website sections from vault")
+    parser.add_argument("--sync-all", action="store_true", help="Sync all 4 structured 2-level sections from vault")
     parser.add_argument("--list", action="store_true", help="List available Obsidian folders and note counts")
-    parser.add_argument("--select", nargs="+", help="Relative folder(s) or .md file(s) inside vault to sync")
-    parser.add_argument("--to", default="", help="Target subdirectory under content/")
-    parser.add_argument("--only-published", action="store_true", help="Only sync notes with `publish: true`")
     parser.add_argument("--dry-run", action="store_true", help="Preview files without writing")
     parser.add_argument("--build", action="store_true", help="Run build.py after syncing")
     args = parser.parse_args()
@@ -728,65 +830,7 @@ def main() -> None:
         list_vault(vault)
         return
 
-    if args.sync_all:
-        sync_all_four_sections(vault, dry_run=args.dry_run)
-        if args.build and not args.dry_run:
-            build()
-        return
-
-    if not args.select and not args.only_published:
-        parser.print_help()
-        return
-
-    sources: list[tuple[Path, Path]] = []
-    if args.select:
-        for item in args.select:
-            src = (vault / item).resolve()
-            if not src.exists() or not src.is_relative_to(vault):
-                raise SystemExit(f"Invalid selection inside vault: {item}")
-            if src.is_file() and src.suffix.lower() == ".md":
-                rel = Path(src.name) if args.to else src.relative_to(vault)
-                sources.append((src, Path(args.to) / rel if args.to else rel))
-            elif src.is_dir():
-                for md in sorted(src.rglob("*.md")):
-                    if is_blocked_path(md.relative_to(vault)):
-                        continue
-                    rel = md.relative_to(src) if args.to else md.relative_to(vault)
-                    sources.append((md, Path(args.to) / rel if args.to else rel))
-    else:
-        for md in sorted(vault.rglob("*.md")):
-            rel = md.relative_to(vault)
-            if not is_blocked_path(rel):
-                sources.append((md, Path(args.to) / rel if args.to else rel))
-
-    asset_map = index_vault_assets(vault)
-    jobs: list[tuple[str, str]] = []
-    synced_notes = 0
-
-    for src_md, dst_rel in sources:
-        text = src_md.read_text(encoding="utf-8", errors="replace")
-        front, body = split_front_matter(text)
-        if args.only_published and str(front.get("publish", "")).lower() != "true":
-            continue
-        if str(front.get("publish", "true")).lower() == "false":
-            continue
-
-        dst_md = CONTENT_DIR / dst_rel
-        assets = find_note_assets(src_md, body, vault, asset_map)
-        print(f"{'[DRY-RUN]' if args.dry_run else '[SYNC]'} {src_md.relative_to(vault)} -> content/{dst_rel.as_posix()}")
-        synced_notes += 1
-
-        if not args.dry_run:
-            dst_md.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src_md, dst_md)
-            for src_asset, dest_sub in assets:
-                jobs.append((str(src_asset), str(dst_md.parent / dest_sub)))
-
-    if jobs and not args.dry_run:
-        with ProcessPoolExecutor(max_workers=min(8, os.cpu_count() or 4)) as pool:
-            list(pool.map(_convert_or_copy_one, jobs))
-
-    print(f"\nDone: {synced_notes} notes, {len(jobs)} attachments.")
+    sync_all_four_sections(vault, dry_run=args.dry_run)
     if args.build and not args.dry_run:
         build()
 

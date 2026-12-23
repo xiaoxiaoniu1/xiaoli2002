@@ -1,9 +1,10 @@
 ---
-title: Dual-Gate 离线自进化与 OpenRCA 无故障基线论文精读
+title: Dual-Gate 离线自进化与 OpenRCA 无故障基线精读
 summary: 结合 OpenRCA (ICLR 2025)、Dynamic Cheatsheet 与 SkillCraft 思想，设计无泄漏 Fault-Free Profiles Z-score 抑制与双门控离线策略进化闭环。
 created: 2026-12-21
 updated: 2026-12-22
 order: 2
+featured: true
 tags:
   - paper-notes
   - self-evolution
@@ -27,7 +28,7 @@ $$
 排序时优先对齐最早异常起点 $t_{\text{onset}}$，其次按 $|Z_{\text{peak}}|$ 降序排列，从而把**最早失稳的根因组件**排到下游被拖累组件之前。
 
 > [!TIP]+ 5.24 亿行遥测数据的 202 倍读取提速
-> 实测单日 `2.5 GB` 原始 `trace_span.csv` 若用纯 Python `csv.DictReader` 流式扫描耗时 **88.34 秒**；将其无损转换为按时间戳稳定排序的 Zstd Parquet（行组大小 `65,536`）并在适配器层利用行组 `min/max` 统计量做时间窗下推后，逐字节输出完全一致，单次 Trace 查询降至 **0.44 秒**（磁盘占用从 `68.65 GB` 降至 `8.01 GB`）。本地 vLLM 推理吞吐配置详见 [[PagedAttention与vLLM显存吞吐折中]]。
+> 实测单日 `2.5 GB` 原始 `trace_span.csv` 若用纯 Python `csv.DictReader` 流式扫描耗时 **88.34 秒**；将其无损转换为按时间戳稳定排序的 Zstd Parquet（行组大小 `65,536`）并在适配器层利用行组 `min/max` 统计量做时间窗下推后，逐字节输出完全一致，单次 Trace 查询降至 **0.44 秒**（磁盘占用从 `68.65 GB` 降至 `8.01 GB`）。本地 vLLM 推理吞吐配置详见 [[91-PagedAttention与vLLM显存吞吐折中]]。
 
 ## 2. 结合 *Dynamic Cheatsheet* 与 *ADAS* 的双门控离线策略自进化
 
