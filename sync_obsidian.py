@@ -105,10 +105,10 @@ slug: papers
 order: 3
 icon: paper
 color: "#b45309"
-description: Agent 评测基准、递归自我改进（RSI）与大模型经典论文及前沿技术报告精读。
+description: 从模型基础、微调与对齐到多模态和智能体。每篇精读配有原文、图表定位和两条讲解提示词。
 """,
-    "03-论文/01-Agent与自进化精读/_meta.yml": "name: Agent 评测与递归自进化（RSI）\norder: 1\n",
-    "03-论文/02-大模型经典与技术报告/_meta.yml": "name: 大模型核心文献与技术报告\norder: 2\n",
+    "03-论文/01-Agent与自进化精读/_meta.yml": "name: 扩展阅读 · Agent 评测与自进化\norder: 20\n",
+    "03-论文/02-大模型经典与技术报告/_meta.yml": "name: 阅读导航\norder: 0\n",
     "04-算法/_meta.yml": """name: 算法
 slug: algorithms
 order: 4
@@ -379,55 +379,6 @@ flowchart TD
 - [x] 候选经验卡必须绑定 ≥2 条可追溯轨迹证据引用，禁止把具体题号或答案组件写死进规则。
 - [x] 每次晋升保留父版本 SHA-256 指纹，支持 `python -m agent.evolution.cli rollback` 一键原子回滚。
 """,
-    "03-论文/02-大模型经典与技术报告/00-本地论文库阅读索引与脉络.md": """---
-title: 大模型核心文献与技术报告阅读脉络
-summary: 梳理本地知识库归档的 16 篇大模型基础架构、对齐强化学习、Agent 推理及前沿技术报告的核心贡献与对应课程/项目联动入口。
-created: 2026-12-15
-updated: 2026-12-22
-order: 1
-featured: true
-tags:
-  - paper-reading
-  - llm
-  - agent
----
-
-> [!NOTE] 阅读与自动同步说明
-> 本页汇总本地 Obsidian `01-课程与知识笔记/论文/` 书架中的核心文献与技术报告。每当在本地 `论文/` 目录补完单篇精读笔记保存后，后台自动同步服务会将其增量发布到本专栏。
-
-## 一、Transformer 架构、扩展定律与多模态基石
-
-| 文献 | 年份与机构 | 核心突破与关注问题 | 站内关联笔记 |
-| :--- | :--- | :--- | :--- |
-| **Attention Is All You Need** | NeurIPS 2017 · Google | 提出纯自注意力编码器-解码器架构、Scaled Dot-Product Attention 与多头并行表示 | [[90-Transformer分词与RoPE位置编码推导]] · [[Lec01&02-分词器]] |
-| **Scaling Laws for Neural Language Models** | 2020 · OpenAI | 揭示交叉熵损失随参数量 $N$、数据量 $D$ 与算力 $C$ 的幂律下降关系 | [[Lec03-Pytorch 与资源核算]] · [[07-大模型数据学习路线]] |
-| **CLIP** | ICML 2021 · OpenAI | 大规模图文对比学习实现零样本跨模态对齐，成为现代 VLM 视觉编码器底座 | [[13 注意力机制]] |
-| **A Survey of Large Language Models** | RUC Survey | 系统梳理预训练数据清洗、架构变体（RoPE/GQA/SwiGLU）、指令微调与评测基准全貌 | [[08-AI_Systems_and_Inference_Engineering_完整学习路线]] |
-
-## 二、指令微调、RLHF 对齐与推理强化学习
-
-| 文献 | 年份与机构 | 核心突破与关注问题 | 站内关联笔记 |
-| :--- | :--- | :--- | :--- |
-| **InstructGPT** | NeurIPS 2022 · OpenAI | 确立 `SFT -> Reward Model -> PPO` 三阶段人类反馈强化学习（RLHF）对齐流水线 | [[06-SFT与RL学习路线]] |
-| **Helpful and Harmless Assistant with RLHF** | 2022 · Anthropic | 探讨有用性与无害性的帕累托权衡与偏好数据构建 | [[06-SFT与RL学习路线]] |
-| **DeepSeek-R1 Technical Report** | 2025 · DeepSeek | 基于纯可验证奖励与 `GRPO` 激发长思维链涌现，并通过蒸馏迁移推理能力 | [[11-Agentic-RL]] · [[Dual-Gate离线自进化与OpenRCA评测]] |
-
-## 三、Agent 推理工具协同与递归自我改进（RSI）
-
-| 文献 | 年份与机构 | 核心突破与关注问题 | 站内关联笔记 |
-| :--- | :--- | :--- | :--- |
-| **Chain-of-Thought Prompting** | NeurIPS 2022 · Google | 证明显式中间推理步骤能显著解锁大模型在多步推理上的能力 | [[02-Prompt工程备忘]] |
-| **ReAct: Synergizing Reasoning and Acting** | ICLR 2023 · Princeton & Google | 将显式推理轨迹（Thought）与外部环境交互动作（Action / Observation）交织闭环 | [[10-OpsGuard双阶段架构与Code-ACI]] |
-| **The Last AI Built by Humans: Toward Genuine RSI** | arXiv 2609.11873 | 系统界定真正递归自我改进（RSI）的四维判据与安全验证边界（**已完成全文精读**） | [[The Last AI Built by Humans Toward Genuine Recursive Self-Improvement]] |
-
-## 四、前沿旗舰基座技术报告
-
-| 技术报告 | 工程与系统关注重点 | 站内关联笔记 |
-| :--- | :--- | :--- |
-| **GPT-4 Technical Report** | 可预测扩展基础设施（Predictable Scaling）与多模态安全对齐评测体系 | [[08-AI_Systems_and_Inference_Engineering_完整学习路线]] |
-| **The Llama 3 Herd of Models (`LlaMA 3.1`)** | $15\\text{T}+$ 高质量语料管线、GQA 128K 长上下文扩展与后训练防幻觉合成数据 | [[91-PagedAttention与vLLM显存吞吐折中]] |
-| **DeepSeek-V4 & GLM-5 Technical Reports** | 稀疏 MoE 负载均衡、MLA 低秩键值压缩与原生 Agentic 工具调用/代码修复后训练流水线 | [[10-OpsGuard双阶段架构与Code-ACI]] |
-""",
 }
 
 
@@ -503,6 +454,10 @@ def map_vault_note_to_section(rel: Path, raw_text: str) -> Path | None:
         domain = parts[1]
 
         if domain == "论文":
+            if rel.name == "00-论文阅读索引.md":
+                return Path("03-论文/02-大模型经典与技术报告/00-本地论文库阅读索引与脉络.md")
+            if len(parts) >= 4 and re.match(r"^\d{2}-", parts[2]):
+                return Path("03-论文") / parts[2] / flat_note_filename(rel)
             return Path("03-论文/02-大模型经典与技术报告") / flat_note_filename(rel)
 
         if domain == "算法与ACM" and len(parts) >= 3:
@@ -718,6 +673,10 @@ def sync_all_four_sections(vault: Path, dry_run: bool = False) -> tuple[int, int
         if dst_rel is None:
             continue
 
+        if dst_rel.parts[0] == "03-论文":
+            # Keep the local Obsidian PDF preview out of both the public note and its assets.
+            raw_text = re.sub(r"(?m)^> \[!example\]- 本机原文[^\n]*\n(?:>[^\n]*\n)*\n?", "", raw_text)
+            _, body = split_front_matter(raw_text)
         note_plan.append((src_md, dst_rel, sanitize_public_markdown(raw_text)))
         orig_no_ext = rel.with_suffix("").as_posix()
         keys = [orig_no_ext, src_md.stem]

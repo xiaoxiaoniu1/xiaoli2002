@@ -3,4 +3,4 @@ slug: papers
 order: 3
 icon: paper
 color: "#b45309"
-description: Agent 评测基准、递归自我改进（RSI）与大模型经典论文及前沿技术报告精读。
+description: 从模型基础、微调与对齐到多模态和智能体。每篇精读配有原文、图表定位和两条讲解提示词。
