@@ -4,18 +4,19 @@
 
 ## 本轮部署与推理实验
 
-**2026.12.15–2027.02.14** 以 [[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk 多轮客服任务]] 为例，回答“多轮上下文预算折叠后，响应能快多少，还能保留关键约束吗？”2 月 15 日按时投递，系统课程按下方长期顺序继续。
+**跟 [[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk 多轮客服任务]] 的 Part 5 做一次实测。** 一段排障对话里，最早的一张截图写着错误码，最后一句只有“还是这个问题”。把早期对话折叠成摘要后，系统还能找回错误码和相关工单号吗？缩短输入省下的时间是否抵得过生成摘要的耗时？这组对照与 06、07 独立，项目里做过就直接复用记录。
 
-| 什么时候 | 做什么 | 记录什么 |
+| 做到哪里 | 该怎么测 | 留下什么证据 |
 | --- | --- | --- |
-| 12.15–12.28 | 跟一条请求经过应用、检索、模型和工具，复用 [[00-学习路线与求职/后端学习/01-Python与通用后端#JD补充：模型服务与上线运维\|服务日志与启动步骤]] | 请求 ID、总耗时和能单独测到的各段耗时。无法拆分的部分标未知 |
-| 12.29–01.11 | 选下方的一种部署方式，固定模型、知识库快照与生成配置，先跑一次原始请求 | 服务版本、启动方式、健康检查、模型来源和运行资源。沿用 [[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始\|07]] 的版本和分组方法 |
-| 01.12–01.25 | 在测试环境触发一次超时，检查 gRPC 流式取消、重试和恢复。恢复后再请求一次 | 区分模型调用失败与检索无结果，确认 `operation_id` 幂等保护没有重复创建工单 |
-| 01.26–02.08 | 同一组多轮客服排障问题交替使用完整历史和 `context_compactor` 预算折叠摘要（保留报错截图与工单关键参数）。对照 [[00-学习路线与求职/05-Agent学习与笔记入口#大模型原理与多模态底座（CS336 + 飞书「大模型研习社」）\|Attention 与推理笔记]] | 样本数、输入和输出 token 数、首个内容片段的等待时间、总耗时、错误数、关键约束丢失数。非流式只记可测耗时，超时单列 |
+| 启动双端网页，读 Part 5 的 01–03 | 在测试环境跑通一条脱敏对话，跟到检索与模型，复用 [[00-学习路线与求职/后端学习/01-Python与通用后端#JD补充：模型服务与上线运维\|服务日志与启动步骤]]。选一段能触发早期历史折叠、完整输入仍装得进模型窗口的对话 | 固定会话快照、问题、知识库、模型、生成参数和初始缓存状态。事先写下要保留的错误码、工单号与附件引用 |
+| 读 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/05-上下文管理与多模态处理\|05 上下文与多模态]] | 从同一快照分别跑 A 完整历史和 B `context_compactor` 预算折叠。只改变历史处理方式，确认 B 确实折叠了消息。禁用真实写入，两组不能沿用对方产生的新回答 | 每组记请求 ID、成功或失败、端到端耗时、可拆分的摘要耗时及输入和输出 token。若额外调用了摘要模型，单列它的用量，计算总成本时也要计入 |
+| 读 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/07-RAGAS评测\|07 评测]] | 逐项对照预先列出的约束与实际回答，记下丢失、误引、超时和无法核验的项。流式请求从同一计时起点记到首个有效内容片段 | 报告会话数与每组运行次数。非流式首段等待时间记“不可测”。`estimate_token_units` 是估算值，和接口返回的实际用量分列。单个案例只描述这次观察 |
 
-**部署方式**　优先选一个能在现有设备上启动的小模型服务。设备合适时选本地 llama.cpp 或 MLX，已有可用 GPU 环境时也可选 vLLM，课程见 [[#四、阶段三：AI Deployment Engineering（模型部署工程）|部署工程]]。若目前只能调用远程 API，先完成应用容器化、接口测量和故障演练，并将自托管模型标为待验证。模拟响应只检查程序流程。
+**读到 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/04-Agent编排与工具调用|04 工具调用]] 和 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/06-客服工单系统从零读懂：发票工单与Bug工单完整教程|06 工单]] 再查超时。** 结合项目在隔离测试环境里的故障演练，跟踪 gRPC 取消、重试和恢复后查询。对同一 `operation_id` 核对写入次数与最终工单，区分超时、检索无结果和重复建单。这组记录单列，不混入折叠前后的延迟对比。
 
-**本轮交付**　把启动、重启、回退步骤和一张带运行条件的结果表放进 [[02-项目实战笔记/OmniDesk/00-学习路线与进度#学习与实验打卡记录|OmniDesk 运行记录]]。用 [[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/01-Go热身与跟练任务#D11 请求慢在哪（指标与可观测选读）|PulseFeed D11]] 与 `Part 5-04` 对照后端耗时，用 [[00-学习路线与求职/06-SFT与RL学习路线#用一次超时学后训练|06 的独立核验思路]] 判定结果是否可信。
+**运行环境**　直接用项目已有的模型服务。只有远程 API 时，可测应用端响应，自托管部署和服务内部耗时标为待验证。模拟响应只能检查流程。以后需要自托管再按设备选 llama.cpp、MLX 或已有 GPU 环境下的 vLLM，详见 [[#四、阶段三：AI Deployment Engineering（模型部署工程）|部署工程]]。
+
+**结果只填一处**　在 [[02-项目实战笔记/OmniDesk/00-学习路线与进度#学习与实验打卡记录|OmniDesk 运行记录]] 写运行条件、启动与回退方法、两组结果和结论边界。遇到疑问可查 [[00-学习路线与求职/05-Agent学习与笔记入口#大模型原理与多模态底座（CS336 + 飞书「大模型研习社」）|Attention 与推理笔记]]、[[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始|07]] 的分组方法与 [[00-学习路线与求职/06-SFT与RL学习路线#用一次超时学后训练|06 的独立核验思路]]。对照后端分段耗时时，可看 [[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep13-指标、仪表盘与性能分析|Murmur ep13]] 与 [[02-项目实战笔记/PulseFeed/02-PulseFeed升级实战/Part 5-推拉时间线-异步通知与只读Agent实现/04-零写权限AI选题Agent与全链路可观测|PulseFeed 升级版 Part 5-04]]，两套服务的耗时分别报告。
 
 ## 方向选择
 
@@ -23,15 +24,15 @@
 - 中期发展方向：Agent Infra、AI Platform、模型部署与推理服务。
 - 长期发展方向：云端推理引擎、端侧推理引擎、嵌入式 AI、端云协同。
 
-Agent 以 CS329Z 和 CMU 11-768 为共同基础。模型原理沿 DIY-LLM 和 CS336 笔记学习。CS329A、训练实验和各门作业按项目需要选读。
+当期课程按 [[00-学习路线与求职/05-Agent学习与笔记入口#大模型原理与多模态底座（CS336 + 飞书「大模型研习社」）|05 的八周理论安排]]。先读 CS336 和飞书笔记，再用 CS329Z 核心八讲复习项目。CMU 11-768、CS329A 和训练作业按需查阅。以下路线保留长期学习顺序，投递前无需逐项完成。
 
 # 一、完整学习路线总览
 
 ```mermaid
 flowchart TD
-    A["并行方向一 · Agent 与大模型<br/>OmniDesk · OpsGuard-Agent · WSDM 2027 · ModelScope 5.1<br/>Python · CS336 · 飞书 LLM/多模态 · CS329Z · CMU 11-768"]
+    A["并行方向一 · Agent 与大模型<br/>OmniDesk · OpsGuard-Agent · WSDM 2027 · ModelScope 5.1<br/>Python · CS336 · 飞书 LLM/多模态 · CS329Z · CMU 11-768 选查"]
     B["并行方向二 · Go 后端与算法<br/>PulseFeed · OmniDesk (backend-go)<br/>Go · Gin · SQL · Redis · MQ · gRPC · 并发 · 算法"]
-    C["阶段三 · 投递前先做单项部署，后续深入<br/>AI Deployment Engineering<br/>Linux · Docker · vLLM 专项课程 · Microsoft Edge AI<br/>llama.cpp · MLX · ONNX Runtime<br/>先学会在云端和本地设备部署模型"]
+    C["阶段三 · 随 OmniDesk 做一次对照，后续深入部署<br/>AI Deployment Engineering<br/>Linux · Docker · vLLM 专项课程 · Microsoft Edge AI<br/>llama.cpp · MLX · ONNX Runtime<br/>先学会在云端和本地设备部署模型"]
     D["阶段四<br/>Computer Systems<br/>C/C++ · Stanford CS106L · CSAPP · OSTEP · MIT 6.1810 · CS144<br/>理解程序、内存、操作系统与硬件的关系"]
     E["阶段五 A<br/>分布式系统<br/>DDIA<br/>MIT 6.5840<br/>Kubernetes<br/>可靠性、资源调度与分布式服务"]
     F["阶段五 B<br/>并行与异构计算<br/>CMU 15-418<br/>CUDA / GPU MODE<br/>CS336 Systems<br/>计算、访存与性能优化"]
@@ -61,11 +62,12 @@ flowchart TD
 
 | 课程 | 学习内容 | 学习要求 |
 |---|---|---|
-| [DIY-LLM](https://datawhalechina.github.io/diy-llm/) | 大模型中文理论教材 | 主线 |
-| [Stanford CS336](https://cs336.stanford.edu/) | 从零实现大模型 | 核心章节与 Basics 笔记，作业选做 |
-| PyTorch | 张量、自动微分、模型实现 | 随课程学习 |
+| [Stanford CS336](https://cs336.stanford.edu/) | 从零实现大模型 | 前 4 讲和 A1 笔记为主，作业实现选做 |
+| 飞书「大模型研习社」 | LLM 与多模态 | LLM 补充原理，多模态读 Ch0–3 |
+| [DIY-LLM](https://datawhalechina.github.io/diy-llm/) | 大模型中文理论教材 | 按需查阅 |
+| PyTorch | 张量、自动微分、模型实现 | 卡在基础时查阅 |
 
-DIY-LLM 和 CS336 合并学习，不需要重复实现相同内容。
+已读过的主题先用一个项目问题自测，能解释清楚就不重复实现。
 
 CS336 的作业分配如下：
 
@@ -84,12 +86,12 @@ CS336 本身既涉及大模型实现，也涉及 GPU 性能优化与多机训练
 
 | 课程 | 核心定位 |
 |---|---|
-| [Stanford CS329Z](https://cs329z.stanford.edu/) | Agent 工程主线 |
-| [Stanford CS329A](https://cs329a.stanford.edu/) | Agent 自进化、反馈、搜索与验证 |
-| [CMU 11-768](https://www.cmu-agents.com/) | Agent 规划与交互主线 |
+| [Stanford CS329Z](https://cs329z.stanford.edu/) | Agent 工程，核心八讲见 [[00-学习路线与求职/05-Agent学习与笔记入口\|05]] |
+| [Stanford CS329A](https://cs329a.stanford.edu/) | 选查 Agent 自进化、反馈、搜索与验证 |
+| [CMU 11-768](https://www.cmu-agents.com/) | 按需补规划与交互，优先查 L02、03、04、05、15、20 |
 | [Datawhale Agentic RL Lab](https://github.com/datawhalechina/agentic-rl-lab) | Agent 强化学习进阶选修 |
 
-测 `OmniDesk` 长短上下文折叠（或 `ModelScope 5.1` 事件增量归约）时读 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 大模型与上下文工程]] 与 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]]。演练超时恢复时读 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] 与 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]，区分重新生成和重复写入。CS329A 作拓展。
+测 `OmniDesk` 长短上下文折叠（或 `ModelScope 5.1` 事件增量归约）时可查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 大模型与上下文工程]]，需要补充时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]]。演练超时恢复时可查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]]，需要补充时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]，区分重新生成和重复写入。CS329A 作拓展。
 <!-- 原回复引用：turn746690view3、turn746690view4 -->
 
 需要建立的知识体系：
@@ -144,18 +146,18 @@ Missing Semester 主要解决开发工具、命令行、调试、性能分析及
 
 不需要先学习 CSAPP 和计算机组成原理才能开始这些知识。
 
-**实践项目**　同步推进 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk]]、[[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]] 以及 `WSDM 2027`、`ModelScope 5.1`，重点提升工程架构、模型效果、评测与后端能力。
+**实践项目**　按总导航轮换  [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk]]、[[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]] 以及 `WSDM 2027`、`ModelScope 5.1`。每个下午只推进排到的一个项目或比赛，系统测量沿用对应的项目记录。晚上按 Go 进度或计算机基础主题学习。
 
 # 三、并行方向二 · Go 后端与基础设施开发
 
-按 [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线|GoClub 视频与 GoGuide 章节对照]] 选分集，练习和进度用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed（分两部分推进）]] 与 `OmniDesk (backend-go)`。[GoClub](https://goclub.space/docs/blog/go-backend-roadmap/) 定视频顺序，离线 `GoGuide` / `golang-guide` 查语法和并发。
+按 [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线|GoClub 视频与 GoGuide 章节对照]] 选分集，练习和进度用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed（分两部分推进）]] 与 `OmniDesk (backend-go)`。[GoClub](https://goclub.space/docs/blog/go-backend-roadmap/) 定语法视频顺序，离线 `GoGuide` / `golang-guide` 查语法和并发。下表按主题查阅，原版 ep01–26 依次跟完，再学升级版 Part 0–7。
 
-| 顺序 | 课程重点 | 在 PulseFeed 验证 |
+| 主题 | 对应资料 | 在 PulseFeed 验证 |
 | --- | --- | --- |
-| 1 | 刘丹冰的函数、指针、切片、map、结构体和接口 | D01–02 中文正文边界和有序去重 |
-| 2 | 七米的 Gin 与 GORM、GeekHour 的 MySQL | D03–05 沿 net/http、pgx 和 PostgreSQL 追到分页查询。D15、D17 再选一个接口或草稿表对照 |
-| 3 | GeekHour 的 Redis、枫枫知道的 RabbitMQ | D06–07 比较时间线、回源与 PG 任务表。D19 选做通知迁移 |
-| 4 | 回看刘丹冰的并发分集，用 GoGuide 查同步和 channel | D08 旧 Worker 迟到，D11 指标与性能，D21 按已实现范围复现 |
+| Go 基础 | 刘丹冰的函数、指针、切片、map、结构体和接口 | [[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/01-Go热身与跟练任务\|原版热身 D01–02]] 练中文正文边界和有序去重 |
+| Web 与 SQL | 原版先看标准库和 PostgreSQL。升级版 Part 3 查 GeekHour 的 MySQL，Part 4 再看七米的 Gin 与 GORM | 原版 [[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep01-注册、发帖与查询\|ep01 注册发帖]]、[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep02-关注与游标分页\|ep02 关注翻页]]、[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep03-第一次压测与慢查询\|ep03 慢查询]]，沿 net/http 和 pgx 跟到 PostgreSQL。升级时选 [[02-项目实战笔记/PulseFeed/02-PulseFeed升级实战/Part 3-整体架构设计/02-数据库Schema与双库索引设计\|Part 3-02 双库索引]] 或 [[02-项目实战笔记/PulseFeed/02-PulseFeed升级实战/Part 4-认证限流与内容发布实现/02-草稿乐观锁与幂等确认发布\|Part 4-02 草稿乐观锁]] 对照 |
+| 缓存与队列 | 原版按需查 GeekHour 的 Redis，升级版 Part 5-02 再看枫枫知道的 RabbitMQ | 原版 [[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep04-Redis 时间线与写扩散\|ep04–05 时间线]]、[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep06-发帖事务与后台队列\|ep06–07 PG 任务队列]]。升级时对照 [[02-项目实战笔记/PulseFeed/02-PulseFeed升级实战/Part 5-推拉时间线-异步通知与只读Agent实现/01-推拉结合Timeline与二级水合缓存\|Part 5-01 推拉时间线]] 与 [[02-项目实战笔记/PulseFeed/02-PulseFeed升级实战/Part 5-推拉时间线-异步通知与只读Agent实现/02-热点点赞折叠与Outbox批量确认投递\|Part 5-02 Outbox 投递]] |
+| 并发 | D08 时回看刘丹冰的并发分集，用 GoGuide 查同步和 channel | 原版 [[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep08-并发 Worker 与优雅停机\|ep08 并发 Worker]]，指标与性能可查 [[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/逐集精讲/ep13-指标、仪表盘与性能分析\|ep13]]。升级时对照 [[02-项目实战笔记/PulseFeed/02-PulseFeed升级实战/Part 5-推拉时间线-异步通知与只读Agent实现/03-16分片SSE实时流与Nginx长连接治理\|Part 5-03 分片 SSE]]，沿一次连接断开检查清理过程 |
 
 深入时沿同一案例补 MySQL 的 MVCC 和锁、缓存一致性、任务幂等、GMP 与 GC。需要跨语言调用时再看 RPC。性能分析和模型推理分开计时。
 
@@ -165,7 +167,7 @@ Missing Semester 主要解决开发工具、命令行、调试、性能分析及
 
 # 四、阶段三：AI Deployment Engineering（模型部署工程）
 
-投递前先完成 [[#本轮部署与推理实验|一项部署与测量]]。后续再按硬件与岗位需要深入端云协同、模型格式和服务优化。两门课先选当前环境能实践的一门。
+随 OmniDesk Part 5 完成 [[#本轮部署与推理实验|一次推理测量]]。以下部署课程留作长期选修，按硬件与岗位需要选择一门，再深入端云协同、模型格式和服务优化。
 
 **云端部署入门**
 
@@ -643,7 +645,7 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 
 # 十二、完整课程学习 Checklist
 
-下面这份可以作为你的长期课程总目录，而不是秋招前必须完成的清单。
+这份长期目录用于选课。本轮进度以算法日历、原版地图与各项目记录为准，这里无需重复勾选。
 
 **AI Systems & Inference Engineering**（0 / 62）
 
@@ -652,11 +654,11 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 与下方 Go 同步，课程列表供选读。
 
 - [ ] Python 工程化
-- [ ] DIY-LLM
-- [ ] Stanford CS336 Basics 笔记
-- [ ] Stanford CS329Z
+- [ ] 飞书 LLM 补充与多模态 Ch0–3（DIY-LLM 选查）
+- [ ] Stanford CS336 前 4 讲与 A1 笔记
+- [ ] Stanford CS329Z 核心 8 讲（已学先自测）
 - [ ] Stanford CS329A 专题（选读）
-- [ ] CMU 11-768
+- [ ] CMU 11-768（按需选查）
 - [ ] FastAPI + MySQL + Redis + MQ + RPC
 - [ ] OSTEP 第一轮
 - [ ] 计算机网络：自顶向下方法
@@ -676,7 +678,7 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 
 **Stage 3 · AI Deployment**（0/6）
 
-投递前先做 [[#本轮部署与推理实验|服务复现和推理测量]]，下面六项按长期进度记录。
+[[#本轮部署与推理实验|服务复现和推理测量]] 已在 OmniDesk 记录过就跳过，下面六项按长期进度记录。
 
 - [ ] DeepLearning.AI vLLM 专项课程
 - [ ] Microsoft Edge AI for Beginners
@@ -765,7 +767,7 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 
 ```mermaid
 flowchart TD
-    A["Python + LLM + Agent<br/>DIY-LLM · CS336 · CS329Z · CMU 11-768"]
+    A["Python + LLM + Agent<br/>CS336 · 飞书 LLM/多模态 · CS329Z · CMU 选查"]
     B["Backend Engineering<br/>FastAPI · Go · SQL · Redis · MQ · RPC"]
     C["AI Deployment<br/>vLLM Course · Microsoft Edge AI"]
     D["Computer Systems<br/>CS106L · CSAPP · OS · Network"]
@@ -788,7 +790,7 @@ flowchart TD
 
 | 时间节点 | 优先目标 |
 | --- | --- |
-| 2026.12.15–2027.02.14 | 三项目与算法并行，完成 07 数据处理、06 后训练样例和 08 部署测量，准备演示和简历 |
+| 2026.12.23–2027.02.14 | 按总导航轮换项目并练算法。OpsGuard 的开发轨迹供 07、06 共用，OmniDesk Part 5 做一次 08 对照。用已有证据准备演示和简历 |
 | 2027.02.15 起 | 开始投递，按面试反馈继续改进项目 |
 | 获得暑期实习 Offer 后 | 深入端云部署，继续 C++、CSAPP |
 | 2027年秋招前 | 尽可能完成一个有深度的推理优化项目 |
@@ -805,11 +807,11 @@ flowchart TD
 
 | 阶段 | 核心课程 | 领域 |
 |---|---|---|
-| 1 | DIY-LLM | 大模型理论 |
-| 1 | Stanford CS336 | 大模型实现 |
-| 1 | Stanford CS329Z | Agent 工程 |
+| 1 | Stanford CS336 前 4 讲与 A1 笔记 | 大模型实现 |
+| 1 | 飞书 LLM 与多模态 Ch0–3，DIY-LLM 按需查 | 大模型与多模态原理 |
+| 1 | Stanford CS329Z 核心 8 讲 | Agent 工程 |
 | 1 | Stanford CS329A | 选读 Agent 自进化 |
-| 1 | CMU 11-768 | Agent 算法 |
+| 1 | CMU 11-768 | 按需选查 Agent 算法 |
 | 1 | FastAPI | Python 后端 |
 | 1 | OSTEP | 操作系统 |
 | 1 | 计算机网络：自顶向下方法 | 网络基础 |

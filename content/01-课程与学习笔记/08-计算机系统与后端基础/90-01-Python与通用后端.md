@@ -2,39 +2,39 @@
 
 在 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk (`ai-python`)]] 与 `ModelScope 5.1` 里练 Python，用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed]] 与 `OmniDesk (backend-go)` 对照 Go 实现。[[00-学习路线与求职/后端学习/00-路线与进度|总路线]] · [[00-学习路线与求职/04-投递准备与记录|学习与验收记录]]
 
-目标：看懂并独立实现一条“HTTP请求→校验／权限→业务→数据库／缓存→必要时提交任务→响应”的调用链，并能测试、启动和排查失败。课程按以下依赖推进，已经会的部分通过小练习后跳过；不重学一整套Python入门语法。
+**先沿项目练 Python。** 在 `OpsGuard-Agent` 给工具超时补一个 `pytest` 用例，检查任务状态、资源释放和失败日志。到 `OmniDesk (ai-python)` 再核对 Pydantic 数据契约、PGVector 检索和异步 gRPC 取消。用一次真实请求串起校验、权限、业务、存储和响应，按项目分工解释每一步。
 
 ## 跟哪些材料学
 
 ### 主线一 Python 工程能力
 
-| 学习顺序 | 主读文档 | 在项目里做一次 |
+| 遇到的知识点 | 主读文档 | 在项目里做一次 |
 | --- | --- | --- |
 | 基础与进阶语法 | 函数、容器、模块与包，类与组合，装饰器、迭代器与生成器。[Python 官方教程](https://docs.python.org/zh-cn/3/tutorial/) | 用类封装一个工具，用装饰器加日志或计时，用生成器按需处理数据，并解释调用顺序 |
 | 类型、资源与错误处理 | 类型注解、`Protocol`、异常链、`with` 与上下文管理器。[typing](https://docs.python.org/zh-cn/3/library/typing.html#typing.Protocol) · [异常](https://docs.python.org/zh-cn/3/tutorial/errors.html) · [contextlib](https://docs.python.org/zh-cn/3/library/contextlib.html) | 为工具或模型客户端定义接口。给失败路径写测试，确认 API 客户端或数据库会话能关闭 |
 | 异步与并发 | `asyncio`、事件循环、`async/await`、任务、并发限制、超时与取消，再看线程、进程与常见 CPython 构建中的 GIL。[协程与任务](https://docs.python.org/zh-cn/3.11/library/asyncio-task.html) · [threading](https://docs.python.org/zh-cn/3/library/threading.html) · [multiprocessing](https://docs.python.org/zh-cn/3/library/multiprocessing.html) | 并发调用两项模拟 I/O，验证超时和取消。对照线程与进程的用途，解释阻塞调用放在事件循环里的影响 |
 | 工程与调试 | 项目目录、虚拟环境、依赖配置、pytest、logging、Mock。[pytest 入门](https://docs.pytest.org/en/stable/getting-started.html) · [logging 教程](https://docs.python.org/zh-cn/3/howto/logging.html) | 用 `OpsGuard-Agent` 的工具执行与评分链（或 `ModelScope 5.1` 调度器）补一个 `pytest` 失败用例。按请求或任务 ID 串起日志，能从错误回到代码和输入 |
 
-先沿这四步读 Python 文档，遇到不懂的机制让 AI 出反例，再在 `OpsGuard-Agent` 或 `OmniDesk (ai-python)` 修改一处并运行测试。API 和 ORM 的具体实现放在下方通用后端章节。按照项目使用的 Python 版本核对 API。
+卡在哪一步就查对应文档，按项目使用的 Python 版本核对 API。已有用例能解释清楚时直接复用。遇到不懂的机制，可以让 AI 出反例，自己先预测结果，再用项目测试验证。
 
 ### 主线二 通用后端工程
 
-从 **HTTP／REST → FastAPI／Pydantic → SQL 与持久化 → 缓存 → 异步任务与服务通信 → 部署** 依次做下去。先按下表用 Python 实现。缓存、消息队列、数据库和部署原理有缺口时，按问题查 [[00-学习路线与求职/后端学习/00-路线与进度#通用后端查漏|原 Java 路线的通用选段]]。
+**下表按问题查阅。** HTTP、SQL、缓存、消息和部署跟着现有项目学。已经在 Go 侧做过的实验，直接用同一条请求、执行计划或失败日志复习 CS，无需再用 Python 搭一套后端。只有项目实际用到相应 Python 库时才补它的接口。原理有缺口时，按问题查 [[00-学习路线与求职/后端学习/00-路线与进度#通用后端查漏|原 Java 路线的通用选段]]。
 
-| 学习顺序 | 文档与视频 | 在项目里怎么练 |
+| 遇到的主题 | 文档与视频 | 在项目里怎么练 |
 | --- | --- | --- |
-| HTTP、REST、FastAPI 与 Pydantic | [FastAPI 教程](https://fastapi.tiangolo.com/zh/tutorial/)按路径／查询参数、请求体、响应模型、状态码与错误处理阅读。协议概念回查[[01-课程与知识笔记/CS/后端面试/06-计算机网络\|网络问答]] | 用 `OmniDesk` Pydantic 数据契约或 `OpsGuard-Agent` 任务接口练输入校验、分页和错误响应 |
-| SQL、MySQL、SQLAlchemy 与迁移 | [MySQL 官方教程](https://dev.mysql.com/doc/refman/8.4/en/tutorial.html) · [原路线黑马 MySQL 视频](https://www.bilibili.com/video/BV1Kr4y1i7ru/)，看 DML、DQL、JOIN，事务选基础篇第 51–56 节。应用层读 [SQLAlchemy 2.0](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)与 [Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html) | 先手写一条带关联或聚合的 SQL，再对照 `OmniDesk` 的 `PGVector` 检索查询与 MySQL 业务表边界。MySQL 有独立练习环境时验证建表、事务与迁移 |
-| 索引、事务与排查 | [小林 MySQL](https://xiaolincoding.com/mysql/)读索引、事务隔离和锁，原黑马课选看索引与 `EXPLAIN`。自测查[[01-课程与知识笔记/CS/后端面试/04-MySQL与SQL\|MySQL 问答]] | 用一条真实查询比较索引前后的执行计划，制造写入失败观察回滚。B+ 树、MVCC 等机制随计算机基础复习 |
-| Redis 与缓存 | [小林 Redis](https://xiaolincoding.com/redis/)读数据类型、TTL、缓存更新和常见故障。按需看 [[00-学习路线与求职/后端学习/00-路线与进度#Redis 与缓存\|黑马 Redis 分集与缓存实验]]。[redis-py 文档](https://redis.io/docs/latest/develop/clients/redis-py/)用于 Python 实现 | 在练习环境用一份项目数据测试回源、TTL 和缓存失效。准备面试时复述[[01-课程与知识笔记/CS/后端面试/05-Redis与缓存\|Redis 问答]] |
+| HTTP、REST、FastAPI 与 Pydantic | [FastAPI 教程](https://fastapi.tiangolo.com/zh/tutorial/)按路径／查询参数、请求体、响应模型、状态码与错误处理阅读。协议概念回查[[01-课程与知识笔记/CS/后端面试/06-计算机网络\|网络问答]] | 给 `OmniDesk` 的 Pydantic 输入一条缺字段的数据，定位哪个边界拒绝了它。遇到 FastAPI 接口时再看错误响应 |
+| SQL、MySQL、SQLAlchemy 与迁移 | [MySQL 官方教程](https://dev.mysql.com/doc/refman/8.4/en/tutorial.html) · [原路线黑马 MySQL 视频](https://www.bilibili.com/video/BV1Kr4y1i7ru/)，看 DML、DQL、JOIN，事务选基础篇第 51–56 节。按项目依赖选读 [SQLAlchemy 2.0](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)与 [Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html) | 复用 `PulseFeed` D05 的关联查询。到 `OmniDesk` 时辨认 Python 的 PGVector 检索与 Go 的 MySQL 业务写入各自访问哪些表 |
+| 索引、事务与排查 | [小林 MySQL](https://xiaolincoding.com/mysql/)读索引、事务隔离和锁，原黑马课选看索引与 `EXPLAIN`。自测查[[01-课程与知识笔记/CS/后端面试/04-MySQL与SQL\|MySQL 问答]] | 用 `PulseFeed` 升级版 `make lab` 的双库执行计划和锁实验复习索引与并发。事务回滚沿用原版 D07 的失败用例 |
+| Redis 与缓存 | [小林 Redis](https://xiaolincoding.com/redis/)读数据类型、TTL、缓存更新和常见故障。按需看 [[00-学习路线与求职/后端学习/00-路线与进度#Redis 与缓存\|黑马 Redis 分集与缓存实验]]。[redis-py 文档](https://redis.io/docs/latest/develop/clients/redis-py/)供 Python 项目用到时查阅 | 用 `PulseFeed` D06 的记录区分键过期后回源与 Redis 断连。准备面试时复述[[01-课程与知识笔记/CS/后端面试/05-Redis与缓存\|Redis 问答]] |
 | SSE、WebSocket 与鉴权 | [MDN SSE](https://developer.mozilla.org/zh-CN/docs/Web/API/Server-sent_events/Using_server-sent_events) · [FastAPI 流式响应](https://fastapi.tiangolo.com/advanced/custom-response/) · [WebSocket](https://fastapi.tiangolo.com/advanced/websockets/) · [FastAPI 安全入门](https://fastapi.tiangolo.com/zh/tutorial/security/) | 对照 `PulseFeed` 的 SSE 流与 `OmniDesk` 的 WebSocket 双端实时流，区分单向推送与双向会话，验证无权限访问拦截 |
-| 后台任务、RabbitMQ、重试与幂等 | [Celery 初步](https://docs.celeryq.dev/en/stable/getting-started/first-steps-with-celery.html)对照 `OpsGuard-Agent` 的任务状态和 Worker。[RabbitMQ Python Work Queues](https://www.rabbitmq.com/tutorials/tutorial-two-python)学生产者、消费者、ACK 和重新投递。再按需查 [[00-学习路线与求职/后端学习/00-路线与进度#消息队列与任务可靠性\|消息可靠性、死信和积压选段]] | 现有项目先验证任务超时、有限重试与重复提交。RabbitMQ 结合 `PulseFeed` Outbox 理解 ACK 与幂等 |
-| 限流、RPC 与 gRPC | 从 HTTP 服务间调用复习连接超时、返回错误与重试边界。[gRPC Python 基础](https://grpc.io/docs/languages/python/basics/)选 Protobuf、单次 RPC 与客户端超时。限流从一个用户、一个时间窗和 429 响应理解 | 演示限流和依赖超时。用模拟上游做一个 gRPC 调用，以请求与响应字段、超时行为作验收 |
-| Linux、Git、Docker 与上线排错 | 旧路线的 [Pro Git 中文版](https://git-scm.com/book/zh/v2)读提交、分支和合并，[Linux 手册](https://man7.org/linux/man-pages/)按需查进程、端口、权限与日志。[Docker Compose 快速入门](https://docs.docker.com/compose/gettingstarted/)练应用及依赖启动 | 从干净环境启动现有项目，检查环境变量、端口、日志与健康检查，复现一次依赖失败 |
+| 后台任务、RabbitMQ、重试与幂等 | 选读 [Celery 初步](https://docs.celeryq.dev/en/stable/getting-started/first-steps-with-celery.html)对照 `OpsGuard-Agent` 的任务状态和 Worker。[RabbitMQ Python Work Queues](https://www.rabbitmq.com/tutorials/tutorial-two-python)学生产者、消费者、ACK 和重新投递。再按需查 [[00-学习路线与求职/后端学习/00-路线与进度#消息队列与任务可靠性\|消息可靠性、死信和积压选段]] | 在 `OpsGuard-Agent` 查工具超时后的状态与重试上限。到 `PulseFeed` 升级版 Part 5-02 再沿 Outbox 追踪 RabbitMQ 确认与幂等消费 |
+| 限流、RPC 与 gRPC | 从 HTTP 服务间调用复习连接超时、返回错误与重试边界。[gRPC Python 基础](https://grpc.io/docs/languages/python/basics/)选 Protobuf、单次 RPC 与客户端超时。限流从一个用户、一个时间窗和 429 响应理解 | 限流复用 `PulseFeed` D09。跟一次 `OmniDesk` 的 gRPC 调用，检查 Go 端取消后 Python 协程是否停止、资源是否释放 |
+| Linux、Git、Docker 与上线排错 | 旧路线的 [Pro Git 中文版](https://git-scm.com/book/zh/v2)读提交、分支和合并，[Linux 手册](https://man7.org/linux/man-pages/)按需查进程、端口、权限与日志。[Docker Compose 快速入门](https://docs.docker.com/compose/gettingstarted/)练应用及依赖启动 | 沿用下方「应用可复现启动」的一次部署和依赖故障记录 |
 
-SQLAlchemy 版本和项目数据库按实际依赖核对。SQL 练习可用旧计划的 [牛客 SQL 入门](https://www.nowcoder.com/exam/oj/ta?tpId=199)。RabbitMQ 和 gRPC 先理解使用场景，按需选做小实验，现有项目继续用各自的任务、队列和数据库实现。
+SQLAlchemy 版本和项目数据库按实际依赖核对。SQL 练习可用旧计划的 [牛客 SQL 入门](https://www.nowcoder.com/exam/oj/ta?tpId=199)。项目暂时跑不通时，可用模拟上游练 gRPC 超时，项目联调时再核对真实行为。
 
-复用出处见 [[99-资料归档/后端原资料/月如风与另附路线视频索引|月如风与另附路线视频索引]] 和 [[99-资料归档/后端原资料/原02-第二阶段-后端与计算机基础|原计算机基础资料]]。需要看执行计划、锁或容器配置时，直接查 [[00-学习路线与求职/后端学习/00-路线与进度#SQL 与部署|SQL 与部署分集]]。FastAPI、SQLAlchemy、redis-py、RabbitMQ 和 gRPC 的代码练习以表内 Python 文档为准，视频可在需要时点播。计算机原理按 [[00-学习路线与求职/01-算法与计算机基础|计算机基础]]，数据库和网络共用同一次练习记录。
+复用出处见 [[99-资料归档/后端原资料/月如风与另附路线视频索引|月如风与另附路线视频索引]] 和 [[99-资料归档/后端原资料/原02-第二阶段-后端与计算机基础|原计算机基础资料]]。需要看执行计划、锁或容器配置时，直接查 [[00-学习路线与求职/后端学习/00-路线与进度#SQL 与部署|SQL 与部署分集]]。具体 Python 接口查表内文档，视频按需点播。计算机原理按 [[00-学习路线与求职/01-算法与计算机基础|计算机基础]]，数据库和网络共用同一次练习记录。
 
 ## JD补充：模型服务与上线运维
 
@@ -81,7 +81,7 @@ FDE岗位还要把需求和环境约束转成可交付方案：用当前项目�
 
 ## 后端自测
 
-以下由你实际验证后填写，不预填完成状态。
+以下各项可以分别用三个项目的实际结果核对，同一次实验沿用项目记录。独立写过、亲手验证过的内容再勾选，读过示例或看过演示先留空。
 
 - [ ] 从空白实现一个带输入校验和权限检查的接口，并解释请求与响应。
 - [ ] 完成关系数据库增删改查与一次JOIN；演示事务失败后的回滚。

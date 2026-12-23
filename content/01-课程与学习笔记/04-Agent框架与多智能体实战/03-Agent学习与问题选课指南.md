@@ -1,14 +1,31 @@
 # Agent 与大模型｜按项目问题选课
 
-[[00-学习路线与求职/00-学习导航|总导航]] · [[00-学习路线与求职/03-项目与学习对照|实验对照]] · [[#大模型原理|DIY-LLM 与 CS336]] · [[#课程资料|讲义和视频]]
+[[00-学习路线与求职/00-学习导航|总导航]] · [[00-学习路线与求职/03-项目与学习对照|实验对照]] · [[#大模型原理与多模态底座（CS336 + 飞书「大模型研习社」）|八周理论安排]] · [[#从一个问题开始|项目问题索引]] · [[#课程资料|讲义和视频]]
 
-**先读一组，再回到项目。** [Stanford CS329Z](https://cs329z.stanford.edu/) 先讲清 Agent 系统架构怎么搭，[CMU 11-768](https://www.cmu-agents.com/) 接着看设计怎样影响执行轨迹与结果。大模型与多模态底座结合 **CS336 前 4 讲 & A1 笔记**、**飞书「大模型研习社」《大语言模型基础与实践学习笔记》&《多模态大模型基础与实践学习笔记》** 与 DIY-LLM 推进。
+下午先学一段理论，再做当天排到的一个项目或比赛。项目遇到问题可以提前查讲义。到对应周时先合上笔记，用那次请求解释原理，讲得清就跳过已学内容。
+
+## 大模型原理与多模态底座（CS336 + 飞书「大模型研习社」）
+
+| 周次 | 这一段读什么 | 合上笔记，试着回答 |
+| --- | --- | --- |
+| W1–2 · 12.23–01.03 | **CS336 前 4 讲与 A1 笔记**。[[01-课程与知识笔记/LLM/CS336/课程/Lec01&02-分词器\|CS336 分词器笔记]] · [[01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/BPE_Tokenizer\|A1 BPE]] · [[01-课程与知识笔记/LLM/CS336/课程/Lec03-Pytorch 与资源核算\|Lec03 张量与资源核算]] · [[01-课程与知识笔记/LLM/CS336/课程/Lec04-语言模型架构与训练细节\|CS336 Lec04 架构细节]] · [[01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/Transformer LM Architecture\|A1 Transformer]]。飞书《大语言模型基础与实践学习笔记》补架构演进、KV Cache、推理加速和第 10 章面试题 | 一段对话套用聊天模板后怎样分成 token？沿一层 Transformer 解释 RoPE、RMSNorm 和 SwiGLU。把多头注意力换成 GQA，缓存的 K、V 数量怎样变？为什么要把预填充（Prefill）和逐个 token 解码（Decode）分开计时？ |
+| W3–4 · 01.04–01.17 | **飞书《多模态大模型基础与实践学习笔记》Ch0–3**。从全景图读到 ViT 图像分块、CLIP 图文对齐，再看 LLaVA 或 Qwen-VL 的视觉编码器如何接入语言模型 | 用一张 OmniDesk 报错截图或一帧 ModelScope 画面说明图像怎样变成视觉 token。画面重复出现时，哪些信息能合并，哪些错误码必须留下？ |
+| W5–6 · 01.18–01.31 | **[Stanford CS329Z](https://cs329z.stanford.edu/) 核心 8 讲**。建议先看 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note\|P02 上下文]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/03-检索增强生成/note\|P03 RAG]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/04-工具调用与 MCP/note\|P04 工具调用]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note\|P05 编排]]，再看 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/07-智能体记忆架构/note\|P07 记忆]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/13-智能体评测与基准设计/note\|P13 评测]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/17-Agent 安全与防护/note\|P17 安全]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/19-主动式 Agent/note\|P19 主动式 Agent]] | 从客服提问讲到工具调用。检索到了什么？谁决定下一步？根据什么确认动作已执行？如果把权限收为只读，哪些承诺必须拒绝？ |
+| W7–8 · 02.01–02.14 | **复盘已有项目记录**。用 [[01-课程与知识笔记/CS/后端面试/11-大模型原理与后训练评测面试\|11-大模型原理与后训练评测面试]] 和 `go-agent-recall` 闭卷自测，缺哪一段再回查 | 选一次失败和一次对照，解释当时的假设、实测结果和仍未知的部分。若没有实测，只讲设计与验证办法。 |
+
+**遇到基础缺口再查**　模型实现、深度学习基础和张量运算分别查 [[01-课程与知识笔记/LLM/Andrej karpathy：从零构建GPT/model.py|Karpathy 的 model.py]]、[[01-课程与知识笔记/LLM/动手学深度学习章节笔记/00 章节总览|《动手学深度学习》]]、[[01-课程与知识笔记/LLM/数学基础与Pytorch|数学基础与 PyTorch]]。中文解释可查 [DIY-LLM](https://github.com/datawhalechina/diy-llm)。CS336 A2–A5、飞书多模态 Ch4 以后和 [CMU 11-768](https://www.cmu-agents.com/) 都按需选读，不另排周次。
+
+**项目做到这里时再打开**
+
+- `OpsGuard-Agent` 有工具调用记录时，先按 [[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始|07 整理 OpsGuard 轨迹]] 区分开发、选择与封存任务，再用同一条开发组超时记录做 [[00-学习路线与求职/06-SFT与RL学习路线#用一次超时学后训练|06 理解示范、偏好和奖励]]。两步写在同一份项目记录里，SFT、LoRA、DPO、PPO 和 GRPO 以能讲清为准。
+- `OmniDesk` 进入 Part 5 时，按 [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线#本轮部署与推理实验|08 上下文折叠推理测量]] 做一次完整历史与折叠历史的对照。它可以独立进行，不需要先做后训练。
+- `WSDM 2027` 的检索对照与 `ModelScope 5.1` 的信号回放各用自己的任务和记录。`PulseFeed` 升级版的只读选题 Agent 可用于核对权限边界。这些结果各归原项目，不合并统计。
 
 ## 从一个问题开始
 
-**第一组**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/04-工具调用与 MCP/note|P04 工具调用与 MCP]] → [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L02-工具调用与执行反馈/note#00:08:16｜创建购物车后，模型凭什么说已经办好|L02 工具执行与真实回执]]。沿 `OmniDesk`（Python 携带 `operation_id` 经 gRPC 回调 Go 创建工单）或 `OpsGuard-Agent` 的一次请求检查参数、实际调用、返回值和最终状态：若只有发出请求的日志而无外部确认回执，能否断定工单已创建或服务已恢复？
+**示例**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/04-工具调用与 MCP/note|P04 工具调用与 MCP]]，需要核实执行反馈时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L02-工具调用与执行反馈/note#00:08:16｜创建购物车后，模型凭什么说已经办好|L02 工具执行与真实回执]]。沿 `OmniDesk`（Python 携带 `operation_id` 经 gRPC 回调 Go 创建工单）或 `OpsGuard-Agent` 的一次请求检查参数、实际调用、返回值和最终状态。若只有发出请求的日志而无外部确认回执，能否断定工单已创建或服务已恢复？
 
-**优先顺序**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L02-工具调用与执行反馈/note|L02 工具]] → [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 上下文]] → [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L04-记忆与技能/note|L04 记忆]] → [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L05-规划与任务拆解/note|L05 规划]] → [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 监控]] → [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L20-重排序与评审模型/note|L20 评审]]。其余 7 讲遇到对应问题再读。P 为 Stanford 分集，L 为 CMU 课次。[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/课程目录|双课目录与中英录像]] · [CMU 中配与原声合集](https://www.bilibili.com/video/BV1a6Yx62EH4/)
+**CMU 优先查这六讲**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L02-工具调用与执行反馈/note|L02 工具]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 上下文]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L04-记忆与技能/note|L04 记忆]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L05-规划与任务拆解/note|L05 规划]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 监控]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L20-重排序与评审模型/note|L20 评审]]。遇到哪类问题就查对应一讲，其他讲次和下表中超出八讲的内容留作选查。P 为 Stanford 分集，L 为 CMU 课次。[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/课程目录|双课目录与中英录像]] · [CMU 中配与原声合集](https://www.bilibili.com/video/BV1a6Yx62EH4/)
 
 | 项目问题 | CS329Z 笔记 | CMU 11-768 | 用项目验证 |
 | --- | --- | --- | --- |
@@ -22,22 +39,6 @@
 | 测试能否抓错 | [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/10-Terminal-Bench 客座课/note\|P10 Terminal-Bench 客座课]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/16-SWE-bench 客座课/note\|P16 SWE-bench 客座课]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/18-编程 Agent/note\|P18 编程 Agent]] | [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L07-计算机操作/note\|L07 计算机操作]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note\|L15 编排与监控]]<br>比较屏幕、持久状态与轨迹，找出假成功。 | 运行 `OpsGuard-Agent` 的 19 个离线 `pytest` 测试文件或 `ModelScope 5.1` 的 `tests/test_runtime.py`，核对哪条断言能抓出并发/假成功漏洞。 |
 
 **项目记录的写法**　保留原输入 → 写预期 → 标出模型、工具与数据库各自看到的内容 → 跑一次反例 → 对比前后结果。即使没有提升，也能说明哪个假设被排除了。
-
-## 大模型原理与多模态底座（CS336 + 飞书「大模型研习社」）
-
-下午第一段理论阅读按 **「LLM 架构与推理 → 多模态理解（ViT/CLIP/VLM）→ Agent 工程体系」** 推进；涉及后训练、SFT/RL 部分仅作概念扫盲与面试八股储备：
-
-| 顺序 | 具体入口 | 验收重点 |
-| --- | --- | --- |
-| 1. Token 与 Transformer 架构（第 1–2 周） | [[01-课程与知识笔记/LLM/CS336/课程/Lec01&02-分词器\|CS336 分词器笔记]] · [[01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/BPE_Tokenizer\|A1 BPE]] · [[01-课程与知识笔记/LLM/CS336/课程/Lec04-语言模型架构与训练细节\|CS336 Lec04 架构细节]] · [[01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/Transformer LM Architecture\|A1 Transformer]] + **飞书《📚 大语言模型基础与实践学习笔记》**（架构演进、KV Cache、推理加速、第 10 章面试八股） + [DIY-LLM](https://github.com/datawhalechina/diy-llm) | 讲清 BPE/Chat Template、RoPE、RMSNorm、SwiGLU、MHA/GQA、KV Cache 显存计算、Prefill vs Decode 对 Agent 延迟与成本的影响；SFT Loss Mask / LoRA / DPO / GRPO 能口述核心原理即可 |
-| 2. 多模态大模型理解底座（第 3–4 周） | **飞书《📽️ 多模态大模型基础与实践学习笔记》`Chapter 0–3`**（`Ch0` 全景路线 → `Ch1` ViT 视觉 Patch 化表征 → `Ch2` CLIP 对比学习图文对齐 → `Ch3` LLaVA / Qwen-VL 视觉编码器 + Projector + LLM 架构；生成式扩散模型 `Ch4+` 略看） | 讲清一张报错截图（`OmniDesk`）或屏幕采集帧（`ModelScope 5.1`）在 VLM 中如何变成视觉 Token 并消耗上下文预算 |
-| 3. 按用途查阅后训练、数据与推理测量 | 本地 CS336 A2–A5 PDF；[[00-学习路线与求职/06-SFT与RL学习路线\|06 后训练概念与八股]] · [[00-学习路线与求职/07-大模型数据学习路线\|07 轨迹数据与评测]] · [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线#本轮部署与推理实验\|08 部署与推理测量]] | 结合 [[01-课程与知识笔记/CS/后端面试/11-大模型原理与后训练评测面试\|11-大模型原理与后训练评测面试]] 完成 `go-agent-recall` 闭卷自测 |
-
-**结合现有 4 个 AI 项目的三个小实验**　[[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始|07 整理 OpsGuard 轨迹]] → [[00-学习路线与求职/06-SFT与RL学习路线#用一次超时学后训练|06 理解示范、偏好和奖励]] → [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线#本轮部署与推理实验|08 上下文折叠推理测量]]：
-
-1. 取 `OmniDesk` 的同一条多轮排障会话，对比完整历史与 `context_compactor` 预算折叠（保留报错截图与工单关键参数）后的输入 Token 数、首字延迟与建单参数准确性。
-2. 取 `OpsGuard-Agent` 的一段工具超时轨迹，看不同截断位置对根因判断的影响，并用独立验证器拦截无证据的“已恢复”结论。
-3. 在 `PulseFeed` 的 `make eval`（只读选题 Agent）或 `ModelScope 5.1` 的事件归约器中对比短摘要与全量推送的耗时、Token 开销与引用准确性。
 
 ## 课程资料
 
