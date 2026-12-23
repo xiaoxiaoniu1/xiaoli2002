@@ -105,7 +105,7 @@ slug: papers
 order: 3
 icon: paper
 color: "#b45309"
-description: 从模型基础、微调与对齐到多模态和智能体。每篇精读配有原文、图表定位和两条讲解提示词。
+description: 六个领域的 AI 论文与技术报告。每篇从一个具体问题讲到方法、实验和局限，索引收录一条通用论文讲解提示词。
 """,
     "03-论文/01-Agent与自进化精读/_meta.yml": "name: 扩展阅读 · Agent 评测与自进化\norder: 20\n",
     "03-论文/02-大模型经典与技术报告/_meta.yml": "name: 阅读导航\norder: 0\n",
