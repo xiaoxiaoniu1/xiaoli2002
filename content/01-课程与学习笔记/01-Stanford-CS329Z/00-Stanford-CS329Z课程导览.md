@@ -6,7 +6,7 @@
 
 表中 P 编号沿用 B 站分集。Stanford 的 Lecture 编号会跳过客座与对谈，例如 P15 在 Stanford 录像中是 Lecture 13，P19 是 Lecture 16，配套课件分别为 lecture15.pdf 和 lecture19.pdf。
 
-[Stanford 官网日程](https://cs329z.stanford.edu/) · [B 站合集](https://www.bilibili.com/video/BV19oWg67EKK/) · [[00-学习路线与求职/05-Agent学习与笔记入口|我的 Agent 学习路线]]
+[Stanford 官网日程](https://cs329z.stanford.edu/) · [B 站合集](https://www.bilibili.com/video/BV19oWg67EKK/) · [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#从一个问题开始|我的 Agent 学习路线]]
 
 ## 已有录像的 19 节课
 

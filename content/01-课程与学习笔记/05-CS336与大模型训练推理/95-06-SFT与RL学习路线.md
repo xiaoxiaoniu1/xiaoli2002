@@ -1,6 +1,6 @@
 # 06 · SFT、RL 与 Agentic RL（概念扫盲与面试八股定位）
 
-[[00-学习路线与求职/00-学习导航|八周总导航]] · [[00-学习路线与求职/05-Agent学习与笔记入口|双课与大模型]] · [[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始|07 数据准备]] · [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线#本轮部署与推理实验|08 推理验证]] · [[01-课程与知识笔记/CS/后端面试/11-大模型原理与后训练评测面试|11 后训练面试题库]]
+[[00-学习路线与求职/00-学习导航|八周总导航]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#八周并行学习表|LLM 与 Agent 周表]] · [[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始|07 数据准备]] · [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线#本轮部署与推理实验|08 推理验证]] · [[01-课程与知识笔记/CS/后端面试/11-大模型原理与后训练评测面试|11 后训练面试题库]]
 
 > [!NOTE] 本轮只做一条轨迹的概念练习
 > 跟 `OpsGuard-Agent` 学工具超时时，先按 [[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始|07 整理开发组样本]]。只用其中的一条超时轨迹，沿用原来的运行编号。用飞书《大语言模型基础与实践学习笔记》第 10 章查缺口，无需另跑一轮任务或更新模型权重。
@@ -34,7 +34,7 @@
 
 | 步骤 | 具体文字／代码入口 | 学什么、怎样验收 |
 | --- | --- | --- |
-| 0 训练基础 | [[00-学习路线与求职/05-Agent学习与笔记入口\|Agent线模型基础]]。先读 CS336 前 4 讲与 A1 笔记，飞书 LLM 作补充 | Tensor、梯度、交叉熵、tokenizer、batch、优化器；找出参数更新发生在哪里 |
+| 0 训练基础 | [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态#大模型原理与多模态底座（CS336 + 飞书「大模型研习社」）\|模型基础自测]]。哪里讲不清，就查 CS336 前 4 讲、A1 或飞书 LLM 的对应小节 | Tensor、梯度、交叉熵、tokenizer、batch、优化器；找出参数更新发生在哪里 |
 | 1 轨迹与SFT | 现有SFT/RL笔记第3—5节；[LLaMA-Factory文档](https://llamafactory.readthedocs.io/en/latest/)中Data Preparation、SFT、保存与推理 | system／user／assistant／tool、chat template、EOS、截断、assistant loss mask、LoRA；手工检查一条渲染与标签，小样本拟合后做真实任务评测 |
 | 2 RL基本概念 | [赵世钰教材／PPT](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)基本概念／Bellman／策略梯度主题；[动手学RL](https://hrl.boyuai.com/chapter/)第3／4／5章 | 状态、动作、奖励、回报、策略、V／Q与Bellman；手算一次更新，跟一个Q-learning小例子理解采样与更新 |
 | 3 策略梯度到PPO | 《动手学RL》第9／10／12章；赵世钰策略梯度／Actor-Critic相关小节 | REINFORCE、优势、critic、重要性采样、PPO概率比与clip、KL；找到采样动作、logprob、reward、backward与optimizer.step |

@@ -6,9 +6,11 @@ tags:
 
 # ModelScope 5.1（AIHT2027）· 低并发事件驱动 Personal Agent 框架
 
-[[00-学习路线与求职/00-学习导航|八周总导航]] · [[00-学习路线与求职/05-Agent学习与笔记入口|编排与多模态课]] · [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线|异步队列与并发参考]] · [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线|AI Systems 与端侧推理]]
+[[00-学习路线与求职/00-学习导航|八周总导航]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#八周并行学习表|八周并行学习表]] · [[00-学习路线与求职/03-项目与学习对照#五个项目怎么连起 LLM 与 Agent|五个项目对照]] · [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线|异步队列与并发参考]] · [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线|AI Systems 与端侧推理]]
 
-## 官方课题信息（每周二、周六下午推进）
+**周二、周六**　用 [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态#L07 多模态 ViT、CLIP 与 VLM|L07 多模态输入]] 看截图和语音怎样转成事件，用 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#A10 主动式 Agent|A10 主动式 Agent]] 判断何时提醒。读 [tests/test_runtime.py](file://~/Developer/modelscope51-personal-agent/tests/test_runtime.py) 的 `golden_meeting_storm` 回放，固定并发为 1，对比 `direct` 与 `matter` 的 Token 用量、关键事件召回和主对话首字延迟。
+
+## 官方课题信息
 
 - **课题名称**：方向五 · Personal Agent / 课题 5.1 —— 低并发模型下的事件驱动 Personal Agent 框架与高频信号处理
 - **出题方 & Mentor**：Simplex AI（张博、邢哲宁）
