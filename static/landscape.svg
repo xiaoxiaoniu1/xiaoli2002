@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 238" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="far" d="M-20 183Q53 165 124 134C187 105 204 131 261 112S336 47 387 65 442 119 540 116"/>
+    <path id="middle" d="M-20 137Q30 140 74 120C122 97 145 74 188 89S257 155 312 148 390 105 439 114Q499 130 540 151"/>
+    <path id="near" d="M-20 191C66 190 116 117 179 131S262 177 308 170 406 83 478 105Q512 118 540 128"/>
+    <path id="foot" d="M-20 174C68 130 156 175 219 194S323 202 383 180 474 149 540 169"/>
+    <g id="strata">
+      <use href="#far"/><use href="#far" x="1" y="4"/><use href="#far" x="3" y="8"/>
+      <use href="#far" x="5" y="12"/><use href="#far" x="6" y="16"/>
+    </g>
+    <g id="ridge">
+      <use href="#middle"/><use href="#middle" x="-1" y="4"/><use href="#middle" x="-2" y="8"/><use href="#middle" x="-3" y="12"/>
+    </g>
+    <g id="hill">
+      <use href="#near"/><use href="#near" x="2" y="4"/><use href="#near" x="4" y="8"/><use href="#near" x="6" y="12"/>
+    </g>
+    <g id="ground">
+      <use href="#foot"/><use href="#foot" y="4"/><use href="#foot" y="8"/><use href="#foot" y="12"/>
+    </g>
+    <linearGradient id="edges">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".15" stop-color="white"/><stop offset=".86" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".77" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="horizon"><rect width="520" height="238" fill="url(#edges)"/></mask>
+    <mask id="mist"><rect width="520" height="238" fill="url(#fade)"/></mask>
+  </defs>
+  <circle cx="335" cy="72" r="37" fill="var(--sun, #d6653d)"/>
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M175 54q6-1 10 4 2-5 8-6m9-16q8 0 12 6 2-6 10-8m7 25q4-1 8 3 1-4 6-5" stroke-width="1.5"/>
+    <path opacity=".4" d="M56 76h57m-25-7h49m124 7h48m-31 6h47m73-42h48m-28 6h46"/>
+  </g>
+  <g mask="url(#horizon)">
+    <g mask="url(#mist)" stroke="currentColor">
+      <use href="#far" fill="var(--bg, #fcfbf7)" stroke="none"/>
+      <g opacity=".45">
+        <use href="#strata"/><use href="#strata" x="8" y="20"/><use href="#strata" x="14" y="40"/>
+      </g>
+      <path d="M-20 137Q30 140 74 120C122 97 145 74 188 89S257 155 312 148 390 105 439 114Q499 130 540 151V240H-20Z" fill="var(--bg, #fcfbf7)" stroke="none"/>
+      <g opacity=".72" stroke-width="1.4">
+        <use href="#ridge"/><use href="#ridge" x="-4" y="16"/><use href="#ridge" x="-8" y="32"/><use href="#ridge" x="-12" y="48"/>
+      </g>
+      <path d="M-20 191C66 190 116 117 179 131S262 177 308 170 406 83 478 105Q512 118 540 128V240H-20Z" fill="var(--bg, #fcfbf7)" stroke="none"/>
+      <g stroke-width="1.85">
+        <use href="#hill"/><use href="#hill" x="8" y="16"/><use href="#hill" x="16" y="32"/><use href="#hill" x="24" y="48"/><use href="#hill" x="32" y="64"/>
+      </g>
+      <path d="M-20 174C68 130 156 175 219 194S323 202 383 180 474 149 540 169V240H-20Z" fill="var(--bg, #fcfbf7)" stroke="none"/>
+      <g stroke-width="2.4">
+        <use href="#ground"/><use href="#ground" y="16"/><use href="#ground" y="32"/><use href="#ground" y="48"/><use href="#ground" y="64"/>
+      </g>
+    </g>
+  </g>
+</svg>
