@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, sans-serif">
+  <rect width="1120" height="440" fill="#fafbfc" rx="12"/>
+  <text x="560" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">四种 Transformer 归一化拓扑与残差主干信号路径对比</text>
+  <text x="560" y="56" text-anchor="middle" font-size="13" fill="#64748b">核心分野：归一化算子是否阻断主残差流（绿色实线 = 恒等梯度直通高速公路，红色虚线 = 每层受雅可比矩阵缩放）</text>
+
+  <!-- Panel 1: Post-LN -->
+  <g transform="translate(25, 76)">
+    <rect width="252" height="340" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="126" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">1. Post-Norm (残差内)</text>
+    <text x="126" y="45" text-anchor="middle" font-size="11.5" fill="#64748b">Vaswani 2017 / BERT / OPT-350M</text>
+    <!-- Path -->
+    <line x1="74" y1="288" x2="74" y2="95" stroke="#ef4444" stroke-width="3" stroke-dasharray="5,4"/>
+    <polygon points="74,84 68,96 80,96" fill="#ef4444"/>
+    <text x="74" y="306" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">x_l</text>
+    <text x="74" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">x_{l+1}</text>
+    <!-- Branch -->
+    <path d="M 74 260 L 172 260 L 172 195 L 88 195" fill="none" stroke="#475569" stroke-width="2"/>
+    <rect x="122" y="214" width="102" height="34" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="173" y="236" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">Sublayer (F)</text>
+    <!-- Add -->
+    <circle cx="74" cy="195" r="13" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+    <text x="74" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">+</text>
+    <!-- Norm on main stream -->
+    <rect x="28" y="128" width="92" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="74" y="149" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">LayerNorm</text>
+    <text x="126" y="328" text-anchor="middle" font-size="11.5" fill="#b91c1c">Norm(x + F(x)) · 阻断恒等回传</text>
+  </g>
+
+  <!-- Panel 2: Pre-LN -->
+  <g transform="translate(298, 76)">
+    <rect width="252" height="340" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="126" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">2. Pre-Norm (主流标准)</text>
+    <text x="126" y="45" text-anchor="middle" font-size="11.5" fill="#64748b">GPT-2/3 / LLaMA 1-3 / Qwen 2.5</text>
+    <line x1="70" y1="288" x2="70" y2="95" stroke="#16a34a" stroke-width="3.5"/>
+    <polygon points="70,84 64,96 76,96" fill="#16a34a"/>
+    <text x="70" y="306" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">x_l</text>
+    <text x="70" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">x_{l+1}</text>
+    <!-- Branch -->
+    <path d="M 70 265 L 172 265 L 172 135 L 84 135" fill="none" stroke="#475569" stroke-width="2"/>
+    <rect x="122" y="220" width="102" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="173" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">RMSNorm</text>
+    <rect x="122" y="166" width="102" height="34" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="173" y="188" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">Sublayer (F)</text>
+    <circle cx="70" cy="135" r="13" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+    <text x="70" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">+</text>
+    <text x="126" y="328" text-anchor="middle" font-size="11.5" fill="#15803d">x + F(Norm(x)) · 主干干净直通</text>
+  </g>
+
+  <!-- Panel 3: Peri-LN / Double Norm -->
+  <g transform="translate(571, 76)">
+    <rect width="252" height="340" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="126" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">3. Peri-Norm (双重归一化)</text>
+    <text x="126" y="45" text-anchor="middle" font-size="11.5" fill="#64748b">Grok-1 / Gemma 2 / Gemma 3</text>
+    <line x1="70" y1="288" x2="70" y2="95" stroke="#16a34a" stroke-width="3.5"/>
+    <polygon points="70,84 64,96 76,96" fill="#16a34a"/>
+    <text x="70" y="306" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">x_l</text>
+    <text x="70" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">x_{l+1}</text>
+    <path d="M 70 272 L 172 272 L 172 122 L 84 122" fill="none" stroke="#475569" stroke-width="2"/>
+    <rect x="122" y="232" width="102" height="28" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173" y="250" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075985">Pre-RMSNorm</text>
+    <rect x="122" y="186" width="102" height="32" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="173" y="206" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">Sublayer (F)</text>
+    <rect x="122" y="142" width="102" height="28" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075985">Post-RMSNorm</text>
+    <circle cx="70" cy="122" r="13" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+    <text x="70" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">+</text>
+    <text x="126" y="328" text-anchor="middle" font-size="11.5" fill="#0369a1">x + Norm(F(Norm(x))) · 双向限幅</text>
+  </g>
+
+  <!-- Panel 4: Non-residual Post-Norm -->
+  <g transform="translate(844, 76)">
+    <rect width="252" height="340" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="126" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#7e22ce">4. 残差外后归一化</text>
+    <text x="126" y="45" text-anchor="middle" font-size="11.5" fill="#64748b">OLMo 2 / OLMo 3 (配合 QK-Norm)</text>
+    <line x1="70" y1="288" x2="70" y2="95" stroke="#16a34a" stroke-width="3.5"/>
+    <polygon points="70,84 64,96 76,96" fill="#16a34a"/>
+    <text x="70" y="306" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">x_l</text>
+    <text x="70" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">x_{l+1}</text>
+    <path d="M 70 265 L 172 265 L 172 135 L 84 135" fill="none" stroke="#475569" stroke-width="2"/>
+    <rect x="122" y="212" width="102" height="34" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="173" y="234" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">Sublayer (F)</text>
+    <rect x="122" y="158" width="102" height="30" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+    <text x="173" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b21a8">Post-RMSNorm</text>
+    <circle cx="70" cy="135" r="13" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+    <text x="70" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">+</text>
+    <text x="126" y="328" text-anchor="middle" font-size="11.5" fill="#7e22ce">x + Norm(F(x)) · 抑制残差方差膨胀</text>
+  </g>
+</svg>

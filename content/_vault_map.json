@@ -1147,6 +1147,22 @@
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/Transformer LM Architecture",
     "Transformer LM Architecture"
   ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/10-Lec01-课程总览与分词器(Tokenization).md": [
+    "01-课程与知识笔记/LLM/CS336/课程/Lec01-课程总览与分词器(Tokenization)",
+    "Lec01-课程总览与分词器(Tokenization)"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/10-Lec02-PyTorch基础与训练资源核算.md": [
+    "01-课程与知识笔记/LLM/CS336/课程/Lec02-PyTorch基础与训练资源核算",
+    "Lec02-PyTorch基础与训练资源核算"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/10-Lec03-Transformer架构演进与训练细节.md": [
+    "01-课程与知识笔记/LLM/CS336/课程/Lec03-Transformer架构演进与训练细节",
+    "Lec03-Transformer架构演进与训练细节"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/10-Lec04-注意力替代方案与混合专家模型(MoE).md": [
+    "01-课程与知识笔记/LLM/CS336/课程/Lec04-注意力替代方案与混合专家模型(MoE)",
+    "Lec04-注意力替代方案与混合专家模型(MoE)"
+  ],
   "01-课程与学习笔记/04-Agent框架与多智能体实战/02-Prompt工程备忘.md": [
     "01-课程与知识笔记/LLM/Prompt备忘",
     "Prompt备忘"
