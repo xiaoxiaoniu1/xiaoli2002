@@ -1127,6 +1127,18 @@
     "01-课程与知识笔记/LLM/Andrej karpathy：从零构建GPT/model.py",
     "model.py"
   ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-Lec01&02-分词器.md": [
+    "01-课程与知识笔记/LLM/CS336/_旧版课程笔记备份_20261225/Lec01&02-分词器",
+    "Lec01&02-分词器"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-Lec03-Pytorch 与资源核算.md": [
+    "01-课程与知识笔记/LLM/CS336/_旧版课程笔记备份_20261225/Lec03-Pytorch 与资源核算",
+    "Lec03-Pytorch 与资源核算"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-Lec04-语言模型架构与训练细节.md": [
+    "01-课程与知识笔记/LLM/CS336/_旧版课程笔记备份_20261225/Lec04-语言模型架构与训练细节",
+    "Lec04-语言模型架构与训练细节"
+  ],
   "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-BPE_Tokenizer.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/BPE_Tokenizer",
     "BPE_Tokenizer"
@@ -1134,18 +1146,6 @@
   "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-Transformer LM Architecture.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/Transformer LM Architecture",
     "Transformer LM Architecture"
-  ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/10-Lec01&02-分词器.md": [
-    "01-课程与知识笔记/LLM/CS336/课程/Lec01&02-分词器",
-    "Lec01&02-分词器"
-  ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/10-Lec03-Pytorch 与资源核算.md": [
-    "01-课程与知识笔记/LLM/CS336/课程/Lec03-Pytorch 与资源核算",
-    "Lec03-Pytorch 与资源核算"
-  ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/10-Lec04-语言模型架构与训练细节.md": [
-    "01-课程与知识笔记/LLM/CS336/课程/Lec04-语言模型架构与训练细节",
-    "Lec04-语言模型架构与训练细节"
   ],
   "01-课程与学习笔记/04-Agent框架与多智能体实战/02-Prompt工程备忘.md": [
     "01-课程与知识笔记/LLM/Prompt备忘",
