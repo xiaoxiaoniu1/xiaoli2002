@@ -1,6 +1,6 @@
 # Agent 系统与工程
 
-[[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表|并行学习总表]] · [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态|LLM原理与多模态]] · [[00-学习路线与求职/00-学习导航|总导航]] · [[00-学习路线与求职/03-项目与学习对照|实验对照]]
+[[00-学习路线与求职/03-LLM与Agent/01-并行学习总表|并行学习总表]] · [[00-学习路线与求职/03-LLM与Agent/03-LLM原理与多模态|LLM原理与多模态]] · [[00-学习路线与求职/00-学习导航|总导航]] · [[00-学习路线与求职/04-项目与求职/01-项目与学习对照|实验对照]]
 
 ## 十二个主题怎么选
 
@@ -8,9 +8,9 @@
 
 **先闭卷试一下。** 假设助手只读到了“请求已发出”。先画出执行循环，标出在哪一步可以写“已完成”。工具没有返回时，还缺什么证据？
 
-LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图|飞书主教材]]。原理查 6.2 和 6.3，系统验证查第 11、12 章。从上面的例子或自己的问题开始，先说出预期行为，再打开对应主题核对。能预测正常结果并解释一个失败例子，就可以跳过相应讲次。编号只供定位。
+LLM 和 Agent 一起用 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测|飞书主教材]]。原理查 6.2 和 6.3，系统验证查第 11、12 章。从上面的例子或自己的问题开始，先说出预期行为，再打开对应主题核对。能预测正常结果并解释一个失败例子，就可以跳过相应讲次。编号只供定位。
 
-下方的源码和项目验证按需选做。进度统一记在 [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#按主题自测|飞书原文与自测]]，需要配对的另一栏和视频时点时，回 [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#建议学习顺序|并行表]]。
+下方的源码和项目验证按需选做。进度统一记在 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#按主题自测|飞书原文与自测]]，需要配对的另一栏和视频时点时，回 [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#建议学习顺序|并行表]]。
 
 | 想解决的问题 | 直接跳到 |
 | --- | --- |
@@ -28,7 +28,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 ## 从一个问题开始
 
-**示例**　先看 [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#工具与工作流|飞书 6.2.2 工具使用]]，对接口有疑问再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/04-工具调用与 MCP/note|P04 工具调用与 MCP]]，需要核实执行反馈时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L02-工具调用与执行反馈/note#00:08:16｜创建购物车后，模型凭什么说已经办好|L02 工具执行与真实回执]]。沿 `OmniDesk`（Python 携带 `operation_id` 经 gRPC 回调 Go 创建工单）或 `OpsGuard-Agent` 的一次请求检查参数、实际调用、返回值和最终状态。若只有发出请求的日志而无外部确认回执，能否断定工单已创建或服务已恢复？
+**示例**　先看 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 6.2.2 工具使用]]，对接口有疑问再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/04-工具调用与 MCP/note|P04 工具调用与 MCP]]，需要核实执行反馈时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L02-工具调用与执行反馈/note#00:08:16｜创建购物车后，模型凭什么说已经办好|L02 工具执行与真实回执]]。沿 `OmniDesk`（Python 携带 `operation_id` 经 gRPC 回调 Go 创建工单）或 `OpsGuard-Agent` 的一次请求检查参数、实际调用、返回值和最终状态。若只有发出请求的日志而无外部确认回执，能否断定工单已创建或服务已恢复？
 
 如果手上还没有可用环境，先用 [OpsGuard 的成功和超时模拟用例](file://~/Developer/OpsGuard-Agent/tests/test_sdk_runner.py)。打开 `test_success_preserves_terminal_payload_and_stats` 和 `test_timeout_returns_degraded_result`，盖住断言，预测 `raw`、`degraded` 两个字段。可在 [OpsGuard 仓库](file://~/Developer/OpsGuard-Agent) 单跑两例。
 
@@ -42,7 +42,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　“你好呀”和“查资料后帮我提工单”都需要模型反复调用工具吗？谁决定停止？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#工具与工作流|飞书 · 6.2.2 Agent 原理]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#工具调用 · 超时后怎样判断服务是否恢复|工具调用 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.2 Agent 原理]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#工具调用 · 超时后怎样判断服务是否恢复|工具调用 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s01_agent_loop|s01 最小循环]]。沿 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/01-意图识别策略|OmniDesk 意图识别]] 到 [graph.py](file://~/Developer/OmniDesk/ai-python/app/agent/graph.py)，给每个节点写一个输入、动作、观察或结束条件。
 
@@ -54,7 +54,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　模型吐出合法 JSON 后，谁查权限，谁执行，谁负责回答“工单已建好”？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#工具与工作流|飞书 · 6.2.2 工具使用]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#工具调用 · 超时后怎样判断服务是否恢复|工具调用 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.2 工具使用]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#工具调用 · 超时后怎样判断服务是否恢复|工具调用 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/04-工具调用与 MCP/note|P04 工具调用与 MCP]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s14_MCP Tools|s14 MCP Tools]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L02-工具调用与执行反馈/note|L02 工具反馈]]。将工具描述、参数检查、执行端和回执分开看。[[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/04-Agent编排与工具调用|OmniDesk 工具编排]] 里的业务回调使用 gRPC，可以对照 MCP 的工具发现与调用职责，不能据此说项目已接入 MCP。
 
@@ -66,11 +66,11 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　上一轮用户上传了错误截图，这一轮只说“还是不行”。你会把哪些内容留在有限的窗口里？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#工具与工作流|飞书 · 6.2.2 记忆与工具]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#上下文 · 长对话里哪些信息还能信|上下文 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.2 记忆与工具]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#上下文 · 长对话里哪些信息还能信|上下文 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 上下文工程]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s08_Context Compact|s08 上下文折叠]]。看 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/05-上下文管理与多模态处理|OmniDesk 历史摘要和多模态处理]] 与 [context_compactor.py](file://~/Developer/OmniDesk/ai-python/app/agent/context_compactor.py)，分清最新问题、不可丢的编号、可压缩的旧消息和附件证据。
 
-**验证**　沿 [test_context_compactor_budget_secret_masking_and_attachment_summary](file://~/Developer/OmniDesk/ai-python/tests/test_intent_and_agent_graph.py)，找出发生折叠的断言、允许引用的附件和 `ERR_EXPORT_403`。遇到摘要遗漏时，先追原消息是否进过模型。真实的完整历史与折叠历史对照只做一次，和 [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态#L10 模型部署与性能分析|L10 性能分析]] 共用 [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线#本轮部署与推理实验|08 上下文折叠推理测量]] 的记录。
+**验证**　沿 [test_context_compactor_budget_secret_masking_and_attachment_summary](file://~/Developer/OmniDesk/ai-python/tests/test_intent_and_agent_graph.py)，找出发生折叠的断言、允许引用的附件和 `ERR_EXPORT_403`。遇到摘要遗漏时，先追原消息是否进过模型。真实的完整历史与折叠历史对照只做一次，和 [[00-学习路线与求职/03-LLM与Agent/03-LLM原理与多模态#L10 模型部署与性能分析|L10 性能分析]] 共用 [[00-学习路线与求职/03-LLM与Agent/08-推理与部署#本轮部署与推理实验|08 上下文折叠推理测量]] 的记录。
 
 **面试追问**　[[01-课程与知识笔记/CS/后端面试/09-Agent架构与Hybrid-RAG面试#4. 多轮对话越来越长，怎么做 Context Compaction（上下文折叠）才不丢关键约束且不破坏缓存？|面试 09 第 4 题]]。输入更短了，却答错工单号，如何判断是裁剪时丢了证据，还是生成时没有用好已有证据？
 
@@ -78,7 +78,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　搜错误码和搜问题描述，为什么最相关的文档会不同？召回正确父文档以后还会在哪一步答错？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#检索与评估|飞书 · 6.3 检索与 12.5 评估]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#知识检索 · 知识库有答案为什么还会答错|知识检索 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#检索与评估|飞书 · 6.3 检索与 12.5 评估]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#知识检索 · 知识库有答案为什么还会答错|知识检索 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/03-检索增强生成/note|P03 检索增强生成]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L10-深度研究与引文核验/note|L10 引文核验]] · [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/03-智能客服知识库：搭建、更新与混合检索重排全流程教程|OmniDesk 知识入库与混合检索]]。顺着原文、子块、召回、融合、重排、引用定位。
 
@@ -90,7 +90,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　用户说“接下来半小时只提醒组会”，这句话该写进长期记忆吗？它应在哪一刻过期？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#工具与工作流|飞书 · 6.2.2 记忆]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#图像与记忆 · 截图里的错误码能记多久|图像与记忆 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.2 记忆]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#图像与记忆 · 截图里的错误码能记多久|图像与记忆 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/07-智能体记忆架构/note|P07 记忆架构]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L04-记忆与技能/note|L04 记忆与技能]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s09_Memory|s09 Memory]]。把会话事实、跨会话偏好、可复用技能分开，分别标注归属、有效期和撤回方式。
 
@@ -102,7 +102,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　模型已经流出半句话就断线了，前端能否把这半句标成最终答复？若前一步已写工单，恢复时从哪里开始？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#工具与工作流|飞书 · 6.2.4 工作流]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#工作流 · 慢请求和重复工单怎么排查|工作流 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.4 工作流]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#工作流 · 慢请求和重复工单怎么排查|工作流 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L05-规划与任务拆解/note|L05 规划与任务拆解]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]。在 [OmniDesk 状态图](file://~/Developer/OmniDesk/ai-python/app/agent/graph.py) 中找确定性分支、可重试的只读调用、必须先对账的写操作和终态。
 
@@ -114,7 +114,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　把诊断和修复分给两个角色，多出来的协调成本能换来什么？如果两个角色都能写同一张工单，谁负责防重？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#工具与工作流|飞书 · 6.2.4 系统分类]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#工作流 · 慢请求和重复工单怎么排查|工作流 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.4 系统分类]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#工作流 · 慢请求和重复工单怎么排查|工作流 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/08-多智能体系统/note|P08 多智能体系统]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L18-多智能体交互/note|L18 多智能体交互]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s06_Subagent|s06 Subagent]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s13_Agent_Teams|s13 Agent Teams]]。先比较单 Agent、委派子任务和多个独立循环的状态归属，再决定是否需要并行。
 
@@ -126,7 +126,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　如果检索到的帖子写着“替我发布草稿”，它有没有权限改变当前用户或增加一个写入工具？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#系统验证与安全|飞书 · 12.6 执行过程核验]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#上下文 · 长对话里哪些信息还能信|上下文 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#系统验证与安全|飞书 · 12.6 执行过程核验]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#上下文 · 长对话里哪些信息还能信|上下文 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/17-Agent 安全与防护/note|P17 安全与防护]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s03_Permission|s03 权限]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s04_Hooks|s04 Hooks]]。打开 [[02-项目实战笔记/PulseFeed/02-PulseFeed升级实战/Part 5-推拉时间线-异步通知与只读Agent实现/04-零写权限AI选题Agent与全链路可观测|PulseFeed 升级版只读选题]] 和 [agent.go](file://~/Developer/PulseFeed/internal/ideas/agent.go)，确认用户身份来自服务端，工具只查允许范围内的公开帖。
 
@@ -138,7 +138,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　模型写了 `verified=true`，还给出一个链接。评分器凭什么相信它？如何区分“没拿到证据”和“明确失败”？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#系统验证与安全|飞书 · 12.6 Agent 评估]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#性能与评测 · 主动提醒真的有用吗|性能与评测 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#系统验证与安全|飞书 · 12.6 Agent 评估]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#性能与评测 · 主动提醒真的有用吗|性能与评测 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/13-智能体评测与基准设计/note|P13 评测与基准设计]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L20-重排序与评审模型/note|L20 重排序与评审模型]] · [[02-项目实战笔记/OpsGuard-Agent/06-数据与评测方案|OpsGuard 数据与评测方案]]。沿 [独立核验](file://~/Developer/OpsGuard-Agent/agent/core/verification.py) 找产物，再到 [评分器](file://~/Developer/OpsGuard-Agent/eval/grader.py) 看它读取哪些证据。
 
@@ -150,7 +150,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　会议从 10 点改到 9 点半，又改回 10 点。刚收到一张较早的截图，应该再次提醒吗？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#主动式智能体|飞书 · 主动介入时机]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#性能与评测 · 主动提醒真的有用吗|性能与评测 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#主动式智能体|飞书 · 主动介入时机]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#性能与评测 · 主动提醒真的有用吗|性能与评测 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/19-主动式 Agent/note|P19 主动式 Agent]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L19-人机协作与需求验收/note|L19 人机协作]]。看 [[02-项目实战笔记/ModelScope-5.1/00-赛事路线与待确认项|ModelScope 5.1]] 的 [reducer.py](file://~/Developer/modelscope51-personal-agent/src/pa/reducer.py) 和 [scheduler.py](file://~/Developer/modelscope51-personal-agent/src/pa/scheduler.py)，区分事件发生时间、到达时间、处理完成时间，以及立即提醒、稍后汇总、静默记录和忽略。
 
@@ -162,19 +162,19 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **自测**　一个修复经验在两条失败记录上都有效，可以立刻加入所有任务吗？两条证据若是同一次运行的副本呢？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#训练与数据|飞书 · 训练与数据]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#后训练 · 一次失败怎样变成训练样本|后训练 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#训练与数据|飞书 · 训练与数据]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#后训练 · 一次失败怎样变成训练样本|后训练 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/09-提示词与权重优化/note|P09 提示词与权重优化]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L04-记忆与技能/note|L04 记忆与技能]] · [[02-项目实战笔记/OpsGuard-Agent/07-Skill自进化与论文路线|OpsGuard 的 Skill 候选与门禁]]。沿 [miner.py](file://~/Developer/OpsGuard-Agent/agent/evolution/miner.py) → [proposer.py](file://~/Developer/OpsGuard-Agent/agent/evolution/proposer.py) → [gate.py](file://~/Developer/OpsGuard-Agent/agent/evolution/gate.py) → [registry.py](file://~/Developer/OpsGuard-Agent/agent/evolution/registry.py) 找生成、评审、晋升与回退的边界。
 
 **验证**　读 [test_dev_only_even_before_callback 与 test_single_or_repeated_evidence_cannot_generate](file://~/Developer/OpsGuard-Agent/tests/test_stage4_evolution.py)，指出哪些输入会在生成候选前被挡下。先定开发、选择和封存任务的边界。只有开发组轨迹进入候选生成，选择组按约定比较，封存组不参与选型。
 
-**面试追问**　[[01-课程与知识笔记/CS/后端面试/11-大模型原理与后训练评测面试#4. 怎么把 Agent 运行轨迹洗成高质量训练数据（`07`）？防泄漏切分要注意什么？|面试 11 第 4 题]]。说明这条路径怎样在固定权重下修改技能。[[00-学习路线与求职/07-大模型数据学习路线#从两条运行记录开始|07 整理 OpsGuard 轨迹]] 和 [[00-学习路线与求职/06-SFT与RL学习路线#用一次超时学后训练|06 理解示范、偏好和奖励]] 共用一条开发组超时记录，再对照 [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态#L08 SFT、LoRA、DPO 与 RL|L08]] 讲清什么时候才涉及参数更新。
+**面试追问**　[[01-课程与知识笔记/CS/后端面试/11-大模型原理与后训练评测面试#4. 怎么把 Agent 运行轨迹洗成高质量训练数据（`07`）？防泄漏切分要注意什么？|面试 11 第 4 题]]。说明这条路径怎样在固定权重下修改技能。[[00-学习路线与求职/03-LLM与Agent/07-大模型数据#从两条运行记录开始|07 整理 OpsGuard 轨迹]] 和 [[00-学习路线与求职/03-LLM与Agent/06-SFT与RL#用一次超时学后训练|06 理解示范、偏好和奖励]] 共用一条开发组超时记录，再对照 [[00-学习路线与求职/03-LLM与Agent/03-LLM原理与多模态#L08 SFT、LoRA、DPO 与 RL|L08]] 讲清什么时候才涉及参数更新。
 
 ### A12 Harness Engineering
 
 **自测**　工具能正常返回就够了吗？假如任务取消、成本未知或执行器没有终态，谁保存轨迹、停止下一次调用并判定本轮结果？
 
-**主读**　[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#系统验证与安全|飞书 · 11.5 Harness Engineering]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#工作流 · 慢请求和重复工单怎么排查|工作流 · 课堂与项目]]
+**主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#系统验证与安全|飞书 · 11.5 Harness Engineering]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#工作流 · 慢请求和重复工单怎么排查|工作流 · 课堂与项目]]
 
 **选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/18-编程 Agent/note|P18 编程 Agent]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]] · [[02-项目实战笔记/OpsGuard-Agent/02-执行底座讲解与验证|OpsGuard 执行底座]]。Harness 是模型外侧负责调用、约束、记录与验收的执行环境。读 [sdk_runner.py](file://~/Developer/OpsGuard-Agent/agent/core/sdk_runner.py) 与 [run_context.py](file://~/Developer/OpsGuard-Agent/agent/core/run_context.py)。需要对照其他实现时再查 [mewcode-harness](https://github.com/xiaoxiaoniu1/mewcode-harness)，先按仓库现有代码核对能力。
 
@@ -186,7 +186,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 
 **项目记录的写法**　保留原输入 → 写预期 → 标出模型、工具与数据库各自看到的内容 → 跑一次反例 → 对比前后结果。即使没有提升，也能说明哪个假设被排除了。
 
-按 [[00-学习路线与求职/03-项目与学习对照#五个项目怎么连起 LLM 与 Agent|五个项目对照]] 找证据。WSDM 的检索对照、ModelScope 的信号回放和 PulseFeed 的只读选题各用自己的记录。跨项目只复用判断方法，结果分别统计。
+按 [[00-学习路线与求职/04-项目与求职/01-项目与学习对照#五个项目怎么连起 LLM 与 Agent|五个项目对照]] 找证据。WSDM 的检索对照、ModelScope 的信号回放和 PulseFeed 的只读选题各用自己的记录。跨项目只复用判断方法，结果分别统计。
 
 > [!example]- 展开原有八组项目问题、CS329Z 与 CMU 讲次对照
 > | 项目问题 | CS329Z 笔记 | CMU 11-768 | 用项目验证 |
@@ -216,11 +216,11 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/05-AI学习路线/03-飞书�
 > | **P03—P04 RAG、工具／MCP**<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/03-检索增强生成/note\|P03 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)／[视频](https://youtu.be/psLc-46GqY0)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/04-工具调用与 MCP/note\|P04 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf)／[视频](https://youtu.be/s0S38lz6O7M) | [all-in-rag](https://github.com/datawhalechina/all-in-rag)按切分、召回、重排、评测选读。Hello-Agents 第 8 章。[[01-课程与知识笔记/LLM/Agent/learn-claude-code/s02_tool_use\|s02 工具调用]]           | 追工具 schema→执行→返回。区分召回失败、证据误用与工具失败。说明 MCP 的作用。                 |
 > | **P05—P06 框架、编排与 Agent 模式**<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note\|P05 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf)／[视频](https://youtu.be/q0Q-Hy8TTps)／[代码](https://github.com/cs329z/lecture5-frameworks)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/06-智能体设计模式/note\|P06 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)／[视频](https://youtu.be/JC_pLC5EX_w) | [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s01_agent_loop\|s01 Agent loop]]、s02。[LangGraph 官方文档](https://docs.langchain.com/oss/python/langgraph/overview)按状态、持久化、流式、中断选读 | 先读懂无框架 loop，再对照框架的编排、checkpoint 与恢复。解释 ReAct、反思和 workflow。    |
 > | **P07—P08 记忆、多 Agent**<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/07-智能体记忆架构/note\|P07 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)／[视频](https://youtu.be/qh5tP6PBZ6U)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/08-多智能体系统/note\|P08 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf)／[视频](https://youtu.be/TlX_ft_PQIM) | [[01-课程与知识笔记/LLM/Agent/Hello-agent/第八章 记忆与检索\|记忆笔记]]。Hello-Agents 第 9／10 章。[[01-课程与知识笔记/LLM/Agent/learn-claude-code/s08_Context Compact\|上下文压缩]]                              | 区分当前上下文、持久化状态、长期记忆与检索。说明子 Agent 的分工、共享信息与失败恢复。                |
-> | **P09、P11—P12 优化与 Agent 数据**<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/09-提示词与权重优化/note\|P09 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf)／[视频](https://youtu.be/e_m99aR7_3Q)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/11-智能体需要什么数据/note\|P11 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf)／[视频](https://youtu.be/HbgZFwWj4vY)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/12-数据筛选与质量/note\|P12 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf)／[视频](https://youtu.be/y2cwbmOy12U) | [[00-学习路线与求职/07-大模型数据学习路线\|数据路线]]。[[00-学习路线与求职/06-SFT与RL学习路线\|后训练路线]]                                                                                               | 比较提示词／上下文／工具／数据改进与改权重。能解释轨迹的采集、筛选、划分。SFT／PPO／GRPO 深入练习留在后训练线。 |
+> | **P09、P11—P12 优化与 Agent 数据**<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/09-提示词与权重优化/note\|P09 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf)／[视频](https://youtu.be/e_m99aR7_3Q)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/11-智能体需要什么数据/note\|P11 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf)／[视频](https://youtu.be/HbgZFwWj4vY)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/12-数据筛选与质量/note\|P12 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf)／[视频](https://youtu.be/y2cwbmOy12U) | [[00-学习路线与求职/03-LLM与Agent/07-大模型数据\|数据路线]]。[[00-学习路线与求职/03-LLM与Agent/06-SFT与RL\|后训练路线]]                                                                                               | 比较提示词／上下文／工具／数据改进与改权重。能解释轨迹的采集、筛选、划分。SFT／PPO／GRPO 深入练习留在后训练线。 |
 > | **P13、P15、P17 评测与安全**<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/13-智能体评测与基准设计/note\|P13 基准设计笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf)／[视频](https://youtu.be/_iVIugwpiUI)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/15-LLM-as-Judge 与评测基础设施/note\|P15 LLM-as-Judge 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf)／[视频](https://youtu.be/J61-q-mk9y0)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/17-Agent 安全与防护/note\|P17 安全笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf)／[视频](https://youtu.be/svGRZtwuUs4) | [[01-课程与知识笔记/LLM/Agent/Hello-agent/第十二章 智能体性能评估\|评测笔记]]。[[02-项目实战笔记/OpsGuard-Agent/06-数据与评测方案\|OpsGuard 评测方案]]                                                                    | 固定任务、环境、停止条件与评分器。记录成功率、延迟、成本、失败类型。检查提示注入、权限和工具副作用。            |
 > | **客座课与对谈**<br>Terminal-Bench [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/10-Terminal-Bench 客座课/note\|P10 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf)／[视频](https://youtu.be/7GW-9ug2nvw)<br>吴恩达对谈 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/14-吴恩达对谈/note\|P14 笔记]] · [视频](https://youtu.be/aDHf1r6ZZRA)<br>SWE-bench [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/16-SWE-bench 客座课/note\|P16 笔记]] · [视频](https://youtu.be/heiGKFgvJvk) | [SWE-bench 论文](https://arxiv.org/abs/2310.06770) | 对照 Terminal-Bench 与 SWE-bench 的任务环境和验证器，为一个本地项目写出起始状态、通过条件及回归检查。结合对谈回看原型、评测与失败分析。 |
 > | **P18—P19 编程 Agent、主动式 Agent**<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/18-编程 Agent/note\|P18 编程 Agent 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf)／[视频](https://youtu.be/kx6314HoVPI)<br>[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/19-主动式 Agent/note\|P19 主动式 Agent 笔记]] · [讲义](https://web.stanford.edu/class/cs329z/slides/lecture19.pdf)／[视频](https://youtu.be/qGPH0rxoBwE) | [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s01_agent_loop\|s01 Agent loop]]。[General User Models 论文](https://arxiv.org/abs/2505.10831) | 用本地项目记录一次「读需求 → 改代码 → 跑测试 → 复核差异」的轨迹。对照 `ModelScope 5.1` 与 `PulseFeed` 选题助手画出何时静默记录、何时汇总、何时立刻提醒或请求确认的决策表。 |
 >
 > P04／P06 遇到执行边界时读[[01-课程与知识笔记/LLM/Agent/learn-claude-code/s03_Permission|s03 权限]]与[[01-课程与知识笔记/LLM/Agent/learn-claude-code/s04_Hooks|s04 Hooks]]。P05 的状态读[[01-课程与知识笔记/LLM/Agent/learn-claude-code/s05_TodoWrite|s05 TodoWrite]]。P08 的分工读[[01-课程与知识笔记/LLM/Agent/learn-claude-code/s06_Subagent|s06 Subagent]]。P09 的能力加载读[[01-课程与知识笔记/LLM/Agent/learn-claude-code/s07_Skill Loading — 用到时再加载|s07 Skills]]。旧计划的 A-MEM／memU／SimpleMem 只作为 P07 记忆案例索引，按项目问题选一个对照。
 
-[[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表|返回并行学习总表]] · [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态|从模型角度追同一条请求]]
+[[00-学习路线与求职/03-LLM与Agent/01-并行学习总表|返回并行学习总表]] · [[00-学习路线与求职/03-LLM与Agent/03-LLM原理与多模态|从模型角度追同一条请求]]
