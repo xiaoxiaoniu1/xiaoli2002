@@ -4,7 +4,14 @@
 
 ## 本轮部署与推理实验
 
-**跟 [[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk 多轮客服任务]] 的 Part 5 做一次实测。** 一段排障对话里，最早的一张截图写着错误码，最后一句只有“还是这个问题”。把早期对话折叠成摘要后，系统还能找回错误码和相关工单号吗？缩短输入省下的时间是否抵得过生成摘要的耗时？这组对照与 06、07 独立，项目里做过就直接复用记录。
+**先手算首字延迟。** 假设用户在 0 ms 发起请求，程序在 300 ms 把请求送到模型，900 ms 收到第一个有效内容片段。用户等了多久？如果只看模型请求，少算了什么？
+
+> [!tip]- 算完再核对
+> 用户等了 900 ms。模型请求发出后到收到首段为 600 ms，之前的 300 ms 要另查排队、检索和工具调用。仅凭这几个时点，无法把后面 600 ms 全归给模型计算。这里用的是模拟时间。
+
+有日志时，可以从 [[02-项目实战笔记/ModelScope-5.1/01-从一条消息学多模态与调度|ModelScope 的一条消息]] 选一条核对，也可以做下面的上下文实验。两者独立，沿用原项目记录。只学原理时可以跳到 [[#一、完整学习路线总览|长期路线]]。
+
+**选做实验　跟 [[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk 多轮客服任务]] 的 Part 5 做一次实测。** 一段排障对话里，最早的一张截图写着错误码，最后一句只有“还是这个问题”。把早期对话折叠成摘要后，系统还能找回错误码和相关工单号吗？缩短输入省下的时间是否抵得过生成摘要的耗时？这组对照与 06、07 独立，项目里做过就直接复用记录。
 
 | 做到哪里 | 该怎么测 | 留下什么证据 |
 | --- | --- | --- |
@@ -24,15 +31,17 @@
 - 中期发展方向：Agent Infra、AI Platform、模型部署与推理服务。
 - 长期发展方向：云端推理引擎、端侧推理引擎、嵌入式 AI、端云协同。
 
-AI 课程参考 [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#建议学习顺序|LLM 与 Agent 学习顺序]]。同一条请求，模型原理和 Agent 都先看 [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#模型原理与推理|飞书主教材]]，再核对项目代码。CS336、CS329Z、CMU 11-768、CS329A 和训练作业均按需查阅。以下路线保留长期学习顺序，投递前无需逐项完成。
+AI 课程参考 [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#建议学习顺序|LLM 与 Agent 学习顺序]]。模型原理与 Agent 并行，先看 [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#模型原理与推理|飞书主教材]]。需要实测时再核对项目代码。CS336、CS329Z、CMU 11-768、CS329A 和训练作业均按需查阅。以下路线保留长期学习顺序，投递前无需逐项完成。
 
 # 一、完整学习路线总览
 
 ```mermaid
 flowchart TD
-    A["并行方向一 · Agent 与大模型<br/>OmniDesk · OpsGuard-Agent · WSDM 2027 · ModelScope 5.1<br/>Python · 飞书 LLM、Agent 与多模态<br/>CS336、CS329Z、CMU 11-768 选查"]
-    B["并行方向二 · Go 后端与算法<br/>PulseFeed · OmniDesk (backend-go)<br/>Go · Gin · SQL · Redis · MQ · gRPC · 并发 · 算法"]
-    C["阶段三 · 随 OmniDesk 做一次对照，后续深入部署<br/>AI Deployment Engineering<br/>Linux · Docker · vLLM 专项课程 · Microsoft Edge AI<br/>llama.cpp · MLX · ONNX Runtime<br/>先学会在云端和本地设备部署模型"]
+    A["模型原理与 Agent 并行<br/>飞书 LLM、Agent 与多模态<br/>CS336 查实现 · CS329Z 查设计 · CMU 查案例"]
+    X["独立项目实验<br/>OpsGuard · OmniDesk · WSDM · ModelScope<br/>按需查 Python"]
+    B["Go 随后端项目学<br/>Murmur · PulseFeed · OmniDesk<br/>SQL · Redis · MQ · gRPC · 并发"]
+    Y["算法独立练习<br/>Hot 100 · NeetCode 150 · CodeTop"]
+    C["部署与推理 · 按需深入<br/>AI Deployment Engineering<br/>Linux · Docker · vLLM 专项课程 · Microsoft Edge AI<br/>llama.cpp · MLX · ONNX Runtime<br/>先学会在云端和本地设备部署模型"]
     D["阶段四<br/>Computer Systems<br/>C/C++ · Stanford CS106L · CSAPP · OSTEP · MIT 6.1810 · CS144<br/>理解程序、内存、操作系统与硬件的关系"]
     E["阶段五 A<br/>分布式系统<br/>DDIA<br/>MIT 6.5840<br/>Kubernetes<br/>可靠性、资源调度与分布式服务"]
     F["阶段五 B<br/>并行与异构计算<br/>CMU 15-418<br/>CUDA / GPU MODE<br/>CS336 Systems<br/>计算、访存与性能优化"]
@@ -41,7 +50,9 @@ flowchart TD
     I["端侧 AI Infra<br/>TinyChatEngine<br/>llama.cpp<br/>MLX / Metal<br/>ARM / NEON<br/>低比特推理"]
     J["嵌入式 AI<br/>Bootlin<br/>Embedded Linux<br/>Jetson AI Lab<br/>TensorRT<br/>NPU SDK"]
     K["AI Systems & Inference Engineer<br/>AI 应用 · 系统软件 · 高效推理 · 端云协同"]
-    A & B --> C --> D
+    A --> C --> D
+    X -.-> C
+    B -.-> D
     D --> E & F
     E & F --> G
     G --> H & I & J
@@ -54,26 +65,26 @@ flowchart TD
 
 # 二、并行方向一 · AI 应用开发与 Agent 工程
 
-以 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk]] 与两项赛事（`WSDM 2027`、`ModelScope 5.1`）为主，`PulseFeed` 用现有公开帖子练只读引用核验、乐观锁草稿与幂等发布。
+项目练习另选 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk]] 与两项赛事（`WSDM 2027`、`ModelScope 5.1`）中的一个。`PulseFeed` 用现有公开帖子练只读引用核验、乐观锁草稿与幂等发布。
 
-下列主题与 Go 后端同步学习，课程作业可选做。
+下面的原理可以单独学。项目遇到相关问题再对照，课程作业按需选做。
 
 ### 1. 大模型原理
 
 | 课程 | 学习内容 | 学习要求 |
 |---|---|---|
 | [Stanford CS336](https://cs336.stanford.edu/) | 从零实现大模型 | 按需查前 4 讲与 A1 的实现，作业选做 |
-| [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图\|飞书「大模型研习社」]] | LLM、Agent 与多模态主教材 | 根据项目选一节，在原书阅读 |
+| [[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图\|飞书「大模型研习社」]] | LLM、Agent 与多模态主教材 | 按自测缺口选一节，在原书阅读 |
 | [DIY-LLM](https://datawhalechina.github.io/diy-llm/) | 大模型中文理论教材 | 按需查阅 |
 | PyTorch | 张量、自动微分、模型实现 | 卡在基础时查阅 |
 
-已读过的主题先用一个项目问题自测，能解释清楚就不重复实现。
+已读过的主题，先用一个新例子说明机制、适用条件和一种失败情况。说得清楚就跳过。
 
 CS336 的作业分配如下：
 
 | 作业 | 学习阶段 |
 |---|---|
-| Assignment 1：Basics | 对照笔记，按项目需要选做 |
+| Assignment 1：Basics | 需要自己实现模型时选做 |
 | Assignment 2：Systems | 高性能计算阶段 |
 | Assignment 3：Scaling | 后续选学 |
 | Assignment 4：Data | 配合 07 查数据清洗与去重，作业选做 |
@@ -167,7 +178,7 @@ Missing Semester 主要解决开发工具、命令行、调试、性能分析及
 
 # 四、阶段三：AI Deployment Engineering（模型部署工程）
 
-随 OmniDesk Part 5 完成 [[#本轮部署与推理实验|一次推理测量]]。以下部署课程留作长期选修，按硬件与岗位需要选择一门，再深入端云协同、模型格式和服务优化。
+从手算首字延迟开始，按需选做 [[#本轮部署与推理实验|一次推理测量]]。以下部署课程留作长期选修，按硬件与岗位需要选择一门，再深入端云协同、模型格式和服务优化。
 
 **云端部署入门**
 
@@ -555,7 +566,8 @@ flowchart TD
     B["Embedded Linux<br/>Bootlin Embedded Linux"]
     C["设备端推理与硬件适配<br/>Jetson · TensorRT · NPU SDK"]
     D["嵌入式 AI 应用<br/>机器人 · 智能汽车 · 工业视觉 · 智能终端"]
-    A & B --> C --> D
+    A --> C --> D
+    B -.-> D
 ```
 
 ## 7C.1 Bootlin Embedded Linux
@@ -645,7 +657,7 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 
 # 十二、完整课程学习 Checklist
 
-这份长期目录用于选课。本轮进度以算法日历、原版地图与各项目记录为准，这里无需重复勾选。
+这份长期目录用于选课，勾选项保留作参考。当前进度分别看 [[01-课程与知识笔记/算法与ACM/00-开始这里|原题卡和复习]]、[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/00-原版学习地图与进度|原版地图]]、[[00-学习路线与求职/05-AI学习路线/03-飞书大模型研习社知识地图#按主题自测|飞书自测]] 和 [[00-学习路线与求职/03-项目与学习对照#按问题选一个项目|项目记录]]，无需重复打卡。
 
 **AI Systems & Inference Engineering**（0 / 62）
 
@@ -654,11 +666,11 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 与下方 Go 同步，课程列表供选读。
 
 - [ ] Python 工程化
-- [ ] 飞书 LLM、Agent 与多模态按项目选读（DIY-LLM 选查）
+- [ ] 飞书 LLM 与 Agent 并行，按主题补多模态（DIY-LLM 选查）
 - [ ] Stanford CS336 前 4 讲与 A1 笔记（按需查实现）
-- [ ] Stanford CS329Z（按需查案例）
+- [ ] Stanford CS329Z（按需查设计）
 - [ ] Stanford CS329A 专题（选读）
-- [ ] CMU 11-768（按需选查）
+- [ ] CMU 11-768（按需查案例）
 - [ ] FastAPI + MySQL + Redis + MQ + RPC
 - [ ] OSTEP 第一轮
 - [ ] 计算机网络：自顶向下方法
@@ -767,8 +779,8 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 
 ```mermaid
 flowchart TD
-    A["Python + LLM + Agent<br/>飞书主读 · CS336、CS329Z、CMU 选查"]
-    B["Backend Engineering<br/>FastAPI · Go · SQL · Redis · MQ · RPC"]
+    A["LLM + Agent 并行<br/>飞书主读 · CS336、CS329Z、CMU 选查"]
+    B["Backend Engineering<br/>Go · SQL · Redis · MQ · RPC"]
     C["AI Deployment<br/>vLLM Course · Microsoft Edge AI"]
     D["Computer Systems<br/>CS106L · CSAPP · OS · Network"]
     E["Distributed Systems<br/>MIT 6.5840 · DDIA<br/>Kubernetes"]
@@ -777,7 +789,8 @@ flowchart TD
     H["Cloud AI Infra<br/>CS349E · vLLM<br/>NCCL · Serving"]
     I["On-device AI<br/>llama.cpp · MLX<br/>Runtime · Metal"]
     J["Embedded AI<br/>Bootlin · Jetson<br/>TensorRT · NPU"]
-    A & B --> C --> D
+    A --> C --> D
+    B -.-> D
     D --> E & F
     F --> G
     E --> H
@@ -790,7 +803,7 @@ flowchart TD
 
 | 时间节点 | 优先目标 |
 | --- | --- |
-| 2026.12.23–2027.02.14 | 按总导航轮换项目并练算法。OpsGuard 的开发轨迹供 07、06 共用，OmniDesk Part 5 做一次 08 对照。用已有证据准备演示和简历 |
+| 2026.12.23–2027.02.14 | 按掌握程度练算法，Go 随项目学习，飞书并行补 LLM 与 Agent。项目实验另选已有记录准备演示和简历。06–08 按需查阅 |
 | 2027.02.15 起 | 开始投递，按面试反馈继续改进项目 |
 | 获得暑期实习 Offer 后 | 深入端云部署，继续 C++、CSAPP |
 | 2027年秋招前 | 尽可能完成一个有深度的推理优化项目 |
@@ -807,7 +820,7 @@ flowchart TD
 
 | 阶段 | 核心课程 | 领域 |
 |---|---|---|
-| 1 | 飞书 LLM、Agent 与多模态 | 主教材，按项目选读 |
+| 1 | 飞书 LLM、Agent 与多模态 | 主教材，按主题自测查漏 |
 | 1 | Stanford CS336 与 A1，DIY-LLM | 按需查大模型实现 |
 | 1 | Stanford CS329Z | 选查 Agent 工程案例 |
 | 1 | Stanford CS329A | 选读 Agent 自进化 |
@@ -855,6 +868,6 @@ flowchart TD
 
 **我建议你把这份规划作为未来两到三年的技术发展总纲。**
 
-近期用三个项目并行学习 Agent、大模型、Python、Go 和算法。之后按岗位需要深入模型部署、计算机系统与高效推理，再选云端、端侧或嵌入式方向。
+算法独立练，Go 和中间件跟着后端项目学。飞书并行读大模型与 Agent，项目实验单独推进，Python 随用随查。之后按岗位需要深入模型部署、计算机系统与高效推理，再选云端、端侧或嵌入式方向。
 
 这样既保留了你当前的就业机会，也能够逐渐建立从 AI 应用层一直到 AI 计算层的完整软件系统研发能力。
