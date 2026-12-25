@@ -4,7 +4,7 @@
 
 **南京大学 · 蒋炎岩**　|　[12 - 从零开始构建 Linux 应用世界 [2026 南京大学操作系统原理]](https://www.bilibili.com/video/BV17JDWBsEMi/)　|　BV17JDWBsEMi　|　01:26:23
 
-字幕来自[本机 Whisper Medium 转写](字幕.srt)　·　整理于 2026-12-25　·　图像目录 `figures/`
+字幕来源为本机 Whisper Medium 转写　·　整理于 2026-12-25　·　图像目录 `figures/`
 
 ![课程原封面](cover.jpg)
 

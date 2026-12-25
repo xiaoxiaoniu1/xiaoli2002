@@ -4,7 +4,7 @@
 
 **南京大学 · 蒋炎岩**　|　[01 - Agentic AI 时代的操作系统课：绪论 [2026 南京大学操作系统原理]](https://www.bilibili.com/video/BV1opAfzpEf9/)　|　BV1opAfzpEf9　|　01:36:39
 
-字幕来自[B 站中文 CC](字幕.srt)　·　整理于 2026-12-25　·　图像目录 `figures/`
+字幕来源为B 站中文 CC　·　整理于 2026-12-25　·　图像目录 `figures/`
 
 ![课程原封面](cover.jpg)
 

@@ -4,7 +4,7 @@
 
 **南京大学 · 蒋炎岩**　|　[04 (Aside) - LLM, Agents 和 Scaling Law [2026 南京大学操作系统原理]](https://www.bilibili.com/video/BV1gEcmzzE4P/)　|　BV1gEcmzzE4P　|　01:22:23
 
-字幕来自[B 站 AI 中文字幕](字幕.srt)　·　整理于 2026-12-25　·　图像目录 `figures/`
+字幕来源为B 站 AI 中文字幕　·　整理于 2026-12-25　·　图像目录 `figures/`
 
 ![课程原封面](cover.jpg)
 

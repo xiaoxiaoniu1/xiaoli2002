@@ -4,7 +4,7 @@
 
 **南京大学 · 蒋炎岩**　|　[17 - 并发 Bugs 和应对 [2026 南京大学操作系统原理]](https://www.bilibili.com/video/BV1Jg96BjE68/)　|　BV1Jg96BjE68　|　01:28:50
 
-字幕来自[B 站 AI 中文字幕](字幕.srt)　·　整理于 2026-12-25　·　图像目录 `figures/`
+字幕来源为B 站 AI 中文字幕　·　整理于 2026-12-25　·　图像目录 `figures/`
 
 ![课程原封面](cover.jpg)
 

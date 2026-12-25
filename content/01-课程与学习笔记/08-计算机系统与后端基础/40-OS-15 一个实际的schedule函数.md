@@ -4,7 +4,7 @@
 
 **哈尔滨工业大学 · 李治军**　|　[【哈工大】操作系统 李治军（全32讲） · 2.8 一个实际的schedule函数](https://www.bilibili.com/video/BV19r4y1b7Aw/?p=15)　|　BV19r4y1b7Aw　|　00:18:09
 
-字幕来自[B 站 AI 中文字幕](字幕.srt)　·　整理于 2026-12-25　·　图像目录 `figures/`
+字幕来源为B 站 AI 中文字幕　·　整理于 2026-12-25　·　图像目录 `figures/`
 
 ![课程原封面](../cover.jpg)
 

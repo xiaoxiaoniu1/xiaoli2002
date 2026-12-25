@@ -4,7 +4,7 @@
 
 **南京大学 · 蒋炎岩**　|　[06 - (入侵) 进程的地址空间；mmap, munmap, mprotect [2026 南京大学操作系统原理]](https://www.bilibili.com/video/BV18nAjz9EcW/)　|　BV18nAjz9EcW　|　01:18:40
 
-字幕来自[本机 Whisper Medium 转写](字幕.srt)　·　整理于 2026-12-25　·　图像目录 `figures/`
+字幕来源为本机 Whisper Medium 转写　·　整理于 2026-12-25　·　图像目录 `figures/`
 
 ![课程原封面](cover.jpg)
 
