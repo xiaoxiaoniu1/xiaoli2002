@@ -8,7 +8,9 @@ tags:
 
 [[00-学习路线与求职/00-学习导航|八周总导航]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#建议学习顺序|LLM 与 Agent 学习顺序]] · [[00-学习路线与求职/03-项目与学习对照#五个项目怎么连起 LLM 与 Agent|五个项目对照]] · [[00-学习路线与求职/后端学习/02-Go后端文档与AI路线|异步队列与并发参考]] · [[00-学习路线与求职/08-AI_Systems_and_Inference_Engineering_完整学习路线|AI Systems 与端侧推理]]
 
-**周二、周六**　用 [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态#L07 多模态 ViT、CLIP 与 VLM|L07 多模态输入]] 看截图和语音怎样转成事件，用 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#A10 主动式 Agent|A10 主动式 Agent]] 判断何时提醒。读 [tests/test_runtime.py](file://~/Developer/modelscope51-personal-agent/tests/test_runtime.py) 的 `golden_meeting_storm` 回放，固定并发为 1，对比 `direct` 与 `matter` 的 Token 用量、关键事件召回和主对话首字延迟。
+**先做一次延迟分析**　[[02-项目实战笔记/ModelScope-5.1/01-从一条消息学多模态与调度|从一条消息学多模态与调度]]。先算首字延迟，再用 1 秒和 5 秒两种等待上限检验相关信息能否进入上下文。
+
+**按需补原理**　用 [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态#L07 多模态 ViT、CLIP 与 VLM|L07 多模态输入]] 看截图和语音怎样转成事件，用 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#A10 主动式 Agent|A10 主动式 Agent]] 判断何时提醒。读 [tests/test_runtime.py](file://~/Developer/modelscope51-personal-agent/tests/test_runtime.py) 的 `golden_meeting_storm` 回放，固定并发为 1，对比 `direct` 与 `matter` 的 Token 用量、关键事件召回和主对话首字延迟。
 
 ## 官方课题信息
 
@@ -27,9 +29,9 @@ tags:
 | `src/pa/schema.py` & `perception.py` | 多模态统一事件信封格式与三类以上信号源适配器（外部硬件模拟/语音流、本机屏幕截图 Vision OCR 与系统状态、IM/邮件/日程高频通知） |
 | `scripts/macos_vision_ocr.swift` | Apple Silicon 原生 Vision OCR 本机屏幕文本提取器（零云端泄露、低开销预处理） |
 | `src/pa/reducer.py` & `policy.py` | 时间窗事件去重、同类折叠归约器（增量上下文构建）与 **Chat 自然语言动态修改关注/过滤策略并即时热生效** |
-| `src/pa/scheduler.py` & `model.py` | **低并发（`concurrency=1~2`）非阻塞优先级调度器**：四级路由（立刻提醒 / 晚点汇总 / 静默记录 / 忽略）、急事插队抢占、确保用户主 Chat 交互永不排队卡死 |
+| `src/pa/scheduler.py` & `model.py` | **低并发（`concurrency=1~2`）非阻塞优先级调度器**：四级路由（立刻提醒 / 晚点汇总 / 静默记录 / 忽略）、急事插队抢占、前台提问可能需要等待相关事项，分别核对依赖等待与网关排队 |
 | `src/pa/replay.py`、`store.py`、`cli.py` | 确定性高频信号流回放引擎、SQLite 状态存储与 CLI 评测对比入口（FCFS 直接推送基线 vs 事件归约调度） |
-| `benchmarks/traces/` | 6 组多场景回放基准（`golden_meeting_storm`、`s1` 实验室群聊风暴、`s2` 3090 机器急事抢占、`s3` 面试通知去重、`s4` 编码专注热更规则、`s5` 五路急事碰撞边界） |
+| `benchmarks/traces/` | 开发轨迹与冒烟样例（`golden_meeting_storm`、`s1` 实验室群聊风暴、`s2` 3090 机器急事抢占、`s3` 面试通知去重、`s4` 编码专注热更规则、`s5` 五路急事碰撞边界、`s6` 新领域）。`benchmarks/blind_test/` 存放 S7–S12，留作独立评测 |
 | `docs/proposal/proposal.md` | 1 页开题 Proposal 稿件与 `docs/experiments/experiment-log.md` 量化对照实验台账 |
 
 - **快速回归测试命令**：
@@ -46,6 +48,8 @@ tags:
 
 ## 阶段推进与评测记录
 
-| 日期 | 推进阶段 / 场景 (`s1~s5`) | 调度或归约改动 | FCFS 基线 vs 当前方案（Token 降幅 / 主对话 P95 / 误打扰率） | 下一步 |
+| 日期 | 推进阶段 / 场景 | 调度或归约改动 | 证据与指标口径（按实验填写） | 下一步 |
 | --- | --- | --- | --- | --- |
+| 2026-12-25 | S5 · 已有记录复核 | 对齐提问、提交、首字三个时刻 | [[02-项目实战笔记/ModelScope-5.1/01-从一条消息学多模态与调度\|原始日志与计算题]] · 单轮与三次均值分开 | 哪部分等待会随并发变化？ |
+| 2026-12-25 | 本地模拟 | 等待上限 1 秒和 5 秒 | 两种输入快照检查通过，不计入真机运行次数 | 先预测缩短等待的代价 |
 | | | | | |

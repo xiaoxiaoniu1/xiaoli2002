@@ -8,7 +8,9 @@ tags:
 
 [[00-学习路线与求职/00-学习导航|八周总导航]] · [[00-学习路线与求职/05-AI学习路线/00-LLM与Agent并行学习总表#建议学习顺序|LLM 与 Agent 学习顺序]] · [[00-学习路线与求职/03-项目与学习对照#五个项目怎么连起 LLM 与 Agent|五个项目对照]] · [[01-课程与知识笔记/CS/后端面试/09-Agent架构与Hybrid-RAG面试|09 Agent 与 RAG 面试题库]]
 
-**周四**　用 [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态#L03 Transformer 与 Attention|L03 注意力]] 看模型收到哪些动作提示，用 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#A06 任务规划与编排|A06 规划与编排]] 判断下一步能否执行。进入 [[#R006 到 R007 的对照实验|R006 → R007 对照]]，复盘时回看 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#A09 Agent 评测|A09 Agent 评测]]。
+**先读一次失败，再自己做对照**　[[02-项目实战笔记/WSDM-2027/01-从一次错误动作学检索与策略实验|从一次错误动作学检索与策略实验]]。用 R008 看一项改动为什么没有涨分，再读 R009 的单变量测试。已有分数与尚待验证的假设分开记。
+
+**按需补原理**　用 [[00-学习路线与求职/05-AI学习路线/01-LLM原理与多模态#L03 Transformer 与 Attention|L03 注意力]] 看模型收到哪些动作提示，用 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#A06 任务规划与编排|A06 规划与编排]] 判断下一步能否执行。进入 [[#R006 到 R007 的对照实验|R006 → R007 对照]]，复盘时回看 [[00-学习路线与求职/05-AI学习路线/02-Agent系统与工程#A09 Agent 评测|A09 Agent 评测]]。
 
 ## 仓库与官方入口
 
@@ -23,8 +25,8 @@ tags:
 | `starter-kit/environments/` | 三大异构交互环境封装：`hotpotqa.py`（多跳百科问答）、`alfworld.py`（具身家居文本交互）、`webshop.py`（电商检索决策）以及官方固定 `agent.py` / `algorithm_client.py` |
 | `starter-kit/algorithms/baselines/` | 官方基线算法实现（对照基准 `R000`） |
 | `starter-kit/algorithms/core/` | 核心共享检索与状态模块（检索器、子轨迹去噪、证据账本 `ledger`、环境先验 `priors` 等） |
-| `starter-kit/algorithms/methods/` | 单变量迭代方法族（`R001` 到 `R007`），每轮实验保持 `protocol.py` 与 `service.py` 接口契约稳定 |
-| `scripts/` | `verify_methods.py`、`verify_r006.py`、`verify_r007.py`、`compare_r006.py`、`replay_guidance.py`（离线回放核验与消融对比）及 `package_submission.sh`（官方提交打包检查） |
+| `starter-kit/algorithms/methods/` | 单变量迭代方法族（`R001` 到 `R009`），每轮实验保持 `protocol.py` 与 `service.py` 接口契约稳定 |
+| `scripts/` | `verify_methods.py`、`verify_r006.py`、`verify_r007.py`、`verify_r008.py`、`verify_r009.py`、`compare_r006.py`、`replay_guidance.py`（离线回放核验与消融对比）及 `package_submission.sh`（官方提交打包检查） |
 | `docs/` | `docs/WSDM2027-项目全景与R005技术复盘-供外部评审.md`（技术演进全景复盘）与 `docs/experiments/experiment-log.md`（代码级实验台账） |
 
 ## R006 到 R007 的对照实验
@@ -53,6 +55,8 @@ python3 scripts/verify_r007.py \
 
 ## 思考与复盘记录
 
-| 日期 | 假设与实验编号 (`R00X`) | 核心检索/去噪改动与对照组 | 分域结果与典型失败样例归因 | 下周四跟进动作 |
+| 日期 | 假设与实验编号 (`R00X`) | 核心检索/去噪改动与对照组 | 分域结果与典型失败样例归因 | 下一步要验证什么 |
 | --- | --- | --- | --- | --- |
+| 2026-12-25 | R008 复盘 | 单项变化与最终组合 | 同配置比较动作序列与答对题数 | 哪个机制还缺对照？ |
+| 2026-12-25 | R009 本地测试 | 相同状态的单开关比较 | [[02-项目实战笔记/WSDM-2027/01-从一次错误动作学检索与策略实验\|四个边界状态]] · 离线回归通过，未测模型得分 | 怎样区分建议和实际动作？ |
 | | | | | |
