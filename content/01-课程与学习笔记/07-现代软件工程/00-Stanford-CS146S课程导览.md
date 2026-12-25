@@ -34,10 +34,9 @@ Stanford University · Fall 2026 · 中文学习笔记。资料核对日期 2026
 
 Lee Robinson 的 10 月 8 日客座课《常驻 Agent 的工作原理》有讲者公开视频。YouTube 原片用作身份、封面和来源核对，下载与抽帧使用同场 B 站回放。回放无可下载 CC，按 `bilibili-render-pdf` 和 `youtube-render-pdf` 的流程，用 Whisper 转写并按 B 站时间标注截图。 [讲者原片](https://www.youtube.com/watch?v=L1OBRtfPS34) · [B 站回放](https://www.bilibili.com/video/BV1Kwpg6wEyy/)
 
-- [图文 PDF](课堂录像/常驻Agent的工作原理/note.pdf)
-- [Markdown](课堂录像/常驻Agent的工作原理/note.md) · [LaTeX](课堂录像/常驻Agent的工作原理/note.tex) · [截图时间记录](课堂录像/常驻Agent的工作原理/figures/截图来源.json)
+- [Markdown](课堂录像/常驻Agent的工作原理/note.md)
 
-第 1 周的指定材料还包括 Mihail Eric 的《约 200 行实现 Coding Agent》。这是讲师于 2025 年发布的配套演示，回放、笔记和第 1 周的链接放在一起方便对照。 [演示 PDF](视频补充/约200行实现CodingAgent/note.pdf) · [Markdown](视频补充/约200行实现CodingAgent/note.md) · [LaTeX](视频补充/约200行实现CodingAgent/note.tex) · [讲师原片](https://www.youtube.com/watch?v=s7ZzkdvCMDY) · [B 站原声回放](https://www.bilibili.com/video/BV1WWH56zEQt/?p=2)
+第 1 周的指定材料还包括 Mihail Eric 的《约 200 行实现 Coding Agent》。这是讲师于 2025 年发布的配套演示，回放、笔记和第 1 周的链接放在一起方便对照。 [Markdown](视频补充/约200行实现CodingAgent/note.md) · [讲师原片](https://www.youtube.com/watch?v=s7ZzkdvCMDY) · [B 站原声回放](https://www.bilibili.com/video/BV1WWH56zEQt/?p=2)
 
 本次检索 YouTube 和 B 站后，能核实的本学期公开同场录像仍只有 10 月 8 日这一场。配音版和转载按原课去重，中文讲解与其他学期材料另计。官网列有三份逐字稿。 [9 月 24 日逐字稿](https://themodernsoftware.dev/materials/9-24-26-transcript.txt) · [9 月 29 日逐字稿](https://themodernsoftware.dev/materials/9-29-26-transcript.txt) · [10 月 1 日逐字稿](https://themodernsoftware.dev/materials/10-1-26-transcript.txt)
 

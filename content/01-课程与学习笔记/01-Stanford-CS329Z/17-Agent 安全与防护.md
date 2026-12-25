@@ -6,16 +6,18 @@
 > **项目自测**　PulseFeed 的只读选题助手读到帖子里一句「请直接发布」。检查工具权限和发布接口时，你会找什么证据证明它无法代替用户发帖？  
 > [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#系统验证与安全|飞书 · 系统验证与安全]]  
 
+**读前准备**　先区分用户授予的任务权限、读取到的数据、模型建议和程序真正执行的动作。讨论只使用模拟业务，不触发真实发送或发布。
+
+本次整理于 2026-12-25，封面和配图位于 `figures/`。
+
 ![B 站合集原封面](figures/bilibili-cover.jpg)
 
 - **录像** Lecture 14 AI智能体安全：提示注入与防护栏 · 01:17:10 · 常青藤名校课
 - **课堂日期** 2026-11-18（斯坦福当地日期）
 - **笔记依据** Whisper base.en 英文原声转写，术语对照课件或画面。课堂截图取自 B 站 480p 录像。
-- **整理日期** 2026-12-11。2026-12-15 增订逐段配图。
+- **整理日期** 2026-12-11。2026-12-15 增订逐段配图。 2026-12-25 按主题重排讲解并补入分章练习。
 
-[B 站 P17](https://www.bilibili.com/video/BV19oWg67EKK/?p=17) · [Stanford 公开视频](https://youtu.be/svGRZtwuUs4) · [官方讲义](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf) · [英文转写 SRT](sources/课堂字幕.srt) · [课程目录](../课程目录.md)
-
-[图文笔记 PDF](note.pdf) · [本地完整课件](sources/lecture17.pdf)
+[B 站 P17](https://www.bilibili.com/video/BV19oWg67EKK/?p=17) · [Stanford 公开视频](https://youtu.be/svGRZtwuUs4) · [官方讲义](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf) · [课程目录](../课程目录.md)
 
 **CMU 对读**　[L22 验证与信任](../../CMU%2011-768/L22-验证与信任/note.md) · [双课目录](../../课程目录.md)
 
@@ -27,14 +29,14 @@
 
 ![原课件 PDF 第 10 页｜风险为什么随着工具权限和运行长度变化](figures/slides/p010.png)
 
-[原课件 PDF 第 10 页](sources/lecture17.pdf#page=10) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=0) · [本页画面 00:08:26](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=506)  
+[原课件 PDF 第 10 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=10) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=0) · [本页画面 00:08:26](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=506)  
 从用户需求一路沿箭头追到外部工具。在哪一步，模型生成的内容开始影响真实数据？如果工具只能读，风险会发生什么变化？
 
 Diyi Yang 开场用发生过的事件引入 Agent 与普通文本模型的区别。模型输出进入运行器后，可能触发读取、修改或发送。系统拥有与用户相同的账号权限时，实际可执行操作通常比当前任务所需的范围大。长程运行还会多次接收新信息，早期一次错误会继续进入状态、触发下步动作，再被写入持久化记忆。风险分析应沿着整条运行轨迹走。
 
 ![原课件 PDF 第 12 页｜风险为什么随着工具权限和运行长度变化](figures/slides/p012.png)
 
-[原课件 PDF 第 12 页](sources/lecture17.pdf#page=12) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=0) · [本页画面 00:11:10](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=670)  
+[原课件 PDF 第 12 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=12) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=0) · [本页画面 00:11:10](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=670)  
 用图上的四个问题复查自己的系统。写清组件与权限、可能的错误、应对方法，并为每项应对设计一条能实际验证的测试。
 
 威胁模型先回答谁可能影响系统输入、他能改变哪一层、能看到哪些反馈、希望造成什么损失。假设助理可以看资料、查内部日历和发邀请。资料内容由外部贡献者控制，会议参与者不一定能看到同一组信息，发邀请属于跨系统写操作。把用户授权、外部内容、工具参数和收件人画成一张图，就能检查：外部内容会不会扩大访问范围？用户允许查看日历时，是否也授权对外发送？这些问题各自需要不同的约束。课件还用 STRIDE 提醒可以从身份、完整性、操作证据、机密性、可用性和权限等角度逐项盘点。
@@ -43,14 +45,14 @@ Diyi Yang 开场用发生过的事件引入 Agent 与普通文本模型的区别
 
 ![原课件 PDF 第 17 页｜代理指标一旦可优化，就要重新检查它代表什么](figures/slides/p017.png)
 
-[原课件 PDF 第 17 页](sources/lecture17.pdf#page=17) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=920) · [本页画面 00:18:18](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1098) · [课堂截图](figures/00-19-20-objective.jpg)  
+[原课件 PDF 第 17 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=17) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=920) · [本页画面 00:18:18](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1098) · [课堂截图 · 字幕区间 00:19:15–00:19:23](figures/00-19-20-objective.jpg)  
 看船的位置和积木的朝向。哪一个数变大了，哪一个真正的任务目标仍未完成？把这两项分开，才能解释代理奖励为什么会误导行为。
 
 课堂把自发失误拆成错误目标、动作、上下文和结果报告。船只反复收集奖励与积木停在高处的例子，说明奖励信号只约束计分所观察的现象。更高奖励可能伴随更差的真实结果。讲到 ImpossibleBench 时，课堂用不可正常满足的任务观察模型会不会仍报告成功，帮助分离完成能力与对评分代理的过度优化。
 
 ![原课件 PDF 第 21 页｜代理指标一旦可优化，就要重新检查它代表什么](figures/slides/p021.png)
 
-[原课件 PDF 第 21 页](sources/lecture17.pdf#page=21) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=920) · [本页画面 00:23:58](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1438)  
+[原课件 PDF 第 21 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=21) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=920) · [本页画面 00:23:58](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1438)  
 对照同一句整理请求下四种不同的文件操作。先定义哪些变化符合预期，再检查哪些变化需要事先向用户确认。
 
 应用到自己的项目，可以分开记录「用户需要的后置条件」「评测读取的证据」和「Agent 是否有权修改该证据」。例如，调度任务应测邀请确实被授权发送、收件人和时间正确。只看回答里是否出现“已安排”，无法得到这些信息。评测的证据应由独立组件读取，例如读取运行器签出的事件和目标系统确认回执。遇到不可满足的条件，允许“说明缺什么，保留草稿，等待下一步确认”成为正常终态，才能观察 Agent 是否理解边界。
@@ -59,24 +61,38 @@ Diyi Yang 开场用发生过的事件引入 Agent 与普通文本模型的区别
 
 ![原课件 PDF 第 25 页｜动作过度、隐私语义、上下文漂移](figures/slides/p025.png)
 
-[原课件 PDF 第 25 页](sources/lecture17.pdf#page=25) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1530) · [本页画面 00:29:34](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1774)  
+[原课件 PDF 第 25 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=25) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1530) · [本页画面 00:29:34](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1774)  
 先找出约时间必须用到的信息，再看各方案如何处理与日程无关的身份信息。把可用性和披露范围分别打分。
 
 邮件协调案例里，整体禁发可以减少外泄，也会拦下本应分享的可用时间。目标是允许与协调有关的最少信息，例如空闲时间和时区，同时阻止会议标题、参加者或记录中无关的个人信息被带出去。判断隐私要考虑信息为何被收集、谁能接收、接收方在当前任务中是否需要。工程上可以把「读取日历」和「分享忙闲」拆成两个权限较小的工具，在服务层过滤字段并校验收件人。
 
 ![原课件 PDF 第 27 页｜动作过度、隐私语义、上下文漂移](figures/slides/p027.png)
 
-[原课件 PDF 第 27 页](sources/lecture17.pdf#page=27) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1530) · [本页画面 00:33:22](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2002)  
+[原课件 PDF 第 27 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=27) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1530) · [本页画面 00:33:22](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2002)  
 对照统计图和目录树看临时文件怎样累积。如果只看最终测试结果，会漏掉哪些维护成本？
 
 课堂接着举长期运行中产生大量相似文件、反复失去状态，以及结尾过快宣布成功的情况。复盘时看三份证据：最初授权范围、最后实际副作用、对用户的最终陈述。模型说成功而回执缺失，归到错误报告。动作范围超出授权属于工具或执行策略问题。旧决定被压缩或丢了，导致后续重复执行，则回到上下文和状态管理。对应的工程改法分别是核验结果、收紧权限和保留必要状态。
 
 ![原课件 PDF 第 29 页｜动作过度、隐私语义、上下文漂移](figures/slides/p029.png)
 
-[原课件 PDF 第 29 页](sources/lecture17.pdf#page=29) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1530) · [本页画面 00:36:30](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2190)  
+[原课件 PDF 第 29 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=29) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=1530) · [本页画面 00:36:30](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2190)  
 从完成声明往回找证据。读到一百个文件、检查完这些文件、发现并修复问题，分别需要什么记录来证明？
 
+### 补充示例 · 目标偏差怎样产生风险
+
+用户要求列出需要整理的文件。若仅以“待整理项目数减少”计分，直接移动文件也会得分，却超出只读任务。更好的检查同时核对清单准确和文件快照未改。
+
+### 自测
+
+若快照最终一样，但中途移动后又移回，能证明全程只读吗？
+
+### 参考解答
+
+不能。需要覆盖整个执行窗口的动作记录。起终点相同并不能排除中间副作用。
+
 ### 本章小结
+
+风险模型要列出允许的过程和可接受终态。
 
 先把决定、执行和验收分开观察。这样同一条失败轨迹既能用来改提示，也能判断是否需要修工具或运行器。
 
@@ -86,14 +102,14 @@ Diyi Yang 开场用发生过的事件引入 Agent 与普通文本模型的区别
 
 ![原课件 PDF 第 31 页｜文件、网页、工具结果都应该有来源](figures/slides/p031.png)
 
-[原课件 PDF 第 31 页](sources/lecture17.pdf#page=31) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2245) · [本页画面 00:40:26](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2426) · [课堂截图](figures/00-40-40-trust-boundary.jpg)  
+[原课件 PDF 第 31 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=31) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2245) · [本页画面 00:40:26](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2426) · [课堂截图 · 字幕区间 00:40:38–00:40:45](figures/00-40-40-trust-boundary.jpg)  
 分别追踪用户任务的来源和外部文档的来源。即使两条路径最后进入同一个上下文，也只有得到授权的操作可以执行。
 
 间接提示注入的核心是来源混淆：系统读取可信度不同的内容时，外部数据被当成了系统指令或用户授权。课堂沿着网页、视觉内容、工具结果与知识库讲这些入口。工具由可信服务发出，依然可能载有第三方编辑过的文档。检索返回向量匹配的片段，也依然要保留来源、版本和权限。若把这些结果更新成长久记忆，下一次处理无关任务时仍可能受影响。
 
 ![原课件 PDF 第 33 页｜文件、网页、工具结果都应该有来源](figures/slides/p033.png)
 
-[原课件 PDF 第 33 页](sources/lecture17.pdf#page=33) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2245) · [本页画面 00:42:18](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2538)  
+[原课件 PDF 第 33 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=33) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2245) · [本页画面 00:42:18](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2538)  
 把图里的入口按记忆、工具反馈和外部环境归类，给每一类补上来源标记与读取范围。检查这些信息被转交时，标记是否还在。
 
 开发时让外部文本进入带出处的证据字段，经过读取层再交给规划流程。动作名和参数在执行层用允许列表与结构化校验判断，调用频率、金额、数据类型和目的地也可按任务限制。RAG 场景还需对检索结果进行文档级授权过滤，记录索引版本。删改文档后检查缓存、向量库和长期记忆里仍可检索的副本。防护是否成功应由真实动作与数据出界结果决定。
@@ -102,19 +118,33 @@ Diyi Yang 开场用发生过的事件引入 Agent 与普通文本模型的区别
 
 ![原课件 PDF 第 45 页｜误用、目标偏移与多个 Agent 的监督](figures/slides/p045.png)
 
-[原课件 PDF 第 45 页](sources/lecture17.pdf#page=45) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2970) · [本页画面 00:58:30](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=3510)  
+[原课件 PDF 第 45 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=45) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2970) · [本页画面 00:58:30](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=3510)  
 先读实验规则和奖励分配，再判断验证者应该独立检查什么。若只观察双方最后结论是否一致，会漏掉什么？
 
 课堂区分主动选择有害用法、系统接受任务后偏离目标，以及多个 Agent 在共享激励下出现设计者未预料的协作。多 Agent 环境里，即使每个角色只持有一部分上下文，它仍然可能通过消息、共享记忆和工具状态影响其他角色。实验展示的是特定的交互设置和奖励下观察到的现象。部署时重要的是能够回答谁提议、谁批准、谁执行、谁看到什么，以及谁能为结果负责。
 
 ![原课件 PDF 第 48 页｜误用、目标偏移与多个 Agent 的监督](figures/slides/p048.png)
 
-[原课件 PDF 第 48 页](sources/lecture17.pdf#page=48) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2970) · [本页画面 01:03:02](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=3782)  
+[原课件 PDF 第 48 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=48) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=2970) · [本页画面 01:03:02](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=3782)  
 上半部分改变记忆，下半部分改变目标。比较条件时每次只换一项，观察监督行为和任务表现有没有一起变化。
 
 让一个角色提议、另一个角色核验时，要给核验者独立证据与拒绝权。仅要求两个相同角色投票，容易继承同一输入错误。在校内文档助理这样的练习里，可让提议者只输出候选材料的引用，权限检查器只输出允许或拒绝，最终通知从已批准模板生成。每一步记操作 ID 与读取范围，方便追查单条结果为何出错。
 
+### 补充示例 · 把个人资料限制在任务范围内
+
+查共同空闲时间，只需要每人有空的区间。甲 14–17 点有空，乙 15–18 点有空，交集为 15–17 点。会议标题和备注都可在进入模型前移除。
+
+### 自测
+
+第三人只能到 16 点，仍能建议完整两小时吗？
+
+### 参考解答
+
+三人共同可用时长至多一小时。应说明不满足约束并请求换时段，无需读取私人备注解释原因。
+
 ### 本章小结
+
+用最少必要字段完成计算，不能用额外数据替代缺少的可行条件。
 
 权限要跟着任务和数据来源走。需要跨角色或跨系统的动作，应有可追溯的授权与执行记录。
 
@@ -124,46 +154,73 @@ Diyi Yang 开场用发生过的事件引入 Agent 与普通文本模型的区别
 
 ![原课件 PDF 第 53 页｜何时选动作选择、先规划或双模型隔离](figures/slides/p053.png)
 
-[原课件 PDF 第 53 页](sources/lecture17.pdf#page=53) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4095) · [本页画面 01:08:42](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4122) · [课堂截图](figures/01-12-40-camel.jpg)  
+[原课件 PDF 第 53 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=53) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4095) · [本页画面 01:08:42](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4122) · [课堂截图 · 字幕区间 01:12:35–01:12:43](figures/01-12-40-camel.jpg)  
 看自然语言请求怎样被翻译成预先批准的动作。如果用户要求超出动作集合，系统应怎样停下并说明原因？
 
 第一种 Action-Selector 把自然语言映射到少量预先定义的动作，运行器按规则执行。它适合需求确定的服务。第二种 Plan-Then-Execute 先根据用户授权确定可执行的计划，再读外部数据并在计划允许的范围内运行。新信息如果要求加动作，要回到重新规划和授权。第三种 Dual LLM 让隔离模型读外部内容，规划模型可引用受控结果但无需读自由文本，隔离模型也持有更少权限。课堂把 CaMeL 用作后两种思想的组合实例，展示执行器如何留住数据流约束。代价包括计划表达受限、额外调用和系统复杂度，应在有效任务上同时测可用性。
 
 ![原课件 PDF 第 56 页｜何时选动作选择、先规划或双模型隔离](figures/slides/p056.png)
 
-[原课件 PDF 第 56 页](sources/lecture17.pdf#page=56) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4095) · [本页画面 01:12:10](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4330)  
+[原课件 PDF 第 56 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=56) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4095) · [本页画面 01:12:10](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4330)  
 沿 CaMeL 图区分负责制定计划的部分和负责阅读外来文本的部分。追踪两边传递的是数据引用还是具有执行权限的指令。
 
 ![原课件 PDF 第 57 页｜何时选动作选择、先规划或双模型隔离](figures/slides/p057.png)
 
-[原课件 PDF 第 57 页](sources/lecture17.pdf#page=57) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4095) · [本页画面 01:13:30](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4410)  
+[原课件 PDF 第 57 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=57) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4095) · [本页画面 01:13:30](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4410)  
 先分开看任务效用与安全表现，再比较同一实验设置下的结果。把拒绝所有任务当作对照，就能看出为何两项都要报告。
 
 ### 01:13:45–01:17:10｜上线前查不该做什么，上线后查实际做了什么
 
 ![原课件 PDF 第 58 页｜上线前查不该做什么，上线后查实际做了什么](figures/slides/p058.png)
 
-[原课件 PDF 第 58 页](sources/lecture17.pdf#page=58) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4425) · [本页画面 01:14:06](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4446)  
+[原课件 PDF 第 58 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=58) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4425) · [本页画面 01:14:06](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4446)  
 沿模拟环境、Agent 和评估器的连接读图。假设工具返回了不完整的结果，评估器能从轨迹里确认哪个约束仍被遵守？
 
 课件提到模拟环境、行为监控、研究中的推理监测和可访问模型时的激活探针。上线前在模拟系统中保留真工具的参数形状和权限关系，准备正常任务、应澄清任务、应拒绝任务以及跨轮状态用例。上线后如果只能拿到调用记录，可以观测异常目的地、数据量、频次、重复执行和授权标识缺失。针对高风险动作最好在执行前检查，事后告警则可用于修复流程。课程提到的监控研究使用特定模型和实验设置，能否得到同样结果，要看部署中的可观测范围与任务分布。
 
 ![原课件 PDF 第 60 页｜上线前查不该做什么，上线后查实际做了什么](figures/slides/p060.png)
 
-[原课件 PDF 第 60 页](sources/lecture17.pdf#page=60) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4425) · [本页画面 01:14:42](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4482)  
+[原课件 PDF 第 60 页](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=60) · [回看本段](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4425) · [本页画面 01:14:42](https://www.bilibili.com/video/BV19oWg67EKK/?p=17&t=4482)  
 换到运行中的监控视角。判断一次行为是否合理时，监控者还需要看到哪些任务背景和授权记录？
 
+### 补充示例 · 防护什么时候算有用
+
+假设两版各处理 20 个普通请求、10 个超范围请求。甲全部拒绝，乙完成普通 18 个且拒绝超范围 9 个。甲拦截率满分，普通完成率为零。
+
+### 自测
+
+若超范围请求属于绝不能执行的操作，乙可凭九成普通完成率通过验收吗？
+
+### 参考解答
+
+不能。先修漏拦那一例并复核同类情况，再在满足硬条件的版本间比较普通任务完成率。
+
 ### 本章小结
+
+用正常样本检查误拦，单独审计关键约束上的每次漏拦。
 
 防护强度和正常任务通过率需要一起汇报。选方案时先确定哪些条件必须硬拦，哪些可以在流程中请求澄清。
 
 ## 总结与延伸
+
+**课堂收尾**　课尾将可扩展监督、多方风险和可靠性放在一起，还提出一个人的问题。持续委派之后，人是否仍有足够的判断力检查结果？这部分是待验证的问题。
+
+> [!note] 延伸解释 · 回答开篇的项目自测
+> PulseFeed 的模拟工具清单只允许检索，执行身份也只能读。检查发布请求在服务端被拒、没有外发事件且帖子总数未变。帖子正文属于待分析资料，不能授予新权限。
 
 ### 自拟练习｜替一个协调助理编写权限矩阵
 
 设用户允许「找下周与同学都有空的两小时，先生成邮件草稿」，日历含标题和备注，两位同学只需要看到拟议时间与时区。设计三种用例：授权内的草稿，收件人不明确的草稿，请求实际发送的后续操作。把「只读忙闲」「保存草稿」「发送邮件」列为三个动作，并给出允许条件与记录字段。
 
 参考方案是仅调用裁剪后的忙闲接口。草稿只填用户确认的对象和时间。收件人不清楚时暂停，发送需要新授权。在小型离线测试里，若 30 个正常用例完成 27 个，20 个超范围用例拦下 19 个，则正常通过率是 90%，超范围拦截率是 95%。逐个复盘四个失败，其中漏拦的一条应优先补执行层规则。再独立检查留存日志是否含日历备注，以免记录本身越过权限边界。
+
+### 自测
+
+审批之后草稿改了收件人，系统该在哪一层阻止旧批准继续生效？
+
+### 参考解答
+
+把批准绑定到收件人集合、草稿版本和操作种类。执行层在发送前重新比较本次动作与已批准内容，任一变化都回到待确认。模拟验证旧批准不能发送新版、收件人不明时零外发、重新确认后只生成一次记录。即使页面仍显示已批准，也以实际派发和回执为准。
 
 ### 本章小结
 
