@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 405" width="1160" height="405" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+<text x="580.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">2026 春季版 Wall-Clock 预算规划（12 → 48 B200-hours）与实验室 12×RTX 3090 并行平替架构</text>
+<rect x="24" y="48" width="1112" height="156" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="42" y="72" font-size="13" font-weight="700" fill="#1e3a8a">路线 A · 斯坦福 2026 官方 API 实战：12 B200-hours（43,200 秒）探索预算三阶段黄金切分 → 外推 48 B200-hours 最优模型</text>
+<rect x="42" y="86" width="262" height="102" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="173" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">阶段 1：超参敏感度与吞吐标定 (15% / 1.8h)</text>
+<text x="54" y="127" font-size="10.5" fill="#1e293b">• 实测不同 hidden_size 与 batch_size MFU</text>
+<text x="54" y="145" font-size="10.5" fill="#1e293b">• 锁定 d_model/n_layer ∈ [64, 96], GQA 比</text>
+<text x="54" y="163" font-size="10.5" fill="#1e293b">• 标定最优学习率 η_opt(N) 与 B_opt(T) 幂律</text>
+<text x="54" y="180" font-size="10" fill="#2563eb" font-weight="600">输出：墙钟耗时预测器 T_hat(N, D, B)</text>
+<line x1="308" y1="137" x2="334" y2="137" stroke="#475569" stroke-width="2"/>
+<polygon points="334,132 344,137 334,142" fill="#475569"/>
+<rect x="348" y="86" width="440" height="102" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+<text x="568" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">阶段 2：对数等距 IsoTime 剖面阶梯采样 (70% / 8.4h)</text>
+<text x="362" y="127" font-size="10.5" fill="#1e293b">• 铺设 5 档固定墙钟预算：T_i ∈ {120s, 300s, 720s, 1800s, 3600s}</text>
+<text x="362" y="145" font-size="10.5" fill="#1e293b">• 每档围绕预测谷底聚焦采样 5 个参数规模（严守 512×B 整除红线！）</text>
+<text x="362" y="163" font-size="10.5" fill="#1e293b">• 同时记录实际扣费 used_runtime_seconds 与完整 val_losses 轨迹</text>
+<text x="362" y="180" font-size="10" fill="#059669" font-weight="600">输出：25 组真实 B200 谷底锚点 ⟨T_i, C_eff, N_i, D_i, L_val⟩</text>
+<line x1="792" y1="137" x2="818" y2="137" stroke="#475569" stroke-width="2"/>
+<polygon points="818,132 828,137 818,142" fill="#475569"/>
+<rect x="832" y="86" width="286" height="102" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+<text x="975" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">阶段 3：高预算锚点校验与联合外推 (15% / 1.8h)</text>
+<text x="844" y="127" font-size="10.5" fill="#1e293b">• 跑 1~2 组 ~5400s 高算力锚点检验外推残差</text>
+<text x="844" y="145" font-size="10.5" fill="#1e293b">• 联合拟合 IsoTime 顶点 + L(N,D)=E+A/N^α+B/D^β</text>
+<text x="844" y="163" font-size="10.5" fill="#1e293b">• 搜索 64 倍数 Tensor Core 对齐的 48h 架构</text>
+<text x="844" y="180" font-size="10" fill="#b45309" font-weight="600">POST /final_submission → training_config + L_hat</text>
+<rect x="24" y="220" width="1112" height="162" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.2"/>
+<text x="42" y="244" font-size="13" font-weight="700" fill="#6b21a8">路线 B · 校外自学者实验室平替：5 节点 12×RTX 3090 Slurm 阵列并行 + 本地离线 FastAPI 模拟器（无需斯坦福 VPN！）</text>
+<rect x="42" y="258" width="330" height="108" rx="6" fill="#ffffff" stroke="#9333ea" stroke-width="1.3"/>
+<text x="207" y="279" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7e22ce">1. 本地 FastAPI 离线靶场 (127.0.0.1:8000)</text>
+<text x="54" y="299" font-size="10.5" fill="#1e293b">• 100% 复刻 /budget, /submit, /experiment/{id}</text>
+<text x="54" y="317" font-size="10.5" fill="#1e293b">• 内置真实 MFU(N, B) 屋顶模型 + 32K 词表参数核算</text>
+<text x="54" y="335" font-size="10.5" fill="#1e293b">• 复刻 409 重复拦截、512×B 整除校验与超时扣费</text>
+<text x="54" y="353" font-size="10" fill="#7e22ce" font-weight="600">用途：零成本秒级调通全套异步实验调度与拟合脚本</text>
+<line x1="376" y1="312" x2="404" y2="312" stroke="#6b21a8" stroke-width="2"/>
+<polygon points="404,307 414,312 404,317" fill="#6b21a8"/>
+<rect x="418" y="258" width="368" height="108" rx="6" fill="#ffffff" stroke="#9333ea" stroke-width="1.3"/>
+<text x="602" y="279" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7e22ce">2. 12×RTX 3090 Slurm 任务数组 (--array=0-23%12)</text>
+<text x="430" y="299" font-size="10.5" fill="#1e293b">• 每个实验天然单卡独立，彻底绕开千兆以太网通信瓶颈！</text>
+<text x="430" y="317" font-size="10.5" fill="#1e293b">• node1..node5 共 12 张 3090 同时并发跑 24 组 OpenWebText</text>
+<text x="430" y="335" font-size="10.5" fill="#1e293b">• 覆盖 C ∈ [3e16, 1e18] FLOPs（参数量 3M → 120M，BF16）</text>
+<text x="430" y="353" font-size="10" fill="#7e22ce" font-weight="600">耗时：全部 24 组真实 LLM 训练仅需 ~1.5 小时墙钟时间！</text>
+<line x1="790" y1="312" x2="818" y2="312" stroke="#6b21a8" stroke-width="2"/>
+<polygon points="818,307 828,312 818,317" fill="#6b21a8"/>
+<rect x="832" y="258" width="286" height="108" rx="6" fill="#ffffff" stroke="#9333ea" stroke-width="1.3"/>
+<text x="975" y="279" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7e22ce">3. 真实集群外推验收 (node3 4×3090)</text>
+<text x="844" y="299" font-size="10.5" fill="#1e293b">• 汇总 /data1/xli/a3_runs/*.json 实测曲线</text>
+<text x="844" y="317" font-size="10.5" fill="#1e293b">• 拟合你自己的 Chinchilla 幂律系数 (a, b, E, A, B)</text>
+<text x="844" y="335" font-size="10.5" fill="#1e293b">• 外推 node3 单机 4×3090 12 小时预算最优模型</text>
+<text x="844" y="353" font-size="10" fill="#7e22ce" font-weight="600">闭环：对比实测 Val Loss 与幂律预测值误差 &lt; 0.03！</text>
+</svg>

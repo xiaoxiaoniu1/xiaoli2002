@@ -1183,6 +1183,18 @@
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 2-Systems/A2-03-多卡分布式训练DDP、ZeRO-1与FSDP分片实战",
     "A2-03-多卡分布式训练DDP、ZeRO-1与FSDP分片实战"
   ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 3-Scaling/A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战",
+    "A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 4-Data/A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战",
+    "A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 4-Data/A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战",
+    "A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战"
+  ],
   "01-课程与学习笔记/05-CS336与大模型训练推理/10-00-CS336课程总目录与知识依赖地图.md": [
     "01-课程与知识笔记/LLM/CS336/课程/00-CS336课程总目录与知识依赖地图",
     "00-CS336课程总目录与知识依赖地图"
