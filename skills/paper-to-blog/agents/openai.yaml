@@ -1,4 +1,4 @@
 interface:
   display_name: "论文精讲 · Paper to Blog"
-  short_description: "从一个能亲手做的例子读懂 AI 或神经科学论文，跟读原图表，换个条件自己试"
-  default_prompt: "请用 $paper-to-blog 把这篇论文讲给第一次接触这个方法的我，先陪我做一个例子，再对照原图原表讲清每一步为什么这样做，最后换个条件让我试试，答案分开写。"
+  short_description: "用数理基础读懂 AI 与神经科学论文，从原图和推导讲到实现、实验设计与推断边界"
+  default_prompt: "请用 $paper-to-blog 精读这篇论文，直接使用线性代数和统计学，展开不熟悉的领域机制，结合原图表、关键推导与对照实验说明结论如何成立。"
