@@ -1155,6 +1155,10 @@
     "01-课程与知识笔记/LLM/CS336/_旧版课程笔记备份_20261225/Lec04-语言模型架构与训练细节",
     "Lec04-语言模型架构与训练细节"
   ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-00-CS336五大作业实战总目录与实验室集群运行指南.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/00-CS336五大作业实战总目录与实验室集群运行指南",
+    "00-CS336五大作业实战总目录与实验室集群运行指南"
+  ],
   "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-01-Unicode与字节级BPE分词器实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-01-Unicode与字节级BPE分词器实战",
     "A1-01-Unicode与字节级BPE分词器实战"
@@ -1194,6 +1198,18 @@
   "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 4-Data/A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战",
     "A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A5-01-vLLM推理基线搭建与GSM8K奖励函数评估实战.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 5-Alignment-RL/A5-01-vLLM推理基线搭建与GSM8K奖励函数评估实战",
+    "A5-01-vLLM推理基线搭建与GSM8K奖励函数评估实战"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 5-Alignment-RL/A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战",
+    "A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A5-03-RL算法消融实战：Dr.GRPO、拒绝采样RFT、MaxRL与Off-Policy裁剪.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 5-Alignment-RL/A5-03-RL算法消融实战：Dr.GRPO、拒绝采样RFT、MaxRL与Off-Policy裁剪",
+    "A5-03-RL算法消融实战：Dr.GRPO、拒绝采样RFT、MaxRL与Off-Policy裁剪"
   ],
   "01-课程与学习笔记/05-CS336与大模型训练推理/10-00-CS336课程总目录与知识依赖地图.md": [
     "01-课程与知识笔记/LLM/CS336/课程/00-CS336课程总目录与知识依赖地图",
