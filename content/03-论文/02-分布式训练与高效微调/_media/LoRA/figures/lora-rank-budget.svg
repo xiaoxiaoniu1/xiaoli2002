@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 532" width="900" height="532" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" fill="#18354a" font-size="21">
+<title>固定投影后，增加秩能一直提高准确率吗？</title>
+<rect width="900" height="532" rx="18" fill="#f7fafc"/>
+<path d="M34 35h6v26h-6z" fill="#00776b"/>
+<text x="54" y="58" font-size="27" font-weight="650">固定投影后，增加秩能一直提高准确率吗？</text>
+<path d="M34 85H866" stroke="#cfdae1"/>
+<g font-size="19"><text x="34" y="122" fill="#52687a">WikiSQL 验证准确率（%）</text>
+<circle cx="529" cy="116" r="7" fill="#a44a16"/><text x="545" y="122">只调 Q</text><circle cx="691" cy="116" r="7" fill="#00796b"/><text x="707" y="122">同时调 Q 和 V</text></g><path d="M168 153V419" stroke="#d8e2eb" stroke-dasharray="4 4"/><text x="168" y="446" font-size="18" fill="#567085" text-anchor="middle">68</text>
+<path d="M260 153V419" stroke="#d8e2eb" stroke-dasharray="4 4"/><text x="260" y="446" font-size="18" fill="#567085" text-anchor="middle">69</text>
+<path d="M352 153V419" stroke="#d8e2eb" stroke-dasharray="4 4"/><text x="352" y="446" font-size="18" fill="#567085" text-anchor="middle">70</text>
+<path d="M444 153V419" stroke="#d8e2eb" stroke-dasharray="4 4"/><text x="444" y="446" font-size="18" fill="#567085" text-anchor="middle">71</text>
+<path d="M536 153V419" stroke="#d8e2eb" stroke-dasharray="4 4"/><text x="536" y="446" font-size="18" fill="#567085" text-anchor="middle">72</text>
+<path d="M628 153V419" stroke="#d8e2eb" stroke-dasharray="4 4"/><text x="628" y="446" font-size="18" fill="#567085" text-anchor="middle">73</text>
+<path d="M720 153V419" stroke="#d8e2eb" stroke-dasharray="4 4"/><text x="720" y="446" font-size="18" fill="#567085" text-anchor="middle">74</text>
+<path d="M812 153V419" stroke="#d8e2eb" stroke-dasharray="4 4"/><text x="812" y="446" font-size="18" fill="#567085" text-anchor="middle">75</text>
+<text x="44" y="184" font-size="20" font-weight="600">r = 1</text>
+<path d="M241.59999999999974 177H664.8000000000005" stroke="#beced8" stroke-width="4"/>
+<g fill="#a44a16"><circle cx="241.59999999999974" cy="177" r="8"/><text x="224.59999999999974" y="184" font-size="20" font-weight="600" text-anchor="end">68.8</text></g>
+<g fill="#00796b"><circle cx="664.8000000000005" cy="177" r="8"/><text x="681.8000000000005" y="184" font-size="20" font-weight="600">73.4</text></g>
+<text x="44" y="239" font-size="20" font-weight="600">r = 2</text>
+<path d="M315.1999999999995 232H655.5999999999997" stroke="#beced8" stroke-width="4"/>
+<g fill="#a44a16"><circle cx="315.1999999999995" cy="232" r="8"/><text x="298.1999999999995" y="239" font-size="20" font-weight="600" text-anchor="end">69.6</text></g>
+<g fill="#00796b"><circle cx="655.5999999999997" cy="232" r="8"/><text x="672.5999999999997" y="239" font-size="20" font-weight="600">73.3</text></g>
+<text x="44" y="294" font-size="20" font-weight="600">r = 4</text>
+<path d="M398 287H692.4000000000003" stroke="#beced8" stroke-width="4"/>
+<g fill="#a44a16"><circle cx="398" cy="287" r="8"/><text x="381" y="294" font-size="20" font-weight="600" text-anchor="end">70.5</text></g>
+<g fill="#00796b"><circle cx="692.4000000000003" cy="287" r="8"/><text x="709.4000000000003" y="294" font-size="20" font-weight="600">73.7</text></g>
+<text x="44" y="349" font-size="20" font-weight="600">r = 8</text>
+<path d="M388.8000000000005 342H701.5999999999997" stroke="#beced8" stroke-width="4"/>
+<g fill="#a44a16"><circle cx="388.8000000000005" cy="342" r="8"/><text x="371.8000000000005" y="349" font-size="20" font-weight="600" text-anchor="end">70.4</text></g>
+<g fill="#00796b"><circle cx="701.5999999999997" cy="342" r="8"/><text x="718.5999999999997" y="349" font-size="20" font-weight="600">73.8</text></g>
+<text x="44" y="404" font-size="20" font-weight="600">r = 64</text>
+<path d="M352 397H674" stroke="#beced8" stroke-width="4"/>
+<g fill="#a44a16"><circle cx="352" cy="397" r="8"/><text x="335" y="404" font-size="20" font-weight="600" text-anchor="end">70.0</text></g>
+<g fill="#00796b"><circle cx="674" cy="397" r="8"/><text x="691" y="404" font-size="20" font-weight="600">73.5</text></g>
+<path d="M34 467H866" stroke="#cfdae1"/>
+<text x="35" y="504" font-size="19" fill="#496073">同一行每个矩阵的秩相同，调两个投影时，可训练参数量是只调一个的两倍。</text>
+</svg>
