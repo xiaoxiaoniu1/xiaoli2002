@@ -1,6 +1,6 @@
 # 项目里的 Python 与通用后端查阅
 
-在 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk (`ai-python`)]] 与 `ModelScope 5.1` 里练 Python，用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed]] 与 `OmniDesk (backend-go)` 对照 Go 实现。[[00-学习路线与求职/02-Go与后端/00-路线与进度|总路线]] · [[00-学习路线与求职/04-项目与求职/02-投递准备与记录|学习与验收记录]]
+在 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度|OpsGuard-Agent]]、[[02-项目实战笔记/OmniDesk/00-学习路线与进度|OmniDesk (`ai-python`)]] 与 `ModelScope 5.1` 里练 Python，用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed]] 与 `OmniDesk (backend-go)` 对照 Go 实现。[[00-学习路线与求职/02-Go与后端/00-路线与进度|总路线]] · [[00-学习路线与求职/04-项目与求职/02-投递准备与记录|学习与验收记录]] · [[01-课程与知识笔记/CS/Go与后端/04-MySQL查询与事务/课程目录|SQL、索引与事务讲义]]
 
 **先找手上的问题。** 后端按 [[00-学习路线与求职/02-Go与后端/00-路线与进度#跟项目学 Go 和中间件|Go 项目顺序]] 学。读 AI 代码时卡在哪里，就查下面对应的一行。已有回归能复现时，先手写预期，再运行原测试。
 
