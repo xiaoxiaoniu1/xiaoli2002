@@ -1436,6 +1436,10 @@ def build(base_url: str | None = None) -> None:
     if STATIC_DIR.exists():
         shutil.copytree(STATIC_DIR, OUTPUT_DIR / "static")
 
+    shutil.make_archive(
+        str(OUTPUT_DIR / "paper-to-blog"), "zip", root_dir=ROOT / "skills", base_dir="paper-to-blog"
+    )
+
     copied_srcs: set[str] = set()
     for rel, dest_rel in vault.assets_by_rel.items():
         src = CONTENT_DIR / rel
