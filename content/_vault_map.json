@@ -1155,6 +1155,22 @@
     "01-课程与知识笔记/LLM/CS336/_旧版课程笔记备份_20261225/Lec04-语言模型架构与训练细节",
     "Lec04-语言模型架构与训练细节"
   ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-01-Unicode与字节级BPE分词器实战.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-01-Unicode与字节级BPE分词器实战",
+    "A1-01-Unicode与字节级BPE分词器实战"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-02-现代Transformer语言模型组件与组装实战.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-02-现代Transformer语言模型组件与组装实战",
+    "A1-02-现代Transformer语言模型组件与组装实战"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-03-损失函数、AdamW优化器与训练循环实战.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-03-损失函数、AdamW优化器与训练循环实战",
+    "A1-03-损失函数、AdamW优化器与训练循环实战"
+  ],
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-04-资源核算与TinyStories_OWT完整训练生成实验.md": [
+    "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-04-资源核算与TinyStories_OWT完整训练生成实验",
+    "A1-04-资源核算与TinyStories_OWT完整训练生成实验"
+  ],
   "01-课程与学习笔记/05-CS336与大模型训练推理/10-00-CS336课程总目录与知识依赖地图.md": [
     "01-课程与知识笔记/LLM/CS336/课程/00-CS336课程总目录与知识依赖地图",
     "00-CS336课程总目录与知识依赖地图"
