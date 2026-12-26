@@ -1,4 +1,4 @@
 interface:
   display_name: "论文精讲 · Paper to Blog"
-  short_description: "按 AI 或神经科学的研究问题精讲论文，带读关键原图原表，写成中文笔记或博客"
-  default_prompt: "请用 $paper-to-blog 按这篇论文的研究问题选择 AI 或神经科学的讲法，嵌入并解读关键原图原表，讲清方法和结论边界。"
+  short_description: "从一个能亲手做的例子读懂 AI 或神经科学论文，跟读原图表，换个条件自己试"
+  default_prompt: "请用 $paper-to-blog 把这篇论文讲给第一次接触这个方法的我，先陪我做一个例子，再对照原图原表讲清每一步为什么这样做，最后换个条件让我试试，答案分开写。"
