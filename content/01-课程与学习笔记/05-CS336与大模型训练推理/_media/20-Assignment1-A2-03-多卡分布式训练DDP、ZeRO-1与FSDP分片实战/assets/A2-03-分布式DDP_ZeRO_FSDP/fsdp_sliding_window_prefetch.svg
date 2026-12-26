@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 540" width="1060" height="540" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="540" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="530" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2026 Section 7 FSDP 双流滑动窗口限流预取（i-2 触发 i）与混合精度通信状态机</text>
+  <text x="530" y="56" text-anchor="middle" font-size="12.5" fill="#475569">仅分片 Linear / Embedding（跳过轻量 RMSNorm） · 主权重保持 FP32 对接 AdamW · 通信前降级 compute_dtype 省 50% 带宽</text>
+
+  <!-- Forward Panel -->
+  <rect x="24" y="74" width="1012" height="205" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="40" y="98" font-size="14" font-weight="700" fill="#1e3a8a">一、前向传播（Forward）：双层提前量滑动窗口限流预取（峰值同时驻留完整权重 ≤ 3 层）</text>
+
+  <!-- Stream Labels -->
+  <text x="40" y="142" font-size="12.5" font-weight="600" fill="#b45309">通信流 (Comm Stream)</text>
+  <text x="40" y="206" font-size="12.5" font-weight="600" fill="#1d4ed8">计算流 (Comp Stream)</text>
+  <text x="40" y="256" font-size="12" font-weight="600" fill="#475569">显存完整权重驻留集</text>
+
+  <!-- Comm Stream Blocks Forward -->
+  <rect x="190" y="122" width="95" height="32" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="237" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">AG(L0) 同步</text>
+
+  <rect x="292" y="122" width="110" height="32" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="347" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">AG(L1) 预取</text>
+
+  <rect x="422" y="122" width="128" height="32" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="486" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">AG(L2) 异步预取</text>
+
+  <rect x="574" y="122" width="128" height="32" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="638" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">AG(L3) 异步预取</text>
+
+  <rect x="726" y="122" width="128" height="32" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="790" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">AG(L4) 异步预取</text>
+
+  <!-- Comp Stream Blocks Forward -->
+  <rect x="292" y="186" width="122" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="353" y="207" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">Fwd(L0) + Free(L0)</text>
+
+  <rect x="442" y="186" width="122" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="503" y="207" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">Fwd(L1) + Free(L1)</text>
+
+  <rect x="594" y="186" width="122" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="655" y="207" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">Fwd(L2) + Free(L2)</text>
+
+  <rect x="746" y="186" width="122" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="807" y="207" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">Fwd(L3) + Free(L3)</text>
+
+  <rect x="892" y="186" width="122" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="953" y="207" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">Fwd(L4) + Free(L4)</text>
+
+  <!-- Causal Triggers (L_{i-2} finish -> launch AG(L_i)) -->
+  <path d="M414,186 C418,170 420,164 424,156" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+  <text x="430" y="173" font-size="10.5" font-weight="600" fill="#b45309">L0 完 → 触发 L2</text>
+
+  <path d="M564,186 C568,170 570,164 576,156" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+  <text x="582" y="173" font-size="10.5" font-weight="600" fill="#b45309">L1 完 → 触发 L3</text>
+
+  <path d="M716,186 C720,170 722,164 728,156" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+  <text x="734" y="173" font-size="10.5" font-weight="600" fill="#b45309">L2 完 → 触发 L4</text>
+
+  <!-- Wait Arrows (AG(L_i) ready -> Fwd(L_i)) -->
+  <path d="M398,154 L445,184" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrBlue)"/>
+  <path d="M546,154 L597,184" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrBlue)"/>
+  <path d="M698,154 L749,184" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrBlue)"/>
+
+  <!-- Resident Memory Tags -->
+  <rect x="292" y="238" width="122" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="353" y="254" text-anchor="middle" font-size="11" fill="#334155">驻留: {L0, L1}</text>
+  <rect x="442" y="238" width="122" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="503" y="254" text-anchor="middle" font-size="11" fill="#334155">驻留: {L1, L2}</text>
+  <rect x="594" y="238" width="122" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="655" y="254" text-anchor="middle" font-size="11" fill="#334155">驻留: {L2, L3}</text>
+  <rect x="746" y="238" width="122" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="807" y="254" text-anchor="middle" font-size="11" fill="#334155">驻留: {L3, L4}</text>
+  <rect x="892" y="238" width="122" height="24" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="953" y="254" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">结束后: 全部释放!</text>
+
+  <!-- Backward & Master Weight Panel -->
+  <rect x="24" y="294" width="1012" height="224" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="40" y="318" font-size="14" font-weight="700" fill="#065f46">二、反向传播（Backward）重聚 + Reduce-Scatter 梯度归约与 FP32 Master Weights 闭环</text>
+
+  <!-- Step boxes across bottom panel -->
+  <rect x="42" y="338" width="175" height="92" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="129" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">1. 本地 FP32 主分片</text>
+  <text x="129" y="380" text-anchor="middle" font-size="11.5" fill="#1e3a8a">param_shard (FP32)</text>
+  <text x="129" y="398" text-anchor="middle" font-size="11" fill="#475569">大小: Ψ_layer / N_FSDP</text>
+  <text x="129" y="416" text-anchor="middle" font-size="11" fill="#2563eb">注册进 A1 AdamW 优化器</text>
+
+  <path d="M217,384 L257,384" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+  <text x="237" y="375" text-anchor="middle" font-size="10.5" fill="#1e40af">cast</text>
+
+  <rect x="260" y="338" width="182" height="92" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="351" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">2. 降精度 All-Gather</text>
+  <text x="351" y="380" text-anchor="middle" font-size="11.5" fill="#78350f">.to(compute_dtype)</text>
+  <text x="351" y="398" text-anchor="middle" font-size="11" fill="#92400e">BF16/FP16 通信量减半</text>
+  <text x="351" y="416" text-anchor="middle" font-size="11" fill="#b45309">拼出临时完整权重 W_full</text>
+
+  <path d="M442,384 L482,384" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+
+  <rect x="485" y="338" width="185" height="92" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="577" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">3. 反向算子 &amp; 即刻释放</text>
+  <text x="577" y="380" text-anchor="middle" font-size="11.5" fill="#1e3a8a">算 dX = dY · W_full^T</text>
+  <text x="577" y="398" text-anchor="middle" font-size="11.5" fill="#1e3a8a">算局部完整梯度 dW_local</text>
+  <text x="577" y="416" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">算完立刻 del W_full 腾显存</text>
+
+  <path d="M670,384 L710,384" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+
+  <rect x="713" y="338" width="298" height="92" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="862" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">4. 异步 Reduce-Scatter &amp; 同步收尾</text>
+  <text x="862" y="380" text-anchor="middle" font-size="11.5" fill="#064e3b">dist.reduce_scatter_tensor(..., async_op=True)</text>
+  <text x="862" y="398" text-anchor="middle" font-size="11" fill="#047857">finish_gradient_synchronization() 等待句柄</text>
+  <text x="862" y="416" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">除以 world_size 升回 FP32 写入 param_shard.grad</text>
+
+  <!-- RMSNorm Note Footer -->
+  <rect x="42" y="446" width="969" height="54" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="60" y="468" font-size="12" font-weight="700" fill="#92400e">为什么 RMSNorm 不参与 FSDP 分片（Unsharded Replicated Layers）？</text>
+  <text x="60" y="488" font-size="11.5" fill="#78350f">以 xl 模型为例，单个 RMSNorm 仅 d_model = 2,560 个元素（FP32 仅 10 KB），分片省下的显存微乎其微，却要白白承受 NCCL All-Gather 内核启动延迟；在反向结束时仅对其做一次轻量 All-Reduce 即可。</text>
+</svg>

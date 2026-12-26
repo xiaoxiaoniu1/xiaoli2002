@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" width="1060" height="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="1060" height="500" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="530" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2026 Section 8 并行策略通信瓶颈边界：从 1D (DP / FSDP / TP) 到 2D (FSDP × TP) 乘性突破</text>
+  <text x="530" y="55" text-anchor="middle" font-size="12.5" fill="#475569">SwiGLU FFN 层 (FP16 = 2 Bytes) · 单卡算力 C (FLOP/s) · 单卡出向带宽 W (Bytes/s) · 记软硬件算力带宽比 α = W / C (Bytes/FLOP)</text>
+
+  <!-- Left Panel: 2D Mesh Sharding Geometry -->
+  <rect x="24" y="74" width="475" height="402" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="42" y="100" font-size="14" font-weight="700" fill="#1e3a8a">一、2D 并行网格 (N = N_TP × N_FSDP) 双向正交切分机制</text>
+
+  <!-- Input Tensor -->
+  <rect x="44" y="120" width="185" height="90" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="136" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">输入激活 x^(j)</text>
+  <text x="136" y="164" text-anchor="middle" font-size="12" fill="#1e3a8a">形状: (B / N_FSDP, D)</text>
+  <text x="136" y="184" text-anchor="middle" font-size="11" fill="#475569">沿 FSDP 轴切分 Batch</text>
+  <text x="136" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">压缩 TP 激活通信量 1/N_FSDP!</text>
+
+  <!-- Weight Matrix 2D Grid -->
+  <rect x="252" y="120" width="226" height="90" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="365" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">权重分片 W_1^(i,j), W_2^(i,j)</text>
+  <text x="365" y="164" text-anchor="middle" font-size="12" fill="#78350f">形状: (D / N_FSDP, D_FF / N_TP)</text>
+  <text x="365" y="184" text-anchor="middle" font-size="11" fill="#92400e">TP 切列 · FSDP 切行</text>
+  <text x="365" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">压缩 FSDP 权重通信量 1/N_TP!</text>
+
+  <!-- Equations Summary Box -->
+  <rect x="44" y="228" width="434" height="228" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="60" y="252" font-size="12.5" font-weight="700" fill="#0f172a">2D 前向传播单卡计算 vs 双轴通信时间严格对决：</text>
+
+  <text x="60" y="278" font-size="12" fill="#1e40af">● 单卡前向计算耗时：</text>
+  <text x="74" y="298" font-size="12" font-weight="600" fill="#1e3a8a">T_comp = 6 · B · D · D_FF / (N_FSDP · N_TP · C) = 6 B D D_FF / (N · C)</text>
+
+  <text x="60" y="326" font-size="12" fill="#b45309">● FSDP 轴权重 All-Gather 耗时（3 个矩阵，每个 2·D·D_FF/N_TP 字节）：</text>
+  <text x="74" y="346" font-size="12" font-weight="600" fill="#92400e">T_FSDP = [(N_FSDP - 1) / N_FSDP] · [6 D D_FF / (N_TP · W)] ≈ 6 D D_FF / (N_TP · W)</text>
+
+  <text x="60" y="374" font-size="12" fill="#059669">● TP 轴输出激活 All-Reduce 耗时（y^(i,j) 占 2·B·D/N_FSDP 字节）：</text>
+  <text x="74" y="394" font-size="12" font-weight="600" fill="#065f46">T_TP = 2 · [(N_TP - 1) / N_TP] · [2 B D / (N_FSDP · W)] ≈ 4 B D / (N_FSDP · W)</text>
+
+  <text x="60" y="426" font-size="11.5" font-weight="600" fill="#be123c">★ 黄金平衡点 (令 T_FSDP = T_TP)：3 · D_FF · N_FSDP = 2 · B · N_TP</text>
+  <text x="60" y="444" font-size="11.5" fill="#475569">即 N_TP / N_FSDP = 3 D_FF / (2 B) 时，双轴通信压力完全均衡！</text>
+
+  <!-- Right Panel: Scaling Ceiling Comparison Table & Bar Visual -->
+  <rect x="518" y="74" width="518" height="402" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="536" y="100" font-size="14" font-weight="700" fill="#065f46">二、无通信瓶颈最大可扩展卡数 N_max 全景对比（α = W / C）</text>
+
+  <!-- Strategy 1: 1D DP -->
+  <rect x="536" y="118" width="482" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="550" y="139" font-size="12.5" font-weight="700" fill="#334155">1. 纯数据并行 (1D DP, Backward)</text>
+  <text x="550" y="161" font-size="12" fill="#475569">受限于全局 Batch Size B：</text>
+  <text x="740" y="161" font-size="13" font-weight="700" fill="#1e40af">N_DP ≤ B · (W / C) + 1 ≈ B · α</text>
+
+  <!-- Strategy 2: 1D FSDP -->
+  <rect x="536" y="186" width="482" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="550" y="207" font-size="12.5" font-weight="700" fill="#334155">2. 纯全分片并行 (1D FSDP, Forward / Backward)</text>
+  <text x="550" y="229" font-size="12" fill="#475569">同样受限于临界 Batch B：</text>
+  <text x="740" y="229" font-size="13" font-weight="700" fill="#1e40af">N_FSDP ≤ B · (W / C) + 1 (Fwd 与 Bwd 同界!)</text>
+
+  <!-- Strategy 3: 1D TP -->
+  <rect x="536" y="254" width="482" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="550" y="275" font-size="12.5" font-weight="700" fill="#334155">3. 纯张量并行 (1D TP, Forward / Backward)</text>
+  <text x="550" y="297" font-size="12" fill="#475569">受限于模型隐藏宽度 D_FF：</text>
+  <text x="740" y="297" font-size="13" font-weight="700" fill="#b45309">N_TP ≤ (3/2)D_FF·α + 1 (Fwd) | 3D_FF·α + 1 (Bwd)</text>
+
+  <!-- Strategy 4: 2D Overlapped -->
+  <rect x="536" y="322" width="482" height="66" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="550" y="344" font-size="12.5" font-weight="700" fill="#065f46">4. 2D 并行 (FSDP × TP，双轴独立网络可重叠：max(T_FSDP, T_TP))</text>
+  <text x="550" y="370" font-size="13.5" font-weight="700" fill="#047857">N_max ≈ (3 / 2) · B · D_FF · (W / C)²  （从线性扩展跃升为二次乘性扩展！）</text>
+
+  <!-- Strategy 5: 2D Non-overlapped -->
+  <rect x="536" y="398" width="482" height="64" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="550" y="420" font-size="12.5" font-weight="700" fill="#1e40af">5. 2D 并行 (FSDP × TP，共享带宽不可重叠：T_FSDP + T_TP，均值不等式极值)</text>
+  <text x="550" y="446" font-size="13.5" font-weight="700" fill="#1d4ed8">N_max ≈ (3 / 8) · B · D_FF · (W / C)²  （恰好为双轴重叠上限的 1/4！）</text>
+</svg>
