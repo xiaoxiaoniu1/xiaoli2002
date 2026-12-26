@@ -2,7 +2,7 @@
 
 - **课程与作业版本**：斯坦福 CS336 *Language Modeling from Scratch*（2026 春季版 · Assignment 1 `Version 26.0.3` Section 3）
 - **配套精讲视频**：跟着斯坦福公开课手搓大模型 · 第一章构建 Transformer 语言模型（Bilibili `BV1NV8t6AE4T` 分 P2–P7）
-- **分 P 视频链接与时长**：[P2 整体骨架与 Linear/Embedding (21:05)](https://www.bilibili.com/video/BV1NV8t6AE4T?p=2&t=0) ｜ [P3 Pre-Norm 与 RMSNorm (07:30)](https://www.bilibili.com/video/BV1NV8t6AE4T?p=3&t=0) ｜ [P4 旋转位置编码 RoPE (20:06)](https://www.bilibili.com/video/BV1NV8t6AE4T?p=4&t=0) ｜ [P5 缩放点积与因果 MHA (23:30)](https://www.bilibili.com/video/BV1NV8t6AE4T?p=5&t=0) ｜ [P6 门控前馈网络 SwiGLU (09:06)](https://www.bilibili.com/video/BV1NV8t6AE4T?p=6&t=0) ｜ [P7 完整 TransformerLM 组装 (09:25)](https://www.bilibili.com/video/BV1NV8t6AE4T?p=7&t=0)（总时长 `01:30:42`）
+- **分 P 视频链接与时长**：[P2 整体骨架与 Linear/Embedding](https://www.bilibili.com/video/BV1NV8t6AE4T?p=2)（21:05）｜ [P3 Pre-Norm 与 RMSNorm](https://www.bilibili.com/video/BV1NV8t6AE4T?p=3)（07:30）｜ [P4 旋转位置编码 RoPE](https://www.bilibili.com/video/BV1NV8t6AE4T?p=4)（20:06）｜ [P5 缩放点积与因果 MHA](https://www.bilibili.com/video/BV1NV8t6AE4T?p=5)（23:30）｜ [P6 门控前馈网络 SwiGLU](https://www.bilibili.com/video/BV1NV8t6AE4T?p=6)（09:06）｜ [P7 完整 TransformerLM 组装](https://www.bilibili.com/video/BV1NV8t6AE4T?p=7)（09:25）（总时长 `01:30:42`）
 - **权威资料来源**：2026 春季官方题面 `cs336_assignment1_basics.pdf` Section 3、官方测试套件 `tests/adapters.py` & `tests/test_model.py` & `tests/test_nn_utils.py`、Bilibili 1080P 原片板书与时间轴字幕
 - **笔记标识与生成日期**：`A1-02` ｜ `2026-12-26`
 - **专属配图目录**：`assets/A1-02-Transformer架构`
