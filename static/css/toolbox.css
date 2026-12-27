@@ -1,0 +1,108 @@
+.toolbox { max-width: var(--measure); margin: auto; padding: 0 28px 52px; }
+.toolbox :is(h1,h2,h3,p) { margin: 0; }
+.toolbox svg { width: 18px; height: 18px; flex-shrink: 0; }
+.toolbox a { color: var(--link); font-size: 14px; font-weight: 500; }
+.toolbox a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tool-intro { display: flex; align-items: center; justify-content: space-between; padding: 38px 0 32px; }
+.tool-intro img { width: 38%; height: auto; }
+.tool-intro h1 { font: 700 clamp(34px, 4vw, 46px)/1.3 var(--serif); letter-spacing: -.04em; }
+.tool-intro h1 span { color: var(--sun); }
+.tool-intro p { color: var(--text-2); margin: 9px 0 12px; }
+.tool-intro nav { display: flex; gap: 22px; }
+.workbench { display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden; }
+.project-pick { padding: 23px 14px; background: var(--bg-soft); border-right: 1px solid var(--border); }
+.project-pick h2 { padding: 1px 13px 10px; color: var(--text-3); font-size: 13px; letter-spacing: .08em; }
+.project-pick button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 13px; border-radius: 9px; margin: 2px 0; text-align: left; font-size: 15px; font-weight: 550; color: var(--text-2); }
+.project-pick button span { margin-left: auto; font: 22px/1 var(--sans); visibility: hidden; }
+.project-pick button:hover, .filters button:hover { background: var(--bg-mute); }
+.project-pick button[aria-pressed=true], .sample button { background: var(--accent); color: var(--bg); }
+.project-pick button[aria-pressed=true] span { visibility: visible; }
+.practice { min-width: 0; padding: 0 30px 20px; }
+.step-pick { display: flex; gap: 32px; border-bottom: 1px solid var(--border); }
+.step-pick button { padding: 17px 1px 13px; color: var(--text-3); border-bottom: 2px solid transparent; font-size: 15px; font-weight: 600; }
+.step-pick button span { margin-right: 7px; font: 13px var(--mono); }
+.step-pick button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+.step-pick button:hover { color: var(--text); }
+.project-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px; margin: 19px 0 4px; }
+.project-line b { color: var(--accent); font-size: 14px; margin-right: auto; }
+.practice h2 { font: 700 23px/1.5 var(--serif); margin-bottom: 14px; }
+.sample { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--bg-soft); padding: 15px 17px 13px; }
+.sample p { width: 100%; font-size: 15px; line-height: 1.85; white-space: pre-wrap; user-select: text; }
+.sample button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 7px; font-size: 14px; font-weight: 550; }
+.sample button:hover { filter: brightness(1.13); }
+.sample svg { width: 16px; height: 16px; }
+.practice .step-note { margin-top: 10px; color: var(--text-3); font-size: 13px; }
+.step-note a { white-space: nowrap; font-size: inherit; }
+.toolbox .tool-hint { font-size: 13px; color: var(--text-3); margin-top: 11px; }
+#catalog, #review { margin-top: 50px; }
+#catalog h2, #review h2 { font: 700 27px/1.4 var(--serif); }
+#result-count { font: 14px var(--mono); color: var(--text-3); vertical-align: 3px; }
+.catalog-head, .catalog-head label, .filters { display: flex; align-items: center; }
+.catalog-head { justify-content: space-between; gap: 14px; }
+.catalog-head label { width: 250px; gap: 8px; padding: 6px 12px; color: var(--text-3); border: 1px solid var(--border-strong); border-radius: 9px; }
+.catalog-head label:focus-within { outline: 2px solid var(--accent); }
+#skill-search { font-size: 15px; color: var(--text); width: 100%; min-width: 0; border: 0; background: none; outline: none; }
+.filters { gap: 5px; flex-wrap: wrap; margin: 17px 0; }
+.filters button { font-size: 14px; padding: 5px 14px; border-radius: 8px; color: var(--text-2); }
+.filters button[aria-pressed=true] { color: var(--link); background: var(--link-bg); font-weight: 650; }
+.skill-rows { border-top: 1px solid var(--border); }
+.skill-rows details { border-bottom: 1px solid var(--border); }
+.skill-rows summary { display: grid; align-items: center; grid-template-columns: 72px 1fr 42% 20px; cursor: pointer; padding: 14px 4px; list-style: none; }
+.skill-rows summary::-webkit-details-marker { display: none; }
+.skill-rows small { font-size: 13px; color: var(--text-3); }
+.skill-rows strong { font-size: 16px; font-weight: 550; }
+.skill-rows code { font: 14px/1.6 var(--mono); color: var(--accent); }
+.skill-rows summary:hover, .skill-rows details[open] summary, #no-skills button { color: var(--link); }
+.skill-rows details[open] summary svg { transform: rotate(180deg); }
+.skill-rows .guide { margin: 0 24px 20px 76px; }
+.guide > p, #no-skills, #review p { color: var(--text-2); font-size: 15px; margin-bottom: 12px; }
+#no-skills, #review h2 { margin: 12px 0; }
+.review-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin: 20px 0 24px; }
+.review-grid div { padding-top: 17px; border-top: 2px solid var(--border-strong); }
+.review-grid h3 { font-size: 17px; margin-bottom: 6px; }
+.review-grid a { display: inline-block; margin-right: 14px; }
+.tool-more { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+@media (max-width: 820px) {
+  .workbench { grid-template-columns: 200px 1fr; }
+  .project-pick { padding-inline: 8px; }
+  .project-pick button { font-size: 14px; gap: 6px; }
+  .practice { padding-inline: 18px; }
+  .step-pick { gap: 16px; }
+}
+@media (max-width: 690px) {
+  .toolbox { padding-inline: 18px; }
+  .tool-intro { padding: 25px 0 21px; position: relative; }
+  .tool-intro img { position: absolute; right: 0; top: 17px; width: 36%; max-width: 146px; }
+  .tool-intro p { font-size: 14px; margin: 13px 0 6px; }
+  .workbench { display: block; }
+  .project-pick { padding: 10px; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .project-pick h2, .project-pick button span { display: none; }
+  .project-pick button { padding: 8px; font-size: 13px; margin: 0; }
+  .project-pick svg { width: 15px; }
+  .practice { padding: 0 14px 12px; }
+  .step-pick { justify-content: space-between; gap: 0; }
+  .step-pick button { font-size: 14px; padding-block: 12px 10px; }
+  .step-pick button span { font-size: 12px; margin-right: 4px; }
+  .project-line { gap: 4px 10px; margin-top: 13px; }
+  .project-line b, .project-line a { font-size: 13px; }
+  .practice h2 { font-size: 20px; margin-bottom: 10px; }
+  .sample { padding: 12px; }
+  .sample p { font-size: 14px; }
+  .sample button { min-height: 40px; }
+  #catalog, #review { margin-top: 32px; }
+  .catalog-head { flex-wrap: wrap; }
+  .catalog-head label { width: 100%; }
+  #skill-search { font-size: 16px; }
+  .filters { gap: 4px; margin: 12px 0; }
+  .filters button { font-size: 13px; padding: 7px 10px; }
+  .skill-rows summary { grid-template-columns: 42px 1fr 20px; padding: 11px 2px; }
+  .skill-rows code { font-size: 13px; grid-column: 2; }
+  .skill-rows summary svg { grid-row: 1/3; grid-column: 3; }
+  .skill-rows .guide { margin: 0 0 16px; }
+  .review-grid { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 370px) {
+  .project-pick svg, .step-pick button span { display: none; }
+  .project-pick button { padding: 8px 4px; justify-content: center; }
+  .project-line b { width: 100%; }
+}

@@ -25,6 +25,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
+import toolbox
+
 
 ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "content"
@@ -947,6 +949,8 @@ def category_links(categories: list[Category], active_slug: str = "") -> str:
         current = ' class="is-active" aria-current="page"' if cat.slug == active_slug else ""
         label = NAV_LABELS.get(cat.slug, cat.name)
         links.append(f'<a href="{BASE_URL}{cat.slug}/"{current}>{html.escape(label)}</a>')
+    current = ' class="is-active" aria-current="page"' if active_slug == "skills" else ""
+    links.append(f'<a href="{BASE_URL}skills/"{current}>工具箱</a>')
     return "".join(links)
 
 
@@ -971,8 +975,11 @@ def page_shell(
         "</button>"
     )
     # Keep search and navigation independent of third-party article renderers.
-    math_css = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">' if has_sidebar else ""
+    extra_css = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">' if has_sidebar else ""
     renderers = ""
+    if active_cat_slug == "skills":
+        extra_css += f'<link rel="stylesheet" href="{root}static/css/toolbox.css">'
+        renderers = f'<script defer src="{root}static/js/toolbox.js"></script>'
     if has_sidebar:
         renderers = """
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -999,7 +1006,7 @@ def page_shell(
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='monospace' font-weight='700' font-size='26'%3Exli%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="{root}static/css/style.css?v=folio2">
-  {math_css}
+  {extra_css}
 </head>
 <body data-base="{root}" class="{'reading-page' if has_sidebar else 'index-page'}">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -1465,6 +1472,14 @@ def build(base_url: str | None = None) -> None:
         }
         for a in vault.articles
     ]
+    search_records.extend(toolbox.search_entries(BASE_URL))
+    write_text(OUTPUT_DIR / "skills/index.html", page_shell(
+        title="学习工具箱 · xiaoli2002",
+        description="选择项目和学习步骤，查找适用的技能、示例提示词与复习资料。",
+        body_html=toolbox.render(BASE_URL, vault),
+        categories=categories,
+        active_cat_slug="skills",
+    ))
     write_text(OUTPUT_DIR / "search-index.json", json.dumps(search_records, ensure_ascii=False))
 
     write_text(OUTPUT_DIR / "index.html", render_home(categories, vault))

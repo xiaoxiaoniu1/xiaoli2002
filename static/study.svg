@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 148" fill="none">
+  <defs>
+    <g id="fir" stroke="#226b5b" stroke-linecap="round" stroke-width="1.6">
+      <path d="M0 0v-29m-4 9 4-7 4 7m-10 7 6-10 6 10m-14 8L0-18 8-5m-16 4L0-13 8-1"/>
+    </g>
+    <path id="pages" d="M34 112Q121 95 175 130Q244 98 323 110"/>
+    <path id="ridge" d="M69 79q22-19 32-18c17 2 23-23 45-18 9 2 15 14 26 9s21-24 37-21 19 24 36 23q10-1 27 12"/>
+    <path id="hill" d="M85 71c36-21 60-3 86 5s49-23 97-11"/>
+  </defs>
+  <circle cx="254" cy="33" r="20" fill="#db7141"/>
+  <g stroke="#779c87" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 43h31m-16 5h31m67-23h22m-12-4h14m98 23h34m-20 5h37M20 75h24M291 69h44"/>
+    <use href="#ridge"/><use href="#ridge" y="4"/><use href="#ridge" y="8"/><use href="#ridge" y="12"/>
+  </g>
+  <g stroke="#377762" stroke-width="1.3">
+    <use href="#hill"/><use href="#hill" y="4"/><use href="#hill" y="8"/><use href="#hill" y="12"/>
+    <path d="M120 25q5-2 9 3 2-6 9-6m-37 13q4-1 7 2 2-4 6-4"/>
+  </g>
+  <use href="#fir" transform="translate(61 92) scale(1.3)"/><use href="#fir" x="79" y="88"/>
+  <use href="#fir" x="285" y="87"/><use href="#fir" transform="translate(301 92) scale(1.5)"/>
+  <path d="M28 115 48 83Q123 72 175 102Q224 77 302 81L329 113Q249 108 175 137Q111 108 28 115Z" fill="#246b5a" stroke="#246b5a" stroke-linejoin="round" stroke-width="3"/>
+  <g stroke="#246b5a" fill="#fff9e8" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M33 112 52 80Q120 65 175 98Q230 70 297 78L322 110Q241 100 175 132Q117 101 33 112Z"/>
+    <path d="M36 105 53 78Q117 62 175 96L175 124Q118 91 36 105ZM175 96Q235 64 296 76L317 103Q241 92 175 124Z"/>
+  </g>
+  <g stroke="#47836d" stroke-linecap="round">
+    <path d="M41 108Q119 95 168 124M183 123q57-27 133-17M39 112q72-11 126 13m22-1q62-23 129-15"/>
+    <path d="M82 81q43-5 76 14M76 85q49-5 80 13M73 89q33-3 57 4M67 94q47-5 80 10M201 93q32-15 75-13M201 97q35-15 80-13M203 101q24-10 59-12M219 100q37-11 69-7"/>
+  </g>
+  <path d="M114 96q6-1 11 2l-13 27-4-9-12 5z" fill="#db7141" stroke="#b4532c" stroke-linejoin="round"/>
+</svg>
