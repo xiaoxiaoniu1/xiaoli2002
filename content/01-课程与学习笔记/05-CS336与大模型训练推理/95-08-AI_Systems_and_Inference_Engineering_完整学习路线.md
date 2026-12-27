@@ -161,7 +161,7 @@ Missing Semester 主要解决开发工具、命令行、调试、性能分析及
 
 # 三、并行方向二 · Go 后端与基础设施开发
 
-按 [[00-学习路线与求职/02-Go与后端/01-Go与中间件|GoClub 视频与 GoGuide 章节对照]] 选分集，练习和进度用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed（分两部分推进）]] 与 `OmniDesk (backend-go)`。[GoClub](https://goclub.space/docs/blog/go-backend-roadmap/) 定语法视频顺序，离线 `GoGuide` / `golang-guide` 查语法和并发。下表按主题查阅，原版 ep01–26 依次跟完，再学升级版 Part 0–7。
+按 [[00-学习路线与求职/02-Go与后端/01-Go与中间件|GoClub 视频与 GoGuide 章节对照]] 选分集，练习和进度用 [[02-项目实战笔记/PulseFeed/00-学习路线与进度|PulseFeed（分两部分推进）]] 与 `OmniDesk (backend-go)`。[GoClub](https://goclub.space/docs/blog/go-backend-roadmap/) 定语法视频顺序，离线 `GoGuide` / `golang-guide` 查语法和并发。下表按主题查阅，原版 ep01–26 依次跟完，再学升级版 Part 0–6。
 
 | 主题 | 对应资料 | 在 PulseFeed 验证 |
 | --- | --- | --- |
