@@ -206,6 +206,8 @@ def parse_yaml_like(text: str) -> dict[str, Any]:
         key, raw_val = raw_line.split(":", 1)
         k = key.strip()
         v = raw_val.strip()
+        if k in {"publish", "draft"}:
+            v = re.split(r"\s+#", v, maxsplit=1)[0].strip()
         if not v:
             current_list_key = k
             meta[k] = []
@@ -227,12 +229,17 @@ def parse_meta_file(path: Path) -> dict[str, Any]:
 
 
 def split_front_matter(text: str) -> tuple[dict[str, Any], str]:
+    text = text.removeprefix("\ufeff")
     if not text.startswith("---"):
         return {}, text.strip()
     m = re.match(r"^---\s*\n(.*?)\n---\s*(?:\n|$)(.*)$", text, re.S)
     if not m:
         return {}, text.strip()
     return parse_yaml_like(m.group(1)), m.group(2).strip()
+
+
+def publishable(front: dict[str, Any]) -> bool:
+    return str(front.get("draft", "")).lower() != "true" and str(front.get("publish", "")).lower() != "false"
 
 
 def parse_int(value: Any, fallback: int = 999) -> int:
@@ -799,14 +806,12 @@ def load_vault() -> tuple[list[Category], VaultIndex]:
             root_folder=root_folder,
         )
 
-        seen_urls: Counter[str] = Counter()
-
         for md_path in sorted(cat_dir.rglob("*.md")):
             if any(part.startswith((".", "_")) for part in md_path.relative_to(cat_dir).parts):
                 continue
             raw_text = md_path.read_text(encoding="utf-8", errors="replace")
             front, body = split_front_matter(raw_text)
-            if str(front.get("draft", "")).lower() == "true" or str(front.get("publish", "true")).lower() == "false":
+            if not publishable(front):
                 continue
 
             rel_to_cat = md_path.relative_to(cat_dir)
@@ -847,10 +852,11 @@ def load_vault() -> tuple[list[Category], VaultIndex]:
             title = clean_display_title(raw_title, group_label)
 
             art_slug = slugify(str(front.get("slug") or stem_clean))
-            base_url_rel = "/".join([*slug_segments, art_slug])
-            seen_urls[base_url_rel] += 1
-            if seen_urls[base_url_rel] > 1:
-                base_url_rel = f"{base_url_rel}-{seen_urls[base_url_rel]}"
+            base_url_rel = original = "/".join([*slug_segments, art_slug])
+            suffix = 1
+            while base_url_rel in vault.by_id:
+                suffix += 1
+                base_url_rel = f"{original}-{suffix}"
             url_rel = base_url_rel + "/"
 
             raw_tags = front.get("tags") or []

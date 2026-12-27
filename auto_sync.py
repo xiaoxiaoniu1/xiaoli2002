@@ -114,13 +114,8 @@ def run_git(args: list[str], check: bool = True) -> subprocess.CompletedProcess[
 
 
 def has_unpushed_commits() -> bool:
-    res = run_git(["rev-list", "--count", "origin/main..HEAD"], check=False)
-    if res.returncode != 0:
-        return False
-    try:
-        return int(res.stdout.strip()) > 0
-    except ValueError:
-        return False
+    res = run_git(["rev-list", "--count", "origin/main..HEAD"])
+    return int(res.stdout.strip()) > 0
 
 
 def main() -> None:
@@ -168,6 +163,9 @@ def main() -> None:
             log(f"Initialized baseline fingerprint ({file_cnt} vault files).")
             return
 
+        if run_git(["branch", "--show-current"]).stdout.strip() != "main":
+            log("Auto-sync paused outside main.")
+            return
         unpushed = has_unpushed_commits()
         if fp == state.get("last_synced_fingerprint") and not unpushed and not args.now:
             return
@@ -188,11 +186,13 @@ def main() -> None:
             run_git(["add", "content/"], check=True)
             stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
             commit_res = run_git(
-                ["commit", "-m", f"docs(sync): auto-sync Obsidian vault ({stamp})"],
+                ["commit", "-m", f"docs(sync): auto-sync Obsidian vault ({stamp})", "--", "content/"],
                 check=False,
             )
-            if commit_res.returncode == 0:
-                log(f"Committed updated content ({notes_cnt} notes, {figs_cnt} figures).")
+            if commit_res.returncode != 0:
+                log(f"git commit failed (will retry next cycle): {commit_res.stderr.strip()[:200]}")
+                return
+            log(f"Committed updated content ({notes_cnt} notes, {figs_cnt} figures).")
 
         if has_unpushed_commits():
             push_res = run_git(["push", "origin", "main"], check=False)

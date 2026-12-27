@@ -27,7 +27,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from urllib.parse import unquote
 
-from build import ASSET_EXTS, CONTENT_DIR, build, split_front_matter
+from build import ASSET_EXTS, CONTENT_DIR, build, publishable, split_front_matter
 
 DEFAULT_VAULT = Path("/Users/xx/学习内容/学习资料")
 
@@ -660,6 +660,7 @@ def sync_all_four_sections(vault: Path, dry_run: bool = False) -> tuple[int, int
     note_plan: list[tuple[Path, Path, str]] = []
     vault_map: dict[str, list[str]] = {}
     image_jobs: dict[str, str] = {}
+    destinations = {name.casefold() for name in SUPPLEMENTAL_NOTES}
 
     for src_md in sorted(vault.rglob("*.md")):
         rel = src_md.relative_to(vault)
@@ -667,11 +668,19 @@ def sync_all_four_sections(vault: Path, dry_run: bool = False) -> tuple[int, int
             continue
         raw_text = src_md.read_text(encoding="utf-8", errors="replace")
         front, body = split_front_matter(raw_text)
-        if str(front.get("publish", "true")).lower() == "false":
+        if not publishable(front):
             continue
         dst_rel = map_vault_note_to_section(rel, raw_text)
         if dst_rel is None:
             continue
+
+        # Flattened notes must have distinct paths before planning their media.
+        original = dst_rel
+        suffix = 1
+        while dst_rel.as_posix().casefold() in destinations:
+            suffix += 1
+            dst_rel = original.with_stem(f"{original.stem}-{suffix}")
+        destinations.add(dst_rel.as_posix().casefold())
 
         if dst_rel.parts[0] == "03-论文":
             # Keep the local Obsidian PDF preview out of both the public note and its assets.
@@ -706,6 +715,9 @@ def sync_all_four_sections(vault: Path, dry_run: bool = False) -> tuple[int, int
 
     if dry_run:
         return total_notes, len(image_jobs)
+
+    if not note_plan:
+        raise RuntimeError("No publishable vault notes found. Existing site content left untouched.")
 
     CONTENT_DIR.mkdir(parents=True, exist_ok=True)
     expected_files: set[Path] = {CONTENT_DIR / "_vault_map.json"}
