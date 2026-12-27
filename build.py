@@ -977,9 +977,13 @@ def page_shell(
     # Keep search and navigation independent of third-party article renderers.
     extra_css = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">' if has_sidebar else ""
     renderers = ""
+    footer_links = """        <a href="https://github.com/xiaoxiaoniu1/opsguard-agent" target="_blank" rel="noopener">OpsGuard-Agent</a>
+        <a href="https://github.com/xiaoxiaoniu1/OmniDesk" target="_blank" rel="noopener">OmniDesk</a>
+        <a href="https://github.com/xiaoxiaoniu1/PulseFeed" target="_blank" rel="noopener">PulseFeed</a>"""
     if active_cat_slug == "skills":
-        extra_css += f'<link rel="stylesheet" href="{root}static/css/toolbox.css">'
-        renderers = f'<script defer src="{root}static/js/toolbox.js"></script>'
+        footer_links = '        <a href="#compare">功能对比</a> <a href="#review">复习安排</a>'
+        extra_css += f'<link rel="stylesheet" href="{root}static/css/toolbox.css?v=2">'
+        renderers = f'<script defer src="{root}static/js/toolbox.js?v=2"></script>'
     if has_sidebar:
         renderers = """
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -1054,9 +1058,7 @@ def page_shell(
       <span>xiaoli2002　·　技术与学习笔记</span>
       <div class="footer-links">
         <a href="https://github.com/xiaoxiaoniu1" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/xiaoxiaoniu1/opsguard-agent" target="_blank" rel="noopener">OpsGuard-Agent</a>
-        <a href="https://github.com/xiaoxiaoniu1/OmniDesk" target="_blank" rel="noopener">OmniDesk</a>
-        <a href="https://github.com/xiaoxiaoniu1/PulseFeed" target="_blank" rel="noopener">PulseFeed</a>
+{footer_links}
       </div>
     </div>
   </footer>
@@ -1475,8 +1477,8 @@ def build(base_url: str | None = None) -> None:
     search_records.extend(toolbox.search_entries(BASE_URL))
     write_text(OUTPUT_DIR / "skills/index.html", page_shell(
         title="学习工具箱 · xiaoli2002",
-        description="选择项目和学习步骤，查找适用的技能、示例提示词与复习资料。",
-        body_html=toolbox.render(BASE_URL, vault),
+        description="用 Pair Programming 读代码，knowledge-distill 整理笔记，OfferForge 刷卡，go-agent-recall 练面试。",
+        body_html=toolbox.render(BASE_URL),
         categories=categories,
         active_cat_slug="skills",
     ))
