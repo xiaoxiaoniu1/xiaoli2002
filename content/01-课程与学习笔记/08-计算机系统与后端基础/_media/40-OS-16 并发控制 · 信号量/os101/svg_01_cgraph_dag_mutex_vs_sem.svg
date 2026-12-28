@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540">
+
+  <defs>
+    <style>
+      .title { font: 700 21px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .subtitle { font: 500 12.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .panel-title { font: 700 15.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .label { font: 600 13px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .body { font: 400 12.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .small { font: 400 11.2px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .code { font: 600 12px "Menlo", "Monaco", "Consolas", monospace; }
+      .code-sm { font: 500 11.2px "Menlo", "Monaco", "Consolas", monospace; }
+      .badge-red { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #991b1b; }
+      .badge-green { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #065f46; }
+      .badge-amber { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #92400e; }
+      .badge-blue { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #1e40af; }
+      .node-txt { font: 700 14.5px "Menlo", "PingFang SC", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="540" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g fill="#1e293b">
+
+  <text x="32" y="38" class="title" fill="#0f172a">计算图（Computation Graph）并发调度：互斥锁 UB Hack vs 信号量合法计数</text>
+  <text x="32" y="60" class="subtitle" fill="#475569">据课堂 6 节点 DAG 实例（cgraph-mutex 与 cgraph-sem）重绘 · 拓扑边集：{0→1, 0→2, 0→3, 1→4, 2→4, 4→5}</text>
+
+  <!-- Left Panel: cgraph-mutex -->
+  <rect x="28" y="78" width="536" height="442" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8"/>
+  <rect x="28" y="78" width="536" height="38" rx="10" fill="#fef2f2"/>
+  <text x="46" y="102" class="panel-title" fill="#991b1b">方案 A：cgraph-mutex（每条边一把锁 · 跨线程解锁 UB）</text>
+
+  <!-- DAG Nodes Left -->
+  <circle cx="95" cy="215" r="23" fill="#2563eb"/><text x="95" y="215" class="node-txt">#0</text>
+  <circle cx="235" cy="150" r="23" fill="#2563eb"/><text x="235" y="150" class="node-txt">#1</text>
+  <circle cx="235" cy="215" r="23" fill="#2563eb"/><text x="235" y="215" class="node-txt">#2</text>
+  <circle cx="235" cy="285" r="23" fill="#059669"/><text x="235" y="285" class="node-txt">#3</text>
+  <circle cx="380" cy="182" r="23" fill="#7c3aed"/><text x="380" y="182" class="node-txt">#4</text>
+  <circle cx="505" cy="182" r="23" fill="#0f172a"/><text x="505" y="182" class="node-txt">#5</text>
+
+  <!-- Edges Left -->
+  <line x1="117" y1="205" x2="212" y2="159" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="118" y1="215" x2="210" y2="215" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="117" y1="226" x2="212" y2="274" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="258" y1="156" x2="356" y2="177" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="258" y1="209" x2="356" y2="188" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="403" y1="182" x2="480" y2="182" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <!-- Lock badges on edges -->
+  <rect x="140" y="160" width="46" height="18" rx="4" fill="#fee2e2" stroke="#ef4444"/><text x="146" y="173" class="code-sm" fill="#991b1b">lk[0]</text>
+  <rect x="142" y="196" width="46" height="18" rx="4" fill="#fee2e2" stroke="#ef4444"/><text x="148" y="209" class="code-sm" fill="#991b1b">lk[1]</text>
+  <rect x="140" y="253" width="46" height="18" rx="4" fill="#fee2e2" stroke="#ef4444"/><text x="146" y="266" class="code-sm" fill="#991b1b">lk[2]</text>
+  <rect x="285" y="146" width="46" height="18" rx="4" fill="#fee2e2" stroke="#ef4444"/><text x="291" y="159" class="code-sm" fill="#991b1b">lk[3]</text>
+  <rect x="285" y="204" width="46" height="18" rx="4" fill="#fee2e2" stroke="#ef4444"/><text x="291" y="217" class="code-sm" fill="#991b1b">lk[4]</text>
+  <rect x="418" y="158" width="46" height="18" rx="4" fill="#fee2e2" stroke="#ef4444"/><text x="424" y="171" class="code-sm" fill="#991b1b">lk[5]</text>
+
+  <!-- Explanation Box Left -->
+  <rect x="46" y="324" width="500" height="178" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="60" y="347" class="badge-red">1. 主线程预收缴钥匙：main() 先对 6 条边全部执行 mutex_lock(&amp;edges[i].lk)</text>
+  <text x="60" y="370" class="body" fill="#334155">• 前驱节点 u 算完后：对所有出边 (u→v) 调用 <tspan class="code" fill="#0f172a">mutex_unlock(&amp;e.lk)</tspan> 放回钥匙</text>
+  <text x="60" y="392" class="body" fill="#334155">• 后继节点 v 开算前：对所有入边 (u→v) 调用 <tspan class="code" fill="#0f172a">mutex_lock(&amp;e.lk)</tspan> 阻塞等钥匙</text>
+  <line x1="60" y1="406" x2="530" y2="406" stroke="#fda4af" stroke-dasharray="4,3"/>
+  <text x="60" y="427" class="badge-red">⚠ 为什么触犯 POSIX Undefined Behavior？</text>
+  <text x="60" y="449" class="small" fill="#475569">POSIX 规定互斥锁具有严格的【线程所有权（Thread Ownership）】：锁由 T_main 获取，</text>
+  <text x="60" y="468" class="small" fill="#475569">却由工作线程 T_u 解锁！pthread 内部 fast-path 优化与 ERRORCHECK/ROBUST 锁均</text>
+  <text x="60" y="487" class="small" fill="#475569">假设 lock 与 unlock 发生在同一线程（owner TID 校验不一致可返回 EPERM 或崩溃）。</text>
+
+  <!-- Right Panel: cgraph-sem -->
+  <rect x="586" y="78" width="546" height="442" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+  <rect x="586" y="78" width="546" height="38" rx="10" fill="#ecfdf5"/>
+  <text x="604" y="102" class="panel-title" fill="#065f46">方案 B：cgraph-sem（每节点一个信号量 · 无所有权合法同步）</text>
+
+  <!-- DAG Nodes Right -->
+  <circle cx="655" cy="215" r="23" fill="#2563eb"/><text x="655" y="215" class="node-txt">#0</text>
+  <text x="655" y="254" class="code-sm" text-anchor="middle" fill="#065f46">入度=0(0次P)</text>
+
+  <circle cx="798" cy="154" r="23" fill="#2563eb"/><text x="798" y="154" class="node-txt">#1</text>
+  <text x="798" y="123" class="code-sm" text-anchor="middle" fill="#065f46">sem[1]=0(1次P)</text>
+
+  <circle cx="798" cy="215" r="23" fill="#2563eb"/><text x="798" y="215" class="node-txt">#2</text>
+  <text x="798" y="252" class="code-sm" text-anchor="middle" fill="#065f46">sem[2]=0(1次P)</text>
+
+  <circle cx="798" cy="294" r="23" fill="#059669"/><text x="798" y="294" class="node-txt">#3</text>
+  <text x="880" y="298" class="code-sm" fill="#065f46">sem[3]=0(1次P)</text>
+
+  <circle cx="948" cy="184" r="23" fill="#7c3aed"/><text x="948" y="184" class="node-txt">#4</text>
+  <rect x="888" y="122" width="124" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="950" y="137" class="code-sm" text-anchor="middle" fill="#92400e">sem[4]=0 (需2次P!)</text>
+
+  <circle cx="1074" cy="184" r="23" fill="#0f172a"/><text x="1074" y="184" class="node-txt">#5</text>
+  <text x="1074" y="222" class="code-sm" text-anchor="middle" fill="#065f46">sem[5]=0(1次P)</text>
+
+  <!-- Edges Right -->
+  <line x1="677" y1="205" x2="774" y2="162" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="678" y1="215" x2="772" y2="215" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="677" y1="226" x2="774" y2="282" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="821" y1="159" x2="923" y2="179" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <line x1="821" y1="209" x2="923" y2="190" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <line x1="971" y1="184" x2="1049" y2="184" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+  <text x="872" y="160" class="code-sm" fill="#b45309">V(sem[4])</text>
+  <text x="872" y="219" class="code-sm" fill="#b45309">V(sem[4])</text>
+
+  <!-- Explanation Box Right -->
+  <rect x="604" y="324" width="510" height="178" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="618" y="347" class="badge-green">1. 初始化：所有节点信号量 SEM_INIT(&amp;vertex_sem[v], 0)（桌上初始 0 把钥匙）</text>
+  <text x="618" y="370" class="body" fill="#334155">• 入度计数等待：节点 v 遍历入边，有 k 条入边就连续执行 k 次 <tspan class="code" fill="#0f172a">P(&amp;vertex_sem[v])</tspan></text>
+  <text x="618" y="392" class="body" fill="#334155">• 完工投递凭证：节点 u 算完后，对每条出边 (u→dst) 执行 <tspan class="code" fill="#0f172a">V(&amp;vertex_sem[dst])</tspan></text>
+  <line x1="618" y1="406" x2="1098" y2="406" stroke="#6ee7b7" stroke-dasharray="4,3"/>
+  <text x="618" y="427" class="badge-green">✓ 汇聚节点 #4 的精确放行推演（入度 k = 2）：</text>
+  <text x="618" y="449" class="small" fill="#475569">T4 启动后连续调用 2 次 P(&amp;vertex_sem[4])：第 1 个前驱（如 #1）完工 V 后，T4 仅完成第 1 次 P，</text>
+  <text x="618" y="468" class="small" fill="#475569">立即阻塞在第 2 次 P；直到 #2 也完工执行 V(&amp;vertex_sem[4])，集齐 2 把钥匙后 #4 才正式开算！</text>
+  <text x="618" y="487" class="small" fill="#475569">不仅完全消除跨线程 unlock 的 UB，还将空间开销从 O(|E|) 把锁压缩到 O(|V|) 个信号量。</text>
+
+  </g>
+</svg>

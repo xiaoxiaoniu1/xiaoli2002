@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 570" width="1160" height="570">
+
+  <defs>
+    <style>
+      .title { font: 700 21px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .subtitle { font: 500 12.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .panel-title { font: 700 15.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .label { font: 600 13px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .body { font: 400 12.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .small { font: 400 11.2px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .code { font: 600 12px "Menlo", "Monaco", "Consolas", monospace; }
+      .code-sm { font: 500 11.2px "Menlo", "Monaco", "Consolas", monospace; }
+      .badge-red { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #991b1b; }
+      .badge-green { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #065f46; }
+      .badge-amber { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #92400e; }
+      .badge-blue { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #1e40af; }
+      .node-txt { font: 700 14.5px "Menlo", "PingFang SC", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="570" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g fill="#1e293b">
+
+  <text x="32" y="38" class="title" fill="#0f172a">哲学家就餐问题（E. W. Dijkstra, 1960）：对称环形死锁与四种并发控制架构对比</text>
+  <text x="32" y="60" class="subtitle" fill="#475569">据课堂 philosophers.c 死锁现场、两种信号量 Workaround、万能条件变量模板与 T_waiter 服务员模型重绘</text>
+
+  <!-- Left Panel: Circular Wait Deadlock -->
+  <rect x="28" y="80" width="416" height="470" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8"/>
+  <rect x="28" y="80" width="416" height="38" rx="10" fill="#fef2f2"/>
+  <text x="44" y="104" class="panel-title" fill="#991b1b">朴素信号量死锁：P(avail[lhs]) → P(avail[rhs])</text>
+
+  <!-- 5 Philosophers Circle around (236, 265), radius=105 -->
+  <circle cx="236" cy="265" r="62" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="236" y="260" class="badge-amber" text-anchor="middle">5 把叉子 F0..F4</text>
+  <text x="236" y="278" class="small" fill="#92400e" text-anchor="middle">全部已被左手占满!</text>
+
+  <circle cx="236" cy="150" r="22" fill="#dc2626"/><text x="236" y="150" class="node-txt">T1</text>
+  <circle cx="346" cy="230" r="22" fill="#dc2626"/><text x="346" y="230" class="node-txt">T2</text>
+  <circle cx="304" cy="358" r="22" fill="#dc2626"/><text x="304" y="358" class="node-txt">T3</text>
+  <circle cx="168" cy="358" r="22" fill="#dc2626"/><text x="168" y="358" class="node-txt">T4</text>
+  <circle cx="126" cy="230" r="22" fill="#dc2626"/><text x="126" y="230" class="node-txt">T5</text>
+
+  <rect x="153" y="164" width="32" height="18" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="169" y="177" class="code-sm" fill="#92400e" text-anchor="middle">F0</text>
+  <rect x="290" y="164" width="32" height="18" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="306" y="177" class="code-sm" fill="#92400e" text-anchor="middle">F1</text>
+  <rect x="334" y="292" width="32" height="18" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="350" y="305" class="code-sm" fill="#92400e" text-anchor="middle">F2</text>
+  <rect x="220" y="372" width="32" height="18" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="236" y="385" class="code-sm" fill="#92400e" text-anchor="middle">F3</text>
+  <rect x="106" y="292" width="32" height="18" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="122" y="305" class="code-sm" fill="#92400e" text-anchor="middle">F4</text>
+
+  <path d="M 258 156 Q 310 175 334 210" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+  <path d="M 348 252 Q 348 305 320 340" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+  <path d="M 282 364 Q 236 380 190 364" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+  <path d="M 152 340 Q 124 305 124 252" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+  <path d="M 138 210 Q 162 175 214 156" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+
+  <rect x="44" y="408" width="384" height="126" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="56" y="430" class="badge-red">课堂现场死锁日志（5 行即永久卡死）：</text>
+  <text x="56" y="451" class="code-sm" fill="#0f172a">+ 0 by T1  | + 3 by T4  | + 1 by T2</text>
+  <text x="56" y="470" class="code-sm" fill="#0f172a">+ 2 by T3  | + 4 by T5  → 全员阻塞在 P(rhs)!</text>
+  <text x="56" y="494" class="small" fill="#475569">根因：把复合条件“左右两叉同时空闲”拆成了两步独立的</text>
+  <text x="56" y="513" class="small" fill="#475569">P 操作，持有局部资源睡眠等待下一资源，形成五元环等待。</text>
+
+  <!-- Right 2x2 Matrix -->
+  <!-- Box 1: Table Semaphore N-1 -->
+  <rect x="462" y="80" width="326" height="224" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.8"/>
+  <rect x="462" y="80" width="326" height="36" rx="10" fill="#fef3c7"/>
+  <text x="478" y="103" class="panel-title" fill="#92400e">① 赶走一人：table = SEM_INIT(4)</text>
+  <text x="478" y="132" class="code-sm" fill="#0f172a">P(&amp;table); P(lhs); P(rhs); ... V(&amp;table);</text>
+  <text x="478" y="158" class="body" fill="#334155">• 原理：抽屉原理（4 人上桌抢 5 把叉子，必有</text>
+  <text x="478" y="178" class="body" fill="#334155">  至少 1 人能拿齐两把叉子吃完离桌）。</text>
+  <text x="478" y="204" class="badge-red">• 蒋老师锐评：“聪明但像考试刁难题，缺通用性！”</text>
+  <text x="478" y="226" class="small" fill="#475569">  若需求改为“T1 需要 {1,2,4} 号叉子才能吃”，</text>
+  <text x="478" y="246" class="small" fill="#475569">  靠算人数上限的数学技巧立刻失效，正确性不写在</text>
+  <text x="478" y="266" class="small" fill="#475569">  代码表面而藏在外部数学证明里，演进极易崩塌。</text>
+
+  <!-- Box 2: Lock Ordering -->
+  <rect x="806" y="80" width="326" height="224" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <rect x="806" y="80" width="326" height="36" rx="10" fill="#dbeafe"/>
+  <text x="822" y="103" class="panel-title" fill="#1e40af">② 锁排序定理：Lock Ordering</text>
+  <text x="822" y="132" class="code-sm" fill="#0f172a">if (lhs &gt; rhs) swap(lhs, rhs);</text>
+  <text x="822" y="158" class="body" fill="#334155">• 原理：打破对称性！T1..T4 左小右大（0&lt;1..3&lt;4），</text>
+  <text x="822" y="178" class="body" fill="#334155">  唯独 T5 原为 (lhs=4, rhs=0)，交换后先拿 F0</text>
+  <text x="822" y="198" class="body" fill="#334155">  再拿 F4——全员严格按编号【从小到大】申请！</text>
+  <text x="822" y="224" class="badge-blue">• 工程地位：工业界多把互斥锁防死锁标准定理</text>
+  <text x="822" y="246" class="small" fill="#475569">  资源依赖图变为严格偏序 DAG（只允许持小号等大号），</text>
+  <text x="822" y="266" class="small" fill="#475569">  从图论上根除任何环路（Linux 内核 mm 锁广泛采用）。</text>
+
+  <!-- Box 3: Condition Variable -->
+  <rect x="462" y="324" width="326" height="226" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+  <rect x="462" y="324" width="326" height="36" rx="10" fill="#ecfdf5"/>
+  <text x="478" y="347" class="panel-title" fill="#065f46">③ 万能条件变量：直接写同步谓词</text>
+  <text x="478" y="375" class="code-sm" fill="#065f46">mutex_lock(&amp;lk);</text>
+  <text x="478" y="395" class="code-sm" fill="#065f46">while (!(avail[lhs] &amp;&amp; avail[rhs]))</text>
+  <text x="478" y="415" class="code-sm" fill="#065f46">    cond_wait(&amp;cv, &amp;lk);</text>
+  <text x="478" y="435" class="code-sm" fill="#0f172a">avail[lhs] = avail[rhs] = false;</text>
+  <text x="478" y="455" class="code-sm" fill="#0f172a">mutex_unlock(&amp;lk); // 不相邻者照常并行吃!</text>
+  <text x="478" y="482" class="badge-green">• 核心优势：正确性 100% 写在程序字面上！</text>
+  <text x="478" y="503" class="small" fill="#475569">  哪怕改成“同时拿 {1,3,4} 号叉子且邻座没连吃三次”，</text>
+  <text x="478" y="523" class="small" fill="#475569">  只需改 while 括号里的布尔表达式，绝无死锁隐患！</text>
+
+  <!-- Box 4: Centralized Waiter Thread -->
+  <rect x="806" y="324" width="326" height="226" rx="10" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.8"/>
+  <rect x="806" y="324" width="326" height="36" rx="10" fill="#f3e8ff"/>
+  <text x="822" y="347" class="panel-title" fill="#6b21a8">④ 集中式服务员线程：T_waiter 调度</text>
+  <text x="822" y="375" class="code-sm" fill="#6b21a8">send_req_to_waiter(id); // PC 队列发消息</text>
+  <text x="822" y="395" class="code-sm" fill="#6b21a8">P(&amp;can_proceed[id]);    // 等服务员发叉子</text>
+  <text x="822" y="422" class="body" fill="#334155">• 原理：禁止工作线程触碰全局叉子状态！5 把叉子</text>
+  <text x="822" y="442" class="body" fill="#334155">  全部收归单线程 <tspan class="code-sm" fill="#0f172a">T_waiter</tspan> 局部变量串行管理。</text>
+  <text x="822" y="468" class="label" fill="#6b21a8">• 额外红利：可编程公平性与防大小核饥饿</text>
+  <text x="822" y="490" class="small" fill="#475569">  自组织抢锁时，跑在 P-core（大核）的线程易持续饿死</text>
+  <text x="822" y="510" class="small" fill="#475569">  E-core（小核）线程；服务员按 FIFO/优先级派发，O(1)</text>
+  <text x="822" y="529" class="small" fill="#475569">  消息开销在粗粒度任务下几乎为零（Actor / Go 范式）。</text>
+
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 530" width="1160" height="530">
+
+  <defs>
+    <style>
+      .title { font: 700 21px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .subtitle { font: 500 12.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .panel-title { font: 700 15.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .label { font: 600 13px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .body { font: 400 12.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .small { font: 400 11.2px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .code { font: 600 12px "Menlo", "Monaco", "Consolas", monospace; }
+      .code-sm { font: 500 11.2px "Menlo", "Monaco", "Consolas", monospace; }
+      .badge-red { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #991b1b; }
+      .badge-green { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #065f46; }
+      .badge-amber { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #92400e; }
+      .badge-blue { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #1e40af; }
+      .node-txt { font: 700 14.5px "Menlo", "PingFang SC", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="530" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g fill="#1e293b">
+
+  <text x="32" y="38" class="title" fill="#0f172a">信号量（Semaphore）双态物理模型与基于 Mutex + CondVar 的等价内核实现</text>
+  <text x="32" y="60" class="subtitle" fill="#475569">据课堂“桌上的玩具/钥匙 + 停车场闸机”模型与 P/V API 实现重绘（E. W. Dijkstra, 1965）</text>
+
+  <!-- Left Panel: Physical Token Pool + Wait Queue -->
+  <rect x="28" y="78" width="548" height="430" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="28" y="78" width="548" height="38" rx="10" fill="#eff6ff"/>
+  <text x="46" y="102" class="panel-title" fill="#1e3a8a">物理抽象：sem_t = 保护锁 lk + 令牌池 count + 等待队列 cv</text>
+
+  <!-- Calling V threads -->
+  <rect x="44" y="142" width="132" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="110" y="165" class="badge-green" text-anchor="middle">释放方 V(&amp;sem)</text>
+  <text x="110" y="185" class="small" fill="#475569" text-anchor="middle">Verhoog (放回🔑)</text>
+  <line x1="176" y1="171" x2="218" y2="171" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- Token Table Box -->
+  <rect x="222" y="130" width="336" height="122" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="238" y="154" class="badge-amber">共享桌面 / 袋子里的球：sem-&gt;count (≥ 0)</text>
+  <circle cx="268" cy="194" r="18" fill="#f59e0b"/><text x="268" y="194" class="node-txt">🔑</text>
+  <circle cx="318" cy="194" r="18" fill="#f59e0b"/><text x="318" y="194" class="node-txt">🔑</text>
+  <circle cx="368" cy="194" r="18" fill="#f59e0b"/><text x="368" y="194" class="node-txt">🔑</text>
+  <circle cx="418" cy="194" r="18" fill="#fde68a" stroke="#d97706" stroke-dasharray="3,3"/><text x="418" y="198" class="small" fill="#92400e" text-anchor="middle">+1</text>
+  <text x="238" y="236" class="small" fill="#92400e">初值 count = k 等价于系统启动前预先执行了 k 次 V(&amp;sem)</text>
+
+  <!-- Calling P threads -->
+  <rect x="44" y="280" width="132" height="62" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="110" y="304" class="badge-blue" text-anchor="middle">申请方 P(&amp;sem)</text>
+  <text x="110" y="324" class="small" fill="#475569" text-anchor="middle">Prolaag (尝试扣减)</text>
+  <line x1="176" y1="311" x2="218" y2="311" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Gatekeeper Decision -->
+  <rect x="222" y="276" width="336" height="106" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <text x="236" y="300" class="label" fill="#1e293b">闸机原子检查（持有内部 sem-&gt;lk）：</text>
+  <text x="236" y="324" class="small" fill="#065f46">• count &gt; 0：立刻 count--（拿走 1 把🔑），放行返回！</text>
+  <text x="236" y="346" class="small" fill="#991b1b">• count == 0：原子释放 lk 并在 sem-&gt;cv 上睡眠排队，</text>
+  <text x="246" y="366" class="small" fill="#475569">被唤醒后在 while 循环中重测 count &gt; 0 再抢钥匙。</text>
+
+  <!-- Caveat Banner -->
+  <rect x="44" y="400" width="514" height="90" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="58" y="423" class="badge-red">核心边界（停车场闸机定律）：信号量只管出入口配额，不管内部车位分配！</text>
+  <text x="58" y="445" class="small" fill="#475569">P(&amp;sem) 返回仅证明“场内此刻至少有 1 个空位，且总人数不超过上限”；至于进场后的多个</text>
+  <text x="58" y="464" class="small" fill="#475569">线程各自把车停进 buf[0] 还是 buf[1]，信号量绝不负责——共享结构本身仍需独立互斥锁保护！</text>
+
+  <!-- Right Panel: Exact Mutex + CV Implementation & Happens-Before Pairing -->
+  <rect x="594" y="78" width="538" height="430" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="594" y="78" width="538" height="38" rx="10" fill="#f5f3ff"/>
+  <text x="612" y="102" class="panel-title" fill="#5b21b6">用万能同步方法（Mutex + CondVar）构造 P / V 原语</text>
+
+  <!-- Code block P -->
+  <rect x="610" y="130" width="506" height="142" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="624" y="153" class="code" fill="#1d4ed8">void P(sem_t *sem) {           // Acquire: 吃掉车位 / 拿走🔑</text>
+  <text x="624" y="174" class="code" fill="#0f172a">    mutex_lock(&amp;sem-&gt;lk);</text>
+  <text x="624" y="195" class="code" fill="#991b1b">    while (!(sem-&gt;count &gt; 0))  // 必须 while 防虚假唤醒与被抢!</text>
+  <text x="624" y="216" class="code" fill="#0f172a">        cond_wait(&amp;sem-&gt;cv, &amp;sem-&gt;lk);</text>
+  <text x="624" y="237" class="code" fill="#065f46">    sem-&gt;count--;              // 消耗 1 个 token</text>
+  <text x="624" y="258" class="code" fill="#0f172a">    mutex_unlock(&amp;sem-&gt;lk); }</text>
+
+  <!-- Code block V -->
+  <rect x="610" y="286" width="506" height="118" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="624" y="309" class="code" fill="#047857">void V(sem_t *sem) {           // Release: 变出车位 / 放回🔑</text>
+  <text x="624" y="330" class="code" fill="#0f172a">    mutex_lock(&amp;sem-&gt;lk);</text>
+  <text x="624" y="351" class="code" fill="#065f46">    sem-&gt;count++;              // 生产 1 个 token（永不阻塞！）</text>
+  <text x="624" y="372" class="code" fill="#0f172a">    cond_broadcast(&amp;sem-&gt;cv);  // 同构等待队列下 cond_signal 亦可</text>
+  <text x="624" y="393" class="code" fill="#0f172a">    mutex_unlock(&amp;sem-&gt;lk); }</text>
+
+  <!-- Happens-before pairing note -->
+  <rect x="610" y="418" width="506" height="72" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="624" y="441" class="badge-green">V → P 的一对一 Happens-Before 配对定理：</text>
+  <text x="624" y="462" class="small" fill="#475569">每一次成功返回的 P() 必然唯一消耗掉某一次 V()（或初始 count）放入的那枚 token，</text>
+  <text x="624" y="480" class="small" fill="#475569">从而在“放入该 token 的 V 之前的所有写操作”与“拿走它的 P 之后的读操作”间建立因果序。</text>
+
+  </g>
+</svg>

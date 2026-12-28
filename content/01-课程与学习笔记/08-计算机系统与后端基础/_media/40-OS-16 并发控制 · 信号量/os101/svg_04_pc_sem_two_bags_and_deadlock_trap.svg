@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 562" width="1160" height="562">
+
+  <defs>
+    <style>
+      .title { font: 700 21px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .subtitle { font: 500 12.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .panel-title { font: 700 15.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .label { font: 600 13px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .body { font: 400 12.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .small { font: 400 11.2px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .code { font: 600 12px "Menlo", "Monaco", "Consolas", monospace; }
+      .code-sm { font: 500 11.2px "Menlo", "Monaco", "Consolas", monospace; }
+      .badge-red { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #991b1b; }
+      .badge-green { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #065f46; }
+      .badge-amber { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #92400e; }
+      .badge-blue { font: 700 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #1e40af; }
+      .node-txt { font: 700 14.5px "Menlo", "PingFang SC", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="562" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g fill="#1e293b">
+
+  <text x="32" y="38" class="title" fill="#0f172a">信号量实现生产者-消费者（pc-sem）：双袋守恒定律、缓冲区互斥与反序加锁死锁</text>
+  <text x="32" y="60" class="subtitle" fill="#475569">据课堂黑板双袋模型（empty + fill）与 buf[☆|☆] 并发冲突重绘，附反序加锁死锁补充推演</text>
+
+  <!-- Top Panel: Two-Bag Token Circulation & Global Invariant -->
+  <rect x="28" y="78" width="1104" height="196" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <rect x="28" y="78" width="1104" height="34" rx="10" fill="#f1f5f9"/>
+  <text x="46" y="100" class="panel-title" fill="#1e293b">1. 双口袋球循环与全局守恒不变式：empty + fill + P_hold + C_hold == depth</text>
+
+  <!-- Empty bag -->
+  <rect x="52" y="128" width="212" height="124" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="158" y="152" class="badge-blue" text-anchor="middle">empty 口袋（初值 = depth）</text>
+  <circle cx="103" cy="190" r="15" fill="#3b82f6"/><text x="103" y="190" class="node-txt">E</text>
+  <circle cx="153" cy="190" r="15" fill="#3b82f6"/><text x="153" y="190" class="node-txt">E</text>
+  <circle cx="203" cy="190" r="15" fill="#3b82f6"/><text x="203" y="190" class="node-txt">E</text>
+  <text x="158" y="234" class="small" fill="#475569" text-anchor="middle">代表“当前剩余可写入的空槽配额”</text>
+
+  <!-- Producer -->
+  <rect x="344" y="126" width="222" height="56" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="455" y="149" class="badge-green" text-anchor="middle">生产者 T_produce (持有 P_hold)</text>
+  <text x="455" y="169" class="code-sm" fill="#0f172a" text-anchor="middle">P(&amp;empty) → 写 "(" → V(&amp;fill)</text>
+
+  <!-- Consumer -->
+  <rect x="344" y="200" width="222" height="56" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="455" y="223" class="badge-amber" text-anchor="middle">消费者 T_consume (持有 C_hold)</text>
+  <text x="455" y="243" class="code-sm" fill="#0f172a" text-anchor="middle">P(&amp;fill) → 读 ")" → V(&amp;empty)</text>
+
+  <!-- Fill bag -->
+  <rect x="646" y="128" width="212" height="124" rx="10" fill="#fdf4ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="752" y="152" class="label" fill="#6b21a8" text-anchor="middle">fill 口袋（初值 = 0）</text>
+  <circle cx="726" cy="190" r="15" fill="#e9d5ff" stroke="#9333ea" stroke-dasharray="3,3"/>
+  <circle cx="776" cy="190" r="15" fill="#e9d5ff" stroke="#9333ea" stroke-dasharray="3,3"/>
+  <text x="752" y="234" class="small" fill="#475569" text-anchor="middle">代表“已填满可供消费的数据配额”</text>
+
+  <!-- Arrows between bags and threads -->
+  <path d="M 264 154 L 340 154" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arr-blue)"/>
+  <text x="302" y="146" class="code-sm" text-anchor="middle" fill="#1d4ed8">P(empty)</text>
+  <path d="M 566 154 L 642 154" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arr-green)"/>
+  <text x="604" y="146" class="code-sm" text-anchor="middle" fill="#047857">V(fill)</text>
+
+  <path d="M 646 228 L 570 228" stroke="#7c3aed" stroke-width="2.2" fill="none" marker-end="url(#arr-purple)"/>
+  <text x="608" y="220" class="code-sm" text-anchor="middle" fill="#6b21a8">P(fill)</text>
+  <path d="M 344 228 L 268 228" stroke="#d97706" stroke-width="2.2" fill="none" marker-end="url(#arr-amber)"/>
+  <text x="306" y="220" class="code-sm" text-anchor="middle" fill="#b45309">V(empty)</text>
+
+  <!-- Invariant Box Right -->
+  <rect x="876" y="126" width="240" height="130" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="890" y="149" class="label" fill="#1e293b">为什么括号嵌套深度绝不越界？</text>
+  <text x="890" y="172" class="small" fill="#475569">• 已打印未匹配的左括号数：</text>
+  <text x="890" y="191" class="code-sm" fill="#1e40af">  L - R = fill + C_hold</text>
+  <text x="890" y="213" class="small" fill="#475569">• 因各项均 ≥ 0 且总和恒等于 depth：</text>
+  <text x="890" y="234" class="badge-green">  0 ≤ L - R ≤ depth 永远成立！</text>
+
+  <!-- Bottom Left Panel: Why Ring Buffer Still Needs Mutex -->
+  <rect x="28" y="290" width="540" height="254" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+  <rect x="28" y="290" width="540" height="36" rx="10" fill="#ecfdf5"/>
+  <text x="46" y="313" class="panel-title" fill="#065f46">2. 正确双层防线：先 P 领配额手环，再加 mutex 操作环形队列</text>
+
+  <rect x="44" y="338" width="246" height="134" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="56" y="361" class="code-sm" fill="#1d4ed8">P(&amp;empty);         // ① 外层领配额</text>
+  <text x="56" y="383" class="code-sm" fill="#065f46">mutex_lock(&amp;lk);   // ② 内层锁槽位</text>
+  <text x="56" y="405" class="code-sm" fill="#0f172a">buf[tail] = item;</text>
+  <text x="56" y="426" class="code-sm" fill="#0f172a">tail = (tail+1)%N;</text>
+  <text x="56" y="447" class="code-sm" fill="#065f46">mutex_unlock(&amp;lk); // ③ 立即释锁</text>
+  <text x="56" y="466" class="code-sm" fill="#047857">V(&amp;fill);          // ④ 投递成品票</text>
+
+  <rect x="302" y="338" width="252" height="134" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="314" y="360" class="badge-green">课堂灵魂拷问：为什么 pc.c 没写锁？</text>
+  <text x="314" y="382" class="small" fill="#334155">因为 libc 的 <tspan class="code-sm" fill="#0f172a">printf("(")</tspan> 内部自带了</text>
+  <text x="314" y="402" class="small" fill="#334155">FILE 流互斥锁（flockfile）！</text>
+  <text x="314" y="424" class="small" fill="#334155">当 depth &gt; 1 时，多个生产者会同时通过</text>
+  <text x="314" y="444" class="small" fill="#334155"><tspan class="code-sm" fill="#0f172a">P(&amp;empty)</tspan>；若自己维护 <tspan class="code-sm" fill="#0f172a">buf[tail++]</tspan></text>
+  <text x="314" y="463" class="small" fill="#334155">而不加锁，两颗球会撞进同一格造成覆盖！</text>
+
+  <text x="44" y="496" class="small" fill="#065f46">✓ 游泳馆类比：empty 是进门手环（限流），lk 是更衣室分配具体柜号的登记簿（互斥）。</text>
+  <text x="44" y="516" class="small" fill="#065f46">✓ 耗时计算（如序列化）可放在 P(&amp;empty) 后、lock(&amp;lk) 前并行执行，临界区仅留指针写入！</text>
+
+  <!-- Bottom Right Panel: Fatal Lock-Order Reversal Deadlock -->
+  <rect x="586" y="290" width="546" height="254" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8"/>
+  <rect x="586" y="290" width="546" height="36" rx="10" fill="#fef2f2"/>
+  <text x="604" y="313" class="panel-title" fill="#991b1b">3. 致命陷阱：若把 mutex_lock 写到 P(&amp;empty) 外面会怎样？</text>
+
+  <rect x="604" y="338" width="238" height="118" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="616" y="361" class="code-sm" fill="#991b1b">mutex_lock(&amp;lk);   // ❌ 先抢大锁!</text>
+  <text x="616" y="383" class="code-sm" fill="#991b1b">P(&amp;empty);         // ❌ 抱锁睡眠!</text>
+  <text x="616" y="405" class="code-sm" fill="#0f172a">buf[tail++] = x;</text>
+  <text x="616" y="426" class="code-sm" fill="#0f172a">V(&amp;fill);</text>
+  <text x="616" y="447" class="code-sm" fill="#0f172a">mutex_unlock(&amp;lk);</text>
+
+  <!-- Deadlock Cycle Box -->
+  <rect x="854" y="338" width="262" height="118" rx="8" fill="#fef2f2" stroke="#f87171"/>
+  <text x="866" y="361" class="badge-red">当缓冲区满（empty == 0）时必死锁：</text>
+  <text x="866" y="383" class="small" fill="#334155">① 生产者先拿走 <tspan class="code-sm" fill="#0f172a">lk</tspan>，随后在 <tspan class="code-sm" fill="#0f172a">P(&amp;empty)</tspan></text>
+  <text x="866" y="403" class="small" fill="#334155">  处因 <tspan class="code-sm" fill="#0f172a">empty==0</tspan> 抱着 <tspan class="code-sm" fill="#0f172a">lk</tspan> 永久睡眠；</text>
+  <text x="866" y="424" class="small" fill="#334155">② 消费者想消费腾出空位调 <tspan class="code-sm" fill="#0f172a">V(&amp;empty)</tspan>，</text>
+  <text x="866" y="444" class="small" fill="#334155">  却在第一行 <tspan class="code-sm" fill="#0f172a">mutex_lock(&amp;lk)</tspan> 被挡在门外！</text>
+
+  <rect x="604" y="472" width="512" height="56" rx="8" fill="#7f1d1d"/>
+  <text x="620" y="495" class="label" fill="#ffffff">铁律：绝不能持有互斥锁去调用可能阻塞的 P()！</text>
+  <text x="620" y="516" class="small" fill="#fecaca">（唯一例外是内核/线程库原语 cond_wait(&amp;cv, &amp;lk)，因为它会在睡眠瞬间原子释放 lk！）</text>
+
+  </g>
+</svg>
