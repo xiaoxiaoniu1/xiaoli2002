@@ -767,7 +767,7 @@
     "01-课程与知识笔记/CS/Go与后端/10-Linux入门/课程目录",
     "课程目录"
   ],
-  "01-课程与学习笔记/08-计算机系统与后端基础/50-FastAPI-Python类型提示.md": [
+  "01-课程与学习笔记/08-计算机系统与后端基础/20-FastAPI-Python类型指示.md": [
     "01-课程与知识笔记/CS/Python与开发工具速查/FastAPI-Python类型提示",
     "FastAPI-Python类型提示"
   ],
@@ -2215,59 +2215,59 @@
     "01-课程与知识笔记/LLM/Andrej karpathy：从零构建GPT/model.py",
     "model.py"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-00-CS336五大作业实战总目录与实验室集群运行指南.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-00-CS336五大作业实战总目录与实验室集群运行指南.md": [
     "01-课程与知识笔记/LLM/CS336/作业/00-CS336五大作业实战总目录与实验室集群运行指南",
     "00-CS336五大作业实战总目录与实验室集群运行指南"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-01-Unicode与字节级BPE分词器实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A1-01-Unicode与字节级BPE分词器实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-01-Unicode与字节级BPE分词器实战",
     "A1-01-Unicode与字节级BPE分词器实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-02-现代Transformer语言模型组件与组装实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A1-02-现代Transformer语言模型组件与组装实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-02-现代Transformer语言模型组件与组装实战",
     "A1-02-现代Transformer语言模型组件与组装实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-03-损失函数、AdamW优化器与训练循环实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A1-03-损失函数、AdamW优化器与训练循环实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-03-损失函数、AdamW优化器与训练循环实战",
     "A1-03-损失函数、AdamW优化器与训练循环实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A1-04-资源核算与TinyStories_OWT完整训练生成实验.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A1-04-资源核算与TinyStories_OWT完整训练生成实验.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-04-资源核算与TinyStories_OWT完整训练生成实验",
     "A1-04-资源核算与TinyStories_OWT完整训练生成实验"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A2-01-GPU基准测试、Nsight性能剖析与显存重计算实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A2-01-GPU基准测试、Nsight性能剖析与显存重计算实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 2-Systems/A2-01-GPU基准测试、Nsight性能剖析与显存重计算实战",
     "A2-01-GPU基准测试、Nsight性能剖析与显存重计算实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A2-02-手写FlashAttention-2_Triton融合算子实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A2-02-手写FlashAttention-2_Triton融合算子实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 2-Systems/A2-02-手写FlashAttention-2_Triton融合算子实战",
     "A2-02-手写FlashAttention-2_Triton融合算子实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A2-03-多卡分布式训练DDP、ZeRO-1与FSDP分片实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A2-03-多卡分布式训练DDP、ZeRO-1与FSDP分片实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 2-Systems/A2-03-多卡分布式训练DDP、ZeRO-1与FSDP分片实战",
     "A2-03-多卡分布式训练DDP、ZeRO-1与FSDP分片实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 3-Scaling/A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战",
     "A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 4-Data/A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战",
     "A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 4-Data/A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战",
     "A4-02-精确去重、MinHash-LSH模糊去重与模型训练验证实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A5-01-vLLM推理基线搭建与GSM8K奖励函数评估实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A5-01-vLLM推理基线搭建与GSM8K奖励函数评估实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 5-Alignment-RL/A5-01-vLLM推理基线搭建与GSM8K奖励函数评估实战",
     "A5-01-vLLM推理基线搭建与GSM8K奖励函数评估实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 5-Alignment-RL/A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战",
     "A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战"
   ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-A5-03-RL算法消融实战：Dr.GRPO、拒绝采样RFT、MaxRL与Off-Policy裁剪.md": [
+  "01-课程与学习笔记/05-CS336与大模型训练推理/20-A5-03-RL算法消融实战：Dr.GRPO、拒绝采样RFT、MaxRL与Off-Policy裁剪.md": [
     "01-课程与知识笔记/LLM/CS336/作业/Assignment 5-Alignment-RL/A5-03-RL算法消融实战：Dr.GRPO、拒绝采样RFT、MaxRL与Off-Policy裁剪",
     "A5-03-RL算法消融实战：Dr.GRPO、拒绝采样RFT、MaxRL与Off-Policy裁剪"
   ],

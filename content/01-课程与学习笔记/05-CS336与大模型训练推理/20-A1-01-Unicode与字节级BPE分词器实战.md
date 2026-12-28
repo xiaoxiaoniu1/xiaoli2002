@@ -101,7 +101,7 @@ $$
 
 ### 1.3 仓库架构、`tests/adapters.py` 钩子机制与实验室集群工作流
 
-在动手写代码前，先理清官方仓库 `assignment1-basics` 的三层解耦工程结构（服务器工作目录约定为 `/data/home/xli/cs336/assignment1-basics`）：
+在动手写代码前，先理清官方仓库 `assignment1-basics` 的三层解耦工程结构（服务器工作目录约定为 `~/cs336/assignment1-basics`）：
 
 ```text
 assignment1-basics/
@@ -137,7 +137,7 @@ assignment1-basics/
    解压后的 `TinyStoriesV2-GPT4-train.txt`（约 `2.1 GB`）、`owt_train.txt`（约 `11.9 GB`）以及后续编码产出的 `uint16` 二进制文件总计超过 `20 GB`。切勿直接塞进主目录小配额空间或提交打包目录中，推荐在服务器上建立软链接：
    ```bash
    mkdir -p ~/data1/cs336_data/assignment1
-   ln -s ~/data1/cs336_data/assignment1 /data/home/xli/cs336/assignment1-basics/data
+   ln -s ~/data1/cs336_data/assignment1 ~/cs336/assignment1-basics/data
    ```
    同时检查 `make_submission.sh` 中的排除列表，确保 `data/` 与序列化产物不会被打包进提交的 `code.zip`。
 
@@ -145,7 +145,7 @@ assignment1-basics/
    本篇所有算法完全运行在多核 CPU 上，无需任何 GPU 参与。在登录节点切忌直接跑满全核压垮他人终端；提交 Slurm 作业时应**仅申请多核 CPU 与充足内存（不申请 RTX 3090 GPU）**：
    ```bash
    # 单元测试快速验收（轻量任务，数秒完成）
-   cd /data/home/xli/cs336/assignment1-basics
+   cd ~/cs336/assignment1-basics
    uv run pytest tests/test_train_bpe.py tests/test_tokenizer.py
 
    # TinyStories / OpenWebText 大语料多进程 BPE 训练与全量编码（申请 16 核 CPU + 64G 内存，0 张 GPU）
@@ -476,7 +476,7 @@ $$
 | **输入参数 `special_tokens`** | 特殊 Token 字符串列表（如 `["<|endoftext|>"]`），必须注册进 `vocab`，在训练语料中充当**硬切分边界**，自身**绝不参与**任何 BPE 合并频次计数 |
 | **返回值 `vocab`** | `dict[int, bytes]`，从整数 Token ID（连续取值 `0 .. len(vocab)-1`）到对应 UTF-8 字节串 `bytes` 的一对一映射 |
 | **返回值 `merges`** | `list[tuple[bytes, bytes]]`，按**合并创建的先后顺序**排列的二元字节串元组 `(token_bytes_1, token_bytes_2)` 列表 |
-| **自动化验收命令** | 在 `/data/home/xli/cs336/assignment1-basics` 下执行：<br>`uv run pytest tests/test_train_bpe.py`（包含 `test_train_bpe_speed`、`test_train_bpe`、`test_train_bpe_special_tokens` 三项全量测试） |
+| **自动化验收命令** | 在 `~/cs336/assignment1-basics` 下执行：<br>`uv run pytest tests/test_train_bpe.py`（包含 `test_train_bpe_speed`、`test_train_bpe`、`test_train_bpe_special_tokens` 三项全量测试） |
 
 > [!warning] `Problem (train_bpe)` 五大高频挂单测踩坑自检清单
 > 1. **未对 `special_tokens` 做 `re.escape` 转义，导致 `<|endoftext|>` 中的竖线 `|` 变成正则“或”运算符**：`"<|endoftext|>"` 里含有两根正则元字符 `|`！若直接 `"|".join(special_tokens)`，正则含义会裂变成匹配 `"<"` **或** `"endoftext"` **或** `">"`，把整篇语料中所有单独出现的尖括号和单词切得粉碎，直接挂掉 `test_train_bpe` 与 `test_train_bpe_special_tokens`！务必写成 `"|".join(re.escape(tok) for tok in sorted(special_tokens, key=len, reverse=True))`。

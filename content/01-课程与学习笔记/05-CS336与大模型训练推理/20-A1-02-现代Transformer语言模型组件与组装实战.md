@@ -67,7 +67,7 @@ $$
 
 > [!note] 实验室 5 节点 12×RTX 3090 Slurm 集群调试与单测建议
 > 本篇涉及的 14 项官方单元测试（`tests/test_model.py` 与 `tests/test_nn_utils.py`）全部基于极小规模快照张量（`batch_size=4, seq_len=12, d_model=64, d_ff=128, n_layers=3, vocab_size=10000`），纯 CPU 运行整套测试仅需 **0.8～1.5 秒**：
-> 1. **日常单测无需排队申请 GPU**：在集群工作目录 `/data/home/xli/cs336/assignment1-basics` 下直接执行 `uv run pytest tests/test_model.py` 即可秒级反馈，切勿为跑单测占用多卡 3090 节点。
+> 1. **日常单测无需排队申请 GPU**：在集群工作目录 `~/cs336/assignment1-basics` 下直接执行 `uv run pytest tests/test_model.py` 即可秒级反馈，切勿为跑单测占用多卡 3090 节点。
 > 2. **低精度（FP16 / BF16）与设备迁移专项自检**：官方快照默认在 CPU `float32` 下比对，容易掩盖「忘记传 `device` 导致 `cos/sin` 留在 CPU」或「`RMSNorm` 在 FP16 下平方溢出」两类致命隐患。建议在所有单测跑通后，用单卡交互式命令做一次 10 秒钟的跨设备混合精度冒烟测试：
 >    `srun -p gpu --gres=gpu:1 --cpus-per-task=4 --pty uv run python -c "import torch; ..."`（验证模型 `.to('cuda', dtype=torch.bfloat16)` 与 `torch.float16` 前向输出无 `NaN` 且无 `RuntimeError: Expected all tensors to be on the same device`）。RTX 3090（Ampere 架构 SM86）原生支持 `bfloat16` Tensor Core，后续 `A1-03` 实训大模型时将主力采用 BF16 混合精度，大体积 checkpoint 与预分词数据集请统一落盘至大容量目录 `~/data1/cs336/a1/`。
 
@@ -113,7 +113,7 @@ $$
 | **参数存储命名与形状** | 建议命名为 `self.weight = nn.Parameter(...)`，形状严格为 `(out_features, in_features)` |
 | **`adapters.py` 对接钩子** | `run_linear(d_in: int, d_out: int, weights: Float[Tensor, " d_out d_in"], in_features: Float[Tensor, " ... d_in"]) -> Float[Tensor, " ... d_out"]` |
 | **输入输出维度契约** | 输入 `x` 形状 `(..., d_in)`（支持 1D/2D/3D/4D 等任意前导维），输出形状 `(..., d_out)`，无 `bias` 参数 |
-| **集群验收命令** | `cd /data/home/xli/cs336/assignment1-basics && uv run pytest -k test_linear` |
+| **集群验收命令** | `cd ~/cs336/assignment1-basics && uv run pytest -k test_linear` |
 
 > [!warning] `Problem (linear)` 高频踩坑自检清单
 > 1. **把方差 $\sigma^2$ 当成标准差 `std` 传给 `trunc_normal_`**：`nn.init.trunc_normal_(tensor, mean, std, a, b)` 的第三个参数是**标准差 $\sigma$**，务必先开平方算 `std = math.sqrt(2.0 / (in_features + out_features))`，不要漏掉 `sqrt`！
@@ -234,7 +234,7 @@ $$
 | **参数存储命名与形状** | `self.weight = nn.Parameter(...)`，形状严格为 `(num_embeddings, embedding_dim)`（`d_model` 必须在最后一维！） |
 | **`adapters.py` 对接钩子** | `run_embedding(vocab_size: int, d_model: int, weights: Float[Tensor, " vocab_size d_model"], token_ids: Int[Tensor, " ..."]) -> Float[Tensor, " ... d_model"]` |
 | **输入输出维度契约** | 输入整数张量 `token_ids` 形状 `(...)`（如 `(batch_size, seq_len)`），输出浮点张量形状 `(..., embedding_dim)` |
-| **集群验收命令** | `cd /data/home/xli/cs336/assignment1-basics && uv run pytest -k test_embedding` |
+| **集群验收命令** | `cd ~/cs336/assignment1-basics && uv run pytest -k test_embedding` |
 
 > [!warning] `Problem (embedding)` 高频踩坑自检清单
 > 1. **误用 `F.one_hot(token_ids, num_embeddings) @ self.weight`**：除了违反禁用 `torch.nn.functional` 的红线外，在 $V = 50257$、序列长度 $1024$、`batch_size = 32` 时，仅一个 One-Hot 中间张量就会瞬间撑爆 **6.6 GB** 显存！直接写 `self.weight[token_ids]` 才是正解。
@@ -358,7 +358,7 @@ $$
 | **参数存储命名与形状** | 强烈建议命名为 `self.weight = nn.Parameter(torch.ones(d_model, device=device, dtype=dtype))`，与官方 `ln1.weight` / `ln2.weight` / `ln_final.weight` 键名直接对齐！ |
 | **`adapters.py` 对接钩子** | `run_rmsnorm(d_model: int, eps: float, weights: Float[Tensor, " d_model"], in_features: Float[Tensor, " ... d_model"]) -> Float[Tensor, " ... d_model"]` |
 | **输入输出维度与精度契约** | 输入 `x` 形状 `(..., d_model)`，`dtype` 为 `in_dtype`；内部升 FP32 计算，返回张量形状与 `dtype` 必须与 `x` 完全一致 |
-| **集群验收命令** | `cd /data/home/xli/cs336/assignment1-basics && uv run pytest -k test_rmsnorm` |
+| **集群验收命令** | `cd ~/cs336/assignment1-basics && uv run pytest -k test_rmsnorm` |
 
 > [!warning] `Problem (rmsnorm)` 高频踩坑自检清单
 > 1. **把 `.eps` 写在了开根号外面**：公式是 $\sqrt{\text{mean}(x^2) + \varepsilon}$，`self.eps` **必须在 `sqrt` / `rsqrt` 括号内部**！如果写成了 `torch.sqrt(x.pow(2).mean(-1, keepdim=True)) + self.eps`，虽然前向当 $x=0$ 时分母不为零，但在 $x=0$ 处 $\frac{d}{dx}\sqrt{x^2} = \frac{x}{|x|}$ 的导数仍然是 `0/0 = NaN`！放在根号里面才能同时保护前向除法与反向传播导数！
@@ -486,7 +486,7 @@ $$
 | **推荐函数与类签名** | `def silu(x: torch.Tensor) -> torch.Tensor`<br>`class SwiGLU(torch.nn.Module):`<br>`def __init__(self, d_model: int, d_ff: int \| None = None, device: torch.device \| None = None, dtype: torch.dtype \| None = None)`<br>`def forward(self, x: torch.Tensor) -> torch.Tensor` |
 | **子模块命名与权重形状** | 强烈建议命名为 `self.w1` `(d_ff, d_model)`、`self.w2` `(d_model, d_ff)`、`self.w3` `(d_ff, d_model)`（全部复用 1.1 节手写的 `Linear`！），直接对齐官方 `ffn.w1.weight`、`ffn.w2.weight`、`ffn.w3.weight`！ |
 | **`adapters.py` 对接钩子** | 1. `run_silu(in_features: Float[Tensor, " ..."]) -> Float[Tensor, " ..."]`<br>2. `run_swiglu(d_model: int, d_ff: int, w1_weight: Float[Tensor, " d_ff d_model"], w2_weight: Float[Tensor, " d_model d_ff"], w3_weight: Float[Tensor, " d_ff d_model"], in_features: Float[Tensor, " ... d_model"]) -> Float[Tensor, " ... d_model"]` |
-| **集群验收命令** | `cd /data/home/xli/cs336/assignment1-basics && uv run pytest -k "test_silu_matches_pytorch or test_swiglu"` |
+| **集群验收命令** | `cd ~/cs336/assignment1-basics && uv run pytest -k "test_silu_matches_pytorch or test_swiglu"` |
 
 > [!warning] `Problem (positionwise_feedforward)` 高频踩坑自检清单
 > 1. **把 $W_1, W_2, W_3$ 的角色搞混（最常见的挂单测原因！）**：许多开源 LLaMA 代码把下投影叫做 `w2` 或 `down_proj`，但也有少数文章把双分支写成 `SiLU(W1 x) * (W2 x)` 再乘 `W3`！请以 CS336 官方题面公式 (7) 与 `adapters.py` 注释为准：**`w1` 是过 `SiLU` 的上投影 `(d_ff, d_model)`，`w3` 是不过激活的线性上投影 `(d_ff, d_model)`，`w2` 是降维回 `d_model` 的下投影 `(d_model, d_ff)`**！
@@ -649,7 +649,7 @@ $$
 | **缓存注册铁律** | 使用 `self.register_buffer("cos_cached", ..., persistent=False)` 与 `sin_cached`（**`persistent=False` 绝不可漏！**），模块无任何可学习 `nn.Parameter` |
 | **`adapters.py` 对接钩子** | `run_rope(d_k: int, theta: float, max_seq_len: int, in_query_or_key: Float[Tensor, " ... sequence_length d_k"], token_positions: Int[Tensor, " ... sequence_length"]) -> Float[Tensor, " ... sequence_length d_k"]` |
 | **输入输出维度契约** | `x` 形状 `(..., seq_len, d_k)`（容忍任意数量前导批次维），`token_positions` 形状 `(..., seq_len)`，输出形状与 `dtype` 与 `x` 完全一致 |
-| **集群验收命令** | `cd /data/home/xli/cs336/assignment1-basics && uv run pytest -k test_rope` |
+| **集群验收命令** | `cd ~/cs336/assignment1-basics && uv run pytest -k test_rope` |
 
 > [!warning] `Problem (rope)` 高频踩坑自检清单（全篇挂单测率 Top 1！）
 > 1. **【头号杀手】照搬 HuggingFace LLaMA 的「前后对半切分」而非官方题面的「相邻偶奇配对」**：
@@ -795,7 +795,7 @@ $$
 | :--- | :--- |
 | **推荐函数签名** | 1. `def softmax(x: torch.Tensor, dim: int) -> torch.Tensor`<br>2. `def scaled_dot_product_attention(Q: torch.Tensor, K: torch.Tensor, V: torch.Tensor, mask: torch.Tensor \| None = None) -> torch.Tensor` |
 | **`adapters.py` 对接钩子** | 1. `run_softmax(in_features: Float[Tensor, " ..."], dim: int) -> Float[Tensor, " ..."]`<br>2. `run_scaled_dot_product_attention(Q: Float[Tensor, " ... queries d_k"], K: Float[Tensor, " ... keys d_k"], V: Float[Tensor, " ... keys d_v"], mask: Bool[Tensor, " ... queries keys"] \| None = None) -> Float[Tensor, " ... queries d_v"]` |
-| **集群验收命令** | `cd /data/home/xli/cs336/assignment1-basics && uv run pytest -k "test_softmax_matches_pytorch or test_scaled_dot_product_attention or test_4d_scaled_dot_product_attention"` |
+| **集群验收命令** | `cd ~/cs336/assignment1-basics && uv run pytest -k "test_softmax_matches_pytorch or test_scaled_dot_product_attention or test_4d_scaled_dot_product_attention"` |
 
 > [!warning] `softmax` 与 `scaled_dot_product_attention` 高频踩坑自检清单
 > 1. **【极高频挂单测大坑】布尔掩码 `True` / `False` 极性写反！**：
@@ -909,7 +909,7 @@ $$
 | **推荐类名与签名** | `class CausalMultiHeadSelfAttention(torch.nn.Module):`<br>`def __init__(self, d_model: int, num_heads: int, rope: RotaryPositionalEmbedding \| None = None, device: torch.device \| None = None, dtype: torch.dtype \| None = None)`<br>`def forward(self, x: torch.Tensor, token_positions: torch.Tensor \| None = None) -> torch.Tensor` |
 | **子模块命名契约** | **强烈建议命名为 `self.q_proj`、`self.k_proj`、`self.v_proj`、`self.output_proj`**（均为 `Linear(d_model, d_model)`），与官方 `state_dict` 中的 `attn.q_proj.weight` / `attn.k_proj.weight` / `attn.v_proj.weight` / `attn.output_proj.weight` 100% 零转换对齐！（进阶单矩阵合并写法亦在下方参考框中同时给出） |
 | **`adapters.py` 双钩子** | 1. `run_multihead_self_attention(d_model, num_heads, q_proj_weight, k_proj_weight, v_proj_weight, o_proj_weight, in_features)`<br>2. `run_multihead_self_attention_with_rope(d_model, num_heads, max_seq_len, theta, q_proj_weight, k_proj_weight, v_proj_weight, o_proj_weight, in_features, token_positions=None)` |
-| **集群验收命令** | `cd /data/home/xli/cs336/assignment1-basics && uv run pytest -k "test_multihead_self_attention"`（一条命令同时跑完无 RoPE 与带 RoPE 两项测试） |
+| **集群验收命令** | `cd ~/cs336/assignment1-basics && uv run pytest -k "test_multihead_self_attention"`（一条命令同时跑完无 RoPE 与带 RoPE 两项测试） |
 
 > [!warning] `Problem (multihead_self_attention)` 高频踩坑自检清单
 > 1. **【头维度位置放错】拆分多头时没把 `num_heads` 挪到 `seq_len` 前面**：
@@ -1160,7 +1160,7 @@ $$
 | :--- | :--- |
 | **推荐类名与签名** | 1. `class TransformerBlock(nn.Module): __init__(self, d_model: int, num_heads: int, d_ff: int, rope: RotaryPositionalEmbedding \| None = None, device=None, dtype=None)`<br>2. `class TransformerLM(nn.Module): __init__(self, vocab_size: int, context_length: int, d_model: int, num_layers: int, num_heads: int, d_ff: int, rope_theta: float, device=None, dtype=None)` |
 | **`adapters.py` 双钩子** | 1. `run_transformer_block(d_model, num_heads, d_ff, max_seq_len, theta, weights, in_features)`<br>2. `run_transformer_lm(vocab_size, context_length, d_model, num_layers, num_heads, d_ff, rope_theta, weights, in_indices)` |
-| **集群验收命令** | `cd /data/home/xli/cs336/assignment1-basics && uv run pytest -k "test_transformer_block or test_transformer_lm"`（同时覆盖完整长度与 `test_transformer_lm_truncated_input` 截断序列测试） |
+| **集群验收命令** | `cd ~/cs336/assignment1-basics && uv run pytest -k "test_transformer_block or test_transformer_lm"`（同时覆盖完整长度与 `test_transformer_lm_truncated_input` 截断序列测试） |
 
 > [!warning] `TransformerBlock` 与 `TransformerLM` 高频踩坑自检清单
 > 1. **【经典致命错误】在 `TransformerLM.forward` 末尾多画蛇添足套了一层 `softmax`！**：
@@ -1506,7 +1506,7 @@ flowchart TD
 
 ### 5.3 本篇全部 `Problem` 与实验室集群一键验收速查表
 
-在实验室服务器 `/data/home/xli/cs336/assignment1-basics` 下完成代码与 `tests/adapters.py` 接线后，按自底向上依赖顺序执行下表验收命令，确保 14 项单元测试全部绿灯通过：
+在实验室服务器 `~/cs336/assignment1-basics` 下完成代码与 `tests/adapters.py` 接线后，按自底向上依赖顺序执行下表验收命令，确保 14 项单元测试全部绿灯通过：
 
 | 题号标识 (`Problem`) | 分值 | `tests/adapters.py` 钩子函数 | 精确单测验收命令 (`uv run pytest ...`) | 最核心防挂点速查 |
 | :--- | :---: | :--- | :--- | :--- |
@@ -1525,7 +1525,7 @@ flowchart TD
 本篇全量回归一键通关命令（在登录节点 CPU 上约 1 秒跑完）：
 
 ```bash
-cd /data/home/xli/cs336/assignment1-basics && \
+cd ~/cs336/assignment1-basics && \
 uv run pytest tests/test_model.py -k "test_linear or test_embedding or test_rmsnorm or test_silu or test_swiglu or test_rope or test_scaled_dot_product_attention or test_multihead_self_attention or test_transformer_block or test_transformer_lm" && \
 uv run pytest tests/test_nn_utils.py -k "test_softmax_matches_pytorch"
 ```

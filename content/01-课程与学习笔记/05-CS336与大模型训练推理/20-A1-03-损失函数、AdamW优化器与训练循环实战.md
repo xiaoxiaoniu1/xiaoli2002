@@ -152,11 +152,11 @@ $$
 | **返回值** | `Float[Tensor, ""]` | 全批次所有样本/序列位置交叉熵损失的算术平均值（零维标量 Tensor，保留计算图以支持 `.backward()`）。 |
 
 - **实验室服务器验收命令**：
-  在集群工作目录 `/data/home/xli/cs336/assignment1-basics` 下，本题纯属轻量级张量测试，无需占用 GPU 节点即可秒级验通；若需在计算节点联调 BF16/CUDA 行为，可通过 `srun` 申请单卡测试：
+  在集群工作目录 `~/cs336/assignment1-basics` 下，本题纯属轻量级张量测试，无需占用 GPU 节点即可秒级验通；若需在计算节点联调 BF16/CUDA 行为，可通过 `srun` 申请单卡测试：
 
 ```bash
 # 登录节点或本地 CPU 秒级运行单测（覆盖常规数值 + 1000x 极端大数防溢出测试）
-cd /data/home/xli/cs336/assignment1-basics
+cd ~/cs336/assignment1-basics
 uv run pytest -k test_cross_entropy
 ```
 
@@ -464,7 +464,7 @@ $$
 - **实验室服务器验收命令**：
 
 ```bash
-cd /data/home/xli/cs336/assignment1-basics
+cd ~/cs336/assignment1-basics
 uv run pytest -k test_adamw
 ```
 
@@ -657,7 +657,7 @@ $$
 - **实验室服务器验收命令**：
 
 ```bash
-cd /data/home/xli/cs336/assignment1-basics
+cd ~/cs336/assignment1-basics
 uv run pytest -k test_get_lr_cosine_schedule
 ```
 
@@ -778,7 +778,7 @@ $$
 - **实验室服务器验收命令**：
 
 ```bash
-cd /data/home/xli/cs336/assignment1-basics
+cd ~/cs336/assignment1-basics
 uv run pytest -k test_gradient_clipping
 ```
 
@@ -985,7 +985,7 @@ $$
 - **实验室服务器验收命令**：
 
 ```bash
-cd /data/home/xli/cs336/assignment1-basics
+cd ~/cs336/assignment1-basics
 uv run pytest tests/test_data.py
 ```
 
@@ -1148,7 +1148,7 @@ uv run pytest tests/test_data.py
 - **实验室服务器验收命令**：
 
 ```bash
-cd /data/home/xli/cs336/assignment1-basics
+cd ~/cs336/assignment1-basics
 uv run pytest tests/test_serialization.py
 ```
 
@@ -1304,7 +1304,7 @@ $$
 - **实验室 Slurm 集群（5 节点 12×RTX 3090 + `~/data1/` 数据盘）单卡验收命令**：
 
 ```bash
-cd /data/home/xli/cs336/assignment1-basics
+cd ~/cs336/assignment1-basics
 
 # 1. 快速烟雾测试（申请 1 张 RTX 3090 跑 50 步，验证初始 Loss ≈ ln(V) ≈ 9.21、下降趋势与检查点保存恢复）
 srun --gres=gpu:1 --cpus-per-task=8 --mem=32G uv run python -m cs336_basics.train \
@@ -1696,7 +1696,7 @@ flowchart TD
 
 ### 6.2 本篇全部 `Problem` 钩子映射与实验室一键验收速查表
 
-在实验室集群 `/data/home/xli/cs336/assignment1-basics` 目录下完成代码编写与 `tests/adapters.py` 接线后，可对照下表逐项核验本篇覆盖的全部 8 项官方任务：
+在实验室集群 `~/cs336/assignment1-basics` 目录下完成代码编写与 `tests/adapters.py` 接线后，可对照下表逐项核验本篇覆盖的全部 8 项官方任务：
 
 | 官方题号 (`Problem`) | 分值 | 建议实现模块路径 | `tests/adapters.py` 钩子函数 | 官方单测 / 实验验收命令 | 最核心防挂红线速查 |
 | :--- | :---: | :--- | :--- | :--- | :--- |
@@ -1712,7 +1712,7 @@ flowchart TD
 在实验室登录节点（CPU 秒级完成）一次性跑通本篇全部自动化单元测试的回归命令如下：
 
 ```bash
-cd /data/home/xli/cs336/assignment1-basics && \
+cd ~/cs336/assignment1-basics && \
 uv run pytest \
   tests/test_nn_utils.py -k "test_cross_entropy or test_gradient_clipping" && \
 uv run pytest \

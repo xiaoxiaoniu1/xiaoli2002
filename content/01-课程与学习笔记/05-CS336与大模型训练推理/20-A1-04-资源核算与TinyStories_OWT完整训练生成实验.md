@@ -491,7 +491,7 @@ $$
 - **核心契约细节**：
   1. **滑动窗口裁剪**：若生成过程中当前序列总长超过模型的 `context_length`（例如 TinyStories 训练时 `context_length = 256`，而 `prompt + max_new_tokens > 256`），送入 `model(...)` 前必须切片取最近末尾 `x[:, -context_length:]`，否则会越过 RoPE 预计算缓冲区的 `max_seq_len` 触发 `IndexError`！
   2. **提前终止（Early Stopping）**：一旦本步采样出的 `next_token_id == eos_token_id`（对应 `<|endoftext|>` 的词元 ID），将其追加到输出序列（或按约定停止）并立即 `break` 跳出循环。
-  3. **实验室服务器命令行运行示例**（在 `/data/home/xli/cs336/assignment1-basics` 下）：
+  3. **实验室服务器命令行运行示例**（在 `~/cs336/assignment1-basics` 下）：
      ```bash
      uv run python scripts/generate.py \
        --checkpoint ~/data1/cs336_runs/tinystories_baseline/ckpt_best.pt \
@@ -917,7 +917,7 @@ $$
 >    注意 P18 视频中主讲人为了在笔记本显卡上省时间，把 `BS=64` 的步数缩减到了 `5,000` 步（仅处理了 $64 \times 5000 \times 256 = 81.92\text{M}$ Tokens，只有官方要求 `327.68M` 的 **四分之一**！），因此他的最优 `val_loss` 停在了 `1.49`。只要你在单张 RTX 3090 上开启 `--bf16 --compile` 跑满官方规定的 `327.68M` Tokens（例如 `BS=128, total_steps=10000` 或 `BS=64, total_steps=20000`），仅需 **16–19 分钟** 就能轻松降到 **`1.37 ~ 1.41`**，稳稳通关 `<= 1.45`！
 > 2. **改了 `batch_size` 或 `total_steps`，却忘了同步修改余弦退火终点 `cosine_cycle_iters`（$T_c$）**：
 >    官方 PDF 第 40 页特别提醒：当总训练步数为 $N$ 时，务必令 $T_c = N$，使学习率在训练结束那一刻恰好退火至 $\alpha_{\min}$。若 $N = 10000$ 而 $T_c$ 还写死为 $20000$，训练结束时学习率仍停在半山腰，最终 `val_loss` 会平白损失 `0.05+`！
-> 3. **把几个 GB 的 `.bin/.npy` 数据集放在 NFS 共享主目录 `/data/home/xli` 而非高速大容量存储 `~/data1/`**：
+> 3. **把几个 GB 的 `.bin/.npy` 数据集放在 NFS 共享主目录 `~` 而非高速大容量存储 `~/data1/`**：
 >    多节点并发 `np.memmap` 随机切片时，把预处理好的 `tinystories_train.bin`、`tinystories_val.bin` 以及 checkpoint 输出目录统一放在 `~/data1/cs336_data/` 与 `~/data1/cs336_runs/` 下，既不挤占主目录配额，又能避免多卡同时写 checkpoint 卡死 NFS。
 > 4. **保存 `torch.compile(model)` 包装后的 `model.state_dict()`**：
 >    `torch.compile` 会在所有参数键名前加上 `_orig_mod.` 前缀（如 `_orig_mod.token_embeddings.weight`），导致后续未编译的 `generate.py` 加载检查点时报 `Missing key(s) in state_dict`。务必向 `save_checkpoint` 传入编译前的原始 `raw_model`！
@@ -931,13 +931,13 @@ $$
 
 > [!example]- 对照点我：12×RTX 3090 集群 `sbatch --array=0-5` 并行扫描模板与实测基准结果表
 > **1. 实验室 Slurm 集群一键并发跑完 6 组学习率的脚本模板（`scripts/slurm_lr_sweep.sh`）**：
-> 在登录节点 `/data/home/xli/cs336/assignment1-basics` 下提交 `sbatch scripts/slurm_lr_sweep.sh`，6 张 RTX 3090 并行约 18 分钟全部收工：
+> 在登录节点 `~/cs336/assignment1-basics` 下提交 `sbatch scripts/slurm_lr_sweep.sh`，6 张 RTX 3090 并行约 18 分钟全部收工：
 >
 > ```bash
 > #!/bin/bash
 > #SBATCH --job-name=cs336_a1_lr
-> #SBATCH --output=/data/home/xli/data1/cs336_runs/slurm_logs/lr_%A_%a.out
-> #SBATCH --error=/data/home/xli/data1/cs336_runs/slurm_logs/lr_%A_%a.err
+> #SBATCH --output=~/data1/cs336_runs/slurm_logs/lr_%A_%a.out
+> #SBATCH --error=~/data1/cs336_runs/slurm_logs/lr_%A_%a.err
 > #SBATCH --ntasks=1
 > #SBATCH --cpus-per-task=6
 > #SBATCH --gres=gpu:1
@@ -946,7 +946,7 @@ $$
 > #SBATCH --array=0-5
 >
 > set -euo pipefail
-> cd /data/home/xli/cs336/assignment1-basics
+> cd ~/cs336/assignment1-basics
 > mkdir -p ~/data1/cs336_runs/slurm_logs
 >
 > # 6 组对数网格最大学习率：从保守 3e-4 跨过最优甜点直至崩溃发散区 8e-2
@@ -1201,8 +1201,8 @@ $$
 > ```bash
 > #!/bin/bash
 > #SBATCH --job-name=cs336_a1_abl
-> #SBATCH --output=/data/home/xli/data1/cs336_runs/slurm_logs/abl_%A_%a.out
-> #SBATCH --error=/data/home/xli/data1/cs336_runs/slurm_logs/abl_%A_%a.err
+> #SBATCH --output=~/data1/cs336_runs/slurm_logs/abl_%A_%a.out
+> #SBATCH --error=~/data1/cs336_runs/slurm_logs/abl_%A_%a.err
 > #SBATCH --ntasks=1
 > #SBATCH --cpus-per-task=6
 > #SBATCH --gres=gpu:1
@@ -1213,7 +1213,7 @@ $$
 > ##SBATCH --nodelist=node3
 >
 > set -euo pipefail
-> cd /data/home/xli/cs336/assignment1-basics
+> cd ~/cs336/assignment1-basics
 >
 > NAMES=("abl_no_rmsnorm_highlr" "abl_no_rmsnorm_lowlr" "abl_postnorm" "abl_nope" "abl_silu_4d")
 > EXTRA_ARGS=(
@@ -1319,7 +1319,7 @@ OpenWebText 是 GPT-2 闭源训练语料 WebText 的开源复现版本（抓取 
 > **1. 实验室单卡 RTX 3090 运行命令（约 29 分钟跑完 `327.68M` Tokens，最终 `val_loss ≈ 3.88 ~ 3.98`）**：
 >
 > ```bash
-> cd /data/home/xli/cs336/assignment1-basics && \
+> cd ~/cs336/assignment1-basics && \
 > uv run python scripts/train.py \
 >   --train-bin ~/data1/cs336_data/owt_train_32k.bin \
 >   --val-bin ~/data1/cs336_data/owt_val_32k.bin \

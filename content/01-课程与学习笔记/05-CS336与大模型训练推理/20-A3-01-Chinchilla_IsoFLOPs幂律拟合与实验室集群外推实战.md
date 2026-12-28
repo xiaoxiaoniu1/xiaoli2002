@@ -1230,7 +1230,7 @@ $$
 
 ### 4.1 痛点破局设计：为什么 Scaling Laws 实验天然是千兆以太网多机集群的“完美负载”？
 
-对于没有斯坦福 8 位学号与校园网 VPN 的校外自学者来说，做到 Assignment 3 Section 3 时往往只能对着 `http://hyperturing.stanford.edu:8000` 望洋兴叹。但如果你手头正好有我们实验室这套 **5 节点 `12×RTX 3090`（24GB）Slurm 集群（`node1`–`node5`，代码目录 `/data/home/xli/cs336/`，大容量本地/共享数据盘 `/workspace/` 14TB）**——或者哪怕只有一台笔记本电脑——你完全可以把这道 50 分压轴大题跑出比调远程黑盒 API 更透彻的工业级体验！
+对于没有斯坦福 8 位学号与校园网 VPN 的校外自学者来说，做到 Assignment 3 Section 3 时往往只能对着 `http://hyperturing.stanford.edu:8000` 望洋兴叹。但如果你手头正好有我们实验室这套 **5 节点 `12×RTX 3090`（24GB）Slurm 集群（`node1`–`node5`，代码目录 `~/cs336/`，大容量本地/共享数据盘 `/workspace/` 14TB）**——或者哪怕只有一台笔记本电脑——你完全可以把这道 50 分压轴大题跑出比调远程黑盒 API 更透彻的工业级体验！
 
 先回想一个我们在上一篇 `A2-03` 中反复强调的物理瓶颈：实验室 `node1`–`node5` 之间由**千兆以太网（1GbE，`125 MB/s`）**互联，因此跨节点跑高频梯度同步的 DDP / FSDP 会被网络通信彻底拖垮。**但在 Assignment 3 的 Scaling Laws 探索阶段，情况发生了 180 度大逆转**：
 - 铺设 5 档 IsoFLOPs 剖面所需的 **25 组中小规模预训练实验（`3.5M` 至 `125M` 参数）彼此之间 100% 独立、零跨机梯度通信**！
@@ -1604,11 +1604,11 @@ $$
 
 - **12 卡并发总墙钟时间核算**：25 组实验累计总算力约 $5.2 \times 10^{18}$ FLOPs，折合单张 RTX 3090 约 `21.2` 小时；通过 Slurm `--array=0-24%12` 分发到 `node1`–`node5` 的 12 张 RTX 3090 并行执行，**总物理等待时间仅需约 `1.7` 小时**！
 - **集群目录与 I/O 避坑规范**：
-  - 代码放置于共享主目录 `/data/home/xli/cs336/assignment3-scaling/`；
+  - 代码放置于共享主目录 `~/cs336/assignment3-scaling/`；
   - 语料二进制文件 `owt_train.bin` / `owt_valid.bin` 及各实验输出 JSON 统一指向大容量数据盘 `/workspace/cs336_a3/`（若各节点 `/data1` 为节点本地 NVMe/RAID，先用 `srun -N 5 cp` 同步一份只读 `owt_train.bin` 到各节点本地 `/workspace/datasets/`，可彻底避免 12 个进程通过千兆网争抢 NFS 读盘带宽！）。
 - **一键提交与拟合验收命令**：
   ```bash
-  cd /data/home/xli/cs336/assignment3-scaling
+  cd ~/cs336/assignment3-scaling
   # 1. 生成 25 组严格对齐余弦周期与 Tensor Core 64 倍数的实验清单
   uv run python scripts/gen_3090_isoflops_grid.py --out /workspace/cs336_a3/grid_25.json
 
@@ -1881,7 +1881,7 @@ $$
 > export OMP_NUM_THREADS=4
 > export MKL_NUM_THREADS=4
 >
-> cd /data/home/xli/cs336/assignment3-scaling
+> cd ~/cs336/assignment3-scaling
 > uv run python scripts/run_3090_isoflop_worker.py \
 >     --grid /workspace/cs336_a3/grid_25.json \
 >     --task-id "${SLURM_ARRAY_TASK_ID}" \

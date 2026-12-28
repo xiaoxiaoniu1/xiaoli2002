@@ -44,7 +44,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/03-LLM与Agent/02-飞书原�
 
 **主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.2 Agent 原理]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#工具调用 · 超时后怎样判断服务是否恢复|工具调用 · 课堂与项目]]
 
-**选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s01_agent_loop|s01 最小循环]]。沿 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/01-意图识别策略|OmniDesk 意图识别]] 到 [graph.py](file://~/Developer/OmniDesk/ai-python/app/agent/graph.py)，给每个节点写一个输入、动作、观察或结束条件。
+**选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] · [[01-课程与知识笔记/LLM/Agent/learn-claude-code/s01_agent_loop|s01 最小循环]] · [[01-课程与知识笔记/论文/04-推理与智能体/11-ReAct/ReAct|ReAct 原论文精读]]。沿 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/01-意图识别策略|OmniDesk 意图识别]] 到 [graph.py](file://~/Developer/OmniDesk/ai-python/app/agent/graph.py)，给每个节点写一个输入、动作、观察或结束条件。
 
 **验证**　读 [test_three_tier_intent_classifier 与 test_langgraph_react_tool_loop_streaming_deltas_and_citations](file://~/Developer/OmniDesk/ai-python/tests/test_intent_and_agent_graph.py)。前一个模拟用例中“你好呀”命中规则，分类环节不必调用两种外部模型。后一个先发工具请求，再收到可作答信号，最后输出答复。指出哪一步把工具结果送回了下一轮。
 
@@ -152,7 +152,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/03-LLM与Agent/02-飞书原�
 
 **主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#主动式智能体|飞书 · 主动介入时机]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#性能与评测 · 主动提醒真的有用吗|性能与评测 · 课堂与项目]]
 
-**选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/19-主动式 Agent/note|P19 主动式 Agent]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L19-人机协作与需求验收/note|L19 人机协作]]。看 [[02-项目实战笔记/ModelScope-5.1/00-赛事路线与待确认项|ModelScope 5.1]] 的 [reducer.py](file://~/Developer/modelscope51-personal-agent/src/pa/reducer.py) 和 [scheduler.py](file://~/Developer/modelscope51-personal-agent/src/pa/scheduler.py)，区分事件发生时间、到达时间、处理完成时间，以及立即提醒、稍后汇总、静默记录和忽略。
+**选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/19-主动式 Agent/note|P19 主动式 Agent]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L19-人机协作与需求验收/note|L19 人机协作]] · [[01-课程与知识笔记/CS/斯坦福 CS146S 现代软件开发/每周笔记/03 Skills 与常驻 Agent|CS146S 常驻 Agent 与 Skills]]。看 [[02-项目实战笔记/ModelScope-5.1/00-赛事路线与待确认项|ModelScope 5.1]] 的 [reducer.py](file://~/Developer/modelscope51-personal-agent/src/pa/reducer.py) 和 [scheduler.py](file://~/Developer/modelscope51-personal-agent/src/pa/scheduler.py)，区分事件发生时间、到达时间、处理完成时间，以及立即提醒、稍后汇总、静默记录和忽略。
 
 **验证**　在 [test_matter_reducer_a_to_b_to_a_and_stale_frame_protection](file://~/Developer/modelscope51-personal-agent/tests/test_runtime.py) 里，旧截图事件时间 150，撤回通知时间 500，截图直到 1800 才处理完。核对结果 `STALE_IGNORED`，会议仍为 10 点、版本仍为 3。再用同文件的 `golden_trace` 对照检查急事召回和聊天首段等待。这里默认是模拟模型。
 
@@ -164,7 +164,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/03-LLM与Agent/02-飞书原�
 
 **主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#训练与数据|飞书 · 训练与数据]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#后训练 · 一次失败怎样变成训练样本|后训练 · 课堂与项目]]
 
-**选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/09-提示词与权重优化/note|P09 提示词与权重优化]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L04-记忆与技能/note|L04 记忆与技能]] · [[02-项目实战笔记/OpsGuard-Agent/07-Skill自进化与论文路线|OpsGuard 的 Skill 候选与门禁]]。沿 [miner.py](file://~/Developer/OpsGuard-Agent/agent/evolution/miner.py) → [proposer.py](file://~/Developer/OpsGuard-Agent/agent/evolution/proposer.py) → [gate.py](file://~/Developer/OpsGuard-Agent/agent/evolution/gate.py) → [registry.py](file://~/Developer/OpsGuard-Agent/agent/evolution/registry.py) 找生成、评审、晋升与回退的边界。
+**选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/09-提示词与权重优化/note|P09 提示词与权重优化]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L04-记忆与技能/note|L04 记忆与技能]] · [[01-课程与知识笔记/LLM/RSI/Self-Evolving 01 自进化 Agent——上下文记忆、参数与结构进化/note|RSI 01 三层自进化]] · [[01-课程与知识笔记/LLM/RSI/Self-Evolving 02 DarwinX：Harness自进化（遗传算法）/note|RSI 02 DarwinX Harness 自进化]] · [[02-项目实战笔记/OpsGuard-Agent/07-Skill自进化与论文路线|OpsGuard 的 Skill 候选与门禁]]。沿 [miner.py](file://~/Developer/OpsGuard-Agent/agent/evolution/miner.py) → [proposer.py](file://~/Developer/OpsGuard-Agent/agent/evolution/proposer.py) → [gate.py](file://~/Developer/OpsGuard-Agent/agent/evolution/gate.py) → [registry.py](file://~/Developer/OpsGuard-Agent/agent/evolution/registry.py) 找生成、评审、晋升与回退的边界。
 
 **验证**　读 [test_dev_only_even_before_callback 与 test_single_or_repeated_evidence_cannot_generate](file://~/Developer/OpsGuard-Agent/tests/test_stage4_evolution.py)，指出哪些输入会在生成候选前被挡下。先定开发、选择和封存任务的边界。只有开发组轨迹进入候选生成，选择组按约定比较，封存组不参与选型。
 
@@ -176,7 +176,7 @@ LLM 和 Agent 一起用 [[00-学习路线与求职/03-LLM与Agent/02-飞书原�
 
 **主读**　[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#系统验证与安全|飞书 · 11.5 Harness Engineering]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#工作流 · 慢请求和重复工单怎么排查|工作流 · 课堂与项目]]
 
-**选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/18-编程 Agent/note|P18 编程 Agent]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]] · [[02-项目实战笔记/OpsGuard-Agent/02-执行底座讲解与验证|OpsGuard 执行底座]]。Harness 是模型外侧负责调用、约束、记录与验收的执行环境。读 [sdk_runner.py](file://~/Developer/OpsGuard-Agent/agent/core/sdk_runner.py) 与 [run_context.py](file://~/Developer/OpsGuard-Agent/agent/core/run_context.py)。需要对照其他实现时再查 [mewcode-harness](https://github.com/xiaoxiaoniu1/mewcode-harness)，先按仓库现有代码核对能力。
+**选查与实践**　[[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/18-编程 Agent/note|P18 编程 Agent]] · [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]] · [[01-课程与知识笔记/CS/生成式软件工程/09 DeepSeek Harness (1)/note|南大生成式软工 09 DeepSeek Harness]] · [[02-项目实战笔记/OpsGuard-Agent/02-执行底座讲解与验证|OpsGuard 执行底座]]。Harness 是模型外侧负责调用、约束、记录与验收的执行环境。读 [sdk_runner.py](file://~/Developer/OpsGuard-Agent/agent/core/sdk_runner.py) 与 [run_context.py](file://~/Developer/OpsGuard-Agent/agent/core/run_context.py)。需要对照其他实现时再查 [mewcode-harness](https://github.com/xiaoxiaoniu1/mewcode-harness)，先按仓库现有代码核对能力。
 
 **验证**　回看 [test_unknown_cost_prevents_next_query](file://~/Developer/OpsGuard-Agent/tests/test_sdk_runner.py)。模拟第一次返回缺少成本信息，第二次执行应标为 `cost_unknown`，实际查询次数仍为 1。再挑 `test_first_terminal_wins_and_settles_once`，说明重复终态为何只能结算一次。把输入、预算、调用次数与实际终态各写一格。
 

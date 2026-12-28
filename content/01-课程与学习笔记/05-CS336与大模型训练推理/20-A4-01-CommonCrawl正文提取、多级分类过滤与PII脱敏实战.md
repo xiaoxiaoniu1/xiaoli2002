@@ -23,7 +23,7 @@
 
 本篇 `A4-01` 完整覆盖官方 PDF **Section 1 & Section 2（pp. 1–9，共计 40 分）** 预训练网页清洗前半程的 **7 大核心工程模块**（后半程的跨文档精确/模糊去重与大规模并行过滤训练将在下一篇 `A4-02` 闭环）：
 
-1. **实验室服务器 `/workspace/cs336_a4_data/` 公共数据源一键部署**：针对官方题面中斯坦福集群内网私有路径 `/shared-data/CC/...`、`/shared-data/classifiers/...` 与 `/shared-data/wiki/...`，提供一套零内网依赖的 `wget` / `curl` 公共直链拉取与软链接脚本，将数百 MB 乃至数十 GB 的 WARC/WET 归档与分类器模型统一落盘至实验室 14TB 大存储 `/workspace/cs336_a4_data/`，彻底杜绝撑爆 `/data/home/xli/` 主目录配额。
+1. **实验室服务器 `/workspace/cs336_a4_data/` 公共数据源一键部署**：针对官方题面中斯坦福集群内网私有路径 `/shared-data/CC/...`、`/shared-data/classifiers/...` 与 `/shared-data/wiki/...`，提供一套零内网依赖的 `wget` / `curl` 公共直链拉取与软链接脚本，将数百 MB 乃至数十 GB 的 WARC/WET 归档与分类器模型统一落盘至实验室 14TB 大存储 `/workspace/cs336_a4_data/`，彻底杜绝撑爆 `~/` 主目录配额。
 2. **`Problem (look_at_cc)`（4 分）**：深入对比 WARC / WAT / WET 三种归档格式的底层字节协议，利用 `FastWARC` 流式检视原始 HTML 与官方 WET 粗抽文本中的菜单/页脚/SEO 模板垃圾，完成 25 条随机网页的人工抽检统计与高价值语料稀缺度定量诊断。
 3. **`Problem (extract_text)`（3 分）**：基于 C++ 内核加速库 `Resiliparse` 构建多编码鲁棒 HTML 正文提取器（`UTF-8` 快路径 + `detect_encoding` 自动嗅探 + `errors="replace"` 防崩兜底），纠偏原片现场敲码中的字节/字符串传参错误，跑通 `test_extract_text_from_html_bytes`。
 4. **`Problem (language_identification)`（6 分）**：拆解 `fastText` 子词哈希线性分类机制，基于 `lid.176.bin` 实现 176 语种识别，一次性排雷 **换行符 `\n` 抛 `ValueError`、`__label__` 前缀剥离与 `zh` 规范化、模块级懒加载单例防超时，以及 NumPy 2.0 `copy=False` 崩溃补丁**，并探讨语种门控对代码与低资源方言的误伤治理。
@@ -71,7 +71,7 @@ $$
 
 ### 1.2 仓库目录结构、`tests/adapters.py` 钩子总表与依赖版本排雷
 
-克隆 2026 春季官方 `assignment4-data` 仓库后（建议放置在实验室服务器 `/data/home/xli/cs336/assignment4-data`），其工程结构与核心模块职责如下：
+克隆 2026 春季官方 `assignment4-data` 仓库后（建议放置在实验室服务器 `~/cs336/assignment4-data`），其工程结构与核心模块职责如下：
 
 ```text
 assignment4-data/
@@ -120,7 +120,7 @@ assignment4-data/
 
 翻开 2026 春季版 PDF，你会看到多处以 `/shared-data/...` 开头的路径（如 `/shared-data/CC/example.warc.gz`、`/shared-data/classifiers/lid.176.bin`、`/shared-data/wiki/enwiki-20260501-extracted_urls.txt.gz`）。这些是斯坦福课程集群（Modal / Together）的挂载盘，校外机器并不存在 `/shared-data` 目录。
 
-结合我们实验室 **5 节点（`node1`–`node5`）12×RTX 3090 Slurm 集群** 的存储拓扑——主目录 `/data/home/xli/` 空间有限，而 **`/data1/` 拥有 14TB 高速大容量存储**——最规范的工程做法是在 `/workspace/cs336_a4_data/` 建立统一公共资产仓，用官方公开直链一次性拉齐全部数据与预训练分类器，再软链回项目的 `cs336_data/assets`！
+结合我们实验室 **5 节点（`node1`–`node5`）12×RTX 3090 Slurm 集群** 的存储拓扑——主目录 `~/` 空间有限，而 **`/data1/` 拥有 14TB 高速大容量存储**——最规范的工程做法是在 `/workspace/cs336_a4_data/` 建立统一公共资产仓，用官方公开直链一次性拉齐全部数据与预训练分类器，再软链回项目的 `cs336_data/assets`！
 
 下面给出可在实验室登录节点直接运行的完整初始化脚本 `setup_a4_data.sh`（支持断点续传 `-c`、Common Crawl S3 索引动态兜底，以及离线计算节点 `NLTK` 分词包预下载）：
 
@@ -223,7 +223,7 @@ echo "全部公共数据源部署完成！软链接：${PROJECT_ROOT}/cs336_data
 ### 本章小结
 
 - **算力漏斗铁律**：面对百亿网页，清洗算子必须按单篇单位淘汰成本 $\tau_k / (1 - s_k)$ 从轻到重级联排布，先用微秒/亚毫秒算子砍掉大半垃圾，再调用重型分词与分类器。
-- **工程隔离铁律**：一切 GB 级 `.warc.gz` / `.wet.gz` 数据分片与百 MB 级 `.bin` 分类器权重一律落盘 `/workspace/cs336_a4_data/` 并通过软链挂载，严禁塞进 Git 仓库或撑爆 `/data/home/xli/`。
+- **工程隔离铁律**：一切 GB 级 `.warc.gz` / `.wet.gz` 数据分片与百 MB 级 `.bin` 分类器权重一律落盘 `/workspace/cs336_a4_data/` 并通过软链挂载，严禁塞进 Git 仓库或撑爆 `~/`。
 
 ---
 

@@ -1897,7 +1897,7 @@ flowchart TD
 
 ### 6.3 本篇全部 `Problem` 验收命令与防挂要点一页纸速查表
 
-在实验室 Slurm 集群工作目录（如 `/data/home/xli/cs336/assignment2-systems`）完成代码编写后，按以下顺序逐题验收：
+在实验室 Slurm 集群工作目录（如 `~/cs336/assignment2-systems`）完成代码编写后，按以下顺序逐题验收：
 
 | 官方题号 (`Problem`) | 分值 | `tests/adapters.py` 钩子函数 / 脚本 | 实验室集群精确验收命令 | 头号防挂红线速查 |
 | :--- | :---: | :--- | :--- | :--- |

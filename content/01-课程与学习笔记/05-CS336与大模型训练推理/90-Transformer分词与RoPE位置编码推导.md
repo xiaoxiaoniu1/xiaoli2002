@@ -13,7 +13,7 @@ tags:
 
 ## Byte-Level BPE 为什么能消灭 `<unk>`
 
-以 `minbpe` 与 [[Lec01&02-分词器|CS336 概述与分词]] 的实现为参照，字节级 BPE（Byte-Level Byte Pair Encoding）直接以 UTF-8 的 $256$ 个基础字节（$0 \dots 255$）作为初始词表，并在预分词（Pre-tokenization 正则切分，防止跨标点/换行错误合并）后的词块内迭代统计最高频相邻 token 对 $(u, v) \to w$：
+以 `minbpe` 与 [[Lec01-课程总览与分词器(Tokenization)|CS336 概述与分词]] 的实现为参照，字节级 BPE（Byte-Level Byte Pair Encoding）直接以 UTF-8 的 $256$ 个基础字节（$0 \dots 255$）作为初始词表，并在预分词（Pre-tokenization 正则切分，防止跨标点/换行错误合并）后的词块内迭代统计最高频相邻 token 对 $(u, v) \to w$：
 
 - **词表大小与序列长度的权衡**：词表 $V$ 越大，单 token 压缩率越高（同样文本对应的序列长度 $S$ 更短，直接降低 [[91-PagedAttention与vLLM显存吞吐折中]] 中的注意力计算与 KV Cache 长度），但 Embedding / LM Head 参数矩阵 $2 \times V \times d_{\text{model}}$ 的显存与 Softmax 开销随之线性增长。
 
