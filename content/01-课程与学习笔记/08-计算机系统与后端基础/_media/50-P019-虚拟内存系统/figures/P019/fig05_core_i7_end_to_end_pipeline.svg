@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 680" width="1180" height="680">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 13px; fill: #475569; }
+      .sec { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0F172A; }
+      .mono-b { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .mono-sm { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="680" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">据课堂原例重绘：Intel Core i7 端到端地址翻译（48-bit VA → 52-bit PA）与 L1 d-Cache 全链路数据流</text>
+
+<text x="28" y="58" class="subtitle">页大小 4 KB (12-bit VPO/PPO) · L1 d-TLB (64 项, 4 路 → 16 组) · 四级页表 (9×4=36-bit VPN) · L1 d-Cache (32 KB, 8 路, 64 组)</text>
+<rect x="50" y="88" width="140" height="52" rx="8" fill="#1E293B"/>
+<text x="120" y="120" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">CPU 核心</text>
+<line x1="120" y1="140" x2="120" y2="180" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<text x="132" y="166" class="lbl-b" fill="#1D4ED8">发出 48-bit 虚拟地址 (VA)</text>
+<rect x="50" y="186" width="230" height="44" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<rect x="280" y="186" width="110" height="44" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="165" y="213" text-anchor="middle" class="mono-b" fill="#1E3A8A">VPN (36 bits, [47:12])</text>
+<text x="335" y="213" text-anchor="middle" class="mono-b" fill="#92400E">VPO (12b)</text>
+<line x1="165" y1="230" x2="165" y2="266" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="75" y="270" width="180" height="38" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<rect x="255" y="270" width="75" height="38" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="165" y="294" text-anchor="middle" class="mono-b" fill="#1E3A8A">TLBT (32 bits)</text>
+<text x="292" y="294" text-anchor="middle" class="mono-b" fill="#1E3A8A">TLBI (4b)</text>
+<rect x="135" y="338" width="295" height="106" rx="8" fill="#FDF2F8" stroke="#DB2777" stroke-width="1.8"/>
+<text x="282" y="362" text-anchor="middle" class="sec" fill="#9D174D">L1 d-TLB（16 组 × 4 路 = 64 项）</text>
+<rect x="158" y="374" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="220" y="374" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="282" y="374" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="344" y="374" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="158" y="392" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="220" y="392" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="282" y="392" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="344" y="392" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="158" y="410" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="220" y="410" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="282" y="410" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<rect x="344" y="410" width="58" height="15" fill="#FCE7F3" stroke="#F472B6"/>
+<text x="282" y="438" text-anchor="middle" class="small" fill="#9D174D">4-bit TLBI 选组，32-bit TLBT 并行比对 4 路</text>
+<line x1="292" y1="308" x2="292" y2="336" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<line x1="165" y1="308" x2="190" y2="336" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<path d="M 75 210 L 34 210 L 34 504 L 58 504" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+<path d="M 135 390 L 34 390" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="44" y="472" class="lbl-b" fill="#DC2626">TLB 未命中 (Miss)：硬件遍历四级页表</text>
+<rect x="62" y="486" width="92" height="34" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+<text x="108" y="508" text-anchor="middle" class="mono-b" fill="#1E3A8A">VPN1 (9b)</text>
+<rect x="80" y="552" width="56" height="84" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="80" y="584" width="56" height="22" fill="#C7D2FE" stroke="#4F46E5"/>
+<text x="108" y="599" text-anchor="middle" class="mono-sm">L1 PTE</text>
+<line x1="108" y1="520" x2="108" y2="550" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 136 595 L 156 595 L 156 562 L 174 562" fill="none" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="158" y="486" width="92" height="34" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+<text x="204" y="508" text-anchor="middle" class="mono-b" fill="#1E3A8A">VPN2 (9b)</text>
+<rect x="176" y="552" width="56" height="84" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="176" y="584" width="56" height="22" fill="#C7D2FE" stroke="#4F46E5"/>
+<text x="204" y="599" text-anchor="middle" class="mono-sm">L2 PTE</text>
+<line x1="204" y1="520" x2="204" y2="550" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 232 595 L 252 595 L 252 562 L 270 562" fill="none" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="254" y="486" width="92" height="34" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+<text x="300" y="508" text-anchor="middle" class="mono-b" fill="#1E3A8A">VPN3 (9b)</text>
+<rect x="272" y="552" width="56" height="84" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="272" y="584" width="56" height="22" fill="#C7D2FE" stroke="#4F46E5"/>
+<text x="300" y="599" text-anchor="middle" class="mono-sm">L3 PTE</text>
+<line x1="300" y1="520" x2="300" y2="550" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 328 595 L 348 595 L 348 562 L 366 562" fill="none" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="350" y="486" width="92" height="34" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+<text x="396" y="508" text-anchor="middle" class="mono-b" fill="#1E3A8A">VPN4 (9b)</text>
+<rect x="368" y="552" width="56" height="84" rx="4" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="368" y="584" width="56" height="22" fill="#C7D2FE" stroke="#4F46E5"/>
+<text x="396" y="599" text-anchor="middle" class="mono-sm">L4 PTE</text>
+<line x1="396" y1="520" x2="396" y2="550" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="20" y="568" class="mono-b" fill="#4F46E5">CR3</text>
+<line x1="50" y1="564" x2="78" y2="564" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="250" y="656" text-anchor="middle" class="small">四级页表级联查询（CR3 存 L1 物理基址，每级 512 项 × 8B = 4KB）</text>
+<rect x="495" y="492" width="190" height="46" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+<rect x="685" y="492" width="100" height="46" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="590" y="520" text-anchor="middle" class="mono-b" fill="#065F46">PPN (40 bits, [51:12])</text>
+<text x="735" y="520" text-anchor="middle" class="mono-b" fill="#92400E">PPO (12b)</text>
+<text x="695" y="564" text-anchor="middle" class="sec" fill="#065F46">52-bit 物理地址 (PA)</text>
+<path d="M 430 390 L 560 390 L 560 488" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="495" y="380" text-anchor="middle" class="lbl-b" fill="#059669">TLB 命中 (Hit)</text>
+<path d="M 424 595 L 540 595 L 540 542" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+<path d="M 390 208 L 735 208 L 735 488" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr-amber)"/>
+<text x="572" y="198" text-anchor="middle" class="small" font-weight="700" fill="#B45309">VPO 12 位直通复制为 PPO（同时送 L1 Cache 虚拟索引）</text>
+<line x1="785" y1="515" x2="832" y2="515" stroke="#0F172A" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="836" y="492" width="166" height="46" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+<rect x="1002" y="492" width="68" height="46" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>
+<rect x="1070" y="492" width="68" height="46" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+<text x="919" y="520" text-anchor="middle" class="mono-b" fill="#065F46">CT (40 bits)</text>
+<text x="1036" y="520" text-anchor="middle" class="mono-b" fill="#92400E">CI(6b)</text>
+<text x="1104" y="520" text-anchor="middle" class="mono-b" fill="#92400E">CO(6b)</text>
+<rect x="802" y="290" width="340" height="142" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="972" y="316" text-anchor="middle" class="sec" fill="#92400E">L1 d-Cache（64 组 × 8 路 × 64B = 32 KB）</text>
+<rect x="822" y="330" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="860" y="330" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="898" y="330" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="936" y="330" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="974" y="330" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1012" y="330" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1050" y="330" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1088" y="330" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="822" y="350" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="860" y="350" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="898" y="350" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="936" y="350" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="974" y="350" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1012" y="350" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1050" y="350" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1088" y="350" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="822" y="370" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="860" y="370" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="898" y="370" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="936" y="370" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="974" y="370" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1012" y="370" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1050" y="370" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<rect x="1088" y="370" width="34" height="16" fill="#FEF3C7" stroke="#F59E0B"/>
+<text x="972" y="416" text-anchor="middle" class="small" fill="#92400E">CI (6b) 选定 64 组之一 · CT (40b) 比对 8 路物理标记 · CO (6b) 选字节</text>
+<line x1="1036" y1="492" x2="1036" y2="436" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+<line x1="919" y1="492" x2="919" y2="436" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+<rect x="772" y="92" width="144" height="46" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+<text x="844" y="120" text-anchor="middle" class="lbl-b" fill="#065F46">32/64-bit 数据结果</text>
+<line x1="844" y1="290" x2="844" y2="142" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="810" y="248" class="lbl-b" fill="#059669">L1 命中 (~4 周期)</text>
+<line x1="772" y1="114" x2="194" y2="114" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<rect x="972" y="84" width="180" height="64" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="1062" y="112" text-anchor="middle" class="lbl-b" fill="#3730A3">L2 (256KB) → L3 (8MB)</text>
+<text x="1062" y="132" text-anchor="middle" class="small" fill="#3730A3">→ DDR3 主存</text>
+<path d="M 1090 290 L 1090 152" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+<text x="1124" y="248" text-anchor="middle" class="lbl-b" fill="#DC2626">L1 未命中</text>
+<line x1="972" y1="115" x2="920" y2="115" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>

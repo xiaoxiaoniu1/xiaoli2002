@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650">
+  
+  <defs>
+    <style>
+      text { fill: #1E293B; }
+      .title { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19.5px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.8px; fill: #475569; }
+      .sec-hdr { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; }
+      .lbl { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .lbl-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; }
+      .small { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #334155; }
+      .small-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; font-weight: 700; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; }
+      .mono-b { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; }
+      .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="650" fill="#F8FAFC" rx="12"/>
+  <text x="560.0" y="34" text-anchor="middle" class="title">虚拟内存作为内存管理工具：多进程隔离共享（左）与统一 ELF 加载布局（右）（据课堂例子重绘）</text>
+  <text x="560.0" y="56" text-anchor="middle" class="subtitle">每个进程拥有独立页表与相同结构的虚拟地址空间：私有页离散映射到任意空闲物理页，共享库只读物理页全局仅存一份</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="24" y="76" width="516" height="550" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="282" y="104" text-anchor="middle" class="sec-hdr">A. 独立虚拟空间：私有页物理离散 + 共享库零拷贝共享</text>
+
+  <text x="115" y="136" text-anchor="middle" class="lbl-b" style="fill:#4F46E5">进程 1 虚拟地址空间</text>
+  <text x="42" y="156" class="mono-sm">0</text>
+  <rect x="55" y="148" width="120" height="32" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="115" y="169" text-anchor="middle" class="small">VP 0 (未用)</text>
+  <rect x="55" y="180" width="120" height="36" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="115" y="203" text-anchor="middle" class="lbl-b" style="fill:#3730A3">VP 1 (私有数据)</text>
+  <rect x="55" y="216" width="120" height="36" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="115" y="239" text-anchor="middle" class="lbl-b" style="fill:#065F46">VP 2 (libc 代码)</text>
+  <rect x="55" y="252" width="120" height="44" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="115" y="279" text-anchor="middle" class="small">... (直至 N-1)</text>
+
+  <text x="115" y="346" text-anchor="middle" class="lbl-b" style="fill:#0284C7">进程 2 虚拟地址空间</text>
+  <text x="42" y="366" class="mono-sm">0</text>
+  <rect x="55" y="358" width="120" height="32" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="115" y="379" text-anchor="middle" class="small">VP 0 (未用)</text>
+  <rect x="55" y="390" width="120" height="36" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="115" y="413" text-anchor="middle" class="lbl-b" style="fill:#075985">VP 1 (私有数据)</text>
+  <rect x="55" y="426" width="120" height="36" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="115" y="449" text-anchor="middle" class="lbl-b" style="fill:#065F46">VP 2 (libc 代码)</text>
+  <rect x="55" y="462" width="120" height="44" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="115" y="489" text-anchor="middle" class="small">... (直至 N-1)</text>
+
+  <text x="415" y="136" text-anchor="middle" class="lbl-b" style="fill:#0F172A">物理地址空间 (DRAM)</text>
+  <text x="326" y="156" class="mono-sm">0</text>
+  <rect x="340" y="148" width="150" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="340" y="176" width="150" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="340" y="204" width="150" height="34" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+  <text x="415" y="226" text-anchor="middle" class="lbl-b" style="fill:#3730A3">PP 2 (进程1 VP1)</text>
+  <rect x="340" y="238" width="150" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="340" y="266" width="150" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="340" y="294" width="150" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="340" y="322" width="150" height="42" fill="#DCFCE7" stroke="#059669" stroke-width="2.2"/>
+  <text x="415" y="340" text-anchor="middle" class="lbl-b" style="fill:#065F46">PP 6 (共享只读库)</text>
+  <text x="415" y="357" text-anchor="middle" class="small" style="fill:#065F46">如 libc.so 仅驻留一份</text>
+  <rect x="340" y="364" width="150" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="340" y="392" width="150" height="34" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="415" y="414" text-anchor="middle" class="lbl-b" style="fill:#075985">PP 8 (进程2 VP1)</text>
+  <rect x="340" y="426" width="150" height="48" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="415" y="455" text-anchor="middle" class="small">... (直至 M-1)</text>
+
+  <line x1="175" y1="198" x2="335" y2="220" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  <line x1="175" y1="234" x2="335" y2="336" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <line x1="175" y1="408" x2="335" y2="408" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="175" y1="444" x2="335" y2="348" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="255" y="192" text-anchor="middle" class="small-b" style="fill:#4F46E5">页表 1 翻译</text>
+  <text x="255" y="432" text-anchor="middle" class="small-b" style="fill:#0284C7">页表 2 翻译</text>
+
+  <rect x="44" y="530" width="476" height="78" rx="8" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="58" y="554" class="small-b">● 简化分配：虚拟连续的多页（如大数组）可零散放入任意空闲 PP，无需连续物理内存。</text>
+  <text x="58" y="575" class="small-b">● 简化共享：不同进程的 PTE 指向同一 PP 6，数十个进程共享一份 libc 物理内存。</text>
+  <text x="58" y="596" class="small-b">● 天然隔离：进程 1 的页表根本没有指向 PP 8 的表项，无法篡改进程 2 的私有数据。</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="560" y="76" width="536" height="550" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="828" y="104" text-anchor="middle" class="sec-hdr">B. 简化链接与加载：Linux x86-64 标准虚拟内存布局</text>
+
+  <rect x="646" y="128" width="212" height="46" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="752" y="149" text-anchor="middle" class="lbl-b" style="fill:#881337">内核虚拟内存 (Kernel VM)</text>
+  <text x="752" y="166" text-anchor="middle" class="small" style="fill:#9F1239">高 16 位全 1 · 用户代码不可见</text>
+
+  <rect x="646" y="174" width="212" height="50" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+  <text x="752" y="196" text-anchor="middle" class="lbl-b" style="fill:#065F46">用户栈 (User stack)</text>
+  <text x="752" y="214" text-anchor="middle" class="small" style="fill:#065F46">运行时按需向下增长</text>
+  <line x1="902" y1="224" x2="864" y2="224" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="908" y="228" class="mono-b">%rsp (栈指针)</text>
+
+  <rect x="646" y="224" width="212" height="42" fill="#F1F5F9" stroke="#94A3B8"/>
+  <line x1="752" y1="228" x2="752" y2="246" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="752" y1="264" x2="752" y2="248" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="646" y="266" width="212" height="50" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="752" y="288" text-anchor="middle" class="lbl-b" style="fill:#065F46">共享库内存映射区</text>
+  <text x="752" y="306" text-anchor="middle" class="small" style="fill:#065F46">(如 libc.so / mmap 区域)</text>
+
+  <rect x="646" y="316" width="212" height="42" fill="#F1F5F9" stroke="#94A3B8"/>
+  <line x1="752" y1="354" x2="752" y2="330" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="902" y1="358" x2="864" y2="358" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="908" y="362" class="mono-b">brk (堆顶指针)</text>
+
+  <rect x="646" y="358" width="212" height="52" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+  <text x="752" y="381" text-anchor="middle" class="lbl-b" style="fill:#065F46">运行时堆 (Run-time heap)</text>
+  <text x="752" y="399" text-anchor="middle" class="small" style="fill:#065F46">由 malloc / sbrk 向上扩展</text>
+
+  <rect x="646" y="410" width="212" height="52" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="752" y="433" text-anchor="middle" class="lbl-b" style="fill:#3730A3">读写数据段 (.data, .bss)</text>
+  <text x="752" y="451" text-anchor="middle" class="small" style="fill:#3730A3">已初始化 / 未初始化全局变量</text>
+
+  <rect x="646" y="462" width="212" height="56" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="752" y="485" text-anchor="middle" class="lbl-b" style="fill:#78350F">只读代码段</text>
+  <text x="752" y="505" text-anchor="middle" class="mono-sm" style="fill:#78350F">(.init, .text, .rodata)</text>
+  <text x="638" y="518" text-anchor="end" class="mono-b" style="fill:#4F46E5">0x400000</text>
+
+  <rect x="646" y="518" width="212" height="32" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text x="752" y="539" text-anchor="middle" class="small-b">未映射保护区 (Unused)</text>
+  <text x="638" y="550" text-anchor="end" class="mono-b">0x0</text>
+
+  <path d="M 866 412 L 878 412 L 878 516 L 866 516" fill="none" stroke="#4F46E5" stroke-width="2"/>
+  <rect x="886" y="418" width="194" height="96" rx="6" fill="#EEF2FF" stroke="#4F46E5"/>
+  <text x="983" y="440" text-anchor="middle" class="small-b" style="fill:#3730A3">execve 按需零预读加载：</text>
+  <text x="983" y="460" text-anchor="middle" class="small">仅建 Valid=0 的 PTE 指向</text>
+  <text x="983" y="479" text-anchor="middle" class="small">磁盘 ELF 文件偏移；首次</text>
+  <text x="983" y="498" text-anchor="middle" class="small">取指/访存缺页才逐页调入</text>
+
+  <rect x="578" y="562" width="500" height="48" rx="8" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="828" y="582" text-anchor="middle" class="small-b" style="fill:#78350F">简化链接：所有进程的代码段固定从 0x400000 起步，链接器无需预知物理装入位置！</text>
+  <text x="828" y="601" text-anchor="middle" class="small" style="fill:#78350F">（注：开启 ASLR 地址空间随机化时栈/堆/库基址会随机偏移，但虚拟空间线性结构不变）</text>
+</svg>

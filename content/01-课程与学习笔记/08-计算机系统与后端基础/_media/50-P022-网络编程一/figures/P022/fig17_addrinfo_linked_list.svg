@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="780" height="420">
+  
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #1e293b; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #475569; }
+    .box-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1e293b; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.8px; fill: #334155; }
+    .code { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-sm { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11.2px; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="560" rx="8"/>
+  <text class="title" x="520" y="34" text-anchor="middle">getaddrinfo 返回的 addrinfo 动态链表与协议无关遍历模型</text>
+  <text class="subtitle" x="520" y="56" text-anchor="middle">据课堂课件重绘并以 twitter.com 多 IP 解析为例：每个节点可直接向 socket() 与 connect()/bind() 喂入全套参数</text>
+
+  <!-- Stack pointer listp -->
+  <rect x="28" y="102" width="142" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text class="code-bold" x="99" y="122" text-anchor="middle">listp (result)</text>
+  <text class="small" x="99" y="139" text-anchor="middle">栈上头指针</text>
+  <line x1="170" y1="124" x2="223" y2="124" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Canonical name box -->
+  <rect x="28" y="196" width="152" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text class="code-bold" x="104" y="216" text-anchor="middle">"twitter.com\0"</text>
+  <text class="small" x="104" y="233" text-anchor="middle">规范主机名堆字符串</text>
+
+  <!-- Node 1 -->
+  <rect x="225" y="88" width="325" height="132" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <rect x="225" y="88" width="325" height="28" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+  <text class="box-title" x="387" y="107" text-anchor="middle">addrinfo 节点 1（堆内存）</text>
+  <text class="code-sm" x="238" y="134">ai_family=AF_INET, ai_socktype=SOCK_STREAM</text>
+  <text class="code-sm" x="238" y="153">ai_protocol=0,     ai_addrlen=16</text>
+  <line x1="225" y1="163" x2="550" y2="163" stroke="#cbd5e1"/>
+  <text class="code-sm" x="238" y="182" fill="#15803d">ai_canonname  (仅首节点指向规范名)</text>
+  <line x1="225" y1="177" x2="182" y2="210" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="225" y1="190" x2="550" y2="190" stroke="#cbd5e1"/>
+  <text class="code-sm" x="238" y="209">ai_next ──┐      │  <tspan fill="#1d4ed8" font-weight="700">ai_addr (SA *) ──&gt;</tspan></text>
+
+  <!-- Sockaddr 1 -->
+  <rect x="615" y="114" width="395" height="80" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+  <text class="box-title" x="632" y="138" fill="#1e40af">sockaddr_in 结构体 1 (16 Bytes)</text>
+  <text class="code-sm" x="632" y="160">sin_family = AF_INET | sin_port = htons(port)</text>
+  <text class="code-bold" x="632" y="181" fill="#1d4ed8">sin_addr   = 199.16.156.102 (0xC7109C66 大端)</text>
+  <line x1="550" y1="204" x2="613" y2="160" stroke="#2563eb" stroke-width="2.1" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 2 -->
+  <path d="M 312 214 L 312 235 L 387 235 L 387 250" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="225" y="252" width="325" height="118" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <rect x="225" y="252" width="325" height="28" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+  <text class="box-title" x="387" y="271" text-anchor="middle">addrinfo 节点 2（堆内存）</text>
+  <text class="code-sm" x="238" y="297">ai_family=AF_INET, ai_socktype=SOCK_STREAM</text>
+  <text class="code-sm" x="238" y="317">ai_canonname = NULL, ai_addrlen = 16</text>
+  <line x1="225" y1="330" x2="550" y2="330" stroke="#cbd5e1"/>
+  <text class="code-sm" x="238" y="353">ai_next ──┐      │  <tspan fill="#1d4ed8" font-weight="700">ai_addr (SA *) ──&gt;</tspan></text>
+
+  <!-- Sockaddr 2 -->
+  <rect x="615" y="268" width="395" height="80" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+  <text class="box-title" x="632" y="292" fill="#1e40af">sockaddr_in 结构体 2 (16 Bytes)</text>
+  <text class="code-sm" x="632" y="314">sin_family = AF_INET | sin_port = htons(port)</text>
+  <text class="code-bold" x="632" y="335" fill="#1d4ed8">sin_addr   = 199.16.156.230 (0xC7109CE6 大端)</text>
+  <line x1="550" y1="348" x2="613" y2="312" stroke="#2563eb" stroke-width="2.1" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 3 -->
+  <path d="M 312 360 L 312 380 L 387 380 L 387 396" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="225" y="398" width="325" height="118" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <rect x="225" y="398" width="325" height="28" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+  <text class="box-title" x="387" y="417" text-anchor="middle">addrinfo 节点 3（尾节点）</text>
+  <text class="code-sm" x="238" y="443">ai_family=AF_INET, ai_socktype=SOCK_STREAM</text>
+  <text class="code-sm" x="238" y="463">ai_canonname = NULL, ai_addrlen = 16</text>
+  <line x1="225" y1="476" x2="550" y2="476" stroke="#cbd5e1"/>
+  <text class="code-sm" x="238" y="499"><tspan fill="#dc2626" font-weight="700">ai_next = NULL</tspan>   │  <tspan fill="#1d4ed8" font-weight="700">ai_addr (SA *) ──&gt;</tspan></text>
+
+  <!-- Sockaddr 3 -->
+  <rect x="615" y="414" width="395" height="80" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+  <text class="box-title" x="632" y="438" fill="#1e40af">sockaddr_in 结构体 3 (16 Bytes)</text>
+  <text class="code-sm" x="632" y="460">sin_family = AF_INET | sin_port = htons(port)</text>
+  <text class="code-bold" x="632" y="481" fill="#1d4ed8">sin_addr   = 199.16.156.6   (0xC7109C06 大端)</text>
+  <line x1="550" y1="494" x2="613" y2="458" stroke="#2563eb" stroke-width="2.1" marker-end="url(#arrow-blue)"/>
+
+  <!-- Left Bottom Walk & Free box -->
+  <rect x="22" y="270" width="182" height="246" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <text class="box-title" x="113" y="294" text-anchor="middle" fill="#92400e">标准遍历与释放范式</text>
+  <text class="small" x="34" y="320">1. 客户端遍历链表：</text>
+  <text class="small" x="34" y="339">逐个调 socket()+connect()</text>
+  <text class="small" x="34" y="358">失败则 close() 试下一项，</text>
+  <text class="small" x="34" y="377">直至首个连接成功。</text>
+  <text class="small" x="34" y="406">2. 服务器遍历链表：</text>
+  <text class="small" x="34" y="425">逐个调 socket()+bind()，</text>
+  <text class="small" x="34" y="444">直至首个绑定成功。</text>
+  <text class="small" x="34" y="476" fill="#dc2626" font-weight="700">3. 用毕必须调用：</text>
+  <text class="code-sm" x="34" y="497" fill="#dc2626">freeaddrinfo(listp);</text>
+
+  <!-- Bottom note -->
+  <text class="small" x="520" y="544" text-anchor="middle" fill="#475569">若 hints.ai_family 设为 AF_UNSPEC，链表可同时混排 IPv6 (sockaddr_in6, 28B) 与 IPv4 (sockaddr_in, 16B) 节点，业务代码无需改动！</text>
+</svg>

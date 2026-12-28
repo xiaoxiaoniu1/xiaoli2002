@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 680" width="780" height="510">
+  
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #1e293b; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #475569; }
+    .box-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1e293b; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.8px; fill: #334155; }
+    .code { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-sm { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11.2px; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="680" rx="8"/>
+  <text class="title" x="520" y="34" text-anchor="middle">客户端与服务器 Sockets 接口系统调用全生命周期交互图</text>
+  <text class="subtitle" x="520" y="56" text-anchor="middle">据课堂全景图重绘：完整追踪 open_clientfd / open_listenfd 封装边界、listenfd 与 connfd 分工及 EOF 闭环</text>
+
+  <!-- Column Headers -->
+  <text class="title" x="275" y="92" text-anchor="middle" fill="#1d4ed8">Client（客户端进程）</text>
+  <text class="title" x="725" y="92" text-anchor="middle" fill="#b91c1c">Server（服务器进程 · 须先启动）</text>
+
+  <!-- Server Startup Grouping Box -->
+  <rect x="595" y="104" width="260" height="262" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+  <text class="small" x="725" y="123" text-anchor="middle" font-weight="700">1. 启动服务器并准备监听</text>
+
+  <!-- Client & Server getaddrinfo -->
+  <rect x="175" y="134" width="200" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text class="code-bold" x="275" y="158" text-anchor="middle">getaddrinfo()</text>
+
+  <rect x="625" y="134" width="200" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text class="code-bold" x="725" y="158" text-anchor="middle">getaddrinfo()</text>
+
+  <!-- socket() -->
+  <rect x="175" y="194" width="200" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text class="code-bold" x="275" y="218" text-anchor="middle">socket() → clientfd</text>
+
+  <rect x="625" y="194" width="200" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text class="code-bold" x="725" y="218" text-anchor="middle">socket() → sockfd</text>
+
+  <!-- Server bind() & listen() -->
+  <rect x="625" y="254" width="200" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text class="code-bold" x="725" y="278" text-anchor="middle">bind(sockfd, addr)</text>
+
+  <rect x="625" y="314" width="200" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text class="code-bold" x="725" y="338" text-anchor="middle">listen() → listenfd</text>
+
+  <!-- Client connect() & Server accept() -->
+  <rect x="175" y="382" width="200" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text class="code-bold" x="275" y="408" text-anchor="middle">connect(clientfd)</text>
+
+  <rect x="625" y="382" width="200" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text class="code-bold" x="725" y="408" text-anchor="middle">accept() → connfd</text>
+
+  <!-- Helper Braces -->
+  <path d="M 162 134 L 150 134 L 150 422 L 162 422" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <text class="code-bold" x="142" y="272" text-anchor="end" fill="#1d4ed8">open_clientfd</text>
+  <text class="small" x="142" y="290" text-anchor="end" fill="#475569">(hostname, port)</text>
+
+  <path d="M 862 134 L 874 134 L 874 352 L 862 352" fill="none" stroke="#b91c1c" stroke-width="2"/>
+  <text class="code-bold" x="884" y="242" fill="#b91c1c">open_listenfd</text>
+  <text class="small" x="884" y="260" fill="#475569">(port)</text>
+
+  <!-- Vertical Flow Arrows Top -->
+  <line x1="275" y1="172" x2="275" y2="192" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="275" y1="232" x2="275" y2="380" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <line x1="725" y1="172" x2="725" y2="192" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="725" y1="232" x2="725" y2="252" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="725" y1="292" x2="725" y2="312" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="725" y1="352" x2="725" y2="380" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Connection Request Dashed Arrow -->
+  <line x1="375" y1="403" x2="623" y2="403" stroke="#d97706" stroke-width="2.3" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+  <text class="box-title" x="500" y="391" text-anchor="middle" fill="#b45309">2. TCP 连接请求 (Connection Request)</text>
+  <text class="small" x="500" y="422" text-anchor="middle" fill="#78350f">唤醒阻塞的 accept，产出全新 connfd</text>
+
+  <!-- Phase 3: Client / Server Session Box -->
+  <rect x="135" y="444" width="730" height="122" rx="10" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.8"/>
+  <text class="box-title" x="122" y="496" text-anchor="end" fill="#be123c">3. 会话阶段</text>
+  <text class="small" x="122" y="515" text-anchor="end" fill="#9f1239">Client/Server</text>
+  <text class="small" x="122" y="532" text-anchor="end" fill="#9f1239">Session</text>
+
+  <rect x="175" y="458" width="200" height="36" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text class="code-bold" x="275" y="481" text-anchor="middle">rio_writen(clientfd)</text>
+
+  <rect x="625" y="458" width="200" height="36" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text class="code-bold" x="725" y="481" text-anchor="middle">rio_readlineb(connfd)</text>
+
+  <rect x="175" y="516" width="200" height="36" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text class="code-bold" x="275" y="539" text-anchor="middle">rio_readlineb(clientfd)</text>
+
+  <rect x="625" y="516" width="200" height="36" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text class="code-bold" x="725" y="539" text-anchor="middle">rio_writen(connfd)</text>
+
+  <line x1="275" y1="424" x2="275" y2="456" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="725" y1="424" x2="725" y2="456" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="375" y1="476" x2="623" y2="476" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text class="small" x="500" y="469" text-anchor="middle" fill="#1d4ed8">请求字节流 (Request Stream)</text>
+  <line x1="725" y1="494" x2="725" y2="514" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="625" y1="534" x2="377" y2="534" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text class="small" x="500" y="527" text-anchor="middle" fill="#047857">响应字节流 (Response Stream)</text>
+
+  <!-- Loop back inside session -->
+  <path d="M 175 534 L 152 534 L 152 476 L 173 476" fill="none" stroke="#be123c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <path d="M 825 534 L 848 534 L 848 476 L 827 476" fill="none" stroke="#be123c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+
+  <!-- Phase 4 & 5: Disconnect & EOF -->
+  <rect x="175" y="584" width="200" height="36" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+  <text class="code-bold" x="275" y="607" text-anchor="middle">4. close(clientfd)</text>
+
+  <rect x="625" y="584" width="200" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6"/>
+  <text class="code-bold" x="725" y="607" text-anchor="middle">rio_readlineb() == 0</text>
+
+  <rect x="625" y="634" width="200" height="34" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+  <text class="code-bold" x="725" y="656" text-anchor="middle">5. close(connfd)</text>
+
+  <line x1="275" y1="552" x2="275" y2="582" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="725" y1="552" x2="725" y2="582" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="375" y1="602" x2="623" y2="602" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+  <text class="code-bold" x="500" y="595" text-anchor="middle" fill="#dc2626">EOF (内核发送 TCP FIN 通知)</text>
+  <line x1="725" y1="620" x2="725" y2="632" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Server Loop Back to accept() -->
+  <path d="M 825 651 L 902 651 L 902 403 L 827 403" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text class="small" x="965" y="515" text-anchor="middle" fill="#1e40af" font-weight="700">回跳 accept</text>
+  <text class="small" x="965" y="535" text-anchor="middle" fill="#334155">等待下一客户端</text>
+  <text class="small" x="965" y="553" text-anchor="middle" fill="#334155">(listenfd 常驻)</text>
+</svg>

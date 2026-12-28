@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 13px; fill: #475569; }
+      .sec { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0F172A; }
+      .mono-b { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .mono-sm { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="560" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">补充示意：Core i7 VIPT（虚拟索引、物理标记）同周期并行流水线与 64KB 越界反例</text>
+
+<text x="28" y="58" class="subtitle">精心设计的黄金等式：32 KB ÷ (8 路 × 64 B/块) = 64 组 → 6-bit CI + 6-bit CO = 12 bits ≡ VPO，彻底消除串行等待！</text>
+<rect x="28" y="78" width="540" height="240" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="46" y="104" class="sec" fill="#991B1B">① 朴素串行方式（PIPT：先翻译完地址，再索引 L1 Cache）</text>
+<text x="46" y="138" class="small">周期 T1–T2</text>
+<rect x="130" y="120" width="180" height="32" rx="5" fill="#FCE7F3" stroke="#DB2777"/>
+<text x="220" y="141" text-anchor="middle" class="lbl-b" fill="#9D174D">查 L1 TLB 得 PPN</text>
+<text x="46" y="184" class="small">周期 T3–T4</text>
+<rect x="315" y="166" width="140" height="32" rx="5" fill="#FEF3C7" stroke="#D97706"/>
+<text x="385" y="187" text-anchor="middle" class="lbl-b" fill="#92400E">拿 PA[11:6] 索引组</text>
+<text x="46" y="230" class="small">周期 T5</text>
+<rect x="460" y="212" width="92" height="32" rx="5" fill="#DCFCE7" stroke="#059669"/>
+<text x="506" y="233" text-anchor="middle" class="lbl-b" fill="#065F46">比对 Tag</text>
+<text x="46" y="282" class="small" fill="#991B1B">痛点：L1 SRAM 读出 8 路阵列必须干等 TLB 翻译结束，总延迟直接叠加！</text>
+<rect x="592" y="78" width="540" height="240" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+<text x="610" y="104" class="sec" fill="#065F46">② Core i7 VIPT 并行流水线（TLB 查页号与 Cache 读组同拍启动！）</text>
+<text x="610" y="146" class="small">同一拍启动</text>
+<rect x="700" y="118" width="230" height="32" rx="5" fill="#FCE7F3" stroke="#DB2777"/>
+<text x="815" y="139" text-anchor="middle" class="lbl-b" fill="#9D174D">路 A：VPN[47:12] 查 TLB 得 PPN</text>
+<rect x="700" y="160" width="230" height="32" rx="5" fill="#FEF3C7" stroke="#D97706"/>
+<text x="815" y="181" text-anchor="middle" class="lbl-b" fill="#92400E">路 B：VPO[11:6] 索引 Cache 读 8 个 Tag</text>
+<rect x="946" y="138" width="166" height="36" rx="6" fill="#BBF7D0" stroke="#059669" stroke-width="1.8"/>
+<text x="1029" y="161" text-anchor="middle" class="lbl-b" fill="#065F46">一拍即合：8 路 Tag 比对</text>
+<line x1="930" y1="134" x2="944" y2="150" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+<line x1="930" y1="176" x2="944" y2="162" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+<text x="610" y="236" class="small" fill="#065F46">秘诀：VPO[11:6] 与物理地址 CI = PA[11:6] 是完全相同的 6 根铜线！</text>
+<text x="610" y="260" class="small" fill="#065F46">无需等待地址翻译即可先把对应组的 8 行 Tag + 数据块读到比较器门口！</text>
+<rect x="28" y="336" width="1104" height="202" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="46" y="362" class="sec">③ 为什么 8 路组相联 L1 Cache 容量被死死卡在 32 KB？（位宽边界严格算账）</text>
+<text x="46" y="400" class="lbl-b" fill="#065F46">✔ 32 KB (8 路, 64 组)：</text>
+<rect x="220" y="380" width="320" height="32" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="380" y="401" text-anchor="middle" class="mono-b" fill="#1E3A8A">VPN [47:12] (需经 TLB 翻译为 PPN)</text>
+<rect x="540" y="380" width="170" height="32" fill="#BBF7D0" stroke="#059669" stroke-width="2"/>
+<text x="625" y="401" text-anchor="middle" class="mono-b" fill="#065F46">CI [11:6] (6 bits)</text>
+<rect x="710" y="380" width="170" height="32" fill="#FEF3C7" stroke="#D97706"/>
+<text x="795" y="401" text-anchor="middle" class="mono-b" fill="#92400E">CO [5:0] (6 bits)</text>
+<text x="896" y="401" class="small" fill="#065F46">← CI 全部落在 VPO [11:0] 安全区内！</text>
+<text x="46" y="456" class="lbl-b" fill="#DC2626">✘ 64 KB (8 路, 128 组)：</text>
+<rect x="220" y="436" width="285" height="32" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="362" y="457" text-anchor="middle" class="mono-b" fill="#1E3A8A">VPN [47:13]</text>
+<rect x="505" y="436" width="35" height="32" fill="#FECACA" stroke="#DC2626" stroke-width="2.2"/>
+<text x="522" y="457" text-anchor="middle" class="mono-b" fill="#991B1B">b12</text>
+<rect x="540" y="436" width="170" height="32" fill="#FEE2E2" stroke="#DC2626"/>
+<text x="625" y="457" text-anchor="middle" class="mono-b" fill="#991B1B">CI [12:6] (需 7 bits!)</text>
+<rect x="710" y="436" width="170" height="32" fill="#FEF3C7" stroke="#D97706"/>
+<text x="795" y="457" text-anchor="middle" class="mono-b" fill="#92400E">CO [5:0] (6 bits)</text>
+<text x="896" y="457" class="small" fill="#DC2626">← 第 12 位溢入 VPN！VA[12] ≠ PA[12]！</text>
+<text x="46" y="510" class="small">推论：在 4KB 标准页下，要维持零同义词别名的纯硬件 VIPT，必须满足「组数 × 块大小 ≤ 页大小 (4KB)」；若想把 L1 扩到 48KB/64KB，唯一出路是同步把相联度提高到 12 路 / 16 路（保持 64 组不变）！</text>
+</svg>

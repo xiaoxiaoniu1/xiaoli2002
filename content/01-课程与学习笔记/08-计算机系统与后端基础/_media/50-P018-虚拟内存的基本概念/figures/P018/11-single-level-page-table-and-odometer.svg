@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+  
+  <defs>
+    <style>
+      text { fill: #1E293B; }
+      .title { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19.5px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.8px; fill: #475569; }
+      .sec-hdr { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; }
+      .lbl { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .lbl-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; }
+      .small { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #334155; }
+      .small-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; font-weight: 700; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; }
+      .mono-b { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; }
+      .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="580" fill="#F8FAFC" rx="12"/>
+  <text x="550.0" y="34" text-anchor="middle" class="title">单级页表硬件地址翻译通路（左）与课堂“二进制里程表进位”直觉（右）（据课堂例子重绘）</text>
+  <text x="550.0" y="56" text-anchor="middle" class="subtitle">为什么低 p 位偏移 VPO 与 PPO 逐比特完全一致无需翻译，而高 n-p 位恰好就是页表数组下标 VPN？</text>
+
+  <!-- LEFT -->
+  <rect x="24" y="74" width="600" height="482" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="324" y="102" text-anchor="middle" class="sec-hdr">A. 单级页表地址翻译硬件通路（补全课堂右下角遮挡）</text>
+
+  <rect x="44" y="142" width="150" height="66" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.8"/>
+  <text x="119" y="166" text-anchor="middle" class="lbl-b" style="fill:#881337">页表基址寄存器</text>
+  <text x="119" y="185" text-anchor="middle" class="mono-b" style="fill:#881337">PTBR (x86 CR3)</text>
+  <text x="119" y="201" text-anchor="middle" class="small" style="fill:#9F1239">存当前进程页表物理基址</text>
+
+  <text x="418" y="128" text-anchor="middle" class="lbl-b" style="fill:#4F46E5">虚拟地址 (Virtual Address, n 位)</text>
+  <text x="240" y="145" class="mono-sm">n-1</text>
+  <text x="424" y="145" class="mono-sm">p</text>
+  <text x="444" y="145" class="mono-sm">p-1</text>
+  <text x="592" y="145" class="mono-sm">0</text>
+  <rect x="236" y="152" width="202" height="42" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="337" y="178" text-anchor="middle" class="lbl-b" style="fill:#3730A3">虚拟页号 VPN (n-p 位)</text>
+  <rect x="438" y="152" width="164" height="42" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <text x="520" y="178" text-anchor="middle" class="lbl-b" style="fill:#075985">虚拟页偏移 VPO (p 位)</text>
+
+  <text x="346" y="250" text-anchor="middle" class="lbl-b">主存常驻页表 (Page Table)</text>
+  <text x="255" y="270" text-anchor="middle" class="small-b">Valid</text>
+  <text x="365" y="270" text-anchor="middle" class="small-b">物理页号 PPN (m-p 位)</text>
+  <rect x="236" y="278" width="38" height="32" fill="#F8FAFC" stroke="#64748B"/>
+  <rect x="274" y="278" width="182" height="32" fill="#F8FAFC" stroke="#64748B"/>
+  <rect x="236" y="310" width="38" height="34" fill="#BBF7D0" stroke="#059669" stroke-width="2"/>
+  <text x="255" y="332" text-anchor="middle" class="mono-b" style="fill:#065F46">1</text>
+  <rect x="274" y="310" width="182" height="34" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+  <text x="365" y="332" text-anchor="middle" class="mono-b" style="fill:#065F46">PPN (目标物理页帧号)</text>
+  <rect x="236" y="344" width="38" height="32" fill="#F8FAFC" stroke="#64748B"/>
+  <rect x="274" y="344" width="182" height="32" fill="#F8FAFC" stroke="#64748B"/>
+  <rect x="236" y="376" width="38" height="32" fill="#F8FAFC" stroke="#64748B"/>
+  <rect x="274" y="376" width="182" height="32" fill="#F8FAFC" stroke="#64748B"/>
+
+  <path d="M 119 208 L 119 278 L 230 278" fill="none" stroke="#E11D48" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="126" y="268" class="small-b" style="fill:#9F1239">页表起始基址</text>
+  <path d="M 236 173 L 208 173 L 208 327 L 230 327" fill="none" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  <text x="126" y="324" class="small-b" style="fill:#3730A3">第 VPN 项偏移</text>
+  <text x="116" y="342" class="mono-sm" style="fill:#3730A3">+ VPN×|PTE|</text>
+
+  <path d="M 255 344 L 255 430 L 185 430" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+  <rect x="40" y="402" width="140" height="58" rx="6" fill="#FFF1F2" stroke="#E11D48"/>
+  <text x="110" y="424" text-anchor="middle" class="small-b" style="fill:#881337">若 Valid = 0：</text>
+  <text x="110" y="444" text-anchor="middle" class="small" style="fill:#9F1239">触发缺页异常 Page Fault</text>
+
+  <line x1="365" y1="344" x2="365" y2="472" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="408" y="438" text-anchor="middle" class="small-b" style="fill:#059669">Valid = 1</text>
+  <line x1="520" y1="194" x2="520" y2="472" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <text x="562" y="340" text-anchor="middle" class="small-b" style="fill:#0284C7">原封不动</text>
+  <text x="562" y="358" text-anchor="middle" class="small-b" style="fill:#0284C7">直通拼接</text>
+
+  <text x="278" y="472" class="mono-sm">m-1</text>
+  <text x="424" y="472" class="mono-sm">p</text>
+  <text x="444" y="472" class="mono-sm">p-1</text>
+  <text x="592" y="472" class="mono-sm">0</text>
+  <rect x="274" y="478" width="164" height="42" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+  <text x="356" y="504" text-anchor="middle" class="lbl-b" style="fill:#065F46">物理页号 PPN (m-p 位)</text>
+  <rect x="438" y="478" width="164" height="42" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <text x="520" y="504" text-anchor="middle" class="lbl-b" style="fill:#075985">物理页偏移 PPO (p 位)</text>
+  <text x="438" y="542" text-anchor="middle" class="lbl-b" style="fill:#065F46">物理地址 (Physical Address, m 位)</text>
+
+  <!-- RIGHT -->
+  <rect x="644" y="74" width="432" height="482" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="860" y="102" text-anchor="middle" class="sec-hdr">B. 课堂二进制“里程表进位”推演 (00:40:36–00:41:50)</text>
+  <text x="860" y="125" text-anchor="middle" class="small">设页大小 P = 2^p 字节，从虚拟地址 0 开始逐字节 +1 递增：</text>
+
+  <rect x="664" y="144" width="392" height="72" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="680" y="166" class="small-b">① 起点：虚拟地址 VA = 0</text>
+  <text x="680" y="190" class="mono-b" style="fill:#4F46E5">VPN = 00...00</text>
+  <text x="820" y="190" class="mono-b" style="fill:#0284C7">| VPO = 00...00</text>
+  <text x="680" y="208" class="small">→ 落在虚拟页 VP 0 的第 0 号字节</text>
+
+  <rect x="664" y="226" width="392" height="72" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="680" y="248" class="small-b">② 递增 1 次：虚拟地址 VA = 1</text>
+  <text x="680" y="272" class="mono-b" style="fill:#4F46E5">VPN = 00...00</text>
+  <text x="820" y="272" class="mono-b" style="fill:#0284C7">| VPO = 00...01</text>
+  <text x="680" y="290" class="small">→ 仍在同一个虚拟页 VP 0，页内偏移变为 1</text>
+
+  <rect x="664" y="308" width="392" height="72" rx="8" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="680" y="330" class="small-b" style="fill:#92400E">③ 递增至低 p 位全为 1：VA = 2^p - 1</text>
+  <text x="680" y="354" class="mono-b" style="fill:#4F46E5">VPN = 00...00</text>
+  <text x="820" y="354" class="mono-b" style="fill:#D97706">| VPO = 11...11</text>
+  <text x="680" y="372" class="small" style="fill:#78350F">→ 恰好到达虚拟页 VP 0 的最后一个字节！</text>
+
+  <rect x="664" y="390" width="392" height="80" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="680" y="412" class="small-b" style="fill:#065F46">④ 再 +1 发生跨位进位：VA = 2^p</text>
+  <text x="680" y="436" class="mono-b" style="fill:#059669">VPN = 00...01</text>
+  <text x="820" y="436" class="mono-b" style="fill:#0284C7">| VPO = 00...00</text>
+  <text x="680" y="457" class="small-b" style="fill:#065F46">→ 低 p 位归零并向第 p 位进 1：自动跨入 VP 1 的第 0 字节！</text>
+
+  <rect x="664" y="482" width="392" height="58" rx="8" fill="#EEF2FF" stroke="#4F46E5"/>
+  <text x="860" y="504" text-anchor="middle" class="small-b" style="fill:#1E1B4B">核心推论：虚拟页与物理页大小同为 P = 2^p 字节，</text>
+  <text x="860" y="524" text-anchor="middle" class="small" style="fill:#312E81">页内第 k 个字节搬到哪个物理页帧仍是第 k 个字节，故 PPO ≡ VPO！</text>
+</svg>

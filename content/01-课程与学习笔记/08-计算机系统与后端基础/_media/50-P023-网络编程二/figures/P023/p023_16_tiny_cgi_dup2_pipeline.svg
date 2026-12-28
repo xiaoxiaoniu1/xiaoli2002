@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680">
+  <rect width="1120" height="680" fill="#f8fafc" rx="10"/>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9333ea"/>
+    </marker>
+  </defs>
+
+  <text x="560" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="bold" fill="#0f172a">TINY 动态 CGI 核心机制：Fork + setenv + Dup2 + Execve 跨进程套接字嫁接全景图</text>
+  <text x="560" y="64" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569">P015 进程控制 + P017 I/O 重定向 + P023 网络套接字的三剑合璧：让 adder.c 里普通的 printf 直接飞向远端浏览器！</text>
+
+  <!-- Step 1: Parent TINY -->
+  <rect x="30" y="96" width="322" height="252" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+  <rect x="30" y="96" width="322" height="40" rx="10" fill="#2563eb"/>
+  <text x="191" y="122" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffffff">① 父进程 TINY：解析并发送前两行响应</text>
+
+  <text x="48" y="158" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.8" fill="#1e3a8a">URI: /cgi-bin/adder?15000&amp;213</text>
+  <text x="48" y="180" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">filename = "./cgi-bin/adder"</tspan></text>
+  <text x="48" y="201" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">cgiargs  = "15000&amp;213"</tspan></text>
+
+  <rect x="48" y="216" width="286" height="62" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="60" y="236" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="bold" fill="#1d4ed8">父进程先向 connfd (fd=4) 写入上半截报头：</text>
+  <text x="60" y="255" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.5" fill="#0f172a">HTTP/1.0 200 OK\r\n</text>
+  <text x="60" y="271" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.5" fill="#0f172a">Server: Tiny Web Server\r\n</text>
+
+  <rect x="48" y="290" width="286" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="191" y="317" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#b45309">随后调用 Fork()，父进程阻塞在 Wait(NULL)</text>
+
+  <line x1="352" y1="222" x2="386" y2="222" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 2: Child Before Execve (Dup2 magic!) -->
+  <rect x="390" y="96" width="340" height="252" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="390" y="96" width="340" height="40" rx="10" fill="#d97706"/>
+  <text x="560" y="122" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffffff">② 子进程（Execve 前）：环境变量 + Dup2 嫁接</text>
+
+  <rect x="406" y="150" width="308" height="40" rx="6" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="560" y="175" text-anchor="middle" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.8" font-weight="bold" fill="#92400e">setenv("QUERY_STRING", "15000&amp;213", 1);</text>
+
+  <!-- FD Table Before vs After Dup2 -->
+  <rect x="406" y="202" width="308" height="130" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="560" y="224" text-anchor="middle" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="bold" fill="#b91c1c">Dup2(fd /*4*/, STDOUT_FILENO /*1*/);</text>
+  <text x="420" y="249" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#64748b">重定向前：<tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">fd=1</tspan> → 服务端本地终端屏幕</text>
+  <text x="420" y="273" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#047857">重定向后：<tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">fd=1</tspan> ──┐ 指向同一个内核</text>
+  <text x="420" y="295" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#047857">　　　　　<tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">fd=4</tspan> ──┘ 已连接 TCP Socket！</text>
+  <text x="420" y="319" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f">紧接着调 Execve("./cgi-bin/adder", emptylist, environ)</text>
+
+  <line x1="730" y1="222" x2="764" y2="222" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Step 3: Child After Execve (adder.c) -->
+  <rect x="768" y="96" width="322" height="252" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="768" y="96" width="322" height="40" rx="10" fill="#059669"/>
+  <text x="929" y="122" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffffff">③ CGI 程序 adder：printf 直达客户端</text>
+
+  <text x="784" y="158" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#065f46">• Execve 替换代码/栈，但保留 <tspan font-weight="bold">fd=1</tspan> 与 <tspan font-weight="bold">environ</tspan>！</text>
+  <text x="784" y="180" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.5" fill="#1e293b">getenv("QUERY_STRING") → n1=15000, n2=213</text>
+
+  <rect x="784" y="194" width="290" height="106" rx="6" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="796" y="214" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="bold" fill="#047857">adder 用 printf 补齐下半截报头 + 正文：</text>
+  <text x="796" y="233" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.2" fill="#0f172a">Connection: close\r\n</text>
+  <text x="796" y="249" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.2" fill="#0f172a">Content-length: 115\r\n</text>
+  <text x="796" y="265" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.2" fill="#0f172a">Content-type: text/html\r\n<tspan fill="#dc2626" font-weight="bold">\r\n</tspan></text>
+  <text x="796" y="284" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11" fill="#047857">Welcome to add.com... 15000+213=15213</text>
+
+  <text x="784" y="325" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.8" font-weight="bold" fill="#b91c1c">fflush(stdout); exit(0); /* 刷空缓冲 */</text>
+
+  <!-- Bottom: Merged TCP Stream to Client Browser -->
+  <rect x="30" y="386" width="1060" height="266" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <rect x="30" y="386" width="1060" height="38" rx="12" fill="#0f172a"/>
+  <text x="560" y="411" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="bold" fill="#ffffff">④ 客户端在同一条 TCP 连接上收到的无缝拼接完整 HTTP 响应字节流（父子进程接力合成）</text>
+
+  <!-- Split stream visual -->
+  <rect x="54" y="444" width="430" height="96" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="70" y="468" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#1d4ed8">第一段（由父进程 TINY serve_dynamic 写入 fd=4）：</text>
+  <text x="70" y="494" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12.5" fill="#0f172a">HTTP/1.0 200 OK\r\n</text>
+  <text x="70" y="518" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12.5" fill="#0f172a">Server: Tiny Web Server\r\n</text>
+
+  <line x1="484" y1="492" x2="538" y2="492" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="511" y="482" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="bold" fill="#047857">无缝衔接</text>
+
+  <rect x="542" y="444" width="522" height="130" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="1.6"/>
+  <text x="558" y="468" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">第二段（由子进程 adder printf 经 fd=1 直写同一 TCP 连接）：</text>
+  <text x="558" y="491" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12" fill="#0f172a">Connection: close\r\n</text>
+  <text x="558" y="510" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12" fill="#0f172a">Content-length: 115\r\nContent-type: text/html\r\n\r\n</text>
+  <text x="558" y="532" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.8" fill="#047857">Welcome to add.com: THE Internet addition portal.\r\n</text>
+  <text x="558" y="552" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.8" fill="#047857">&lt;p&gt;The answer is: 15000 + 213 = 15213\r\n&lt;p&gt;Thanks for visiting!\r\n</text>
+
+  <!-- Why child prints Content-length + Parent Close(connfd) -->
+  <text x="54" y="602" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a">• <tspan font-weight="bold" fill="#b45309">为何父进程不写 Content-length？</tspan> 因为动态生成的 HTML 长度与 MIME 类型只有子进程算完才知道！数据根本无需绕回父进程中转。</text>
+  <text x="54" y="630" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a">• <tspan font-weight="bold" fill="#b91c1c">连接何时真正发 FIN 断开？</tspan> 子进程 <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">exit(0)</tspan> 后父进程仍握有 <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">connfd</tspan> 引用；直到 <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">Wait(NULL)</tspan> 返回且父进程 <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">Close(connfd)</tspan> 才真正关闭连接！</text>
+</svg>

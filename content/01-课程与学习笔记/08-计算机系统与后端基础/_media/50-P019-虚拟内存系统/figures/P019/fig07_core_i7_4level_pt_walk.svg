@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 13px; fill: #475569; }
+      .sec { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0F172A; }
+      .mono-b { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .mono-sm { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="620" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">据课堂原例重绘：Core i7 四级页表级联寻址与每级表项虚拟地址空间覆盖粒度</text>
+
+<text x="28" y="58" class="subtitle">为什么每个 VPN 子字段恰好是 9 bits？因为 4KB 页帧 ÷ 8B 表项 = 512 = 2⁹ 项，每张子页表不多不少刚好装满 1 个物理页！</text>
+<text x="36" y="114" class="lbl-b">48-bit VA:</text>
+<rect x="140" y="86" width="165" height="46" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8"/>
+<text x="222.5" y="105" text-anchor="middle" class="mono-b">VPN 1 (9b)</text>
+<text x="222.5" y="123" text-anchor="middle" class="mono-sm">[47:39]</text>
+<rect x="305" y="86" width="165" height="46" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
+<text x="387.5" y="105" text-anchor="middle" class="mono-b">VPN 2 (9b)</text>
+<text x="387.5" y="123" text-anchor="middle" class="mono-sm">[38:30]</text>
+<rect x="470" y="86" width="165" height="46" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="552.5" y="105" text-anchor="middle" class="mono-b">VPN 3 (9b)</text>
+<text x="552.5" y="123" text-anchor="middle" class="mono-sm">[29:21]</text>
+<rect x="635" y="86" width="165" height="46" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="717.5" y="105" text-anchor="middle" class="mono-b">VPN 4 (9b)</text>
+<text x="717.5" y="123" text-anchor="middle" class="mono-sm">[20:12]</text>
+<rect x="800" y="86" width="240" height="46" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="920.0" y="105" text-anchor="middle" class="mono-b">VPO (12 bits)</text>
+<text x="920.0" y="123" text-anchor="middle" class="mono-sm">[11:0]</text>
+<rect x="26" y="388" width="92" height="44" rx="6" fill="#1E293B"/>
+<text x="72" y="408" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#FFFFFF">CR3 寄存器</text>
+<text x="72" y="424" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#CBD5E1">L1 物理基址</text>
+<line x1="118" y1="412" x2="151" y2="412" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+<text x="135" y="403" text-anchor="middle" class="mono-sm">40b</text>
+<text x="223.0" y="197" text-anchor="middle" class="lbl-b">L1 PT (PGD)</text>
+<text x="223.0" y="215" text-anchor="middle" class="small">页全局目录 (512项=4KB)</text>
+<rect x="155" y="225" width="136" height="210" rx="6" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/>
+<rect x="155" y="331" width="136" height="32" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8"/>
+<text x="223.0" y="352" text-anchor="middle" class="mono-b">L1 PTE (8B)</text>
+<path d="M 222.5 132 L 222.5 154 L 141 154 L 141 347 L 152 347" fill="none" stroke="#DB2777" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="223.0" y="459" text-anchor="middle" class="lbl-b" fill="#DB2777">每项覆盖 512 GB</text>
+<text x="223.0" y="477" text-anchor="middle" class="small">2³⁹ B (1项即够普通进程)</text>
+<path d="M 291 347 L 315 347 L 315 429 L 351 429" fill="none" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="315" y="339" text-anchor="middle" class="mono-sm">40b 基址</text>
+<text x="423.0" y="197" text-anchor="middle" class="lbl-b">L2 PT (PUD)</text>
+<text x="423.0" y="215" text-anchor="middle" class="small">页上级目录 (512项=4KB)</text>
+<rect x="355" y="225" width="136" height="210" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+<rect x="355" y="315" width="136" height="32" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
+<text x="423.0" y="336" text-anchor="middle" class="mono-b">L2 PTE (8B)</text>
+<path d="M 387.5 132 L 387.5 161 L 341 161 L 341 331 L 352 331" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="423.0" y="459" text-anchor="middle" class="lbl-b" fill="#059669">每项覆盖 1 GB</text>
+<text x="423.0" y="477" text-anchor="middle" class="small">2³⁰ B</text>
+<path d="M 491 331 L 515 331 L 515 429 L 551 429" fill="none" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="515" y="323" text-anchor="middle" class="mono-sm">40b 基址</text>
+<text x="623.0" y="197" text-anchor="middle" class="lbl-b">L3 PT (PMD)</text>
+<text x="623.0" y="215" text-anchor="middle" class="small">页中间目录 (512项=4KB)</text>
+<rect x="555" y="225" width="136" height="210" rx="6" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<rect x="555" y="299" width="136" height="32" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="623.0" y="320" text-anchor="middle" class="mono-b">L3 PTE (8B)</text>
+<path d="M 552.5 132 L 552.5 168 L 541 168 L 541 315 L 552 315" fill="none" stroke="#4F46E5" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="623.0" y="459" text-anchor="middle" class="lbl-b" fill="#4F46E5">每项覆盖 2 MB</text>
+<text x="623.0" y="477" text-anchor="middle" class="small">2²¹ B (PS=1 即 2MB 大页)</text>
+<path d="M 691 315 L 715 315 L 715 429 L 751 429" fill="none" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="715" y="307" text-anchor="middle" class="mono-sm">40b 基址</text>
+<text x="823.0" y="197" text-anchor="middle" class="lbl-b">L4 PT (PT)</text>
+<text x="823.0" y="215" text-anchor="middle" class="small">末级页表 (512项=4KB)</text>
+<rect x="755" y="225" width="136" height="210" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+<rect x="755" y="283" width="136" height="32" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="823.0" y="304" text-anchor="middle" class="mono-b">L4 PTE (8B)</text>
+<path d="M 717.5 132 L 717.5 175 L 741 175 L 741 299 L 752 299" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="823.0" y="459" text-anchor="middle" class="lbl-b" fill="#D97706">每项覆盖 4 KB</text>
+<text x="823.0" y="477" text-anchor="middle" class="small">2¹² B (1 个物理页帧)</text>
+<text x="36" y="560" class="lbl-b">52-bit PA:</text>
+<rect x="140" y="534" width="660" height="46" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+<rect x="800" y="534" width="240" height="46" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="470" y="562" text-anchor="middle" class="mono-b" fill="#065F46">PPN 物理页帧号 (40 bits, [51:12])</text>
+<text x="920" y="562" text-anchor="middle" class="mono-b" fill="#1E3A8A">PPO = VPO (12 bits, [11:0])</text>
+<path d="M 891 299 L 930 299 L 930 506 L 470 506 L 470 530" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="720" y="499" class="lbl-b" fill="#059669">从 L4 PTE 提取 40-bit 物理页号 PPN</text>
+<line x1="990" y1="132" x2="990" y2="530" stroke="#2563EB" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr-blue)"/>
+<text x="1070" y="340" text-anchor="middle" class="lbl-b" fill="#1D4ED8">12-bit 页内偏移</text>
+<text x="1070" y="360" text-anchor="middle" class="small" fill="#1D4ED8">不经翻译直通拼接</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <rect width="1120" height="620" fill="#f8fafc" rx="10"/>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9333ea"/>
+    </marker>
+  </defs>
+
+  <text x="560" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="bold" fill="#0f172a">HTTP 请求与响应报文字节级解剖：CRLF (\r\n) 行边界与空行哨兵（据课堂实录重绘）</text>
+  <text x="560" y="64" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569">TCP 只是无边界字节流；HTTP 靠每行末尾 0x0D 0x0A (\r\n) 切分行，靠连续两个 \r\n（独立空行）切分报头与正文</text>
+
+  <!-- Left: HTTP Request -->
+  <rect x="32" y="90" width="512" height="420" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+  <rect x="32" y="90" width="512" height="44" rx="12" fill="#2563eb"/>
+  <text x="288" y="118" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff">HTTP 请求报文（客户端 → 服务器）</text>
+
+  <!-- Request Line -->
+  <rect x="52" y="152" width="472" height="72" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="68" y="175" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#1d4ed8">① 请求行（Request Line）：&lt;method&gt; SP &lt;uri&gt; SP &lt;version&gt;\r\n</text>
+  <text x="68" y="201" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="13.5" font-weight="bold" fill="#0f172a">GET /~bryant/test.html HTTP/1.1<tspan fill="#dc2626">\r\n</tspan></text>
+  <text x="68" y="218" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#64748b">注：发给源站时 URI 仅含路径后缀（不含 http://www.cs.cmu.edu）</text>
+
+  <!-- Request Headers -->
+  <rect x="52" y="238" width="472" height="92" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="68" y="261" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#1e3a8a">② 请求报头（Request Headers）：0 个或多个 Name: Value\r\n</text>
+  <text x="68" y="287" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="13" fill="#0f172a">Host: www.cs.cmu.edu<tspan fill="#dc2626">\r\n</tspan></text>
+  <text x="68" y="313" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#475569">HTTP/1.1 强制要求 Host 头：支持单 IP 虚拟主机托管成百上千个域名</text>
+
+  <!-- Blank Line -->
+  <rect x="52" y="344" width="472" height="64" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="68" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">③ 报头终结空行（Blank Line）：仅含 2 字节 <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">\r\n</tspan> (0x0D 0x0A)</text>
+  <text x="68" y="394" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#7f1d1d">在 telnet 中敲完 Host 回车后必须再敲一次空回车！漏敲则服务端死等！</text>
+
+  <!-- Optional Request Body -->
+  <rect x="52" y="422" width="472" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="68" y="448" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#475569">④ 可选请求体（Request Body）</text>
+  <text x="68" y="472" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#64748b">GET 请求为空；POST 请求在此存放表单或 JSON 字节流</text>
+
+  <!-- Right: HTTP Response -->
+  <rect x="576" y="90" width="512" height="420" rx="12" fill="#f0fdf4" stroke="#6ee7b7" stroke-width="1.8"/>
+  <rect x="576" y="90" width="512" height="44" rx="12" fill="#059669"/>
+  <text x="832" y="118" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff">HTTP 响应报文（服务器 → 客户端）</text>
+
+  <!-- Status Line -->
+  <rect x="596" y="152" width="472" height="64" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.6"/>
+  <text x="612" y="175" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">① 状态行（Response Line）：&lt;version&gt; &lt;code&gt; &lt;msg&gt;\r\n</text>
+  <text x="612" y="201" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="13.5" font-weight="bold" fill="#0f172a">HTTP/1.1 200 OK<tspan fill="#dc2626">\r\n</tspan></text>
+
+  <!-- Response Headers -->
+  <rect x="596" y="228" width="472" height="106" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="612" y="250" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">② 响应报头（Response Headers）：元数据与正文定界</text>
+  <text x="612" y="273" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12.5" fill="#0f172a">Server: Apache<tspan fill="#dc2626">\r\n</tspan></text>
+  <text x="612" y="295" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12.2" font-weight="bold" fill="#047857">Content-Length: 479<tspan fill="#dc2626">\r\n</tspan> <tspan font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-weight="normal" font-size="11.2" fill="#475569">← 仅计响应体字节数（不含报头）</tspan></text>
+  <text x="612" y="318" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12.2" font-weight="bold" fill="#047857">Content-Type: text/html<tspan fill="#dc2626">\r\n</tspan> <tspan font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-weight="normal" font-size="11.2" fill="#475569">← MIME 类型指导浏览器渲染</tspan></text>
+
+  <!-- Blank Line -->
+  <rect x="596" y="344" width="472" height="52" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="612" y="368" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">③ 报头终结空行（Blank Line）：<tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">\r\n</tspan></text>
+  <text x="612" y="387" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#7f1d1d">C 代码常合并写在最后一行报头末尾："...text/html\r\n\r\n"</text>
+
+  <!-- Response Body -->
+  <rect x="596" y="406" width="472" height="84" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="612" y="430" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">④ 响应体（Response Body）：精确 479 字节原始二进制/HTML</text>
+  <text x="612" y="454" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12" fill="#0f172a">&lt;html&gt;&lt;head&gt;&lt;title&gt;Some Tests&lt;/title&gt;&lt;/head&gt;...</text>
+  <text x="612" y="476" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#047857">无论是 HTML 文本还是 GIF/PNG 图像二进制字节，紧贴 \r\n 后原样传输</text>
+
+  <!-- Bottom Pitfall Bar -->
+  <rect x="32" y="528" width="1056" height="72" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="52" y="554" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#b45309">TINY 源码级防坑指南（tiny.c 之 read_requesthdrs）：</text>
+  <text x="52" y="579" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.2" fill="#78350f">TINY 用 <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">while (strcmp(buf, "\r\n")) Rio_readlineb(rp, buf, MAXLINE);</tspan> 吸收请求头——若仅发 <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">\n</tspan> 而不带 <tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">\r</tspan>，<tspan font-family="'Menlo', 'SF Mono', 'Consolas', monospace">strcmp</tspan> 永不为 0，将死循环阻塞！</text>
+</svg>

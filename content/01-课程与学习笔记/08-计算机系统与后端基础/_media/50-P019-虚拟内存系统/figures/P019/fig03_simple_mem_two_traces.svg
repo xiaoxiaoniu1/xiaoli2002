@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 560" width="1140" height="560">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 13px; fill: #475569; }
+      .sec { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0F172A; }
+      .mono-b { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .mono-sm { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="560" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">据课堂原例重绘：微型系统两次访存全链路对照（例 1 全命中快路径 vs 例 2 双重未命中慢路径）</text>
+
+<text x="28" y="58" class="subtitle">直观对比十六进制按 4-bit 分组与硬件按 6-bit / 4-bit / 2-bit 切分位域时的两处高频易错陷阱</text>
+<rect x="24" y="76" width="532" height="462" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+<rect x="24" y="76" width="532" height="38" rx="10" fill="#ECFDF5"/>
+<text x="42" y="101" class="sec" fill="#065F46">例 1：VA = 0x03D4（TLB 命中 + 物理 Cache 命中）</text>
+<rect x="40" y="122" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="52" y="141" class="lbl-b" fill="#065F46">① 展开 14 位二进制</text>
+<text x="52" y="159" class="mono-sm">00 0011 1101 0100₂  (切忌直接按十六进制位猜偏移！)</text>
+<rect x="40" y="176" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="52" y="195" class="lbl-b" fill="#065F46">② 切分 VPN 与 VPO</text>
+<text x="52" y="213" class="mono-sm">VPN = VA[13:6] = 00001111₂ = 0x0F · VPO = VA[5:0] = 010100₂ = 0x14</text>
+<rect x="40" y="230" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="52" y="249" class="lbl-b" fill="#065F46">③ 查 4 路组相联 TLB</text>
+<text x="52" y="267" class="mono-sm">TLBI = VPN[1:0] = 11₂ = Set 3 · TLBT = VPN[7:2] = 000011₂ = 0x03</text>
+<rect x="40" y="284" width="500" height="44" rx="6" fill="#F0FDF4" stroke="#CBD5E1"/>
+<text x="52" y="303" class="lbl-b" fill="#065F46">   └ 命中结果</text>
+<text x="52" y="321" class="mono-sm">Set 3 第 2 路 Tag=03 且 Valid=1 → 立即返回 PPN = 0x0D（零主存访问！）</text>
+<rect x="40" y="338" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="52" y="357" class="lbl-b" fill="#065F46">④ 拼接 12 位物理地址</text>
+<text x="52" y="375" class="mono-sm">PA = (PPN 001101₂ &lt;&lt; 6) | PPO 010100₂ = 0011 0101 0100₂ = 0x354</text>
+<rect x="40" y="392" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="52" y="411" class="lbl-b" fill="#065F46">⑤ 切分物理 Cache 位域</text>
+<text x="52" y="429" class="mono-sm">CO = PA[1:0] = 00₂ = 0 · CI = PA[5:2] = 0101₂ = 0x5 · CT = 0x0D</text>
+<rect x="40" y="446" width="500" height="44" rx="6" fill="#F0FDF4" stroke="#CBD5E1"/>
+<text x="52" y="465" class="lbl-b" fill="#065F46">⑥ 查 Cache 返回字节</text>
+<text x="52" y="483" class="mono-sm">行 Idx 5 的 Valid=1 且 Tag=0D == CT → 取出 B0 = 0x36 送回 CPU 寄存器</text>
+<rect x="584" y="76" width="532" height="462" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+<rect x="584" y="76" width="532" height="38" rx="10" fill="#FFFBEB"/>
+<text x="602" y="101" class="sec" fill="#92400E">例 2：VA = 0x0020（TLB 假匹配未命中 → 查页表 → Cache 未命中）</text>
+<rect x="600" y="122" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="612" y="141" class="lbl-b" fill="#92400E">① 展开 14 位二进制</text>
+<text x="612" y="159" class="mono-sm">00 0000 0010 0000₂</text>
+<rect x="600" y="176" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="612" y="195" class="lbl-b" fill="#92400E">② 切分 VPN 与 VPO</text>
+<text x="612" y="213" class="mono-sm">VPN = VA[13:6] = 00000000₂ = 0x00 · VPO = VA[5:0] = 100000₂ = 0x20</text>
+<rect x="600" y="230" width="500" height="44" rx="6" fill="#FEF2F2" stroke="#CBD5E1"/>
+<text x="612" y="249" class="lbl-b" fill="#92400E">③ 查 TLB Set 0 遇陷阱</text>
+<text x="612" y="267" class="mono-sm">TLBI = 0 (Set 0), TLBT = 0x00；Set 0 第 3 路虽有 Tag=00，但 Valid=0！</text>
+<rect x="600" y="284" width="500" height="44" rx="6" fill="#FFFBEB" stroke="#CBD5E1"/>
+<text x="612" y="303" class="lbl-b" fill="#92400E">   └ TLB Miss 慢路径</text>
+<text x="612" y="321" class="mono-sm">硬件访问主存页表 PTE[VPN 0x00]：Valid=1（无缺页）→ 取回 PPN = 0x28</text>
+<rect x="600" y="338" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="612" y="357" class="lbl-b" fill="#92400E">④ 拼接 12 位物理地址</text>
+<text x="612" y="375" class="mono-sm">PA = (PPN 101000₂ &lt;&lt; 6) | PPO 100000₂ = 1010 0010 0000₂ = 0xA20</text>
+<rect x="600" y="392" width="500" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="612" y="411" class="lbl-b" fill="#92400E">⑤ 切分物理 Cache 位域</text>
+<text x="612" y="429" class="mono-sm">CO = PA[1:0] = 00₂ = 0 · CI = PA[5:2] = 1000₂ = 0x8 · CT = 0x28</text>
+<rect x="600" y="446" width="500" height="44" rx="6" fill="#FEF2F2" stroke="#CBD5E1"/>
+<text x="612" y="465" class="lbl-b" fill="#92400E">⑥ Cache 冲突未命中</text>
+<text x="612" y="483" class="mono-sm">行 Idx 8 虽 Valid=1，但驻留 Tag=0x24 ≠ 0x28 → Cache Miss，向主存读 0xA20</text>
+</svg>

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  
+  <defs>
+    <style>
+      text { fill: #1E293B; }
+      .title { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19.5px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.8px; fill: #475569; }
+      .sec-hdr { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; }
+      .lbl { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .lbl-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; }
+      .small { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #334155; }
+      .small-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; font-weight: 700; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; }
+      .mono-b { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; }
+      .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="620" fill="#F8FAFC" rx="12"/>
+  <text x="560.0" y="34" text-anchor="middle" class="title">两级页表按需展开架构与省内存定量账本（据课堂 32 位实例重绘，补全右下角遮挡）</text>
+  <text x="560.0" y="56" text-anchor="middle" class="subtitle">条件：32 位虚拟地址 (4 GB)，4 KB 页 (2^12 B)，4 B PTE → 每张页表恰好容纳 1024 (1K) 项 = 4 KB（正好一页！）</text>
+
+  <text x="135" y="96" text-anchor="middle" class="sec-hdr">一级页表 (常驻 DRAM, 4 KB)</text>
+  <text x="135" y="114" text-anchor="middle" class="small">每项管辖 1024 页 = 4 MB 虚拟区间</text>
+
+  <rect x="55" y="128" width="160" height="34" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
+  <text x="135" y="150" text-anchor="middle" class="mono-b" style="fill:#065F46">PTE 0 (有效基址)</text>
+  <rect x="55" y="162" width="160" height="34" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
+  <text x="135" y="184" text-anchor="middle" class="mono-b" style="fill:#065F46">PTE 1 (有效基址)</text>
+
+  <rect x="55" y="196" width="160" height="30" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="135" y="216" text-anchor="middle" class="mono-sm" style="fill:#9F1239">PTE 2 (null · 空)</text>
+  <rect x="55" y="226" width="160" height="30" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="135" y="246" text-anchor="middle" class="mono-sm" style="fill:#9F1239">PTE 3 (null · 空)</text>
+  <rect x="55" y="256" width="160" height="30" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="135" y="276" text-anchor="middle" class="mono-sm" style="fill:#9F1239">PTE 4 (null · 空)</text>
+  <rect x="55" y="286" width="160" height="30" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="135" y="306" text-anchor="middle" class="mono-sm" style="fill:#9F1239">PTE 5 (null · 空)</text>
+  <rect x="55" y="316" width="160" height="30" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="135" y="336" text-anchor="middle" class="mono-sm" style="fill:#9F1239">PTE 6 (null · 空)</text>
+  <rect x="55" y="346" width="160" height="30" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="135" y="366" text-anchor="middle" class="mono-sm" style="fill:#9F1239">PTE 7 (null · 空)</text>
+
+  <rect x="55" y="376" width="160" height="34" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
+  <text x="135" y="398" text-anchor="middle" class="mono-b" style="fill:#065F46">PTE 8 (有效基址)</text>
+
+  <rect x="55" y="410" width="160" height="106" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="135" y="454" text-anchor="middle" class="lbl-b" style="fill:#9F1239">PTE 9 .. 1023</text>
+  <text x="135" y="476" text-anchor="middle" class="small" style="fill:#9F1239">(1024 - 9 = 1015 项全 null)</text>
+  <text x="135" y="496" text-anchor="middle" class="small-b" style="fill:#881337">对应二级表 0 字节开销！</text>
+
+  <text x="380" y="96" text-anchor="middle" class="sec-hdr">二级页表 (仅建 3 张, 共 12 KB)</text>
+  <text x="380" y="114" text-anchor="middle" class="small">未用到的虚拟空洞根本不分配二级表</text>
+
+  <rect x="300" y="126" width="160" height="86" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  <rect x="300" y="126" width="160" height="26" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="380" y="144" text-anchor="middle" class="mono-sm" font-weight="700">二级表 #0: PTE 0</text>
+  <rect x="300" y="152" width="160" height="34" fill="#ECFDF5" stroke="#0284C7"/>
+  <text x="380" y="173" text-anchor="middle" class="small-b" style="fill:#065F46">... (1024 项全已分配)</text>
+  <rect x="300" y="186" width="160" height="26" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="380" y="204" text-anchor="middle" class="mono-sm" font-weight="700">PTE 1023</text>
+
+  <rect x="300" y="236" width="160" height="86" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  <rect x="300" y="236" width="160" height="26" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="380" y="254" text-anchor="middle" class="mono-sm" font-weight="700">二级表 #1: PTE 0</text>
+  <rect x="300" y="262" width="160" height="34" fill="#ECFDF5" stroke="#0284C7"/>
+  <text x="380" y="283" text-anchor="middle" class="small-b" style="fill:#065F46">... (1024 项全已分配)</text>
+  <rect x="300" y="296" width="160" height="26" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="380" y="314" text-anchor="middle" class="mono-sm" font-weight="700">PTE 1023</text>
+
+  <rect x="300" y="376" width="160" height="96" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  <rect x="300" y="376" width="160" height="64" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="380" y="403" text-anchor="middle" class="small-b" style="fill:#9F1239">二级表 #8: 前 1023 项</text>
+  <text x="380" y="423" text-anchor="middle" class="mono-sm" style="fill:#9F1239">PTE 0..1022 = null</text>
+  <rect x="300" y="440" width="160" height="32" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
+  <text x="380" y="461" text-anchor="middle" class="mono-b" style="fill:#065F46">PTE 1023 (栈顶页)</text>
+
+  <text x="615" y="96" text-anchor="middle" class="sec-hdr">进程虚拟地址空间</text>
+  <text x="546" y="118" class="mono-sm">VA = 0</text>
+  <rect x="545" y="126" width="140" height="66" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+  <text x="615" y="152" text-anchor="middle" class="mono-b" style="fill:#065F46">VP 0 .. VP 1023</text>
+  <text x="615" y="172" text-anchor="middle" class="small">代码与数据前 1K 页</text>
+
+  <rect x="545" y="192" width="140" height="66" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+  <text x="615" y="218" text-anchor="middle" class="mono-b" style="fill:#065F46">VP 1024 .. VP 2047</text>
+  <text x="615" y="238" text-anchor="middle" class="small">代码与数据后 1K 页</text>
+
+  <rect x="545" y="258" width="140" height="142" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="615" y="320" text-anchor="middle" class="lbl-b" style="fill:#92400E">未分配巨大空洞 (Gap)</text>
+  <text x="615" y="344" text-anchor="middle" class="small" style="fill:#78350F">VP 2048 .. VP 8191</text>
+  <text x="615" y="364" text-anchor="middle" class="small-b" style="fill:#78350F">(整整 6K 个未分配虚拟页)</text>
+
+  <rect x="545" y="400" width="140" height="66" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="615" y="426" text-anchor="middle" class="small-b" style="fill:#075985">1023 个未分配栈区页</text>
+  <text x="615" y="446" text-anchor="middle" class="mono-sm" style="fill:#075985">VP 8192 .. VP 9214</text>
+
+  <rect x="545" y="466" width="140" height="34" fill="#BBF7D0" stroke="#059669" stroke-width="2"/>
+  <text x="615" y="488" text-anchor="middle" class="mono-b" style="fill:#065F46">VP 9215 (1 页栈)</text>
+
+  <line x1="215" y1="145" x2="295" y2="138" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="215" y1="179" x2="295" y2="248" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="215" y1="393" x2="295" y2="393" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <line x1="460" y1="138" x2="540" y2="134" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="460" y1="202" x2="540" y2="188" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="460" y1="248" x2="540" y2="198" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="460" y1="312" x2="540" y2="254" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="460" y1="456" x2="540" y2="483" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="712" y="96" width="384" height="420" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <rect x="712" y="96" width="384" height="42" rx="10" fill="#EEF2FF" stroke="#4F46E5"/>
+  <text x="904" y="123" text-anchor="middle" class="sec-hdr" style="fill:#3730A3">单级 vs 多级页表内存账本精算</text>
+
+  <rect x="728" y="152" width="352" height="92" rx="8" fill="#FFF1F2" stroke="#E11D48"/>
+  <text x="740" y="174" class="small-b" style="fill:#881337">① 若用单级页表（无论虚拟页是否分配都得占位）：</text>
+  <text x="740" y="198" class="mono-sm">● 32-bit 系统: 2^20 项 × 4 B = 4 MB / 进程</text>
+  <text x="740" y="218" class="mono-sm" font-weight="700" style="fill:#E11D48">● 48-bit x86-64: 2^36 项 × 8 B = 512 GB / 进程 (!)</text>
+  <text x="740" y="236" class="small" style="fill:#9F1239">仅一个进程的页表就能撑爆整台服务器的物理内存！</text>
+
+  <rect x="728" y="258" width="352" height="122" rx="8" fill="#ECFDF5" stroke="#059669"/>
+  <text x="740" y="280" class="small-b" style="fill:#065F46">② 本图 32-bit 两级页表实际占用（仅分配 2049 页）：</text>
+  <text x="740" y="303" class="small">● 1 张一级页表（1024 项 × 4 B）= 4 KB（常驻内存）</text>
+  <text x="740" y="324" class="small">● 3 张二级页表（PTE 0、1、8 各指 1 张）= 12 KB</text>
+  <text x="740" y="347" class="mono-b" style="fill:#065F46">总计 = 4 KB + 12 KB = 16 KB（立省 99.6%！）</text>
+  <text x="740" y="368" class="small" style="fill:#065F46">且二级页表本身也可像普通数据页一样换出到磁盘！</text>
+
+  <rect x="728" y="394" width="352" height="106" rx="8" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="740" y="416" class="small-b" style="fill:#92400E">③ 课堂追问澄清 (01:01:04)：为什么二级表 #8</text>
+  <text x="740" y="435" class="small-b" style="fill:#92400E">只用 1 页栈（VP 9215），却仍要建满 1024 项？</text>
+  <text x="740" y="457" class="small">一旦某 4 MB 区间内有 ≥1 页被分配，该二级表数组就必须</text>
+  <text x="740" y="476" class="small">完整分配 4 KB（其余 1023 项填 null）；真正省下大头的是</text>
+  <text x="740" y="494" class="small-b" style="fill:#78350F">完全未触碰的 1021 个一级空项（0 张二级表）！</text>
+
+  <rect x="55" y="536" width="1041" height="62" rx="8" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="75" y="561" class="small-b">序号验算：VP 0..2047 共 2048 页 (2K) → 占 PTE 0, 1；再加 6K (6144 页) 空洞 → 到 VP 8192 (即 PTE 8 起点: 8 × 1024 = 8192)；</text>
+  <text x="75" y="583" class="small">再跳过二级表 #8 内前 1023 个未分配页 (8192 + 1022 = 9214) → 最后一项 PTE 1023 恰好对应栈顶页 VP 9215 (8192 + 1023 = 9215)！</text>
+</svg>

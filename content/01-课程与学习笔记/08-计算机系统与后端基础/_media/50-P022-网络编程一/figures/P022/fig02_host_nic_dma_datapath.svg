@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 550" width="780" height="438">
+  
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #1e293b; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #475569; }
+    .box-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1e293b; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.8px; fill: #334155; }
+    .code { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-sm { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11.2px; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="980" height="550" rx="8"/>
+  <text class="title" x="490" y="34" text-anchor="middle">网络主机的硬件组织与网卡（NIC）DMA 收发数据通路</text>
+  <text class="subtitle" x="490" y="56" text-anchor="middle">据课堂课件重绘并补齐右下角被遮挡的网络适配器及 DMA 免 CPU 搬运路径</text>
+
+  <!-- CPU Chip -->
+  <rect x="40" y="78" width="270" height="175" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+  <text class="box-title" x="56" y="101">CPU 芯片 (CPU Chip)</text>
+  <rect x="60" y="114" width="115" height="62" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+  <text class="label" x="117" y="140" text-anchor="middle">寄存器文件</text>
+  <text class="code-sm" x="117" y="160" text-anchor="middle">Register File</text>
+  <rect x="200" y="114" width="90" height="62" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+  <text class="box-title" x="245" y="150" text-anchor="middle">ALU</text>
+  <line x1="175" y1="134" x2="198" y2="134" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="200" y1="156" x2="177" y2="156" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="60" y="198" width="230" height="40" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text class="label" x="175" y="223" text-anchor="middle">总线接口 (Bus Interface / MI)</text>
+  <line x1="117" y1="176" x2="117" y2="196" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- System Bus -> I/O Bridge -> Memory Bus -->
+  <line x1="312" y1="218" x2="418" y2="218" stroke="#334155" stroke-width="2.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="small" x="365" y="196" text-anchor="middle">系统总线</text>
+  <text class="code-sm" x="365" y="211" text-anchor="middle">System Bus</text>
+
+  <rect x="422" y="183" width="120" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text class="box-title" x="482" y="214" text-anchor="middle">I/O 桥</text>
+  <text class="code-sm" x="482" y="234" text-anchor="middle">I/O Bridge</text>
+
+  <line x1="544" y1="218" x2="658" y2="218" stroke="#334155" stroke-width="2.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="small" x="601" y="196" text-anchor="middle">内存总线</text>
+  <text class="code-sm" x="601" y="211" text-anchor="middle">Memory Bus</text>
+
+  <!-- Main Memory -->
+  <rect x="662" y="78" width="278" height="185" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text class="box-title" x="801" y="102" text-anchor="middle">主存 (Main Memory / DRAM)</text>
+  <rect x="682" y="114" width="238" height="52" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text class="label" x="801" y="136" text-anchor="middle">用户态缓冲区 (User Buffer)</text>
+  <text class="code-sm" x="801" y="155" text-anchor="middle">char buf[MAXLINE]</text>
+  <rect x="682" y="192" width="238" height="56" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+  <text class="box-title" x="801" y="215" text-anchor="middle">内核 Socket 缓冲区 (sk_buff)</text>
+  <text class="small" x="801" y="235" text-anchor="middle">TCP/IP 协议栈收发队列</text>
+  <line x1="755" y1="167" x2="755" y2="190" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+  <text class="small" x="768" y="183" fill="#2563eb">read / write 拷贝</text>
+
+  <!-- I/O Bus -->
+  <line x1="468" y1="253" x2="468" y2="306" stroke="#334155" stroke-width="2.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect x="50" y="308" width="885" height="26" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+  <text class="box-title" x="390" y="326" text-anchor="middle">I/O 总线 (PCIe / I/O Bus)</text>
+  <!-- Expansion slots indicator -->
+  <rect x="765" y="299" width="11" height="44" fill="#cbd5e1" stroke="#475569"/>
+  <rect x="785" y="299" width="11" height="44" fill="#cbd5e1" stroke="#475569"/>
+  <text class="small" x="806" y="298">扩展槽 (Expansion Slots)</text>
+
+  <!-- DMA Direct Path cleanly routed via I/O Bridge without crossing box interior -->
+  <path d="M 682 238 L 544 238 M 512 255 L 512 350 L 725 350 L 725 368" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)"/>
+  <text class="small" x="615" y="282" text-anchor="middle" fill="#059669" font-weight="700">DMA 免 CPU 搬运通路</text>
+
+  <!-- Controllers under I/O Bus -->
+  <rect x="65" y="370" width="150" height="60" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text class="label" x="140" y="396" text-anchor="middle">USB 控制器</text>
+  <text class="small" x="140" y="416" text-anchor="middle">键盘 / 鼠标</text>
+  <line x1="140" y1="334" x2="140" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <rect x="265" y="370" width="150" height="60" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text class="label" x="340" y="396" text-anchor="middle">图形适配器</text>
+  <text class="small" x="340" y="416" text-anchor="middle">显示器 (Monitor)</text>
+  <line x1="340" y1="334" x2="340" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <rect x="465" y="370" width="155" height="60" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text class="label" x="542" y="396" text-anchor="middle">磁盘控制器</text>
+  <text class="small" x="542" y="416" text-anchor="middle">磁盘 (Disk 文件 I/O)</text>
+  <line x1="542" y1="334" x2="542" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- Network Adapter (NIC) Highlighted -->
+  <rect x="685" y="370" width="250" height="74" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/>
+  <text class="box-title" x="810" y="395" text-anchor="middle" fill="#9f1239">网络适配器 (NIC 网卡)</text>
+  <text class="small" x="810" y="414" text-anchor="middle">DMA 环形队列 + 物理层收发器</text>
+  <text class="code-sm" x="810" y="432" text-anchor="middle">48-bit MAC 固化于网卡硬件</text>
+  <line x1="835" y1="334" x2="835" y2="368" stroke="#e11d48" stroke-width="2.4" marker-end="url(#arrow-red)" marker-start="url(#arrow-red)"/>
+
+  <!-- Physical Network -->
+  <rect x="705" y="472" width="210" height="44" rx="20" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+  <text class="box-title" x="810" y="499" text-anchor="middle" fill="#831843">外部物理网络 (Network)</text>
+  <line x1="810" y1="444" x2="810" y2="470" stroke="#be185d" stroke-width="2.4" marker-end="url(#arrow-red)" marker-start="url(#arrow-red)"/>
+
+  <!-- Legend Box strictly within x=50..655 -->
+  <rect x="50" y="454" width="605" height="72" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text class="small" x="66" y="480"><tspan font-weight="700" fill="#059669">DMA 通路</tspan>：网卡与主存内核缓冲区经 I/O 桥直接搬运帧字节，免除 CPU 寄存器逐字节中转。</text>
+  <text class="small" x="66" y="506"><tspan font-weight="700" fill="#9f1239">UNIX 抽象</tspan>：网卡与磁盘同为 I/O 总线外设，内核统一抽象为文件描述符 fd 供进程读写。</text>
+</svg>

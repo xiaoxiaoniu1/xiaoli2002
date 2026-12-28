@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 680" width="1140" height="680">
+  
+  <defs>
+    <style>
+      text { fill: #1E293B; }
+      .title { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19.5px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.8px; fill: #475569; }
+      .sec-hdr { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; }
+      .lbl { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .lbl-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; }
+      .small { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #334155; }
+      .small-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; font-weight: 700; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; }
+      .mono-b { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; }
+      .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1140" height="680" fill="#F8FAFC" rx="12"/>
+  <text x="570.0" y="34" text-anchor="middle" class="title">补充示意：14-bit VA → 12-bit PA → 物理寻址 L1 Cache 端到端逐比特查表全流程</text>
+  <text x="570.0" y="56" text-anchor="middle" class="subtitle">基于本讲 TLB + 页表 + 物理 Cache 协同机制与 CSAPP §9.6.4 微缩系统参数：64 B 页 (p=6)，16 项 4 路组相联 TLB，16 行 4 B 块直接映射 Cache</text>
+
+  <rect x="24" y="74" width="1092" height="196" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+  <text x="52" y="102" class="sec-hdr" style="fill:#3730A3">实例 #1 逐位拆解：虚拟地址 VA = 0x03D4 (快表命中 + Cache 命中)</text>
+  <text x="666" y="102" class="sec-hdr" style="fill:#065F46">合成物理地址 PA = 0x354 → 物理 L1 Cache 切分</text>
+
+  <text x="136" y="136" text-anchor="middle" class="small-b" style="fill:#3730A3">TLBT = 0x03 (6 位)</text>
+  <text x="248" y="136" text-anchor="middle" class="small-b" style="fill:#6D28D9">TLBI=3</text>
+  <text x="360" y="136" text-anchor="middle" class="small-b" style="fill:#0369A1">VPO = 0x14 (6 位)</text>
+  <text x="66.0" y="162" text-anchor="middle" class="mono-sm">13</text><rect x="52" y="168" width="28" height="30" fill="#EEF2FF" stroke="#475569" stroke-width="1.2"/><text x="66.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="94.0" y="162" text-anchor="middle" class="mono-sm">12</text><rect x="80" y="168" width="28" height="30" fill="#EEF2FF" stroke="#475569" stroke-width="1.2"/><text x="94.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="122.0" y="162" text-anchor="middle" class="mono-sm">11</text><rect x="108" y="168" width="28" height="30" fill="#EEF2FF" stroke="#475569" stroke-width="1.2"/><text x="122.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="150.0" y="162" text-anchor="middle" class="mono-sm">10</text><rect x="136" y="168" width="28" height="30" fill="#EEF2FF" stroke="#475569" stroke-width="1.2"/><text x="150.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="178.0" y="162" text-anchor="middle" class="mono-sm">9</text><rect x="164" y="168" width="28" height="30" fill="#EEF2FF" stroke="#475569" stroke-width="1.2"/><text x="178.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="206.0" y="162" text-anchor="middle" class="mono-sm">8</text><rect x="192" y="168" width="28" height="30" fill="#EEF2FF" stroke="#475569" stroke-width="1.2"/><text x="206.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="234.0" y="162" text-anchor="middle" class="mono-sm">7</text><rect x="220" y="168" width="28" height="30" fill="#DDD6FE" stroke="#475569" stroke-width="1.2"/><text x="234.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="262.0" y="162" text-anchor="middle" class="mono-sm">6</text><rect x="248" y="168" width="28" height="30" fill="#DDD6FE" stroke="#475569" stroke-width="1.2"/><text x="262.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="290.0" y="162" text-anchor="middle" class="mono-sm">5</text><rect x="276" y="168" width="28" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.2"/><text x="290.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="318.0" y="162" text-anchor="middle" class="mono-sm">4</text><rect x="304" y="168" width="28" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.2"/><text x="318.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="346.0" y="162" text-anchor="middle" class="mono-sm">3</text><rect x="332" y="168" width="28" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.2"/><text x="346.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="374.0" y="162" text-anchor="middle" class="mono-sm">2</text><rect x="360" y="168" width="28" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.2"/><text x="374.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="402.0" y="162" text-anchor="middle" class="mono-sm">1</text><rect x="388" y="168" width="28" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.2"/><text x="402.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="430.0" y="162" text-anchor="middle" class="mono-sm">0</text><rect x="416" y="168" width="28" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.2"/><text x="430.0" y="188" text-anchor="middle" class="mono-b">0</text>
+  <path d="M 52 206 L 272 206" stroke="#4F46E5" stroke-width="2.5"/>
+  <text x="162" y="226" text-anchor="middle" class="small-b" style="fill:#3730A3">VPN = 0x0F (高8位 0000_1111₂)</text>
+  <path d="M 280 206 L 444 206" stroke="#0284C7" stroke-width="2.5"/>
+  <text x="362" y="226" text-anchor="middle" class="small-b" style="fill:#0369A1">VPO = 0x14 (低6位 01_0100₂)</text>
+
+  <rect x="470" y="148" width="170" height="82" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="555" y="171" text-anchor="middle" class="small-b" style="fill:#065F46">查 TLB Set 3：</text>
+  <text x="555" y="191" text-anchor="middle" class="mono-sm" style="fill:#065F46">Tag=03, Valid=1 命中!</text>
+  <text x="555" y="211" text-anchor="middle" class="mono-b" style="fill:#059669">取出 PPN = 0x0D</text>
+  <line x1="448" y1="183" x2="465" y2="183" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="640" y1="183" x2="660" y2="183" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <text x="750" y="136" text-anchor="middle" class="small-b" style="fill:#065F46">CT = 0x0D (6 位)</text>
+  <text x="890" y="136" text-anchor="middle" class="small-b" style="fill:#B45309">CI = 0x5 (4 位)</text>
+  <text x="974" y="136" text-anchor="middle" class="small-b" style="fill:#9F1239">CO=0</text>
+  <text x="680.0" y="162" text-anchor="middle" class="mono-sm">11</text><rect x="666" y="168" width="28" height="30" fill="#DCFCE7" stroke="#475569" stroke-width="1.2"/><text x="680.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="708.0" y="162" text-anchor="middle" class="mono-sm">10</text><rect x="694" y="168" width="28" height="30" fill="#DCFCE7" stroke="#475569" stroke-width="1.2"/><text x="708.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="736.0" y="162" text-anchor="middle" class="mono-sm">9</text><rect x="722" y="168" width="28" height="30" fill="#DCFCE7" stroke="#475569" stroke-width="1.2"/><text x="736.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="764.0" y="162" text-anchor="middle" class="mono-sm">8</text><rect x="750" y="168" width="28" height="30" fill="#DCFCE7" stroke="#475569" stroke-width="1.2"/><text x="764.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="792.0" y="162" text-anchor="middle" class="mono-sm">7</text><rect x="778" y="168" width="28" height="30" fill="#DCFCE7" stroke="#475569" stroke-width="1.2"/><text x="792.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="820.0" y="162" text-anchor="middle" class="mono-sm">6</text><rect x="806" y="168" width="28" height="30" fill="#DCFCE7" stroke="#475569" stroke-width="1.2"/><text x="820.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="848.0" y="162" text-anchor="middle" class="mono-sm">5</text><rect x="834" y="168" width="28" height="30" fill="#FEF3C7" stroke="#475569" stroke-width="1.2"/><text x="848.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="876.0" y="162" text-anchor="middle" class="mono-sm">4</text><rect x="862" y="168" width="28" height="30" fill="#FEF3C7" stroke="#475569" stroke-width="1.2"/><text x="876.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="904.0" y="162" text-anchor="middle" class="mono-sm">3</text><rect x="890" y="168" width="28" height="30" fill="#FEF3C7" stroke="#475569" stroke-width="1.2"/><text x="904.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="932.0" y="162" text-anchor="middle" class="mono-sm">2</text><rect x="918" y="168" width="28" height="30" fill="#FEF3C7" stroke="#475569" stroke-width="1.2"/><text x="932.0" y="188" text-anchor="middle" class="mono-b">1</text><text x="960.0" y="162" text-anchor="middle" class="mono-sm">1</text><rect x="946" y="168" width="28" height="30" fill="#FFE4E6" stroke="#475569" stroke-width="1.2"/><text x="960.0" y="188" text-anchor="middle" class="mono-b">0</text><text x="988.0" y="162" text-anchor="middle" class="mono-sm">0</text><rect x="974" y="168" width="28" height="30" fill="#FFE4E6" stroke="#475569" stroke-width="1.2"/><text x="988.0" y="188" text-anchor="middle" class="mono-b">0</text>
+  <path d="M 666 206 L 830 206" stroke="#059669" stroke-width="2.5"/>
+  <text x="748" y="226" text-anchor="middle" class="small-b" style="fill:#065F46">PPN = 0x0D (00_1101₂)</text>
+  <path d="M 838 206 L 1002 206" stroke="#0284C7" stroke-width="2.5"/>
+  <text x="920" y="226" text-anchor="middle" class="small-b" style="fill:#0369A1">PPO ≡ VPO = 0x14 (01_0100₂)</text>
+
+  <text x="570" y="255" text-anchor="middle" class="small">注意两次重切分：同一个 8 位 VPN 被重切为 6 位 TLBT + 2 位 TLBI；合成后的 12 位 PA 又按 L1 Cache 结构重切为 6 位 CT + 4 位 CI + 2 位 CO！</text>
+
+  <!-- Case 1 -->
+  <rect x="24" y="288" width="352" height="366" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="24" y="288" width="352" height="42" rx="10" fill="#ECFDF5" stroke="#059669"/>
+  <text x="200" y="315" text-anchor="middle" class="sec-hdr" style="fill:#065F46">路径 A：VA = 0x03D4 (全命中)</text>
+  <text x="42" y="354" class="small-b">1. 拆虚拟地址 (14 bits)：</text>
+  <text x="42" y="375" class="mono-sm">00_0011_11 | 01_0100 → VPN=0x0F, VPO=0x14</text>
+  <text x="42" y="395" class="mono-sm">TLBI = 0b11 = 3, TLBT = 0b000011 = 0x03</text>
+  <text x="42" y="423" class="small-b">2. 查 4 路组相联 TLB 第 3 组：</text>
+  <text x="42" y="444" class="small">第 2 路 Tag=03 且 Valid=1 → TLB Hit!</text>
+  <text x="42" y="464" class="small-b" style="fill:#065F46">直接获知 PPN = 0x0D（免查主存页表！）</text>
+  <text x="42" y="492" class="small-b">3. 拼 12 位物理地址并重切 Cache 字段：</text>
+  <text x="42" y="513" class="mono-sm">PA = (0x0D &lt;&lt; 6) | 0x14 = 0x354</text>
+  <text x="42" y="533" class="mono-sm">001101 | 0101 | 00 → CT=0x0D, CI=5, CO=0</text>
+  <text x="42" y="561" class="small-b">4. 查直接映射物理 L1 Cache 行 5：</text>
+  <text x="42" y="582" class="small">行 5 的 Valid=1 且 Tag=0D 匹配！</text>
+  <rect x="42" y="598" width="316" height="38" rx="6" fill="#DCFCE7" stroke="#059669"/>
+  <text x="200" y="622" text-anchor="middle" class="mono-b" style="fill:#065F46">取块内偏移 B0 → 返回字节 0x36</text>
+
+  <!-- Case 2 -->
+  <rect x="394" y="288" width="352" height="366" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+  <rect x="394" y="288" width="352" height="42" rx="10" fill="#F0F9FF" stroke="#0284C7"/>
+  <text x="570" y="315" text-anchor="middle" class="sec-hdr" style="fill:#075985">路径 B：VA = 0x0020 (TLB 未命中)</text>
+  <text x="412" y="354" class="small-b">1. 拆虚拟地址 (14 bits)：</text>
+  <text x="412" y="375" class="mono-sm">00_0000_00 | 10_0000 → VPN=0x00, VPO=0x20</text>
+  <text x="412" y="395" class="mono-sm">TLBI = 0, TLBT = 0x00</text>
+  <text x="412" y="423" class="small-b" style="fill:#B45309">2. 查 TLB 第 0 组（经典易错陷阱！）：</text>
+  <text x="412" y="444" class="small">虽有 Tag=00 表项，但其 Valid=0 → TLB Miss!</text>
+  <text x="412" y="464" class="small">硬件回退查主存页表 VPN 0x00：Valid=1 →</text>
+  <text x="412" y="484" class="small-b" style="fill:#075985">页表命中 (Page Hit)，获知 PPN = 0x28</text>
+  <text x="412" y="510" class="small-b">3. 拼物理地址并查 L1 Cache：</text>
+  <text x="412" y="531" class="mono-sm">PA = (0x28 &lt;&lt; 6) | 0x20 = 0xA20</text>
+  <text x="412" y="551" class="mono-sm">101000 | 1000 | 00 → CT=0x28, CI=8, CO=0</text>
+  <text x="412" y="575" class="small">查 Cache 行 8：Valid=1 但 Tag=0x24 ≠ 0x28</text>
+  <rect x="412" y="598" width="316" height="38" rx="6" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="570" y="622" text-anchor="middle" class="lbl-b" style="fill:#075985">L1 Cache Miss → 访问主存 DRAM 取字</text>
+
+  <!-- Case 3 -->
+  <rect x="764" y="288" width="352" height="366" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+  <rect x="764" y="288" width="352" height="42" rx="10" fill="#FFF1F2" stroke="#E11D48"/>
+  <text x="940" y="315" text-anchor="middle" class="sec-hdr" style="fill:#881337">路径 C：VA = 0x0074 (缺页异常!)</text>
+  <text x="782" y="354" class="small-b">1. 拆虚拟地址 (14 bits)：</text>
+  <text x="782" y="375" class="mono-sm">00_0000_01 | 11_0100 → VPN=0x01, VPO=0x34</text>
+  <text x="782" y="395" class="mono-sm">TLBI = 1, TLBT = 0x00</text>
+  <text x="782" y="423" class="small-b">2. 查 TLB 第 1 组：</text>
+  <text x="782" y="444" class="small">4 路均无 Tag=00 → TLB Miss!</text>
+  <text x="782" y="472" class="small-b" style="fill:#9F1239">3. 回退查主存页表 VPN 0x01：</text>
+  <text x="782" y="493" class="small-b" style="fill:#E11D48">发现 PTE Valid = 0（目标页不在物理内存！）</text>
+  <text x="782" y="521" class="small">4. 后续动作：</text>
+  <text x="782" y="542" class="small">此时根本无法拼出物理地址 PA，更不能查</text>
+  <text x="782" y="562" class="small">物理 L1 Cache！MMU 立即触发缺页异常，</text>
+  <text x="782" y="582" class="small">由内核从磁盘调入 VP 1 后重启当前指令。</text>
+  <rect x="782" y="598" width="316" height="38" rx="6" fill="#FFE4E6" stroke="#E11D48"/>
+  <text x="940" y="622" text-anchor="middle" class="lbl-b" style="fill:#881337">Page Fault = Yes (陷入内核调页)</text>
+</svg>

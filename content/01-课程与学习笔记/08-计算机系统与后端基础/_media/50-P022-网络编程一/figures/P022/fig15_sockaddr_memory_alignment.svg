@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 510" width="780" height="382">
+  
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #1e293b; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #475569; }
+    .box-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1e293b; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.8px; fill: #334155; }
+    .code { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-sm { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11.2px; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="510" rx="8"/>
+  <text class="title" x="520" y="34" text-anchor="middle">C 语言套接字地址结构体的“伪多态”内存字节对齐与 (SA *) 指针转型</text>
+  <text class="subtitle" x="520" y="56" text-anchor="middle">据课堂课件重绘并补全：1980 年代初无 void* 时，BSD 借首部 2 字节 family 严格对齐实现统一系统调用签名</text>
+
+  <!-- Byte Offset Ruler -->
+  <text class="code-bold" x="35" y="96">字节偏移：</text>
+  <text class="code-sm" x="242" y="96" text-anchor="middle">0..1 (2B)</text>
+  <text class="code-sm" x="332" y="96" text-anchor="middle">2..3 (2B)</text>
+  <text class="code-sm" x="460" y="96" text-anchor="middle">4..7 (4B)</text>
+  <text class="code-sm" x="687" y="96" text-anchor="middle">8 .. 15 (8B) —— 满 16B 边界</text>
+  <text class="code-sm" x="920" y="96" text-anchor="middle">16 .. 27 (+12B)</text>
+
+  <!-- Row 1: Generic struct sockaddr -->
+  <text class="code-bold" x="35" y="138">struct sockaddr</text>
+  <text class="small" x="35" y="156">通用基类 (16 Bytes)</text>
+  <text class="code-sm" x="35" y="173" fill="#2563eb">typedef ... SA;</text>
+
+  <rect x="198" y="114" width="88" height="62" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text class="code-bold" x="242" y="141" text-anchor="middle">sa_family</text>
+  <text class="small" x="242" y="161" text-anchor="middle">uint16_t</text>
+
+  <rect x="286" y="114" width="554" height="62" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text class="code-bold" x="563" y="141" text-anchor="middle">char sa_data[14]</text>
+  <text class="small" x="563" y="161" text-anchor="middle">协议族特定地址数据（内核先读前 2 字节 sa_family 再决定按何种结构体解释）</text>
+
+  <!-- Row 2: IPv4 struct sockaddr_in -->
+  <text class="code-bold" x="35" y="232">struct sockaddr_in</text>
+  <text class="small" x="35" y="250">IPv4 专用 (16 Bytes)</text>
+
+  <rect x="198" y="206" width="88" height="66" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text class="code-bold" x="242" y="231" text-anchor="middle">AF_INET</text>
+  <text class="code-sm" x="242" y="249" text-anchor="middle">sin_family</text>
+  <text class="small" x="242" y="265" text-anchor="middle">(2B 主机序)</text>
+
+  <rect x="286" y="206" width="92" height="66" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text class="code-bold" x="332" y="231" text-anchor="middle">sin_port</text>
+  <text class="small" x="332" y="250" text-anchor="middle">16位端口</text>
+  <text class="small" x="332" y="265" text-anchor="middle" fill="#4338ca">(大端序!)</text>
+
+  <rect x="378" y="206" width="164" height="66" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text class="code-bold" x="460" y="231" text-anchor="middle">sin_addr.s_addr</text>
+  <text class="small" x="460" y="250" text-anchor="middle">32位 IPv4 地址</text>
+  <text class="small" x="460" y="265" text-anchor="middle" fill="#15803d">(大端序!)</text>
+
+  <rect x="542" y="206" width="298" height="66" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text class="code-bold" x="691" y="231" text-anchor="middle">sin_zero[8] = 0 0 0 0 0 0 0 0</text>
+  <text class="small" x="691" y="254" text-anchor="middle">8 字节零填充，补齐至 16B 与 sockaddr 等长</text>
+
+  <!-- Row 3: IPv6 struct sockaddr_in6 -->
+  <text class="code-bold" x="35" y="328">struct sockaddr_in6</text>
+  <text class="small" x="35" y="346">IPv6 专用 (28 Bytes)</text>
+
+  <rect x="198" y="302" width="88" height="66" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text class="code-bold" x="242" y="328" text-anchor="middle">AF_INET6</text>
+  <text class="code-sm" x="242" y="348" text-anchor="middle">sin6_family</text>
+
+  <rect x="286" y="302" width="92" height="66" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text class="code-bold" x="332" y="328" text-anchor="middle">sin6_port</text>
+  <text class="small" x="332" y="350" text-anchor="middle">(2B 大端序)</text>
+
+  <rect x="378" y="302" width="164" height="66" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text class="code-sm" x="460" y="330" text-anchor="middle">sin6_flowinfo</text>
+  <text class="small" x="460" y="350" text-anchor="middle">(4B 流标签)</text>
+
+  <rect x="542" y="302" width="465" height="66" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text class="code-bold" x="774" y="328" text-anchor="middle">sin6_addr (16B, 128位 IPv6) + sin6_scope_id (4B)</text>
+  <text class="small" x="774" y="351" text-anchor="middle">总长 28B &gt; 16B！故系统调用须同时传入 socklen_t addrlen 指明真实长度</text>
+
+  <!-- Vertical alignment guide at byte 0..2 -->
+  <line x1="198" y1="104" x2="198" y2="376" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="286" y1="104" x2="286" y2="376" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Bottom Casting Takeaway -->
+  <rect x="35" y="396" width="972" height="92" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text class="box-title" x="55" y="422" fill="#1e40af">为什么 connect / bind / accept 都要强转指针 (SA *)&amp;addr 并附带 addrlen？</text>
+  <text class="code-sm" x="55" y="446">int connect(int clientfd, const SA *addr, socklen_t addrlen);   // SA 即 struct sockaddr</text>
+  <text class="small" x="55" y="470">编译器检查形参为 SA*，强转消除类型告警；内核收到指针后先读偏移 [0..1] 的 family（AF_INET 或 AF_INET6），再按 addrlen（16 或 28）安全拷贝！</text>
+</svg>

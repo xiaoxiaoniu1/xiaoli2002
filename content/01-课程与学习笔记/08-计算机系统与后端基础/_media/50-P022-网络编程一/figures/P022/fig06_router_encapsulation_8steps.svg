@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 640" width="780" height="471">
+  
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #1e293b; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #475569; }
+    .box-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1e293b; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.8px; fill: #334155; }
+    .code { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-sm { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11.2px; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1060" height="640" rx="8"/>
+  <text class="title" x="530" y="34" text-anchor="middle">跨异构网络（LAN1 → Router → LAN2）的 8 步协议封装与重封装流水线</text>
+  <text class="subtitle" x="530" y="56" text-anchor="middle">据课堂动画完整重绘：追踪互联网包头 PH（全程不变）与局域网帧头 FH1/FH2（逐跳拆换）的每一步变化</text>
+
+  <!-- LAN1 Region -->
+  <rect x="30" y="75" width="380" height="365" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text class="box-title" x="48" y="101" fill="#334155">LAN1（有线以太网）</text>
+
+  <!-- Host A Stack -->
+  <text class="box-title" x="312" y="101" text-anchor="middle">Host A（源主机）</text>
+  <rect x="252" y="114" width="120" height="52" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text class="box-title" x="312" y="137" text-anchor="middle">client</text>
+  <text class="small" x="312" y="155" text-anchor="middle">用户态进程</text>
+
+  <rect x="252" y="205" width="120" height="58" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text class="box-title" x="312" y="230" text-anchor="middle">协议软件</text>
+  <text class="small" x="312" y="250" text-anchor="middle">内核协议栈</text>
+
+  <rect x="252" y="302" width="120" height="54" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+  <text class="box-title" x="312" y="326" text-anchor="middle">LAN1 适配器</text>
+  <text class="small" x="312" y="344" text-anchor="middle">以太网网卡</text>
+
+  <line x1="312" y1="166" x2="312" y2="203" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="312" y1="263" x2="312" y2="300" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step (1) -->
+  <text class="code-bold" x="48" y="191">(1)</text>
+  <rect x="80" y="173" width="76" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>
+  <text class="code-bold" x="118" y="191" text-anchor="middle">data</text>
+
+  <!-- Step (2) -->
+  <text class="small" x="138" y="241" text-anchor="middle" fill="#1d4ed8">internet packet (IP 数据报)</text>
+  <path d="M 80 252 L 80 246 L 196 246 L 196 252" fill="none" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text class="code-bold" x="48" y="274">(2)</text>
+  <rect x="80" y="256" width="76" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>
+  <text class="code-bold" x="118" y="274" text-anchor="middle">data</text>
+  <rect x="156" y="256" width="40" height="26" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+  <text class="code-bold" x="176" y="274" text-anchor="middle">PH</text>
+  <rect x="196" y="256" width="42" height="26" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.4"/>
+  <text class="code-bold" x="217" y="274" text-anchor="middle">FH1</text>
+  <path d="M 80 287 L 80 293 L 238 293 L 238 287" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <text class="small" x="159" y="309" text-anchor="middle" fill="#6d28d9">LAN1 frame (局域网 1 物理帧)</text>
+
+  <!-- Step (3) & Physical Wire LAN1 -->
+  <text class="code-bold" x="48" y="388">(3)</text>
+  <rect x="80" y="370" width="76" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>
+  <text class="code-bold" x="118" y="388" text-anchor="middle">data</text>
+  <rect x="156" y="370" width="40" height="26" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+  <text class="code-bold" x="176" y="388" text-anchor="middle">PH</text>
+  <rect x="196" y="370" width="42" height="26" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.4"/>
+  <text class="code-bold" x="217" y="388" text-anchor="middle">FH1</text>
+
+  <line x1="180" y1="415" x2="455" y2="415" stroke="#334155" stroke-width="3.5"/>
+  <line x1="180" y1="420" x2="455" y2="420" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 312 356 L 312 415 L 458 415 L 458 430" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Router Region -->
+  <rect x="395" y="355" width="270" height="215" rx="10" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.8"/>
+  <text class="box-title" x="530" y="380" text-anchor="middle" fill="#be123c">Router（路由器 · 双网卡跨网节点）</text>
+
+  <rect x="412" y="432" width="106" height="48" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text class="label" x="465" y="454" text-anchor="middle">LAN1 适配器</text>
+  <text class="small" x="465" y="471" text-anchor="middle">收帧端口</text>
+
+  <rect x="542" y="432" width="106" height="48" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text class="label" x="595" y="454" text-anchor="middle">LAN2 适配器</text>
+  <text class="small" x="595" y="471" text-anchor="middle">发帧端口</text>
+
+  <rect x="415" y="504" width="230" height="52" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text class="box-title" x="530" y="526" text-anchor="middle">路由器协议软件 (Protocol SW)</text>
+  <text class="small" x="530" y="546" text-anchor="middle">剥离 FH1 → 查 PH 目的 IP → 换装 FH2</text>
+
+  <line x1="465" y1="480" x2="465" y2="502" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="595" y1="504" x2="595" y2="482" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step (4) & Step (5) flanking Router -->
+  <text class="code-bold" x="195" y="518">(4)</text>
+  <rect x="225" y="500" width="70" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>
+  <text class="code-bold" x="260" y="518" text-anchor="middle">data</text>
+  <rect x="295" y="500" width="38" height="26" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+  <text class="code-bold" x="314" y="518" text-anchor="middle">PH</text>
+  <rect x="333" y="500" width="42" height="26" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.4"/>
+  <text class="code-bold" x="354" y="518" text-anchor="middle">FH1</text>
+  <text class="small" x="300" y="545" text-anchor="middle" fill="#6d28d9">进入路由器后剥去旧壳 FH1</text>
+
+  <path d="M 685 495 L 685 489 L 839 489 L 839 495" fill="none" stroke="#059669" stroke-width="1.3"/>
+  <text class="small" x="762" y="483" text-anchor="middle" fill="#047857">LAN2 frame (局域网 2 新帧)</text>
+  <rect x="685" y="500" width="70" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>
+  <text class="code-bold" x="720" y="518" text-anchor="middle">data</text>
+  <rect x="755" y="500" width="38" height="26" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+  <text class="code-bold" x="774" y="518" text-anchor="middle">PH</text>
+  <rect x="793" y="500" width="46" height="26" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.4"/>
+  <text class="code-bold" x="816" y="518" text-anchor="middle">FH2</text>
+  <text class="code-bold" x="849" y="518">(5)</text>
+  <text class="small" x="762" y="545" text-anchor="middle" fill="#047857">保持 data+PH 不变，套上新壳 FH2</text>
+
+  <!-- LAN2 Region -->
+  <rect x="650" y="75" width="380" height="365" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text class="box-title" x="1012" y="101" text-anchor="end" fill="#334155">LAN2（无线网 / WAN）</text>
+
+  <!-- Host B Stack -->
+  <text class="box-title" x="740" y="101" text-anchor="middle">Host B（目的主机）</text>
+  <rect x="680" y="114" width="120" height="52" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text class="box-title" x="740" y="137" text-anchor="middle">server</text>
+  <text class="small" x="740" y="155" text-anchor="middle">用户态进程</text>
+
+  <rect x="680" y="205" width="120" height="58" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text class="box-title" x="740" y="230" text-anchor="middle">协议软件</text>
+  <text class="small" x="740" y="250" text-anchor="middle">内核协议栈</text>
+
+  <rect x="680" y="302" width="120" height="54" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+  <text class="box-title" x="740" y="326" text-anchor="middle">LAN2 适配器</text>
+  <text class="small" x="740" y="344" text-anchor="middle">LAN2 网卡</text>
+
+  <line x1="740" y1="302" x2="740" y2="265" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="740" y1="205" x2="740" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Physical Wire LAN2 -->
+  <line x1="605" y1="415" x2="900" y2="415" stroke="#334155" stroke-width="3.5"/>
+  <line x1="605" y1="420" x2="900" y2="420" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 595 432 L 595 415 L 740 415 L 740 358" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Step (6) -->
+  <text class="code-bold" x="822" y="388">(6)</text>
+  <rect x="852" y="370" width="72" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>
+  <text class="code-bold" x="888" y="388" text-anchor="middle">data</text>
+  <rect x="924" y="370" width="38" height="26" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+  <text class="code-bold" x="943" y="388" text-anchor="middle">PH</text>
+  <rect x="962" y="370" width="44" height="26" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.4"/>
+  <text class="code-bold" x="984" y="388" text-anchor="middle">FH2</text>
+
+  <!-- Step (7) -->
+  <text class="code-bold" x="822" y="274">(7)</text>
+  <rect x="852" y="256" width="72" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>
+  <text class="code-bold" x="888" y="274" text-anchor="middle">data</text>
+  <rect x="924" y="256" width="38" height="26" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+  <text class="code-bold" x="943" y="274" text-anchor="middle">PH</text>
+  <rect x="962" y="256" width="44" height="26" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.4"/>
+  <text class="code-bold" x="984" y="274" text-anchor="middle">FH2</text>
+  <text class="small" x="928" y="302" text-anchor="middle" fill="#475569">内核剥去 FH2 与 PH</text>
+
+  <!-- Step (8) -->
+  <text class="code-bold" x="822" y="191">(8)</text>
+  <rect x="852" y="173" width="72" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>
+  <text class="code-bold" x="888" y="191" text-anchor="middle">data</text>
+
+  <!-- Bottom Legend -->
+  <rect x="30" y="582" width="1000" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text class="small" x="530" y="608" text-anchor="middle"><tspan font-weight="700" fill="#1d4ed8">PH (IP 包头)</tspan>：源/目的 IP 跨网全程不变； <tspan font-weight="700" fill="#6d28d9">FH1</tspan> / <tspan font-weight="700" fill="#047857">FH2 (局域网帧头)</tspan>：含当前链路物理地址，每过一跳路由器必拆旧换新（沿用原课件将外层头画在右侧）。</text>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+  
+  <defs>
+    <style>
+      text { fill: #1E293B; }
+      .title { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19.5px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.8px; fill: #475569; }
+      .sec-hdr { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; }
+      .lbl { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .lbl-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; }
+      .small { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #334155; }
+      .small-b { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; font-weight: 700; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; }
+      .mono-b { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; }
+      .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="560" fill="#F8FAFC" rx="12"/>
+  <text x="560.0" y="34" text-anchor="middle" class="title">地址翻译硬件-内核交互时序对照：页命中 5 步快路径 vs 缺页异常 7 步慢路径（据课堂例子重绘）</text>
+  <text x="560.0" y="56" text-anchor="middle" class="subtitle">暂不计 TLB 时，对比第 3 步取回 PTE 后 Valid=1 与 Valid=0 的两条分叉执行流</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="24" y="76" width="490" height="460" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="24" y="76" width="490" height="44" rx="10" fill="#ECFDF5" stroke="#059669"/>
+  <text x="269" y="104" text-anchor="middle" class="sec-hdr" style="fill:#065F46">A. 页命中（Page Hit，Valid = 1）：纯硬件 5 步完成</text>
+
+  <rect x="44" y="146" width="276" height="156" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="4,3"/>
+  <text x="58" y="166" class="small-b" style="fill:#475569">CPU 芯片封装 (CPU Chip)</text>
+  <rect x="58" y="196" width="90" height="66" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+  <text x="103" y="234" text-anchor="middle" class="lbl-b" style="fill:#3730A3">CPU</text>
+  <rect x="206" y="178" width="98" height="104" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="255" y="234" text-anchor="middle" class="lbl-b" style="fill:#065F46">MMU</text>
+
+  <rect x="394" y="156" width="98" height="176" rx="6" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="443" y="236" text-anchor="middle" class="lbl-b" style="fill:#075985">Cache /</text>
+  <text x="443" y="256" text-anchor="middle" class="lbl-b" style="fill:#075985">Memory</text>
+
+  <line x1="148" y1="228" x2="201" y2="228" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  <text x="175" y="218" text-anchor="middle" class="small-b" style="fill:#4F46E5">① VA</text>
+
+  <line x1="304" y1="196" x2="389" y2="196" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="347" y="188" text-anchor="middle" class="small-b" style="fill:#0284C7">② PTEA</text>
+
+  <line x1="394" y1="228" x2="309" y2="228" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="347" y="220" text-anchor="middle" class="small-b" style="fill:#059669">③ PTE(v=1)</text>
+
+  <line x1="304" y1="262" x2="389" y2="262" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="347" y="254" text-anchor="middle" class="small-b" style="fill:#0284C7">④ PA</text>
+
+  <path d="M 394 312 L 103 312 L 103 267" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="255" y="328" text-anchor="middle" class="small-b" style="fill:#059669">⑤ Data (目标数据字返回寄存器)</text>
+
+  <rect x="44" y="346" width="450" height="172" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="370" class="small-b">1) CPU 执行访存指令，生成虚拟地址 VA 送入片内 MMU</text>
+  <text x="58" y="394" class="small-b">2) MMU 用 PTBR + VPN 算出页表项物理地址 PTEA 并发往主存</text>
+  <text x="58" y="418" class="small-b">3) 主存/Cache 返回 PTE，MMU 检查见 Valid = 1（命中！）</text>
+  <text x="58" y="442" class="small-b">4) MMU 将 PTE 中的 PPN 与 VPO 拼成物理地址 PA 发往主存</text>
+  <text x="58" y="466" class="small-b">5) 主存/Cache 将 PA 处的数据字直接送回 CPU（操作系统零介入）</text>
+  <text x="58" y="496" class="small" style="fill:#B45309">注：即便页命中，若无 TLB 仍需访问两次内存（第 2 步查 PTE + 第 4 步取数据）！</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="536" y="76" width="560" height="460" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+  <rect x="536" y="76" width="560" height="44" rx="10" fill="#FFF1F2" stroke="#E11D48"/>
+  <text x="816" y="104" text-anchor="middle" class="sec-hdr" style="fill:#881337">B. 缺页异常（Page Fault，Valid = 0）：硬件 + 内核 + 磁盘 7 步</text>
+
+  <rect x="784" y="132" width="286" height="42" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="927" y="158" text-anchor="middle" class="lbl-b" style="fill:#92400E">内核缺页处理程序 (Page fault handler)</text>
+
+  <rect x="554" y="188" width="224" height="134" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="4,3"/>
+  <text x="566" y="206" class="small-b" style="fill:#475569">CPU Chip</text>
+  <rect x="566" y="226" width="74" height="64" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+  <text x="603" y="263" text-anchor="middle" class="lbl-b" style="fill:#3730A3">CPU</text>
+  <rect x="688" y="214" width="78" height="88" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="727" y="263" text-anchor="middle" class="lbl-b" style="fill:#065F46">MMU</text>
+
+  <rect x="844" y="198" width="88" height="124" rx="6" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="888" y="254" text-anchor="middle" class="lbl-b" style="fill:#075985">Cache /</text>
+  <text x="888" y="274" text-anchor="middle" class="lbl-b" style="fill:#075985">Memory</text>
+
+  <rect x="996" y="198" width="78" height="124" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="1035" y="264" text-anchor="middle" class="lbl-b" style="fill:#92400E">Disk</text>
+
+  <line x1="640" y1="256" x2="683" y2="256" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  <text x="662" y="246" text-anchor="middle" class="small-b" style="fill:#4F46E5">① VA</text>
+  <text x="662" y="276" text-anchor="middle" class="small-b" style="fill:#059669">⑦ 重启</text>
+
+  <line x1="766" y1="236" x2="839" y2="236" stroke="#0284C7" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="803" y="228" text-anchor="middle" class="small-b" style="fill:#0284C7">② PTEA</text>
+
+  <line x1="844" y1="274" x2="771" y2="274" stroke="#E11D48" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="803" y="292" text-anchor="middle" class="small-b" style="fill:#E11D48">③ PTE(v=0)</text>
+
+  <path d="M 727 214 L 727 153 L 779 153" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="720" y="146" text-anchor="end" class="small-b" style="fill:#E11D48">④ 缺页异常</text>
+
+  <line x1="932" y1="236" x2="991" y2="236" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="964" y="226" text-anchor="middle" class="small-b" style="fill:#92400E">⑤ 牺牲页</text>
+
+  <line x1="996" y1="284" x2="937" y2="284" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="964" y="302" text-anchor="middle" class="small-b" style="fill:#065F46">⑥ 调新页</text>
+
+  <rect x="554" y="346" width="524" height="172" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="568" y="369" class="small-b">1–3) 前三步与页命中完全相同，但取回的 PTE 中 Valid = 0（未缓存在 DRAM）</text>
+  <text x="568" y="392" class="small-b" style="fill:#9F1239">4) MMU 触发缺页异常（Page Fault Exception），控制流转入内核缺页处理程序</text>
+  <text x="568" y="415" class="small-b">5) 内核选定物理内存中的牺牲页（若脏位 Dirty=1，先写回磁盘交换区/映射文件）</text>
+  <text x="568" y="438" class="small-b">6) 内核从磁盘把目标新页读入 DRAM，并更新内存页表项 PTE（置 Valid = 1）</text>
+  <text x="568" y="461" class="small-b" style="fill:#065F46">7) 异常处理程序返回原进程，重跑刚才触发缺页的那条访存指令 → 走左图命中！</text>
+  <text x="568" y="495" class="small" style="fill:#881337">关键区别：陷阱（syscall）返回到下一条指令，而故障（Page Fault）修复后返回原指令重跑！</text>
+</svg>

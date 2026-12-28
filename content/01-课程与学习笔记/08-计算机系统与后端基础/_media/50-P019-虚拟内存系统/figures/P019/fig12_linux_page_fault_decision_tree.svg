@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 580" width="1140" height="580">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 13px; fill: #475569; }
+      .sec { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0F172A; }
+      .mono-b { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .mono-sm { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="580" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">据课堂原例与 COW 机制重绘：Linux 内核缺页异常处理（Page Fault Handler）完整判定决策树</text>
+
+<text x="28" y="58" class="subtitle">当 CPU 访问虚拟地址 A 触发 MMU 硬件异常（P=0 不在内存，或写入 R/W=0 只读页，或越权访问 U/S=0）陷入内核后的精确分流</text>
+<rect x="380" y="82" width="380" height="54" rx="27" fill="#1E293B"/>
+<text x="570" y="106" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">MMU 触发缺页异常 (#PF)，CR2 记录故障地址 A</text>
+<text x="570" y="125" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#CBD5E1">CPU 切入内核态运行 Linux 缺页异常处理程序</text>
+<line x1="570" y1="136" x2="570" y2="174" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="340" y="178" width="460" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="570" y="204" text-anchor="middle" class="sec" fill="#1E3A8A">第 1 关（区域存在性）：A 是否落在某个 VMA 区间内？</text>
+<text x="570" y="226" text-anchor="middle" class="mono-sm">在 mm->mm_rb 红黑树中查找是否存在 vm_start ≤ A &lt; vm_end</text>
+<path d="M 340 210 L 165 210 L 165 280" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<text x="248" y="202" text-anchor="middle" class="lbl-b" fill="#DC2626">否（未落入任何 VMA）</text>
+<rect x="36" y="284" width="258" height="106" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+<text x="165" y="310" text-anchor="middle" class="sec" fill="#991B1B">段错误：访问不存在的页</text>
+<text x="165" y="332" text-anchor="middle" class="small">对应课件箭头 ① · badrefs.c case 1</text>
+<text x="165" y="352" text-anchor="middle" class="small">例：解引用 NULL (0x0) 或越过栈/堆空洞</text>
+<text x="165" y="374" text-anchor="middle" class="mono-b" fill="#DC2626">→ 发送 SIGSEGV (Signal 11)</text>
+<line x1="570" y1="242" x2="570" y2="288" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="615" y="270" class="lbl-b" fill="#059669">是（找到所属 VMA）</text>
+<rect x="340" y="292" width="460" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="570" y="318" text-anchor="middle" class="sec" fill="#1E3A8A">第 2 关（权限合法性）：读/写/取指是否符合 VMA 的 vm_prot？</text>
+<text x="570" y="340" text-anchor="middle" class="mono-sm">核对本次访存操作类型 vs VMA 逻辑权限 (PROT_READ / WRITE / EXEC)</text>
+<path d="M 340 324 L 314 324 L 314 488 L 298 488" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<text x="318" y="412" class="lbl-b" fill="#DC2626">否 (违反 vm_prot)</text>
+<rect x="36" y="430" width="258" height="118" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+<text x="165" y="456" text-anchor="middle" class="sec" fill="#991B1B">保护异常 (Protection Fault)</text>
+<text x="165" y="478" text-anchor="middle" class="small">对应课件箭头 ② · badrefs.c case 2</text>
+<text x="165" y="498" text-anchor="middle" class="small">例：向只读代码段 .text 写入数据</text>
+<text x="165" y="518" text-anchor="middle" class="small">（Linux 统一向进程报告为段错误）</text>
+<text x="165" y="538" text-anchor="middle" class="mono-b" fill="#DC2626">→ 发送 SIGSEGV (Signal 11)</text>
+<path d="M 570 356 L 570 426" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="515" y="392" class="lbl-b" fill="#059669">是 (PTE P==0)</text>
+<rect x="340" y="430" width="365" height="118" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="522" y="456" text-anchor="middle" class="sec" fill="#065F46">第 3a 路：正常按需调页 (Normal Page Fault)</text>
+<text x="522" y="478" text-anchor="middle" class="small">对应课件箭头 ③（首次访问尚未调入的合法页）</text>
+<text x="522" y="500" text-anchor="middle" class="small">1. 分配物理页帧（满则换出牺牲页，D=1 先写回）</text>
+<text x="522" y="520" text-anchor="middle" class="small">2. 从后备文件读入 4KB，或将匿名零页清零</text>
+<text x="522" y="540" text-anchor="middle" class="mono-b" fill="#065F46">3. 置 PTE P=1，返回并重新执行原指令！</text>
+<path d="M 800 324 L 936 324 L 936 426" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arr)"/>
+<text x="952" y="314" text-anchor="middle" class="lbl-b" fill="#B45309">是！vm_prot 允许写，仅因</text>
+<text x="952" y="366" text-anchor="middle" class="lbl-b" fill="#B45309">私有 COW 使 PTE R/W==0</text>
+<rect x="734" y="430" width="376" height="118" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="922" y="456" text-anchor="middle" class="sec" fill="#92400E">第 3b 路：写时复制分裂 (COW Page Split)</text>
+<text x="922" y="478" text-anchor="middle" class="small">fork() 后父/子首次写共享私有页时触发！</text>
+<text x="922" y="500" text-anchor="middle" class="small">1. 分配新 4KB 物理页帧并完整拷贝原页 4096B</text>
+<text x="922" y="520" text-anchor="middle" class="small">2. 修改写入方 PTE 指向新页帧，并开启 R/W=1</text>
+<text x="922" y="540" text-anchor="middle" class="mono-b" fill="#92400E">3. 返回并重新执行原写指令（不发信号！）</text>
+</svg>

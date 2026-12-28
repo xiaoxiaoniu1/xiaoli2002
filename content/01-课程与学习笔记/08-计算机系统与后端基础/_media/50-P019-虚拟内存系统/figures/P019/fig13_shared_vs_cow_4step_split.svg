@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 610" width="1180" height="610">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 13px; fill: #475569; }
+      .sec { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0F172A; }
+      .mono-b { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .mono-sm { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="610" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">据课堂原例重绘：共享对象映射 (MAP_SHARED) vs 私有写时复制对象 (Private COW) 页表分裂四步演化</text>
+
+<text x="28" y="58" class="subtitle">左：共享对象在两进程不同虚拟地址处直指同一物理页（写操作全局可见） · 右：私有 COW 初始共享只读物理页，首次写入才分裂出新可写页</text>
+<rect x="24" y="78" width="416" height="508" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="42" y="104" class="sec" fill="#1E3A8A">① 共享对象映射 (Shared Object)</text>
+<text x="42" y="124" class="small">两个进程可映射到各自完全不同的虚拟地址区间！</text>
+<text x="86" y="156" text-anchor="middle" class="lbl-b">进程 1 虚拟内存</text>
+<rect x="46" y="166" width="80" height="230" fill="#F8FAFC" stroke="#64748B"/>
+<rect x="46" y="216" width="80" height="54" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="86" y="247" text-anchor="middle" class="mono-sm" fill="#1E3A8A">VA₁(R/W=1)</text>
+<text x="232" y="156" text-anchor="middle" class="lbl-b">DRAM 物理内存</text>
+<rect x="192" y="166" width="80" height="190" fill="#F8FAFC" stroke="#64748B"/>
+<rect x="192" y="192" width="80" height="54" fill="#BBF7D0" stroke="#059669" stroke-width="2"/>
+<text x="232" y="223" text-anchor="middle" class="mono-sm" fill="#065F46">同一物理页</text>
+<text x="372" y="156" text-anchor="middle" class="lbl-b">进程 2 虚拟内存</text>
+<rect x="332" y="166" width="80" height="230" fill="#F8FAFC" stroke="#64748B"/>
+<rect x="332" y="286" width="80" height="54" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="372" y="317" text-anchor="middle" class="mono-sm" fill="#1E3A8A">VA₂ ≠ VA₁</text>
+<rect x="184" y="422" width="96" height="56" rx="6" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="232" y="447" text-anchor="middle" class="lbl-b" fill="#3730A3">磁盘共享文件</text>
+<text x="232" y="466" text-anchor="middle" class="mono-sm">(唯一 inode)</text>
+<line x1="126" y1="234" x2="188" y2="214" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<line x1="332" y1="304" x2="276" y2="224" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<line x1="232" y1="422" x2="232" y2="250" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+<text x="42" y="518" class="small">• 任一进程写入 VA₁ 或 VA₂，直接修改同一物理页帧，</text>
+<text x="42" y="540" class="small">  另一进程立即可见，且脏页最终同步回写磁盘文件。</text>
+<text x="42" y="562" class="small">• 典型场景：多进程共享 libc.so 代码段、共享内存缓存。</text>
+<rect x="458" y="78" width="698" height="508" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+<text x="478" y="104" class="sec" fill="#92400E">② 私有写时复制对象 (Private Copy-on-Write, COW) 写入前后演化</text>
+<rect x="476" y="122" width="320" height="364" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+<text x="636" y="146" text-anchor="middle" class="lbl-b" fill="#92400E">阶段 A：写入前（双侧 PTE 强制标只读 R/W=0）</text>
+<rect x="498" y="170" width="62" height="190" fill="#FFFFFF" stroke="#64748B"/>
+<rect x="498" y="216" width="62" height="52" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="529" y="246" text-anchor="middle" class="mono-sm">P1: R/W=0</text>
+<rect x="605" y="170" width="62" height="190" fill="#FFFFFF" stroke="#64748B"/>
+<rect x="605" y="196" width="62" height="52" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="636" y="220" text-anchor="middle" class="mono-sm">物理页 P_A</text>
+<text x="636" y="238" text-anchor="middle" class="mono-sm">(共享只读)</text>
+<rect x="712" y="170" width="62" height="190" fill="#FFFFFF" stroke="#64748B"/>
+<rect x="712" y="250" width="62" height="52" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="743" y="280" text-anchor="middle" class="mono-sm">P2: R/W=0</text>
+<line x1="560" y1="242" x2="602" y2="222" stroke="#4F46E5" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="712" y1="276" x2="670" y2="226" stroke="#4F46E5" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="636" y="402" text-anchor="middle" class="small">• VMA vm_flags 标为私有写时复制 (Private COW)</text>
+<text x="636" y="424" text-anchor="middle" class="small">• 只要双方只读不写，永远共享同一物理页 P_A，</text>
+<text x="636" y="446" text-anchor="middle" class="small">  一分钱多余物理内存都不花！</text>
+<rect x="816" y="122" width="322" height="364" rx="6" fill="#ECFDF5" stroke="#059669"/>
+<text x="977" y="146" text-anchor="middle" class="lbl-b" fill="#065F46">阶段 B：进程 2 写入某页触发保护异常后分裂</text>
+<rect x="836" y="170" width="62" height="190" fill="#FFFFFF" stroke="#64748B"/>
+<rect x="836" y="216" width="62" height="52" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="867" y="246" text-anchor="middle" class="mono-sm">P1: R/W=0</text>
+<rect x="946" y="170" width="64" height="190" fill="#FFFFFF" stroke="#64748B"/>
+<rect x="946" y="196" width="64" height="44" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8"/>
+<text x="978" y="222" text-anchor="middle" class="mono-sm">原页 P_A</text>
+<rect x="946" y="294" width="64" height="44" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+<text x="978" y="320" text-anchor="middle" class="mono-b" fill="#854D0E">新页 P_B</text>
+<path d="M 978 240 L 978 290" fill="none" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<text x="978" y="271" text-anchor="middle" class="mono-sm" fill="#DC2626">拷贝4KB</text>
+<rect x="1056" y="170" width="64" height="190" fill="#FFFFFF" stroke="#64748B"/>
+<rect x="1056" y="250" width="64" height="28" fill="#FEE2E2" stroke="#DC2626"/>
+<text x="1088" y="268" text-anchor="middle" class="mono-sm">未写页</text>
+<rect x="1056" y="278" width="64" height="32" fill="#BBF7D0" stroke="#059669" stroke-width="2"/>
+<text x="1088" y="298" text-anchor="middle" class="mono-sm" fill="#065F46">R/W=1!</text>
+<line x1="898" y1="242" x2="942" y2="218" stroke="#4F46E5" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="1056" y1="262" x2="1014" y2="218" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="1056" y1="296" x2="1014" y2="314" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="977" y="402" text-anchor="middle" class="small">① P2 写指令撞上 R/W=0 陷入内核 → ② 分配新页 P_B</text>
+<text x="977" y="424" text-anchor="middle" class="small">并拷贝 4KB → ③ P2 该页 PTE 改指 P_B 且 R/W=1 →</text>
+<text x="977" y="446" text-anchor="middle" class="small">④ 重启写指令成功！未写入的其余页仍共享 P_A！</text>
+<text x="478" y="520" class="lbl-b" fill="#92400E">核心设计哲学（Lazy Copying 延迟到最后一刻）：</text>
+<text x="478" y="544" class="small">私有写时复制既保证了两个进程各自拥有逻辑上完全隔离的私有地址空间（绝不污染磁盘原文件），</text>
+<text x="478" y="566" class="small">又把物理页帧拷贝推迟到真正发生写入的那一微秒，只读共享页终身零拷贝！</text>
+</svg>

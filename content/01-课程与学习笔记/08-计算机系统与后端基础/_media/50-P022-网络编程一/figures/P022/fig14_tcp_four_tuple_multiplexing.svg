@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="780" height="435">
+  
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #1e293b; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #475569; }
+    .box-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1e293b; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.8px; fill: #334155; }
+    .code { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-sm { font-family: 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11.2px; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="580" rx="8"/>
+  <text class="title" x="520" y="34" text-anchor="middle">知名端口服务分流与 TCP 连接四元组（Socket Pair）单端口多客户端复用</text>
+  <text class="subtitle" x="520" y="56" text-anchor="middle">据课堂例子重绘并深化：既靠知名端口区分不同服务（80 vs 7），又靠完整四元组让单个 80 端口并发承接万级连接</text>
+
+  <!-- Part A: Service Identification via Well-Known Ports -->
+  <rect x="30" y="74" width="980" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="box-title" x="50" y="98" fill="#0f172a">一、单台服务器主机同时运行多个服务进程：内核按“目的知名端口”分流请求</text>
+
+  <rect x="55" y="116" width="180" height="46" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text class="label" x="145" y="136" text-anchor="middle">客户端进程 1</text>
+  <text class="code-sm" x="145" y="153" text-anchor="middle">请求 128.2.194.242:80</text>
+
+  <rect x="55" y="182" width="180" height="46" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="label" x="145" y="202" text-anchor="middle">客户端进程 2</text>
+  <text class="code-sm" x="145" y="219" text-anchor="middle">请求 128.2.194.242:7</text>
+
+  <rect x="460" y="106" width="525" height="134" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+  <text class="box-title" x="476" y="126">服务器主机 (Server Host: 128.2.194.242)</text>
+
+  <ellipse cx="555" cy="179" rx="65" ry="32" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text class="box-title" x="555" y="177" text-anchor="middle">OS 内核</text>
+  <text class="small" x="555" y="195" text-anchor="middle">端口路由表</text>
+
+  <rect x="742" y="118" width="228" height="48" rx="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text class="box-title" x="856" y="140" text-anchor="middle">Web 服务器进程 (port 80)</text>
+  <text class="small" x="856" y="157" text-anchor="middle">/etc/services: 80/http</text>
+
+  <rect x="742" y="178" width="228" height="48" rx="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text class="box-title" x="856" y="200" text-anchor="middle">Echo 回显服务进程 (port 7)</text>
+  <text class="small" x="856" y="217" text-anchor="middle">/etc/services: 7/echo</text>
+
+  <line x1="235" y1="139" x2="488" y2="168" stroke="#16a34a" stroke-width="2.1" marker-end="url(#arrow-green)"/>
+  <text class="small" x="358" y="142" text-anchor="middle" fill="#15803d">目的端口 = 80 (HTTP)</text>
+  <line x1="618" y1="164" x2="740" y2="142" stroke="#16a34a" stroke-width="2.1" marker-end="url(#arrow-green)"/>
+
+  <line x1="235" y1="205" x2="488" y2="184" stroke="#2563eb" stroke-width="2.1" marker-end="url(#arrow-blue)"/>
+  <text class="small" x="358" y="216" text-anchor="middle" fill="#1d4ed8">目的端口 = 7 (Echo)</text>
+  <line x1="618" y1="186" x2="740" y2="202" stroke="#2563eb" stroke-width="2.1" marker-end="url(#arrow-blue)"/>
+
+  <!-- Part B: Same Server Port 80 Serving Multiple Clients Simultaneously -->
+  <rect x="30" y="266" width="980" height="296" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <text class="box-title" x="50" y="292" fill="#92400e">二、同一个 Web 服务器端口 (:80) 并发承接多连接：内核凭“双端四元组 (cliaddr:cliport, servaddr:servport)”精确隔离</text>
+
+  <!-- 3 Clients on Left -->
+  <rect x="50" y="314" width="285" height="62" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text class="box-title" x="65" y="336" fill="#1d4ed8">客户端 A · 浏览器标签页 1</text>
+  <text class="code-sm" x="65" y="356">128.2.194.242:<tspan font-weight="700" fill="#059669">51213</tspan> (临时端口)</text>
+
+  <rect x="50" y="392" width="285" height="62" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text class="box-title" x="65" y="414" fill="#6d28d9">客户端 A · 浏览器标签页 2（同机！）</text>
+  <text class="code-sm" x="65" y="434">128.2.194.242:<tspan font-weight="700" fill="#7c3aed">51214</tspan> (不同临时端口)</text>
+
+  <rect x="50" y="470" width="285" height="62" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text class="box-title" x="65" y="492" fill="#047857">客户端 B · 另一台主机客户端</text>
+  <text class="code-sm" x="65" y="512">171.64.64.64 :<tspan font-weight="700" fill="#059669">51213</tspan> (不同客户端 IP)</text>
+
+  <!-- Right: Web Server Process Descriptor Table on 208.216.181.15:80 -->
+  <rect x="440" y="308" width="550" height="236" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text class="box-title" x="458" y="332">Web 服务器进程文件描述符表（208.216.181.15 · 全程只占端口 80！）</text>
+
+  <rect x="458" y="346" width="514" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text class="code-sm" x="472" y="369"><tspan font-weight="700">listenfd (fd=3)</tspan> : 监听 (*:*, 208.216.181.15:80) — 仅 accept 握手</text>
+
+  <rect x="458" y="392" width="514" height="40" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="code-sm" x="472" y="417"><tspan font-weight="700" fill="#1d4ed8">connfd_1 (fd=4)</tspan> : (<tspan fill="#1d4ed8" font-weight="700">128.2.194.242:51213</tspan>, 208.216.181.15:80)</text>
+
+  <rect x="458" y="442" width="514" height="40" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text class="code-sm" x="472" y="467"><tspan font-weight="700" fill="#6d28d9">connfd_2 (fd=5)</tspan> : (<tspan fill="#6d28d9" font-weight="700">128.2.194.242:51214</tspan>, 208.216.181.15:80)</text>
+
+  <rect x="458" y="492" width="514" height="40" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text class="code-sm" x="472" y="517"><tspan font-weight="700" fill="#047857">connfd_3 (fd=6)</tspan> : (<tspan fill="#047857" font-weight="700">171.64.64.64:51213</tspan>,  208.216.181.15:80)</text>
+
+  <!-- Arrows connecting Clients to specific connfds -->
+  <line x1="335" y1="345" x2="456" y2="410" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <line x1="335" y1="423" x2="456" y2="462" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <line x1="335" y1="501" x2="456" y2="512" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+</svg>

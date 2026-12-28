@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 740" width="1180" height="740">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 13px; fill: #475569; }
+      .sec { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; fill: #0F172A; }
+      .mono-b { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .mono-sm { font-family: 'Menlo', 'SF Mono', 'Consolas', monospace; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="740" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">据课堂原例重绘：Linux x86-64 进程虚拟地址空间全景与 task_struct → mm_struct → VMA 内核结构</text>
+
+<text x="28" y="58" class="subtitle">左：内核如何用 VMA 链表/红黑树记录用户空间合法区间 · 右：每个进程高地址均映射内核代码、完整物理内存直映区与专属内核上下文</text>
+<rect x="24" y="78" width="540" height="638" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="42" y="104" class="sec" fill="#4C1D95">① 内核进程内存描述符链（纯软件元数据，缺页时检索）</text>
+<rect x="42" y="146" width="118" height="150" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="101" y="136" text-anchor="middle" class="mono-b" fill="#5B21B6">task_struct</text>
+<text x="101" y="170" text-anchor="middle" class="small">pid / 打开文件表</text>
+<rect x="52" y="186" width="98" height="30" fill="#DDD6FE" stroke="#7C3AED"/>
+<text x="101" y="206" text-anchor="middle" class="mono-b">mm 指针</text>
+<text x="101" y="246" text-anchor="middle" class="small">信号处理表</text>
+<text x="101" y="270" text-anchor="middle" class="small">寄存器上下文</text>
+<rect x="200" y="146" width="132" height="150" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="266" y="136" text-anchor="middle" class="mono-b" fill="#1D4ED8">mm_struct</text>
+<rect x="210" y="164" width="112" height="32" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="266" y="185" text-anchor="middle" class="mono-b">pgd → CR3</text>
+<rect x="210" y="210" width="112" height="32" fill="#BFDBFE" stroke="#2563EB"/>
+<text x="266" y="231" text-anchor="middle" class="mono-b">mmap / mm_rb</text>
+<text x="266" y="268" text-anchor="middle" class="small">brk / 统计计数</text>
+<line x1="150" y1="201" x2="196" y2="180" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+<text x="458" y="124" text-anchor="middle" class="mono-b" fill="#0F172A">vm_area_struct</text>
+<path d="M 322 226 L 354 226 L 354 158 L 378 158" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+<rect x="382" y="136" width="164" height="128" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+<rect x="382" y="136" width="164" height="24" rx="6" fill="#E2E8F0"/>
+<text x="464.0" y="153" text-anchor="middle" class="small" font-weight="700">VMA #3 (共享库区)</text>
+<line x1="382" y1="160" x2="546" y2="160" stroke="#CBD5E1"/>
+<text x="464.0" y="175" text-anchor="middle" class="mono-sm" fill="#059669">vm_end</text>
+<line x1="382" y1="180" x2="546" y2="180" stroke="#CBD5E1"/>
+<text x="464.0" y="195" text-anchor="middle" class="mono-sm" fill="#2563EB">vm_start</text>
+<line x1="382" y1="200" x2="546" y2="200" stroke="#CBD5E1"/>
+<text x="464.0" y="215" text-anchor="middle" class="mono-sm" fill="#334155">PROT_READ|EXEC</text>
+<line x1="382" y1="220" x2="546" y2="220" stroke="#CBD5E1"/>
+<text x="464.0" y="235" text-anchor="middle" class="mono-sm" fill="#7C3AED">VM_SHARED (共享)</text>
+<line x1="382" y1="240" x2="546" y2="240" stroke="#CBD5E1"/>
+<text x="464.0" y="255" text-anchor="middle" class="mono-sm" fill="#64748B">vm_next / rb_node</text>
+<path d="M 382 250 L 364 250 L 364 308 L 379 308" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="382" y="294" width="164" height="128" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+<rect x="382" y="294" width="164" height="24" rx="6" fill="#E2E8F0"/>
+<text x="464.0" y="311" text-anchor="middle" class="small" font-weight="700">VMA #2 (.data/.bss)</text>
+<line x1="382" y1="318" x2="546" y2="318" stroke="#CBD5E1"/>
+<text x="464.0" y="333" text-anchor="middle" class="mono-sm" fill="#059669">vm_end</text>
+<line x1="382" y1="338" x2="546" y2="338" stroke="#CBD5E1"/>
+<text x="464.0" y="353" text-anchor="middle" class="mono-sm" fill="#2563EB">vm_start</text>
+<line x1="382" y1="358" x2="546" y2="358" stroke="#CBD5E1"/>
+<text x="464.0" y="373" text-anchor="middle" class="mono-sm" fill="#334155">PROT_READ|WRITE</text>
+<line x1="382" y1="378" x2="546" y2="378" stroke="#CBD5E1"/>
+<text x="464.0" y="393" text-anchor="middle" class="mono-sm" fill="#7C3AED">VM_PRIVATE (私有)</text>
+<line x1="382" y1="398" x2="546" y2="398" stroke="#CBD5E1"/>
+<text x="464.0" y="413" text-anchor="middle" class="mono-sm" fill="#64748B">vm_next / rb_node</text>
+<path d="M 382 408 L 364 408 L 364 466 L 379 466" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="382" y="452" width="164" height="128" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+<rect x="382" y="452" width="164" height="24" rx="6" fill="#E2E8F0"/>
+<text x="464.0" y="469" text-anchor="middle" class="small" font-weight="700">VMA #1 (.text 代码)</text>
+<line x1="382" y1="476" x2="546" y2="476" stroke="#CBD5E1"/>
+<text x="464.0" y="491" text-anchor="middle" class="mono-sm" fill="#059669">vm_end</text>
+<line x1="382" y1="496" x2="546" y2="496" stroke="#CBD5E1"/>
+<text x="464.0" y="511" text-anchor="middle" class="mono-sm" fill="#2563EB">vm_start</text>
+<line x1="382" y1="516" x2="546" y2="516" stroke="#CBD5E1"/>
+<text x="464.0" y="531" text-anchor="middle" class="mono-sm" fill="#334155">PROT_READ|EXEC</text>
+<line x1="382" y1="536" x2="546" y2="536" stroke="#CBD5E1"/>
+<text x="464.0" y="551" text-anchor="middle" class="mono-sm" fill="#7C3AED">VM_PRIVATE (私有)</text>
+<line x1="382" y1="556" x2="546" y2="556" stroke="#CBD5E1"/>
+<text x="464.0" y="571" text-anchor="middle" class="mono-sm" fill="#64748B">vm_next / rb_node</text>
+<rect x="42" y="328" width="310" height="368" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="56" y="354" class="lbl-b" fill="#1E3A8A">关键内核字段速查：</text>
+<text x="56" y="382" class="small"><tspan font-weight="700" fill="#0F172A">• pgd：</tspan>L1 页表 (PGD) 物理基址；进程切换时</text>
+<text x="56" y="412" class="small"><tspan font-weight="700" fill="#0F172A"></tspan>调度器将 next->mm->pgd 写入 CR3。</text>
+<text x="56" y="442" class="small"><tspan font-weight="700" fill="#0F172A">• vm_start / vm_end：</tspan>左闭右开区间 [vm_start, vm_end)。</text>
+<text x="56" y="472" class="small"><tspan font-weight="700" fill="#0F172A">• vm_prot：</tspan>该 VMA 内所有页的读/写/执行权限。</text>
+<text x="56" y="502" class="small"><tspan font-weight="700" fill="#0F172A">• vm_flags：</tspan>进程私有 (Private COW) 或跨进程共享。</text>
+<text x="56" y="532" class="small"><tspan font-weight="700" fill="#0F172A">• 查找复杂度：</tspan>课件画单链表便于理解；真实 Linux</text>
+<text x="56" y="562" class="small"><tspan font-weight="700" fill="#0F172A"></tspan>同时维护红黑树 (6.1+ Maple Tree)，</text>
+<text x="56" y="592" class="small"><tspan font-weight="700" fill="#0F172A"></tspan>缺页异常定位 VMA 仅需 O(log K)！</text>
+<text x="56" y="622" class="small"><tspan font-weight="700" fill="#0F172A">• 软硬边界：</tspan>MMU 硬件完全不知道 VMA 存在！只有</text>
+<text x="56" y="652" class="small"><tspan font-weight="700" fill="#0F172A"></tspan>触发缺页陷入内核后才由软件查 VMA。</text>
+<rect x="580" y="78" width="580" height="638" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="598" y="104" class="sec">② Linux 64 位进程虚拟地址空间全景（低地址在下，高地址在上）</text>
+<rect x="656" y="124" width="272" height="66" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.4"/>
+<text x="792.0" y="161.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">进程专属内核结构 (页表/task_struct/内核栈)</text>
+<text x="938" y="161.0" class="mono-sm" fill="#1E293B">← 每进程不同 (0xFFFF..FF)</text>
+<rect x="656" y="190" width="272" height="48" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.4"/>
+<text x="792.0" y="218.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">全部物理内存 (DRAM) 连续直接映射区</text>
+<text x="938" y="218.0" class="mono-sm" fill="#1E293B">← 所有进程相同</text>
+<rect x="656" y="238" width="272" height="46" fill="#FECDD3" stroke="#E11D48" stroke-width="1.4"/>
+<text x="792.0" y="265.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">内核代码与全局数据 (U/S=0, G=1)</text>
+<text x="938" y="265.0" class="mono-sm" fill="#1E293B">← 0xFFFF800000000000 起</text>
+<rect x="656" y="284" width="272" height="48" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="792.0" y="312.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">非规范地址空洞 (Non-canonical, #GP)</text>
+<text x="938" y="312.0" class="mono-sm" fill="#1E293B">← 硬件禁用区</text>
+<rect x="656" y="332" width="272" height="48" fill="#DCFCE7" stroke="#059669" stroke-width="1.4"/>
+<text x="792.0" y="360.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">用户栈 User Stack（向低地址生长 ↓）</text>
+<text x="938" y="360.0" class="mono-sm" fill="#1E293B">← %rsp (≤0x7FFF..FF)</text>
+<rect x="656" y="380" width="272" height="44" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="792.0" y="406.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">未分配虚拟空洞</text>
+<rect x="656" y="424" width="272" height="44" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+<text x="792.0" y="450.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">共享库内存映射区 (libc.so / mmap)</text>
+<rect x="656" y="468" width="272" height="34" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="792.0" y="489.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">未分配虚拟空洞</text>
+<rect x="656" y="502" width="272" height="36" fill="#DCFCE7" stroke="#059669" stroke-width="1.4"/>
+<text x="792.0" y="524.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">运行时堆 Runtime Heap（向高地址生长 ↑）</text>
+<text x="938" y="524.0" class="mono-sm" fill="#1E293B">← brk 堆顶</text>
+<rect x="656" y="538" width="272" height="32" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.4"/>
+<text x="792.0" y="558.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">未初始化数据段 (.bss, 匿名零页)</text>
+<rect x="656" y="570" width="272" height="32" fill="#C7D2FE" stroke="#4F46E5" stroke-width="1.4"/>
+<text x="792.0" y="590.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">已初始化数据段 (.data, 源自 ELF)</text>
+<rect x="656" y="602" width="272" height="48" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="792.0" y="630.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">只读代码段 (.text, 机器指令)</text>
+<text x="938" y="630.0" class="mono-sm" fill="#1E293B">← 0x00400000</text>
+<rect x="656" y="650" width="272" height="36" fill="#CBD5E1" stroke="#64748B" stroke-width="1.4"/>
+<text x="792.0" y="672.0" text-anchor="middle" class="small" font-weight="600" fill="#0F172A">低地址未映射保护区 (拦截 NULL 0x0)</text>
+<text x="938" y="672.0" class="mono-sm" fill="#1E293B">← 0x00000000</text>
+<line x1="1126" y1="126" x2="1126" y2="282" stroke="#BE123C" stroke-width="2.5"/>
+<text x="1136" y="198" class="lbl-b" fill="#BE123C" writing-mode="tb">内核虚拟内存</text>
+<line x1="1126" y1="334" x2="1126" y2="650" stroke="#1D4ED8" stroke-width="2.5"/>
+<text x="1136" y="490" class="lbl-b" fill="#1D4ED8" writing-mode="tb">用户进程虚拟内存</text>
+<line x1="546" y1="170" x2="653" y2="424" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+<line x1="546" y1="190" x2="653" y2="468" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+<line x1="546" y1="328" x2="653" y2="538" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+<line x1="546" y1="348" x2="653" y2="602" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+<line x1="546" y1="486" x2="653" y2="602" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+<line x1="546" y1="506" x2="653" y2="650" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740">
+  <rect width="1120" height="740" fill="#f8fafc" rx="10"/>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9333ea"/>
+    </marker>
+  </defs>
+
+  <text x="560" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="bold" fill="#0f172a">双客户端并发连迭代式 echoserveri 时序解剖（课堂悬念辨析与本机实测还原）</text>
+  <text x="560" y="64" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569">关键真相：Client 2 并非卡在 connect()！内核协议栈已代为完成三次握手并将数据存入 Recv-Q，Client 2 真正阻塞在 rio_readlineb()</text>
+
+  <!-- Lifelines Headers -->
+  <rect x="44" y="88" width="196" height="44" rx="8" fill="#2563eb"/>
+  <text x="142" y="115" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Client 1 (:52600)</text>
+
+  <rect x="292" y="88" width="208" height="44" rx="8" fill="#9333ea"/>
+  <text x="396" y="115" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Client 2 (:52601)</text>
+
+  <rect x="552" y="88" width="248" height="44" rx="8" fill="#0f766e"/>
+  <text x="676" y="115" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffffff">服务端内核 TCP 协议栈</text>
+
+  <rect x="848" y="88" width="228" height="44" rx="8" fill="#b45309"/>
+  <text x="962" y="115" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffffff">echoserveri 用户态进程</text>
+
+  <!-- Vertical Lifelines -->
+  <line x1="142" y1="132" x2="142" y2="636" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="396" y1="132" x2="396" y2="636" stroke="#d8b4fe" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="676" y1="132" x2="676" y2="636" stroke="#5eead4" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="962" y1="132" x2="962" y2="636" stroke="#fcd34d" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Phase 1: Client 1 connects -->
+  <line x1="142" y1="162" x2="670" y2="162" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="270" y="154" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1d4ed8">① T+0.007s: connect() 三次握手完成</text>
+
+  <line x1="682" y1="174" x2="956" y2="174" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="819" y="166" text-anchor="middle" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="11.8" fill="#065f46">Accept() 返回 connfd=4</text>
+
+  <!-- Server trapped in echo(4) box -->
+  <rect x="874" y="186" width="176" height="320" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="962" y="212" text-anchor="middle" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12.2" font-weight="bold" fill="#b45309">陷入 echo(connfd=4)</text>
+  <text x="962" y="236" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#92400e">内层 while 循环死等</text>
+  <text x="962" y="256" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#92400e">connfd=4 的下一行或 EOF</text>
+  <text x="962" y="282" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="bold" fill="#b91c1c">无法返回外层调 Accept!</text>
+
+  <line x1="142" y1="212" x2="870" y2="212" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="270" y="205" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a">发送 "Hello from Client 1\n" → 立即回显成功</text>
+
+  <!-- Phase 2: Client 2 connects WHILE server is in echo(4)! -->
+  <rect x="28" y="286" width="832" height="222" rx="8" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="44" y="308" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#6b21a8">★ 课堂高光时刻（Client 1 未断开，Client 2 并发连入）：用户态进程虽忙，内核 TCP 栈仍在后台接客！</text>
+
+  <line x1="396" y1="332" x2="670" y2="332" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="670" y1="342" x2="396" y2="342" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="533" y="324" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="bold" fill="#047857">② T+0.015s: 内核自动完成三次握手！connect() 立即返回 0</text>
+
+  <line x1="396" y1="376" x2="670" y2="376" stroke="#9333ea" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="533" y="368" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#6b21a8">③ rio_writen 发送 "Buffered message...\n" (31B) 立即返回</text>
+
+  <!-- Kernel Queue Box -->
+  <rect x="562" y="394" width="228" height="72" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="676" y="418" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#065f46">全连接队列 + 内核 Recv-Q 暂存</text>
+  <text x="676" y="438" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#047857">状态已为 ESTABLISHED</text>
+  <text x="676" y="455" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#047857">31 字节静候用户态进程取走</text>
+
+  <!-- Client 2 Blocked Box (strictly above y=496!) -->
+  <rect x="292" y="392" width="208" height="106" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="396" y="414" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.2" font-weight="bold" fill="#b91c1c">Client 2 真正挂起点：</text>
+  <text x="396" y="435" text-anchor="middle" font-family="'Menlo', 'SF Mono', 'Consolas', monospace" font-size="12.2" font-weight="bold" fill="#dc2626">Rio_readlineb()</text>
+  <text x="396" y="458" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#7f1d1d">消息能敲入发出，但迟迟无回显</text>
+  <text x="396" y="478" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#7f1d1d">终端光标死死阻塞在等待读响应</text>
+
+  <!-- Phase 3: Client 1 disconnects (EOF) BELOW y=530! -->
+  <line x1="142" y1="536" x2="670" y2="536" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="275" y="528" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#dc2626">④ T+0.517s: Client 1 按 Ctrl-D → close() 发送 TCP FIN 包</text>
+
+  <line x1="682" y1="550" x2="956" y2="550" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="819" y="542" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#b91c1c">⑤ Rio_readlineb(4) 返回 0 (EOF) → Close(4)</text>
+
+  <!-- Phase 4: Server loops back to Accept() and echoes Client 2 instantly -->
+  <line x1="956" y1="584" x2="682" y2="584" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="819" y="576" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="bold" fill="#b45309">⑥ 外层 while(1) 调 Accept(3) 取出排队连接 → connfd=4</text>
+
+  <line x1="956" y1="620" x2="402" y2="620" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-green)"/>
+  <text x="676" y="611" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#047857">⑦ T+0.523s（仅隔 6ms）：echo(connfd) 读出内核 Recv-Q 中 31B 并瞬间回显给 Client 2！</text>
+
+  <rect x="36" y="648" width="1048" height="70" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="56" y="673" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="bold" fill="#92400e">对课堂口述（39:39）的精确勘误与引申：</text>
+  <text x="56" y="697" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.2" fill="#78350f">Bryant 教授口头推测“Client 2 无法建立连接”；实测只要排队未满 LISTENQ，TCP 连接与发送均成功，阻塞点在应用层读响应！这直接引出 P024 并发编程。</text>
+</svg>
