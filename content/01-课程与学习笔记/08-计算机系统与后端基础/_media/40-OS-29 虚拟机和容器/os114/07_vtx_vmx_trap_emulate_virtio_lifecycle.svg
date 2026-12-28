@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 695" width="1220" height="695">
+  
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .card-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; }
+      .sec-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 11.2px; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 11.8px; }
+      .mono-sm { font-family: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 10.8px; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 10.8px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="695" fill="#f8fafc" rx="12"/>
+  <g fill="#1e293b">
+    <text x="32" y="38" class="title" fill="#0f172a">VMM 执行模型演进：经典 Trap-and-Emulate 困境 vs Intel VT-x 正交模式与 virtio（补充示意）</text>
+    <text x="32" y="60" class="subtitle" fill="#475569">从早期 x86 的“敏感非特权指令”缺陷，到硬件 VMX Root / Non-Root 双模式与 Linux /dev/kvm + virtio 零退出环形队列</text>
+
+    <!-- Left Panel -->
+    <rect x="28" y="80" width="568" height="588" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="28" y="80" width="568" height="42" rx="10" fill="#fef3c7"/>
+    <text x="46" y="106" class="sec-title" fill="#92400e">A. 经典 Trap-and-Emulate（Popek &amp; Goldberg, 1974）与早期 x86 困境</text>
+
+    <rect x="46" y="136" width="532" height="56" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="62" y="158" class="body" font-weight="700" fill="#1e40af">Ring 3（用户态）：Guest 应用 + 被降级（De-privileged）的 Guest OS</text>
+    <text x="62" y="179" class="small">99% 普通算术/内核数据结构指令在物理 CPU 上原生全速直跑；触碰特权指令才抛 #GP 异常</text>
+
+    <line x1="185" y1="192" x2="185" y2="232" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <text x="195" y="216" class="small" fill="#dc2626" font-weight="700">执行 mov %cr3 / cli → #GP 陷入</text>
+    <line x1="422" y1="232" x2="422" y2="192" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="432" y="216" class="small" fill="#059669" font-weight="700">同步影子页表后 iret 返回</text>
+
+    <rect x="46" y="236" width="532" height="62" rx="8" fill="#1e293b"/>
+    <text x="62" y="260" class="body" font-weight="700" fill="#f8fafc">Ring 0（内核态）：宿主机 VMM / Hypervisor（手握物理“VR 眼镜”真实 CR3）</text>
+    <text x="62" y="282" class="small" fill="#e2e8f0">拦截异常 → 更新虚拟 vCR3 → 构造 GVA → HPA 的影子页表（Shadow Page Table）刷入物理 CR3</text>
+
+    <rect x="46" y="314" width="532" height="152" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="62" y="338" class="body" font-weight="700" fill="#991b1b">⚠️ 早期 x86 为什么违反 Popek &amp; Goldberg 定理（敏感指令 ⊈ 特权指令）？</text>
+    <text x="62" y="359" class="small">早期 x86 存在约 17 条在 Ring 3 执行却不抛 #GP 异常、或悄悄泄露宿主状态的敏感指令：</text>
+    <text x="62" y="381" class="mono-sm" fill="#7f1d1d">• POPF          : Ring 3 修改中断位 IF 时静默忽略不报错，Guest OS 误以为已关中断！</text>
+    <text x="62" y="403" class="mono-sm" fill="#7f1d1d">• SGDT/SIDT/SMSW: Ring 3 可直接读取宿主机真实全局描述符表/状态字，虚拟化当场穿帮！</text>
+    <text x="62" y="425" class="mono-sm" fill="#7f1d1d">• PUSH CS / LAR : 低 2 位 CPL 直接暴露当前处于 Ring 3（值 3）而非内核态 Ring 0！</text>
+    <text x="62" y="449" class="small" fill="#991b1b" font-weight="700">后果：未修改的 Windows / Linux 无法靠纯 Trap-and-Emulate 在早期 x86 上正确运行！</text>
+
+    <rect x="46" y="480" width="258" height="170" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="60" y="502" class="body" font-weight="700" fill="#92400e">流派 1：VMware 动态二进制改写</text>
+    <text x="60" y="524" class="small">• 无需修改闭源 Windows / Linux 源码</text>
+    <text x="60" y="544" class="small">• 用户态（Ring 3）代码 100% 原生直跑</text>
+    <text x="60" y="564" class="small">• 仅动态扫描 Guest 内核态基本块，把敏感</text>
+    <text x="60" y="584" class="small">  指令改写为陷入 VMM 的模拟代码片段</text>
+    <text x="60" y="608" class="small" fill="#92400e" font-weight="700">代价：内核系统调用与影子页表同步重</text>
+
+    <rect x="318" y="480" width="260" height="170" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="332" y="502" class="body" font-weight="700" fill="#1e40af">流派 2：Xen 半虚拟化（SOSP '03）</text>
+    <text x="332" y="524" class="small">• 修改开源 Guest Linux 内核源码配合 VMM</text>
+    <text x="332" y="544" class="small">• Guest OS 跑在 x86 Ring 1，把页表/中断</text>
+    <text x="332" y="564" class="small">  等敏感指令替换为主动 Hypercall 调用</text>
+    <text x="332" y="584" class="small">• 免除二进制扫描，支持批量更新页表</text>
+    <text x="332" y="608" class="small" fill="#1e40af" font-weight="700">代价：无法直接跑未修改的闭源操作系统</text>
+
+    <!-- Right Panel -->
+    <rect x="618" y="80" width="574" height="588" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="618" y="80" width="574" height="42" rx="10" fill="#d1fae5"/>
+    <text x="636" y="106" class="sec-title" fill="#065f46">B. 硬件辅助虚拟化（Intel VT-x / AMD-V + Linux KVM + virtio）</text>
+
+    <rect x="636" y="136" width="538" height="150" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+    <text x="652" y="158" class="body" font-weight="700" fill="#065f46">VMX Non-Root Mode（客户机正交特权域：拥有完整的 Ring 0–3！）</text>
+    <rect x="652" y="170" width="238" height="46" rx="6" fill="#ffffff" stroke="#34d399"/>
+    <text x="664" y="190" class="body" font-weight="700" fill="#0f172a">Non-Root Ring 3：Guest 进程</text>
+    <text x="664" y="208" class="small">syscall 直进 Non-Root Ring 0！</text>
+    <line x1="890" y1="193" x2="920" y2="193" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+    <rect x="924" y="170" width="234" height="46" rx="6" fill="#d1fae5" stroke="#059669"/>
+    <text x="936" y="190" class="body" font-weight="700" fill="#065f46">Non-Root Ring 0：Guest OS</text>
+    <text x="936" y="208" class="small">CPL=0! PUSH CS/POPF 原生自洽</text>
+    <text x="652" y="241" class="small" fill="#065f46">★ 突破：客户机系统调用、缺页与写 gCR3（开 EPT 后）均在 Non-Root 闭环完成，零 VMM 介入！</text>
+    <text x="652" y="263" class="small" fill="#065f46">仅触碰宿主边界（CPUID、HLT、I/O 端口、EPT 违例）才由硬件保存状态至 VMCS 并触发 VM-Exit。</text>
+
+    <line x1="785" y1="286" x2="785" y2="340" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+    <text x="640" y="318" class="small" fill="#dc2626" font-weight="700">VM-Exit（硬件存 VMCS）</text>
+
+    <rect x="812" y="295" width="184" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="904" y="318" text-anchor="middle" class="mono-sm" font-weight="700" fill="#78350f">VMCS 控制结构（硬件切换）</text>
+
+    <line x1="1040" y1="340" x2="1040" y2="286" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+    <text x="1050" y="318" class="small" fill="#2563eb" font-weight="700">VM-Entry（VMRESUME）</text>
+
+    <rect x="636" y="344" width="538" height="128" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text x="652" y="366" class="body" font-weight="700" fill="#1e3a8a">VMX Root Mode（宿主机正交特权域：Linux KVM + QEMU 协同分工）</text>
+    <rect x="652" y="378" width="252" height="78" rx="6" fill="#1e293b"/>
+    <text x="666" y="400" class="body" font-weight="700" fill="#f8fafc">Root Ring 0：Linux /dev/kvm</text>
+    <text x="666" y="420" class="small" fill="#cbd5e1">• 配置 VMCS、EPT 页表与虚拟中断</text>
+    <text x="666" y="440" class="small" fill="#cbd5e1">• 轻量退出直接在宿主内核处理重入</text>
+
+    <line x1="904" y1="417" x2="934" y2="417" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <rect x="938" y="378" width="220" height="78" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+    <text x="950" y="400" class="body" font-weight="700" fill="#1e3a8a">Root Ring 3：QEMU 进程</text>
+    <text x="950" y="420" class="mono-sm">while(1) ioctl(fd, KVM_RUN);</text>
+    <text x="950" y="440" class="small">模拟磁盘/网卡/串口等用户态外设</text>
+
+    <rect x="636" y="488" width="538" height="162" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="652" y="510" class="body" font-weight="700" fill="#065f46">🚀 I/O 性能决胜点：传统全模拟网卡 MMIO vs virtio 半虚拟化设备</text>
+    <text x="652" y="534" class="small"><tspan font-weight="700" fill="#991b1b">传统模拟 e1000 网卡：</tspan>每次读写设备寄存器均触发 EPT MMIO 违例 → 昂贵 VM-Exit（数千周期），</text>
+    <text x="652" y="553" class="small">退回用户态 QEMU 模拟状态机，高并发收发包时 CPU 算力全浪费在 VM-Exit 上下文切换！</text>
+    <text x="652" y="579" class="small"><tspan font-weight="700" fill="#065f46">virtio 标准驱动（virtio-net / virtio-blk）：</tspan>Guest 驱动与宿主机共享物理内存页构成 <tspan font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace">vring</tspan> 环形队列：</text>
+    <text x="652" y="599" class="small">Guest 批量把数十个数据包描述符写入共享内存（纯内存读写，零 VM-Exit！），最后仅通过一次</text>
+    <text x="652" y="619" class="small"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace">ioeventfd</tspan> 通知宿主内核 <tspan font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace">vhost-net</tspan> 线程异步批量收发，削减 90% 以上的 VM-Exit 开销！</text>
+  </g>
+</svg>

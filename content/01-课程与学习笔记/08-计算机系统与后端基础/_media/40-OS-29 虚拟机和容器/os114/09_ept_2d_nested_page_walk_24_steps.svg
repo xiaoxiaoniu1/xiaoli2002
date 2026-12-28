@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 732" width="1220" height="732">
+  
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .card-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; }
+      .sec-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 11.2px; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 11.8px; }
+      .mono-sm { font-family: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 10.8px; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 10.8px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="732" fill="#f8fafc" rx="12"/>
+  <g fill="#1e293b">
+    <text x="32" y="38" class="title" fill="#0f172a">二维嵌套页表（Intel EPT / AMD NPT）地址翻译矩阵：TLB Miss 最坏 24 次查表访存推导（补充示意）</text>
+    <text x="32" y="60" class="subtitle" fill="#475569">Guest 维护 GVA → GPA（4 级页表 gCR3），Host KVM 维护 GPA → HPA（4 级扩展页表 EPTP）：每读一级 Guest 页表前都必须先走完 4 级 EPT！</text>
+
+    <rect x="32" y="78" width="1156" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="48" y="106" class="body" font-weight="700" fill="#0f172a">48-bit 客户机虚拟地址 GVA：</text>
+    <rect x="250" y="86" width="154" height="30" rx="5" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="327" y="106" text-anchor="middle" class="mono-sm">gPML4 索引 [47:39]</text>
+    <rect x="412" y="86" width="154" height="30" rx="5" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="489" y="106" text-anchor="middle" class="mono-sm">gPDPT 索引 [38:30]</text>
+    <rect x="574" y="86" width="154" height="30" rx="5" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="651" y="106" text-anchor="middle" class="mono-sm">gPD 索引 [29:21]</text>
+    <rect x="736" y="86" width="154" height="30" rx="5" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="813" y="106" text-anchor="middle" class="mono-sm">gPT 索引 [20:12]</text>
+    <rect x="898" y="86" width="150" height="30" rx="5" fill="#dcfce7" stroke="#4ade80"/>
+    <text x="973" y="106" text-anchor="middle" class="mono-sm">页内偏移 [11:0]</text>
+    <text x="1062" y="106" class="small" fill="#475569">（4 KiB 标准页）</text>
+
+    <text x="48" y="152" class="body" font-weight="700" fill="#1e3a8a">Guest 翻译阶段（输入 GPA）</text>
+    <text x="312" y="152" class="body" font-weight="700" fill="#92400e">宿主机硬件 EPT 四级页表遍历（将当前 GPA 翻译为真实物理地址 HPA）</text>
+    <text x="932" y="152" class="body" font-weight="700" fill="#065f46">获得 HPA 后执行目标访存</text>
+
+    <rect x="32" y="166" width="242" height="64" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="44" y="191" class="body" font-weight="700" fill="#0f172a">阶段 1：定位 Guest L4 页表</text>
+    <text x="44" y="212" class="mono-sm" fill="#475569">gCR3 存的是 GPA(gPML4)</text>
+    <line x1="274" y1="198" x2="300" y2="198" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+    <rect x="304" y="172" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="368" y="193" text-anchor="middle" class="body" font-weight="700" fill="#92400e">① 查 EPT L4</text>
+    <text x="368" y="212" text-anchor="middle" class="small" fill="#78350f">第 1 次内存读</text>
+    <line x1="432" y1="198" x2="454" y2="198" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="458" y="172" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="522" y="193" text-anchor="middle" class="body" font-weight="700" fill="#92400e">② 查 EPT L3</text>
+    <text x="522" y="212" text-anchor="middle" class="small" fill="#78350f">第 2 次内存读</text>
+    <line x1="586" y1="198" x2="608" y2="198" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="612" y="172" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="676" y="193" text-anchor="middle" class="body" font-weight="700" fill="#92400e">③ 查 EPT L2</text>
+    <text x="676" y="212" text-anchor="middle" class="small" fill="#78350f">第 3 次内存读</text>
+    <line x1="740" y1="198" x2="762" y2="198" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="766" y="172" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="830" y="193" text-anchor="middle" class="body" font-weight="700" fill="#92400e">④ 查 EPT L1</text>
+    <text x="830" y="212" text-anchor="middle" class="small" fill="#78350f">第 4 次内存读</text>
+    <line x1="894" y1="198" x2="922" y2="198" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+    <rect x="924" y="166" width="264" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="938" y="192" class="body" font-weight="700" fill="#1e3a8a">⑤ 读 gPML4E → 得 GPA(gPDPT)</text>
+    <text x="938" y="213" class="small" fill="#334155">第 5 次内存读（Guest 页表）</text>
+    <path d="M 1056 230 L 1056 238 L 153 238 L 153 244" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="32" y="246" width="242" height="64" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="44" y="271" class="body" font-weight="700" fill="#0f172a">阶段 2：定位 Guest L3 页表</text>
+    <text x="44" y="292" class="mono-sm" fill="#475569">输入 GPA(gPDPT)</text>
+    <line x1="274" y1="278" x2="300" y2="278" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+    <rect x="304" y="252" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="368" y="273" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑥ 查 EPT L4</text>
+    <text x="368" y="292" text-anchor="middle" class="small" fill="#78350f">第 6 次内存读</text>
+    <line x1="432" y1="278" x2="454" y2="278" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="458" y="252" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="522" y="273" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑦ 查 EPT L3</text>
+    <text x="522" y="292" text-anchor="middle" class="small" fill="#78350f">第 7 次内存读</text>
+    <line x1="586" y1="278" x2="608" y2="278" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="612" y="252" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="676" y="273" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑧ 查 EPT L2</text>
+    <text x="676" y="292" text-anchor="middle" class="small" fill="#78350f">第 8 次内存读</text>
+    <line x1="740" y1="278" x2="762" y2="278" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="766" y="252" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="830" y="273" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑨ 查 EPT L1</text>
+    <text x="830" y="292" text-anchor="middle" class="small" fill="#78350f">第 9 次内存读</text>
+    <line x1="894" y1="278" x2="922" y2="278" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+    <rect x="924" y="246" width="264" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="938" y="272" class="body" font-weight="700" fill="#1e3a8a">⑩ 读 gPDPTE → 得 GPA(gPD)</text>
+    <text x="938" y="293" class="small" fill="#334155">第 10 次内存读（Guest 页表）</text>
+    <path d="M 1056 310 L 1056 318 L 153 318 L 153 324" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="32" y="326" width="242" height="64" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="44" y="351" class="body" font-weight="700" fill="#0f172a">阶段 3：定位 Guest L2 页表</text>
+    <text x="44" y="372" class="mono-sm" fill="#475569">输入 GPA(gPD)</text>
+    <line x1="274" y1="358" x2="300" y2="358" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+    <rect x="304" y="332" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="368" y="353" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑪ 查 EPT L4</text>
+    <text x="368" y="372" text-anchor="middle" class="small" fill="#78350f">第 11 次内存读</text>
+    <line x1="432" y1="358" x2="454" y2="358" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="458" y="332" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="522" y="353" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑫ 查 EPT L3</text>
+    <text x="522" y="372" text-anchor="middle" class="small" fill="#78350f">第 12 次内存读</text>
+    <line x1="586" y1="358" x2="608" y2="358" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="612" y="332" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="676" y="353" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑬ 查 EPT L2</text>
+    <text x="676" y="372" text-anchor="middle" class="small" fill="#78350f">第 13 次内存读</text>
+    <line x1="740" y1="358" x2="762" y2="358" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="766" y="332" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="830" y="353" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑭ 查 EPT L1</text>
+    <text x="830" y="372" text-anchor="middle" class="small" fill="#78350f">第 14 次内存读</text>
+    <line x1="894" y1="358" x2="922" y2="358" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+    <rect x="924" y="326" width="264" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="938" y="352" class="body" font-weight="700" fill="#1e3a8a">⑮ 读 gPDE   → 得 GPA(gPT)</text>
+    <text x="938" y="373" class="small" fill="#334155">第 15 次内存读（Guest 页表）</text>
+    <path d="M 1056 390 L 1056 398 L 153 398 L 153 404" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="32" y="406" width="242" height="64" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="44" y="431" class="body" font-weight="700" fill="#0f172a">阶段 4：定位 Guest L1 页表</text>
+    <text x="44" y="452" class="mono-sm" fill="#475569">输入 GPA(gPT)</text>
+    <line x1="274" y1="438" x2="300" y2="438" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+    <rect x="304" y="412" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="368" y="433" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑯ 查 EPT L4</text>
+    <text x="368" y="452" text-anchor="middle" class="small" fill="#78350f">第 16 次内存读</text>
+    <line x1="432" y1="438" x2="454" y2="438" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="458" y="412" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="522" y="433" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑰ 查 EPT L3</text>
+    <text x="522" y="452" text-anchor="middle" class="small" fill="#78350f">第 17 次内存读</text>
+    <line x1="586" y1="438" x2="608" y2="438" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="612" y="412" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="676" y="433" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑱ 查 EPT L2</text>
+    <text x="676" y="452" text-anchor="middle" class="small" fill="#78350f">第 18 次内存读</text>
+    <line x1="740" y1="438" x2="762" y2="438" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="766" y="412" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="830" y="433" text-anchor="middle" class="body" font-weight="700" fill="#92400e">⑲ 查 EPT L1</text>
+    <text x="830" y="452" text-anchor="middle" class="small" fill="#78350f">第 19 次内存读</text>
+    <line x1="894" y1="438" x2="922" y2="438" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+    <rect x="924" y="406" width="264" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="938" y="432" class="body" font-weight="700" fill="#1e3a8a">⑳ 读 gPTE   → 得 GPA(Data)</text>
+    <text x="938" y="453" class="small" fill="#334155">第 20 次内存读（Guest 页表）</text>
+    <path d="M 1056 470 L 1056 478 L 153 478 L 153 484" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="32" y="486" width="242" height="64" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="44" y="511" class="body" font-weight="700" fill="#0f172a">阶段 5：定位最终物理数据页</text>
+    <text x="44" y="532" class="mono-sm" fill="#475569">输入 GPA(Data Page)</text>
+    <line x1="274" y1="518" x2="300" y2="518" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+    <rect x="304" y="492" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="368" y="513" text-anchor="middle" class="body" font-weight="700" fill="#92400e">㉑ 查 EPT L4</text>
+    <text x="368" y="532" text-anchor="middle" class="small" fill="#78350f">第 21 次内存读</text>
+    <line x1="432" y1="518" x2="454" y2="518" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="458" y="492" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="522" y="513" text-anchor="middle" class="body" font-weight="700" fill="#92400e">㉒ 查 EPT L3</text>
+    <text x="522" y="532" text-anchor="middle" class="small" fill="#78350f">第 22 次内存读</text>
+    <line x1="586" y1="518" x2="608" y2="518" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="612" y="492" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="676" y="513" text-anchor="middle" class="body" font-weight="700" fill="#92400e">㉓ 查 EPT L2</text>
+    <text x="676" y="532" text-anchor="middle" class="small" fill="#78350f">第 23 次内存读</text>
+    <line x1="740" y1="518" x2="762" y2="518" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+    <rect x="766" y="492" width="128" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="830" y="513" text-anchor="middle" class="body" font-weight="700" fill="#92400e">㉔ 查 EPT L1</text>
+    <text x="830" y="532" text-anchor="middle" class="small" fill="#78350f">第 24 次内存读</text>
+    <line x1="894" y1="518" x2="922" y2="518" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+    <rect x="924" y="486" width="264" height="64" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="938" y="512" class="body" font-weight="700" fill="#065f46">★ 第 25 次：读写 HPA(Data)!</text>
+    <text x="938" y="533" class="small" fill="#334155">最终目标负载访存（非页表项）</text>
+
+    <rect x="32" y="572" width="1156" height="136" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="50" y="598" class="body" font-weight="700" fill="#0f172a">📐 精确访存次数核算公式（设客户机页表级数 g = 4，宿主机 EPT 页表级数 h = 4）：</text>
+    <text x="50" y="622" class="mono" fill="#1e3a8a">• 纯查表访存次数 N_walk = g × (h + 1) + h = 4 × (4 + 1) + 4 = 24 次内存读取（物理裸机仅需 g = 4 次！）</text>
+    <text x="50" y="644" class="mono" fill="#065f46">• 含目标数据读写的总访存 N_total = N_walk + 1 = 24 + 1 = 25 次内存访问（物理裸机仅需 4 + 1 = 5 次，放大 5 倍！）</text>
+    <text x="50" y="668" class="small" fill="#334155">💡 <tspan font-weight="700">现代硬件如何化解 24 步惩罚？</tspan> ① <tspan font-weight="700">VPID 标签化 TLB</tspan>：直接缓存 GVA → HPA 端到端映射，命中时仅需 1 次目标数据访存，无需走页表；</text>
+    <text x="68" y="689" class="small" fill="#334155">② <tspan font-weight="700">Paging-Structure Cache (PWC)</tspan>：缓存高层 EPT 节点； ③ <tspan font-weight="700">2MB / 1GB 大页（HugePages）</tspan>：g=h=3 时查表降至 15 次，g=h=2 时骤降至 8 次！</text>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 725" width="1220" height="725">
+  
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .card-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; }
+      .sec-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 11.2px; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 11.8px; }
+      .mono-sm { font-family: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 10.8px; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 10.8px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="725" fill="#f8fafc" rx="12"/>
+  <g fill="#1e293b">
+    <text x="32" y="38" class="title" fill="#0f172a">把容器（Docker）的外壳彻底扒开：Namespaces + Cgroups v2 + OverlayFS 解剖图（补充示意）</text>
+    <text x="32" y="60" class="subtitle" fill="#475569">容器没有独立 Guest OS 内核——它就是宿主机 Linux 内核上被施了“视图隔离障眼法 + 资源配额紧箍咒 + 联合挂载根”的普通进程树！</text>
+
+    <!-- Pillar 1: Namespaces -->
+    <rect x="28" y="82" width="396" height="458" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="28" y="82" width="396" height="40" rx="10" fill="#dbeafe"/>
+    <text x="44" y="107" class="sec-title" fill="#1e3a8a">支柱一：视图隔离 Namespaces（“障眼法”）</text>
+
+    <rect x="44" y="136" width="364" height="92" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="58" y="158" class="body" font-weight="700" fill="#1e40af">1. PID Namespace（CLONE_NEWPID）双重进程号</text>
+    <text x="58" y="180" class="mono-sm">容器内 ps : PID 1 (/app/server), PID 2 (worker)</text>
+    <text x="58" y="199" class="mono-sm">宿主机 ps : PID 48219          , PID 48225</text>
+    <text x="58" y="218" class="small" fill="#1e3a8a">看不到宿主其他进程；容器 PID 1 退出则内核回收整棵进程树</text>
+
+    <rect x="44" y="240" width="364" height="136" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+    <text x="58" y="262" class="body" font-weight="700" fill="#0369a1">2. Network Namespace（CLONE_NEWNET）虚拟网络</text>
+    <rect x="58" y="274" width="138" height="54" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+    <text x="68" y="294" class="mono-sm" font-weight="700">容器 eth0</text>
+    <text x="68" y="314" class="mono-sm">172.17.0.2:80</text>
+    <line x1="196" y1="301" x2="246" y2="301" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+    <text x="221" y="292" text-anchor="middle" class="small" font-weight="700" fill="#0369a1">veth 对</text>
+    <rect x="248" y="274" width="146" height="54" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="258" y="294" class="mono-sm" font-weight="700">宿主网桥 docker0</text>
+    <text x="258" y="314" class="mono-sm">172.17.0.1 + NAT</text>
+    <text x="58" y="348" class="small">独立协议栈/路由表/端口（多个容器可同时监听各自 :8080，</text>
+    <text x="58" y="365" class="small">经 veth 虚拟网线连至宿主网桥，由 iptables DNAT 暴露端口）</text>
+
+    <rect x="44" y="388" width="364" height="136" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="410" class="body" font-weight="700" fill="#0f172a">3. 其余 6 类内核命名空间（/proc/[pid]/ns/*）</text>
+    <text x="58" y="432" class="small">• <tspan font-weight="700">Mount (NEWNS)</tspan> + <tspan font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace">pivot_root</tspan>：独立挂载表，切换根 `/`</text>
+    <text x="58" y="454" class="small">• <tspan font-weight="700">User (NEWUSER)</tspan>：容器 UID 0 映射为宿主非特权 UID 100000</text>
+    <text x="58" y="476" class="small">• <tspan font-weight="700">UTS / IPC / Cgroup / Time</tspan>：隔离主机名、共享内存与时钟</text>
+    <text x="58" y="502" class="mono-sm" fill="#334155">系统调用：clone() / unshare() / setns(fd, ...)</text>
+
+    <!-- Pillar 2: Cgroups v2 -->
+    <rect x="442" y="82" width="366" height="458" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
+    <rect x="442" y="82" width="366" height="40" rx="10" fill="#fef3c7"/>
+    <text x="458" y="107" class="sec-title" fill="#92400e">支柱二：资源配额 Cgroups v2（“紧箍咒”）</text>
+
+    <rect x="458" y="136" width="334" height="72" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="472" y="158" class="body" font-weight="700" fill="#92400e">统一层级控制目录（Everything is a file）</text>
+    <text x="472" y="178" class="mono-sm">/sys/fs/cgroup/my_container/</text>
+    <text x="472" y="196" class="mono-sm">└── cgroup.procs  &lt;-- 写入宿主 PID 48219</text>
+
+    <rect x="458" y="220" width="334" height="96" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="472" y="242" class="body" font-weight="700" fill="#9a3412">CPU 带宽配额（CFS Bandwidth Control）</text>
+    <text x="472" y="264" class="mono-sm">cpu.max = "50000 100000"</text>
+    <text x="472" y="284" class="small">每 100,000 μs (100ms) 周期最多运行 50,000 μs (50ms)</text>
+    <text x="472" y="302" class="small" font-weight="700" fill="#9a3412">→ 严格限制最多使用 0.5 核（50% 单核）算力！</text>
+
+    <rect x="458" y="328" width="334" height="106" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="472" y="350" class="body" font-weight="700" fill="#991b1b">物理内存硬上限与局部 OOM 隔离</text>
+    <text x="472" y="372" class="mono-sm">memory.max = "268435456"  (256 MiB)</text>
+    <text x="472" y="392" class="small">一旦该进程树 RSS + PageCache 触顶且无法回收：</text>
+    <text x="472" y="412" class="small" font-weight="700" fill="#991b1b">→ 仅在该 Cgroup 内部触发 OOM Killer，绝不拖死宿主机！</text>
+
+    <rect x="458" y="446" width="334" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="472" y="468" class="body" font-weight="700" fill="#0f172a">进程数与块设备 I/O 限流</text>
+    <text x="472" y="489" class="mono-sm">pids.max = "128"   // 彻底阻断 fork() 炸弹</text>
+    <text x="472" y="509" class="mono-sm">io.max   = "8:0 rbps=52428800 wbps=20971520"</text>
+
+    <!-- Pillar 3: OverlayFS -->
+    <rect x="826" y="82" width="366" height="458" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+    <rect x="826" y="82" width="366" height="40" rx="10" fill="#d1fae5"/>
+    <text x="842" y="107" class="sec-title" fill="#065f46">支柱三：分层镜像 OverlayFS（衔接 L25）</text>
+
+    <rect x="842" y="136" width="334" height="68" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="856" y="158" class="body" font-weight="700" fill="#065f46">merged/（容器 pivot_root 后的统一根目录 /）</text>
+    <text x="856" y="180" class="small">容器进程看到的完整文件系统视图（透明合并上下层）</text>
+
+    <line x1="1009" y1="226" x2="1009" y2="204" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <rect x="842" y="230" width="334" height="92" rx="8" fill="#fef9c3" stroke="#facc15"/>
+    <text x="856" y="252" class="body" font-weight="700" fill="#854d0e">upperdir/ + workdir/（每容器独占 · 极薄可写层）</text>
+    <text x="856" y="274" class="small">• 刚启动时几乎为空（0 字节拷贝，毫秒级拉起！）</text>
+    <text x="856" y="294" class="small">• 修改旧文件触发写时复制（CoW）；删除生成 whiteout</text>
+    <text x="856" y="312" class="small">• 容器销毁即丢弃；持久化数据走独立 Volume 绑定挂载</text>
+
+    <line x1="1009" y1="344" x2="1009" y2="322" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <rect x="842" y="348" width="334" height="176" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="856" y="370" class="body" font-weight="700" fill="#0f172a">lowerdir/（只读镜像层 · 内容寻址 SHA256 共享）</text>
+    <rect x="856" y="382" width="306" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="868" y="403" class="mono-sm">Layer 2 (RO): Go 1.25 编译产物 /app/server</text>
+    <rect x="856" y="422" width="306" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="868" y="443" class="mono-sm">Layer 1 (RO): ubuntu:24.04 / libc / ca-certs</text>
+    <text x="856" y="480" class="small" font-weight="700" fill="#065f46">★ 极致省资源：单机跑 1,000 个同镜像容器实例，磁盘</text>
+    <text x="856" y="500" class="small" font-weight="700" fill="#065f46">只存 1 份 lowerdir，且共享宿主机同一份内核 Page Cache！</text>
+
+    <!-- Shared Host Kernel Base -->
+    <rect x="28" y="558" width="1164" height="74" rx="10" fill="#1e293b"/>
+    <text x="610" y="587" text-anchor="middle" class="card-title" fill="#f8fafc">共享宿主机 Linux 内核（同一个 VFS / Page Cache / TCP/IP 协议栈 / CFS 调度器 / ~350+ 系统调用入口）</text>
+    <text x="610" y="613" text-anchor="middle" class="small" fill="#cbd5e1">所有容器进程与宿主机普通进程在内核中都是同一种 struct task_struct —— 仅 task-&gt;nsproxy 与 task-&gt;cgroups 指针指向不同实例！</text>
+
+    <rect x="28" y="646" width="1164" height="56" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="46" y="668" class="body" font-weight="700" fill="#991b1b">⚠️ 共享内核的双刃剑：极致轻量（零 Guest OS 内存税、零 Hypervisor 嵌套页表税） vs 内核攻击面共享</text>
+    <text x="46" y="689" class="small" fill="#7f1d1d">若宿主机内核某个系统调用存在提权漏洞（如 Dirty Pipe CVE-2022-0847），恶意容器进程一旦攻破内核 Ring 0 即可改写 nsproxy 实现“容器逃逸”！</text>
+  </g>
+</svg>

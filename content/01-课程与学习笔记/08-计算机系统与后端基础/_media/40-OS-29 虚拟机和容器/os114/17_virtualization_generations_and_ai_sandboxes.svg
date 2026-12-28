@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 655" width="1220" height="655">
+  
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; }
+      .card-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; }
+      .sec-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 11.2px; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 11.8px; }
+      .mono-sm { font-family: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 10.8px; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 10.8px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="655" fill="#f8fafc" rx="12"/>
+  <g fill="#1e293b">
+    <text x="32" y="38" class="title" fill="#0f172a">四代隔离架构与 AI Agent 沙箱选型对比：QEMU TCG vs KVM/Firecracker vs gVisor vs 原生容器</text>
+    <text x="32" y="60" class="subtitle" fill="#475569">红色虚线标示不可信租户代码直接触达的“第一道安全隔离边界”——边界越贴近硬件、暴露接口越窄，防逃逸能力越强</text>
+
+    <!-- Col 1: QEMU TCG -->
+    <rect x="28" y="84" width="276" height="418" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="28" y="84" width="276" height="38" rx="10" fill="#e2e8f0"/>
+    <text x="166" y="108" text-anchor="middle" class="sec-title" fill="#0f172a">1. 全系统模拟（QEMU TCG）</text>
+
+    <rect x="46" y="136" width="240" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="166" y="162" text-anchor="middle" class="body">Guest 应用（任意目标 ISA）</text>
+    <rect x="46" y="186" width="240" height="42" rx="6" fill="#cbd5e1"/>
+    <text x="166" y="212" text-anchor="middle" class="body" font-weight="700" fill="#0f172a">独立 Guest OS 内核</text>
+    <rect x="46" y="238" width="240" height="64" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="166" y="264" text-anchor="middle" class="body" font-weight="700" fill="#92400e">QEMU TCG 软件二进制翻译</text>
+    <text x="166" y="286" text-anchor="middle" class="small" fill="#78350f">SoftMMU + 全套软件模拟外设</text>
+    <line x1="38" y1="312" x2="294" y2="312" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+    <rect x="46" y="324" width="240" height="44" rx="6" fill="#1e293b"/>
+    <text x="166" y="351" text-anchor="middle" class="body" fill="#f8fafc" font-weight="700">宿主机 OS 内核</text>
+    <rect x="46" y="376" width="240" height="40" rx="6" fill="#334155"/>
+    <text x="166" y="401" text-anchor="middle" class="body" fill="#f8fafc">宿主机物理 CPU（可异构）</text>
+    <text x="46" y="442" class="small">• 唯一支持跨指令集（ARM 跑 x86）</text>
+    <text x="46" y="462" class="small">• 启动：数秒 ｜ 性能：10%–35%</text>
+    <text x="46" y="482" class="small">• 适用：体系结构研究、嵌入式仿真</text>
+
+    <!-- Col 2: Firecracker / KVM MicroVM -->
+    <rect x="322" y="84" width="282" height="418" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <rect x="322" y="84" width="282" height="38" rx="10" fill="#d1fae5"/>
+    <text x="463" y="108" text-anchor="middle" class="sec-title" fill="#065f46">2. 微虚拟机（KVM / Firecracker）</text>
+
+    <rect x="340" y="136" width="246" height="42" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="463" y="162" text-anchor="middle" class="body">不可信 AI Agent / Serverless 代码</text>
+    <rect x="340" y="186" width="246" height="42" rx="6" fill="#a7f3d0" stroke="#059669"/>
+    <text x="463" y="212" text-anchor="middle" class="body" font-weight="700" fill="#065f46">极简裁剪版 Guest Linux 内核</text>
+
+    <line x1="332" y1="236" x2="594" y2="236" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,4"/>
+    <text x="463" y="253" text-anchor="middle" class="badge" fill="#dc2626">硬件级隔离边界：Intel VT-x + EPT</text>
+
+    <rect x="340" y="262" width="246" height="50" rx="6" fill="#f0fdf4" stroke="#34d399"/>
+    <text x="463" y="283" text-anchor="middle" class="body" font-weight="700" fill="#065f46">Rust 极简 VMM（Firecracker）</text>
+    <text x="463" y="302" text-anchor="middle" class="small">仅保留 virtio-net / blk，砍掉复杂设备</text>
+    <rect x="340" y="324" width="246" height="44" rx="6" fill="#1e293b"/>
+    <text x="463" y="351" text-anchor="middle" class="body" fill="#f8fafc" font-weight="700">宿主机 Linux 内核（/dev/kvm）</text>
+    <rect x="340" y="376" width="246" height="40" rx="6" fill="#334155"/>
+    <text x="463" y="401" text-anchor="middle" class="body" fill="#f8fafc">同架构支持 VT-x / AMD-V 物理 CPU</text>
+    <text x="340" y="442" class="small" font-weight="700" fill="#065f46">• 启动 ~125 ms ｜ 额外内存 &lt; 5 MiB！</text>
+    <text x="340" y="462" class="small">• 攻破 Guest 内核仍被硬件 EPT 死死锁住</text>
+    <text x="340" y="482" class="small">• 工业标杆：AWS Lambda / E2B 沙箱</text>
+
+    <!-- Col 3: gVisor -->
+    <rect x="622" y="84" width="282" height="418" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+    <rect x="622" y="84" width="282" height="38" rx="10" fill="#dbeafe"/>
+    <text x="763" y="108" text-anchor="middle" class="sec-title" fill="#1e3a8a">3. 用户态内核（gVisor runsc）</text>
+
+    <rect x="640" y="136" width="246" height="42" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="763" y="162" text-anchor="middle" class="body">不可信容器进程（任意系统调用）</text>
+
+    <line x1="632" y1="186" x2="894" y2="186" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,4"/>
+    <text x="763" y="203" text-anchor="middle" class="badge" fill="#dc2626">拦截所有 syscall（Systrap / KVM）</text>
+
+    <rect x="640" y="212" width="246" height="100" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="763" y="236" text-anchor="middle" class="body" font-weight="700" fill="#1e3a8a">gVisor Sentry（Go 用户态内核）</text>
+    <text x="763" y="258" text-anchor="middle" class="small">用内存安全 Go 语言重实现 Linux</text>
+    <text x="763" y="278" text-anchor="middle" class="small">VFS / 内存管理 / netstack 网络栈；</text>
+    <text x="763" y="298" text-anchor="middle" class="small">仅向宿主透传 ~50–70 个白名单调用</text>
+
+    <rect x="640" y="324" width="246" height="44" rx="6" fill="#1e293b"/>
+    <text x="763" y="351" text-anchor="middle" class="body" fill="#f8fafc" font-weight="700">宿主机 Linux 内核（+ seccomp）</text>
+    <rect x="640" y="376" width="246" height="40" rx="6" fill="#334155"/>
+    <text x="763" y="401" text-anchor="middle" class="body" fill="#f8fafc">宿主机物理 CPU</text>
+    <text x="640" y="442" class="small">• 启动 ~50 ms ｜ 无需嵌套虚拟化硬件</text>
+    <text x="640" y="462" class="small">• 文件与系统调用密集型负载有转发开销</text>
+    <text x="640" y="482" class="small">• 工业标杆：GCP Cloud Run / GKE Sandbox</text>
+
+    <!-- Col 4: Native Docker / runc -->
+    <rect x="922" y="84" width="270" height="418" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
+    <rect x="922" y="84" width="270" height="38" rx="10" fill="#fef3c7"/>
+    <text x="1057" y="108" text-anchor="middle" class="sec-title" fill="#92400e">4. 原生容器（Docker / runc）</text>
+
+    <rect x="940" y="136" width="234" height="72" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="1057" y="164" text-anchor="middle" class="body" font-weight="700" fill="#92400e">内部微服务进程（Go / Rust）</text>
+    <text x="1057" y="188" text-anchor="middle" class="small">受 Namespaces + Cgroups v2 约束</text>
+
+    <rect x="940" y="218" width="234" height="74" rx="6" fill="#fef9c3" stroke="#eab308"/>
+    <text x="1057" y="244" text-anchor="middle" class="body" font-weight="700" fill="#854d0e">OverlayFS + seccomp 过滤</text>
+    <text x="1057" y="268" text-anchor="middle" class="small">默认屏蔽 mount/kexec 等高危调用</text>
+
+    <line x1="932" y1="305" x2="1182" y2="305" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,4"/>
+    <text x="1057" y="319" text-anchor="middle" class="badge" fill="#dc2626">直接暴露宿主内核 ~300+ syscalls!</text>
+
+    <rect x="940" y="326" width="234" height="42" rx="6" fill="#1e293b"/>
+    <text x="1057" y="352" text-anchor="middle" class="body" fill="#f8fafc" font-weight="700">共享宿主机 Linux 内核</text>
+    <rect x="940" y="376" width="234" height="40" rx="6" fill="#334155"/>
+    <text x="1057" y="401" text-anchor="middle" class="body" fill="#f8fafc">宿主机物理 CPU</text>
+    <text x="940" y="442" class="small" font-weight="700" fill="#92400e">• 启动 &lt; 20 ms ｜ 接近 100% 裸机性能</text>
+    <text x="940" y="462" class="small">• 单机可高密混部数百～上千个 Pod</text>
+    <text x="940" y="482" class="small">• 工业标杆：K8s 内部可信微服务集群</text>
+
+    <!-- Engineering Decision Guide Footer -->
+    <rect x="28" y="520" width="1164" height="112" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="48" y="546" class="body" font-weight="700" fill="#0f172a">🧭 后端与 AI 基础设施架构师选型法则：</text>
+    <text x="48" y="570" class="small">1. <tspan font-weight="700" fill="#92400e">跑自家团队编写的 Go / Java / Python 业务微服务与内部 CI（代码受控）：</tspan>首选 <tspan font-weight="700">原生 K8s + Docker 容器（runc）</tspan>——零虚拟化税、共享 Page Cache，辅以非特权 User NS 即可。</text>
+    <text x="48" y="592" class="small">2. <tspan font-weight="700" fill="#065f46">跑 AI Coding Agent 生成的任意不可信代码、在线评测 OJ、多租户 Serverless：</tspan><tspan font-weight="700" fill="#991b1b">严禁裸跑普通 Docker 容器！</tspan>首选 <tspan font-weight="700">Firecracker MicroVM（KVM 硬件边界 + 百毫秒快照克隆）</tspan>，</text>
+    <text x="64" y="613" class="small">或在不支持硬件嵌套虚拟化的普通云主机上采用 <tspan font-weight="700" fill="#1e3a8a">gVisor（runsc）</tspan> 将宿主 Linux 内核的三百多个系统调用收敛在用户态沙箱之外。</text>
+  </g>
+</svg>
