@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670">
+  <title>OS 虚拟内存分页与 vLLM PagedAttention 块表映射及连续批处理同构对照图</title>
+  <defs>
+    <style>
+      .t-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .t-sub { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; fill: #475569; }
+      .t-sec { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .t-box { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0F172A; }
+      .t-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; fill: #334155; }
+      .t-xs { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11px; fill: #475569; }
+      .t-mono { font-family: Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .t-mono-sm { font-family: Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .t-badge { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="670" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="600" y="36" text-anchor="middle" class="t-title">跨越四十年的系统思想重逢：OS 虚拟内存分页 vs vLLM PagedAttention 与连续批处理</text>
+  <text x="600" y="59" text-anchor="middle" class="t-sub">把“第一性原理”迁移到显存管理：消除预留 max_seq_len 造成的 60%~80% KV Cache 显存碎片，支撑 Prefix Cache 共享与高并发批处理</text>
+
+  <!-- Left Half: Classic OS Virtual Memory -->
+  <rect x="28" y="82" width="528" height="402" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="28" y="82" width="528" height="32" rx="10" fill="#334155"/>
+  <text x="292" y="103" text-anchor="middle" class="t-badge">经典操作系统：虚拟地址空间 → 页表 (Page Table) → 物理页帧</text>
+
+  <!-- Virtual Pages -->
+  <rect x="46" y="132" width="144" height="148" rx="7" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="118" y="152" text-anchor="middle" class="t-box">进程 A 连续虚拟页</text>
+  <rect x="58" y="164" width="120" height="30" rx="4" fill="#EDE9FE" stroke="#7C3AED"/>
+  <text x="118" y="183" text-anchor="middle" class="t-xs">VP 0: libc 只读代码</text>
+  <rect x="58" y="200" width="120" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="118" y="219" text-anchor="middle" class="t-xs">VP 1: 堆动态增长页</text>
+  <rect x="58" y="236" width="120" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="118" y="255" text-anchor="middle" class="t-xs">VP 2: 栈页 (按需分配)</text>
+
+  <rect x="46" y="296" width="144" height="116" rx="7" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="118" y="316" text-anchor="middle" class="t-box">进程 B 连续虚拟页</text>
+  <rect x="58" y="328" width="120" height="30" rx="4" fill="#EDE9FE" stroke="#7C3AED"/>
+  <text x="118" y="347" text-anchor="middle" class="t-xs">VP 0: 共享 libc / COW</text>
+  <rect x="58" y="364" width="120" height="30" rx="4" fill="#D1FAE5" stroke="#059669"/>
+  <text x="118" y="383" text-anchor="middle" class="t-xs">VP 1: 进程 B 私有堆</text>
+
+  <!-- OS Page Table -->
+  <rect x="222" y="176" width="136" height="186" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="290" y="198" text-anchor="middle" class="t-box">MMU 硬件页表</text>
+  <text x="290" y="220" text-anchor="middle" class="t-mono-sm">A.VP0 → PFN 4 (RO)</text>
+  <text x="290" y="242" text-anchor="middle" class="t-mono-sm">A.VP1 → PFN 1 (RW)</text>
+  <text x="290" y="264" text-anchor="middle" class="t-mono-sm">A.VP2 → PFN 6 (RW)</text>
+  <line x1="236" y1="278" x2="344" y2="278" stroke="#FCD34D"/>
+  <text x="290" y="300" text-anchor="middle" class="t-mono-sm">B.VP0 → PFN 4 (RO)</text>
+  <text x="290" y="322" text-anchor="middle" class="t-mono-sm">B.VP1 → PFN 2 (RW)</text>
+  <text x="290" y="346" text-anchor="middle" class="t-xs" fill="#B45309">粒度：4 KB 固定大小页</text>
+
+  <!-- OS Physical RAM -->
+  <rect x="390" y="132" width="148" height="280" rx="7" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="464" y="152" text-anchor="middle" class="t-box">DRAM 物理页帧</text>
+  <rect x="402" y="164" width="124" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="464" y="182" text-anchor="middle" class="t-xs">PFN 0: 空闲页</text>
+  <rect x="402" y="198" width="124" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB"/><text x="464" y="216" text-anchor="middle" class="t-xs">PFN 1: A.VP1</text>
+  <rect x="402" y="232" width="124" height="28" rx="4" fill="#D1FAE5" stroke="#059669"/><text x="464" y="250" text-anchor="middle" class="t-xs">PFN 2: B.VP1</text>
+  <rect x="402" y="266" width="124" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="464" y="284" text-anchor="middle" class="t-xs">PFN 3: 空闲页</text>
+  <rect x="402" y="300" width="124" height="28" rx="4" fill="#EDE9FE" stroke="#7C3AED"/><text x="464" y="318" text-anchor="middle" class="t-xs">PFN 4: libc (共享)</text>
+  <rect x="402" y="334" width="124" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="464" y="352" text-anchor="middle" class="t-xs">PFN 5: 空闲页</text>
+  <rect x="402" y="368" width="124" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB"/><text x="464" y="386" text-anchor="middle" class="t-xs">PFN 6: A.VP2</text>
+
+  <line x1="190" y1="210" x2="220" y2="235" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="190" y1="350" x2="220" y2="310" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="358" y1="260" x2="388" y2="260" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <text x="292" y="442" text-anchor="middle" class="t-xs" font-weight="700" fill="#1E293B">• 无需预先分配连续大内存（零外部碎片），内部碎片 ≤ 最后半页 (&lt;4KB)</text>
+  <text x="292" y="462" text-anchor="middle" class="t-xs" fill="#334155">• fork() 写时复制 (Copy-on-Write) 让多个进程安全共享同一物理页帧</text>
+
+  <!-- Right Half: vLLM PagedAttention -->
+  <rect x="576" y="82" width="596" height="402" rx="10" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <rect x="576" y="82" width="596" height="32" rx="10" fill="#7C3AED"/>
+  <text x="874" y="103" text-anchor="middle" class="t-badge">vLLM PagedAttention：逻辑 KV 块 → Block Table → 非连续 HBM 物理 KV 块</text>
+
+  <!-- Logical KV Blocks -->
+  <rect x="594" y="132" width="172" height="162" rx="7" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="680" y="152" text-anchor="middle" class="t-box">请求 A 逻辑 KV 序列</text>
+  <rect x="606" y="164" width="148" height="32" rx="4" fill="#EDE9FE" stroke="#7C3AED"/>
+  <text x="680" y="184" text-anchor="middle" class="t-xs">LBlk 0: 系统提示词 (16 tok)</text>
+  <rect x="606" y="202" width="148" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="680" y="222" text-anchor="middle" class="t-xs">LBlk 1: 用户提问 (16 tok)</text>
+  <rect x="606" y="240" width="148" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="680" y="260" text-anchor="middle" class="t-xs">LBlk 2: Decode 新增 (5/16)</text>
+  <text x="680" y="285" text-anchor="middle" class="t-xs" fill="#1D4ED8">每生 1 词填 1 槽，满 16 才申新块</text>
+
+  <rect x="594" y="308" width="172" height="126" rx="7" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="680" y="328" text-anchor="middle" class="t-box">请求 B 逻辑 KV 序列</text>
+  <rect x="606" y="340" width="148" height="32" rx="4" fill="#EDE9FE" stroke="#7C3AED"/>
+  <text x="680" y="360" text-anchor="middle" class="t-xs">LBlk 0: 同系统提示词 (命中!)</text>
+  <rect x="606" y="378" width="148" height="32" rx="4" fill="#D1FAE5" stroke="#059669"/>
+  <text x="680" y="398" text-anchor="middle" class="t-xs">LBlk 1..2: 请求 B 对话上下文</text>
+  <text x="680" y="424" text-anchor="middle" class="t-xs" fill="#6D28D9">Prefix Hash 命中 → 免重算!</text>
+
+  <!-- Block Table -->
+  <rect x="794" y="176" width="160" height="196" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="874" y="198" text-anchor="middle" class="t-box">KV Block Table</text>
+  <text x="874" y="220" text-anchor="middle" class="t-mono-sm">ReqA[0] → Blk 0 (ref=2)</text>
+  <text x="874" y="242" text-anchor="middle" class="t-mono-sm">ReqA[1] → Blk 1 (ref=1)</text>
+  <text x="874" y="264" text-anchor="middle" class="t-mono-sm">ReqA[2] → Blk 5 (5/16)</text>
+  <line x1="808" y1="278" x2="940" y2="278" stroke="#FCD34D"/>
+  <text x="874" y="300" text-anchor="middle" class="t-mono-sm">ReqB[0] → Blk 0 (共享!)</text>
+  <text x="874" y="322" text-anchor="middle" class="t-mono-sm">ReqB[1] → Blk 3 (ref=1)</text>
+  <text x="874" y="344" text-anchor="middle" class="t-mono-sm">ReqB[2] → Blk 6 (ref=1)</text>
+  <text x="874" y="364" text-anchor="middle" class="t-xs" fill="#B45309">Attention Kernel 按表寻址</text>
+
+  <!-- GPU HBM Physical Blocks -->
+  <rect x="976" y="132" width="188" height="340" rx="7" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="1070" y="152" text-anchor="middle" class="t-box">GPU HBM 物理 KV 池</text>
+  
+  <rect x="984" y="166" width="176" height="32" rx="5" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.3"/>
+  <text x="992" y="186" class="t-mono-sm" font-weight="700" fill="#6D28D9">Blk 0</text>
+  <text x="1040" y="186" class="t-xs" fill="#0F172A">SysPrompt [0..15]</text>
+  <rect x="984" y="204" width="176" height="32" rx="5" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.3"/>
+  <text x="992" y="224" class="t-mono-sm" font-weight="700" fill="#1D4ED8">Blk 1</text>
+  <text x="1040" y="224" class="t-xs" fill="#0F172A">Req A [16..31]</text>
+  <rect x="984" y="242" width="176" height="32" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="992" y="262" class="t-mono-sm" font-weight="700" fill="#94A3B8">Blk 2</text>
+  <text x="1040" y="262" class="t-xs" fill="#0F172A">空闲 (Free)</text>
+  <rect x="984" y="280" width="176" height="32" rx="5" fill="#A7F3D0" stroke="#047857" stroke-width="1.3"/>
+  <text x="992" y="300" class="t-mono-sm" font-weight="700" fill="#047857">Blk 3</text>
+  <text x="1040" y="300" class="t-xs" fill="#0F172A">Req B [16..31]</text>
+  <rect x="984" y="318" width="176" height="32" rx="5" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.3"/>
+  <text x="992" y="338" class="t-mono-sm" font-weight="700" fill="#6D28D9">Blk 4</text>
+  <text x="1040" y="338" class="t-xs" fill="#0F172A">SysPrompt [16..23]</text>
+  <rect x="984" y="356" width="176" height="32" rx="5" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.3"/>
+  <text x="992" y="376" class="t-mono-sm" font-weight="700" fill="#1D4ED8">Blk 5</text>
+  <text x="1040" y="376" class="t-xs" fill="#0F172A">Req A [32..36]</text>
+  <rect x="984" y="394" width="176" height="32" rx="5" fill="#A7F3D0" stroke="#047857" stroke-width="1.3"/>
+  <text x="992" y="414" class="t-mono-sm" font-weight="700" fill="#047857">Blk 6</text>
+  <text x="1040" y="414" class="t-xs" fill="#0F172A">Req B [32..47]</text>
+  <rect x="984" y="432" width="176" height="32" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="992" y="452" class="t-mono-sm" font-weight="700" fill="#94A3B8">Blk 7</text>
+  <text x="1040" y="452" class="t-xs" fill="#0F172A">空闲 (Free)</text>
+
+  <line x1="766" y1="215" x2="792" y2="240" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <line x1="766" y1="365" x2="792" y2="315" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <line x1="954" y1="274" x2="974" y2="274" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- Bottom Strip: Static Batching vs Continuous Batching -->
+  <rect x="28" y="500" width="1144" height="150" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="600" y="525" text-anchor="middle" class="t-sec">配合 PagedAttention 的调度革命：静态批处理 (Static Batching) vs 连续批处理 (Continuous / Iteration-Level Batching)</text>
+
+  <!-- Left: Static -->
+  <rect x="46" y="538" width="522" height="96" rx="7" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="307" y="558" text-anchor="middle" class="t-box" fill="#991B1B">传统静态 Batch：短请求生成 [EOS] 后被迫陪跑 Padding 气泡，直至最长序列结束</text>
+  <rect x="64" y="570" width="170" height="22" rx="4" fill="#60A5FA"/><text x="149" y="585" text-anchor="middle" class="t-xs" fill="#FFF">Req 1 (短回复 → 提前结束)</text>
+  <rect x="238" y="570" width="310" height="22" rx="4" fill="#FECACA" stroke="#EF4444" stroke-dasharray="3,2"/><text x="393" y="585" text-anchor="middle" class="t-xs" fill="#991B1B">无效 Padding 空转浪费算力与显存占坑</text>
+  <rect x="64" y="598" width="484" height="22" rx="4" fill="#3B82F6"/><text x="306" y="613" text-anchor="middle" class="t-xs" fill="#FFF">Req 2 (长回复一直跑到 Step N)</text>
+
+  <!-- Right: Continuous -->
+  <rect x="592" y="538" width="562" height="96" rx="7" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="873" y="558" text-anchor="middle" class="t-box" fill="#065F46">vLLM Continuous Batching：每生成一个 Token 立即回收完结序列的 KV 物理块并插入新请求！</text>
+  <rect x="610" y="570" width="170" height="22" rx="4" fill="#10B981"/><text x="695" y="585" text-anchor="middle" class="t-xs" fill="#FFF">Req 1 完结 → 释放 KV 块!</text>
+  <rect x="786" y="570" width="350" height="22" rx="4" fill="#8B5CF6"/><text x="961" y="585" text-anchor="middle" class="t-xs" fill="#FFF">下一迭代立刻无缝插入新请求 Req 3 (Prefill + Decode)</text>
+  <rect x="610" y="598" width="526" height="22" rx="4" fill="#059669"/><text x="873" y="613" text-anchor="middle" class="t-xs" fill="#FFF">Req 2 持续并行运行（GPU 有效 Batch Size 时刻拉满，吞吐量提升数倍至数十倍）</text>
+</svg>

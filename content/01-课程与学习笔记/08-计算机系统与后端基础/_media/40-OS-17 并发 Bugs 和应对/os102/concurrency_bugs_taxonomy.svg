@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 625" width="100%" height="100%">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15.5px; font-weight: 700; fill: #1e293b; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+    .code-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+  </style>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1098" height="623" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="550" y="36" text-anchor="middle" class="title">并发 Bug 全景分类学与真实开源系统实证分布（据课堂与 ASPLOS'08 Lu et al. 重绘）</text>
+  <text x="550" y="58" text-anchor="middle" class="subtitle">人类天生是“顺序生物（Sequential Creature）”，交错状态空间呈指数爆炸且具海森堡效应（Heisenbug：加 printf 改时序即消失）</text>
+
+  <!-- Root node (widened so text has plenty of breathing room) -->
+  <rect x="330" y="74" width="440" height="56" rx="10" fill="#1e293b" filter="url(#shadow)"/>
+  <text x="550" y="98" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">105 个真实系统并发 Bugs（4 大 C/C++ 开源项目）</text>
+  <text x="550" y="119" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="12" fill="#cbd5e1">MySQL (23) · Apache (17) · Mozilla (57) · OpenOffice (8)</text>
+
+  <path d="M 450 130 L 250 170" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <path d="M 650 130 L 780 170" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+  <!-- Left branch: Deadlock (31 / 105) -->
+  <rect x="32" y="174" width="436" height="272" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="32" y="174" width="436" height="38" rx="9" fill="#fef2f2"/>
+  <text x="250" y="199" text-anchor="middle" class="h2" fill="#991b1b">一、死锁型 Bug（Deadlock：31 / 105 ≈ 29.5%）</text>
+  <text x="48" y="232" class="txt">• 症状：一组线程相互（或对自己）永久等待锁释放，程序冻结挂起</text>
+  <text x="48" y="253" class="txt">• 排障特点：挂起现场静止，直接 <tspan class="code">gdb attach</tspan> 检查调用栈较易定位</text>
+
+  <rect x="48" y="270" width="194" height="158" rx="8" fill="#fff5f5" stroke="#fca5a5"/>
+  <text x="145" y="292" text-anchor="middle" class="h3" fill="#b91c1c">1. AA 型自死锁</text>
+  <text x="58" y="314" class="small">同一线程重入不可重入锁：</text>
+  <text x="58" y="334" class="code-sm">lock(&amp;A); ... lock(&amp;A);</text>
+  <text x="58" y="356" class="small">• 跨文件深层函数封装递归</text>
+  <text x="58" y="375" class="small">• 信号处理函数异步重入</text>
+  <text x="58" y="394" class="small">• 内核持自旋锁未关中断</text>
+  <text x="58" y="413" class="small">  被同核 IRQ 中断程序重入</text>
+
+  <rect x="258" y="270" width="194" height="158" rx="8" fill="#fff5f5" stroke="#fca5a5"/>
+  <text x="355" y="292" text-anchor="middle" class="h3" fill="#b91c1c">2. ABBA 型循环等待</text>
+  <text x="268" y="314" class="small">多线程加锁顺序反转成环：</text>
+  <text x="268" y="334" class="code-sm">T1: A → B | T2: B → A</text>
+  <text x="268" y="356" class="small">• 哲学家就餐环形拿叉子</text>
+  <text x="268" y="375" class="small">• <tspan class="code-sm">swap(1,2)</tspan> 与 <tspan class="code-sm">swap(2,1)</tspan></text>
+  <text x="268" y="395" class="small" fill="#059669" font-weight="700">破局：Lock Ordering 锁排序</text>
+  <text x="268" y="414" class="small" fill="#2563eb" font-weight="700">神器：Lockdep 有向图判环</text>
+
+  <!-- Right branch: Non-Deadlock (74 / 105) -->
+  <rect x="488" y="174" width="580" height="272" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="488" y="174" width="580" height="38" rx="9" fill="#eff6ff"/>
+  <text x="778" y="199" text-anchor="middle" class="h2" fill="#1e40af">二、非死锁型 Bug（Non-Deadlock：74 / 105 ≈ 70.5%）</text>
+  <text x="504" y="232" class="txt">• 底层祸首：<tspan font-weight="700" fill="#dc2626">数据竞争（Data Race）</tspan>——不同线程无偏序并发访问同地址且含写</text>
+  <text x="504" y="253" class="txt">• 实证规律：<tspan font-weight="700" fill="#1d4ed8">97%（72 / 74）</tspan>的非死锁并发 Bug 属于以下两类顺序直觉幻觉：</text>
+
+  <rect x="504" y="270" width="268" height="158" rx="8" fill="#f0f9ff" stroke="#93c5fd"/>
+  <text x="638" y="292" text-anchor="middle" class="h3" fill="#1d4ed8">1. 原子性违反（AV / ABA，≈69%）</text>
+  <text x="514" y="314" class="small">预期原子的代码块被他线程强势插入：</text>
+  <text x="514" y="334" class="code-sm">T1: [Check A] ─(T2改B)─▶ [Use A]</text>
+  <text x="514" y="356" class="small">• 根因：漏锁，或<tspan font-weight="700" fill="#dc2626">锁粒度切得太碎</tspan></text>
+  <text x="514" y="375" class="small">• 案例：先查余额再扣款、MySQL 日志、</text>
+  <text x="514" y="394" class="small">  Therac-25 医疗惨案、系统级 <tspan class="code-sm">TOCTTOU</tspan></text>
+  <text x="514" y="414" class="small" fill="#059669" font-weight="700">修复：同一把互斥锁包裹完整业务事务</text>
+
+  <rect x="786" y="270" width="266" height="158" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="919" y="292" text-anchor="middle" class="h3" fill="#6d28d9">2. 顺序违反（OV / BA，≈28%）</text>
+  <text x="796" y="314" class="small">预期 A 先于 B，运行时颠倒为 B 先于 A：</text>
+  <text x="796" y="334" class="code-sm">预期 Init(A)→Use(B) 跑成 B→A</text>
+  <text x="796" y="356" class="small">• 根因：<tspan font-weight="700" fill="#6d28d9">互斥锁不能规定线程先后次序！</tspan></text>
+  <text x="796" y="375" class="small">• 案例：Mozilla <tspan class="code-sm">io_pending</tspan> 死循环、</text>
+  <text x="796" y="394" class="small">  并发 <tspan class="code-sm">Use-After-Free</tspan>、投机 <tspan class="code-sm">GhostRace</tspan></text>
+  <text x="796" y="414" class="small" fill="#059669" font-weight="700">修复：条件变量 / 信号量 / join 同步</text>
+
+  <!-- Bottom empirical bar table & Harness summary -->
+  <rect x="32" y="462" width="1036" height="144" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="52" y="488" class="h3">ASPLOS'08 四大系统实证数据（非死锁 / 死锁）与 Harness Engineering（驾驭工程）防线矩阵</text>
+
+  <rect x="52" y="500" width="230" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="167" y="518" text-anchor="middle" class="code-sm" font-weight="700">MySQL: 非死锁 14 | 死锁 9</text>
+  <text x="167" y="534" text-anchor="middle" class="small">存储引擎表锁/日志序列竞态</text>
+
+  <rect x="298" y="500" width="230" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="413" y="518" text-anchor="middle" class="code-sm" font-weight="700">Apache: 非死锁 13 | 死锁 4</text>
+  <text x="413" y="534" text-anchor="middle" class="small">工作线程池缓存引用计数竞态</text>
+
+  <rect x="544" y="500" width="246" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="667" y="518" text-anchor="middle" class="code-sm" font-weight="700">Mozilla: 非死锁 41 | 死锁 16</text>
+  <text x="667" y="534" text-anchor="middle" class="small">异步事件驱动 UI/IO 回调顺序错乱</text>
+
+  <rect x="806" y="500" width="242" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="927" y="518" text-anchor="middle" class="code-sm" font-weight="700">OpenOffice: 非死锁 6 | 死锁 2</text>
+  <text x="927" y="534" text-anchor="middle" class="small">全局组件初始化与文档锁竞争</text>
+
+  <rect x="52" y="552" width="996" height="38" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="550" y="576" text-anchor="middle" class="txt" fill="#065f46" font-weight="700">核心防御准则：不信任任何程序员与单次测试 → RAII 作用域锁 + 严格锁排序 + Lockdep 抓潜在死锁环 + TSan (-race) 抓无偏序数据竞争</text>
+
+</svg>

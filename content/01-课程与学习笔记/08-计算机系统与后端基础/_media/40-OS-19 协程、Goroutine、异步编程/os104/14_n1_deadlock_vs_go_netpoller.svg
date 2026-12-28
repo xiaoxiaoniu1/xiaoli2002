@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 545" width="1120" height="545">
+  <rect width="1120" height="545" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #1e293b; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .lbl-sm { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; fill: #334155; }
+      .code { font-family: 'SF Mono', 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+      .code-sm { font-family: 'SF Mono', 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+
+  <text x="560" y="34" text-anchor="middle" class="title">纯用户态 N:1 协程的两大死穴 vs Go 语言 M:N 调度器 + Netpoller 破局之道</text>
+  <text x="560" y="55" text-anchor="middle" class="subtitle">“程序员脑子里最舒服的是线程 + 同步阻塞 I/O；让编译器与运行时在底层悄悄替换成 O_NONBLOCK + epoll + yield”</text>
+
+  <!-- Left Panel: N:1 Fatal Flaws -->
+  <rect x="28" y="74" width="504" height="450" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="44" y="86" width="290" height="24" rx="12" fill="#dc2626"/>
+  <text x="189" y="102" text-anchor="middle" class="badge" fill="#ffffff">纯用户态 N:1 协程的致命缺陷（单 OS 线程）</text>
+
+  <!-- Flaw 1: 1 blocks, 1,000,000 wait -->
+  <rect x="44" y="122" width="472" height="176" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="58" y="144" class="lbl-b" fill="#b91c1c">死穴 ①：一个协程调阻塞系统调用，1,000,000 个协程陪葬</text>
+  <rect x="58" y="158" width="96" height="32" rx="5" fill="#fecaca" stroke="#dc2626"/>
+  <text x="106" y="178" text-anchor="middle" class="code-sm">G1: read()</text>
+  <rect x="164" y="158" width="106" height="32" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="217" y="178" text-anchor="middle" class="code-sm">G2 (就绪待算)</text>
+  <rect x="280" y="158" width="132" height="32" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="346" y="178" text-anchor="middle" class="code-sm">G3 (管道写入者!)</text>
+  <text x="424" y="178" class="lbl-sm">… G10⁶</text>
+
+  <path d="M 106 190 L 106 222" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <rect x="58" y="226" width="444" height="58" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="280" y="247" text-anchor="middle" class="lbl-b" fill="#991b1b">唯一 OS 内核线程在内核态 TASK_INTERRUPTIBLE 睡死</text>
+  <text x="280" y="269" text-anchor="middle" class="lbl-sm" fill="#7f1d1d">内核根本不知道用户态还有 G2、G3！若 G1 等的是 G3 写管道，永久死锁！</text>
+
+  <!-- Flaw 2: mutex_lock + yield = AA Deadlock -->
+  <rect x="44" y="312" width="472" height="196" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="58" y="334" class="lbl-b" fill="#b91c1c">死穴 ②：pthread_mutex_lock + yield = AA 型自死锁</text>
+  <text x="58" y="358" class="lbl-sm">1. 协程 G1 调用 OS 级 <tspan class="code-sm">pthread_mutex_lock(&amp;lk)</tspan> 成功（持有者记为 T_os）</text>
+  <text x="58" y="380" class="lbl-sm">2. G1 在临界区内主动调用 <tspan class="code-sm">yield()</tspan>，把同一个 OS 线程 T_os 让给协程 G2</text>
+  <text x="58" y="402" class="lbl-sm">3. 协程 G2 也调用 <tspan class="code-sm">pthread_mutex_lock(&amp;lk)</tspan> 请求同一把内核互斥锁：</text>
+  <rect x="58" y="416" width="444" height="76" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="280" y="440" text-anchor="middle" class="lbl-b" fill="#991b1b">内核视角：线程 T_os 自己正拿着 lk，又在同一线程上阻塞等待 lk！</text>
+  <text x="280" y="463" text-anchor="middle" class="lbl-sm" fill="#7f1d1d">T_os 立刻进 futex 睡眠，永远无法切回 G1 执行 unlock —— 经典 AA 型死锁！</text>
+  <text x="280" y="481" text-anchor="middle" class="lbl-sm" fill="#991b1b">（注：任何阻塞进程/线程的原语都不能直接跨用户态协程使用）</text>
+
+  <!-- Right Panel: Go M:N + Netpoller -->
+  <rect x="556" y="74" width="536" height="450" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="572" y="86" width="340" height="24" rx="12" fill="#059669"/>
+  <text x="742" y="102" text-anchor="middle" class="badge" fill="#ffffff">Go 破局架构：G-P-M 多核调度 + 非阻塞 I/O (Netpoller)</text>
+
+  <!-- Top: Surface vs Under-the-hood rewrite -->
+  <rect x="572" y="122" width="504" height="86" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="586" y="143" class="lbl-b" fill="#065f46">语言层“同步直觉写法” vs 运行时底层非阻塞改写（零函数染色！）</text>
+  <text x="586" y="165" class="code-sm">程序员写：n, err := conn.Read(buf)    │ time.Sleep(1 * time.Second)</text>
+  <text x="586" y="185" class="code-sm" fill="#047857">底层执行：read(O_NONBLOCK) == -EAGAIN │ 注册最小堆定时器 + gopark() 让出 M</text>
+  <text x="586" y="201" class="lbl-sm" fill="#065f46">          → 登记 fd 到 epoll 并 gopark(G1)</text>
+
+  <!-- Middle Left: M workers and P queues -->
+  <rect x="572" y="222" width="302" height="174" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="723" y="242" text-anchor="middle" class="lbl-b" fill="#065f46">每个 CPU 核心一个 Worker Thread (M)</text>
+
+  <rect x="586" y="254" width="132" height="58" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="652" y="273" text-anchor="middle" class="lbl-b" fill="#1d4ed8">CPU 0 · M0</text>
+  <text x="652" y="291" text-anchor="middle" class="lbl-sm">真正多核并行</text>
+  <text x="652" y="305" text-anchor="middle" class="lbl-sm" fill="#059669">满载跑 G3 / G4</text>
+
+  <rect x="728" y="254" width="132" height="58" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="794" y="273" text-anchor="middle" class="lbl-b" fill="#1d4ed8">CPU 1 · M1</text>
+  <text x="794" y="291" text-anchor="middle" class="lbl-sm">G1 遇 EAGAIN 让出</text>
+  <text x="794" y="305" text-anchor="middle" class="lbl-sm" fill="#059669">立即切去跑 G2！</text>
+
+  <rect x="586" y="324" width="274" height="58" rx="6" fill="#f0fdf4" stroke="#10b981"/>
+  <text x="723" y="345" text-anchor="middle" class="lbl-b" fill="#047857">用户态可运行队列（P Local + Global）</text>
+  <text x="723" y="367" text-anchor="middle" class="code-sm">[ G2 ] → [ G5 ] → [ G8 ] … (用户态切换)</text>
+
+  <!-- Middle Right: Netpoller epoll/kqueue -->
+  <rect x="902" y="222" width="174" height="174" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="989" y="242" text-anchor="middle" class="lbl-b" fill="#b45309">Netpoller</text>
+  <text x="989" y="259" text-anchor="middle" class="code-sm" fill="#92400e">epoll / kqueue</text>
+  <rect x="914" y="268" width="150" height="48" rx="5" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="989" y="287" text-anchor="middle" class="code-sm">fd=7 → 挂起 G1</text>
+  <text x="989" y="305" text-anchor="middle" class="code-sm">fd=9 → 挂起 G6</text>
+  <text x="989" y="335" text-anchor="middle" class="lbl-sm" fill="#92400e">单个 epoll 实例同时</text>
+  <text x="989" y="352" text-anchor="middle" class="lbl-sm" fill="#92400e">监听百万个非阻塞 fd</text>
+  <text x="989" y="370" text-anchor="middle" class="lbl-sm" fill="#047857">可读即唤醒放回队列</text>
+
+  <!-- Clean non-overlapping arrows between M1/Queue and Netpoller -->
+  <path d="M 862 283 L 900 283" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <path d="M 900 355 L 864 355" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Bottom: Go Sync & Syscall Note -->
+  <rect x="572" y="408" width="504" height="100" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="586" y="430" class="lbl-b" fill="#065f46">同步原语与兜底阻塞系统调用的配套升级：</text>
+  <text x="586" y="452" class="lbl-sm">• <tspan class="code-sm">sync.Mutex</tspan> 与 <tspan class="code-sm">chan</tspan> 均在<tspan font-weight="700">协程级（G）</tspan>排队挂起让出，绝不阻塞底层线程 M（消除 AA 死锁）</text>
+  <text x="586" y="473" class="lbl-sm">• 若遇到无法非阻塞化的 Cgo / 阻塞系统调用，运行时会将队列 P 剥离并移交备用线程 M</text>
+  <text x="586" y="494" class="lbl-sm">  继续执行其余就绪 Goroutine（Handoff），兼得“线程的易用多核并行”与“协程的百万级轻量”！</text>
+
+</svg>

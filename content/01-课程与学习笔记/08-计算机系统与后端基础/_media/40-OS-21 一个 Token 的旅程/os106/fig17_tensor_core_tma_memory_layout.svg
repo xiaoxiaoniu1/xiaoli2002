@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <title>从标量 SIMT 到 Tensor Core 矩阵乘累加及 TMA 二维分块硬件转置示意</title>
+  <defs>
+    <style>
+      .t-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .t-sub { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; fill: #475569; }
+      .t-sec { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .t-box { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0F172A; }
+      .t-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; fill: #334155; }
+      .t-xs { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11px; fill: #475569; }
+      .t-mono { font-family: Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .t-mono-sm { font-family: Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .t-badge { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="600" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="600" y="36" text-anchor="middle" class="t-title">压榨硅片极限：为什么光有 Tensor Core 还不够，真正的生死线在内存布局与 TMA 搬运？</text>
+  <text x="600" y="59" text-anchor="middle" class="t-sub">据课堂第 74–80 分钟板书与 PTX 指令剖析重绘：标量 SIMT 寻址开销 → 二维行×列跨步访存灾难 → SRAM 分块 + cp.async.bulk.tensor</text>
+
+  <!-- Panel 1: Scalar SIMT & Strided Memory Problem -->
+  <rect x="28" y="84" width="376" height="432" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <rect x="28" y="84" width="376" height="32" rx="10" fill="#DC2626"/>
+  <text x="216" y="105" text-anchor="middle" class="t-badge">① 朴素标量 SIMT 的双重浪费</text>
+
+  <rect x="46" y="128" width="340" height="84" rx="6" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="216" y="148" text-anchor="middle" class="t-box" fill="#991B1B">痛点 A：海量标量寻址与指令译码开销</text>
+  <text x="216" y="168" text-anchor="middle" class="t-mono-sm">addr = base + row * stride + col;</text>
+  <text x="216" y="186" text-anchor="middle" class="t-mono-sm">acc += A[addr_a] * B[addr_b];</text>
+  <text x="216" y="203" text-anchor="middle" class="t-xs">每做 1 次乘加都要算偏移、取指译码、读写寄存器堆</text>
+
+  <text x="216" y="236" text-anchor="middle" class="t-box" fill="#991B1B">痛点 B：1D 线性内存 vs 2D 行×列跨步访存</text>
+  <text x="136" y="248" text-anchor="middle" class="t-xs" fill="#1D4ED8" font-weight="700">矩阵 A 按行连续读 (命中!)</text>
+  <text x="312" y="248" text-anchor="middle" class="t-xs" fill="#B91C1C" font-weight="700">矩阵 B 按列跨步跳 (0,4,8,12!)</text>
+  <rect x="64" y="252" width="34" height="26" rx="3" fill="#BFDBFE" stroke="#64748B"/><text x="81" y="269" text-anchor="middle" class="t-mono-sm">0</text><rect x="100" y="252" width="34" height="26" rx="3" fill="#BFDBFE" stroke="#64748B"/><text x="117" y="269" text-anchor="middle" class="t-mono-sm">1</text><rect x="136" y="252" width="34" height="26" rx="3" fill="#BFDBFE" stroke="#64748B"/><text x="153" y="269" text-anchor="middle" class="t-mono-sm">2</text><rect x="172" y="252" width="34" height="26" rx="3" fill="#BFDBFE" stroke="#64748B"/><text x="189" y="269" text-anchor="middle" class="t-mono-sm">3</text><rect x="64" y="280" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="81" y="297" text-anchor="middle" class="t-mono-sm">4</text><rect x="100" y="280" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="117" y="297" text-anchor="middle" class="t-mono-sm">5</text><rect x="136" y="280" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="153" y="297" text-anchor="middle" class="t-mono-sm">6</text><rect x="172" y="280" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="189" y="297" text-anchor="middle" class="t-mono-sm">7</text><rect x="64" y="308" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="81" y="325" text-anchor="middle" class="t-mono-sm">8</text><rect x="100" y="308" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="117" y="325" text-anchor="middle" class="t-mono-sm">9</text><rect x="136" y="308" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="153" y="325" text-anchor="middle" class="t-mono-sm">10</text><rect x="172" y="308" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="189" y="325" text-anchor="middle" class="t-mono-sm">11</text><rect x="64" y="336" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="81" y="353" text-anchor="middle" class="t-mono-sm">12</text><rect x="100" y="336" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="117" y="353" text-anchor="middle" class="t-mono-sm">13</text><rect x="136" y="336" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="153" y="353" text-anchor="middle" class="t-mono-sm">14</text><rect x="172" y="336" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="189" y="353" text-anchor="middle" class="t-mono-sm">15</text>
+  <rect x="240" y="252" width="34" height="26" rx="3" fill="#FECACA" stroke="#64748B"/><text x="257" y="269" text-anchor="middle" class="t-mono-sm">0</text><rect x="276" y="252" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="293" y="269" text-anchor="middle" class="t-mono-sm">1</text><rect x="312" y="252" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="329" y="269" text-anchor="middle" class="t-mono-sm">2</text><rect x="348" y="252" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="365" y="269" text-anchor="middle" class="t-mono-sm">3</text><rect x="240" y="280" width="34" height="26" rx="3" fill="#FECACA" stroke="#64748B"/><text x="257" y="297" text-anchor="middle" class="t-mono-sm">4</text><rect x="276" y="280" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="293" y="297" text-anchor="middle" class="t-mono-sm">5</text><rect x="312" y="280" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="329" y="297" text-anchor="middle" class="t-mono-sm">6</text><rect x="348" y="280" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="365" y="297" text-anchor="middle" class="t-mono-sm">7</text><rect x="240" y="308" width="34" height="26" rx="3" fill="#FECACA" stroke="#64748B"/><text x="257" y="325" text-anchor="middle" class="t-mono-sm">8</text><rect x="276" y="308" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="293" y="325" text-anchor="middle" class="t-mono-sm">9</text><rect x="312" y="308" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="329" y="325" text-anchor="middle" class="t-mono-sm">10</text><rect x="348" y="308" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="365" y="325" text-anchor="middle" class="t-mono-sm">11</text><rect x="240" y="336" width="34" height="26" rx="3" fill="#FECACA" stroke="#64748B"/><text x="257" y="353" text-anchor="middle" class="t-mono-sm">12</text><rect x="276" y="336" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="293" y="353" text-anchor="middle" class="t-mono-sm">13</text><rect x="312" y="336" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="329" y="353" text-anchor="middle" class="t-mono-sm">14</text><rect x="348" y="336" width="34" height="26" rx="3" fill="#F8FAFC" stroke="#64748B"/><text x="365" y="353" text-anchor="middle" class="t-mono-sm">15</text>
+
+  <rect x="46" y="382" width="340" height="118" rx="6" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="216" y="404" text-anchor="middle" class="t-sm" font-weight="700" fill="#991B1B">为什么跨步跳读会摧毁带宽？</text>
+  <text x="216" y="424" text-anchor="middle" class="t-xs">HBM / Cache Line 每次按 128 Bytes 连续事务突发传输；</text>
+  <text x="216" y="443" text-anchor="middle" class="t-xs">当 stride = N（如 N=8192）跨列取 1 个元素时，</text>
+  <text x="216" y="462" text-anchor="middle" class="t-xs">同一 Cache Line 里顺带读出的其余元素全被浪费并驱逐，</text>
+  <text x="216" y="481" text-anchor="middle" class="t-xs">有效显存带宽瞬间暴跌数十倍！</text>
+
+  <!-- Panel 2: Tiling + TMA Hardware Engine -->
+  <rect x="424" y="84" width="376" height="432" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="424" y="84" width="376" height="32" rx="10" fill="#D97706"/>
+  <text x="612" y="105" text-anchor="middle" class="t-badge">② 破局核心：SRAM 分块 + TMA 硬件搬运引擎</text>
+
+  <rect x="442" y="128" width="340" height="94" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="612" y="150" text-anchor="middle" class="t-box" fill="#92400E">GPU HBM 全局显存（大容量 TB/s 级，高延迟）</text>
+  <text x="612" y="171" text-anchor="middle" class="t-xs">存放大矩阵 A [M×K]、B [K×N] 与分页 KV Cache</text>
+  <text x="612" y="191" text-anchor="middle" class="t-mono-sm">切分为 128×64 等 2D Tile 子块按块整取</text>
+
+  <line x1="612" y1="222" x2="612" y2="278" stroke="#D97706" stroke-width="3" marker-end="url(#arr-amber)"/>
+  <rect x="454" y="232" width="316" height="36" rx="18" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="612" y="254" text-anchor="middle" class="t-mono-sm" font-weight="700" fill="#92400E">PTX: cp.async.bulk.tensor (TMA 硬件单元)</text>
+
+  <rect x="442" y="282" width="340" height="218" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="612" y="305" text-anchor="middle" class="t-box" fill="#B45309">片上 Shared Memory / SRAM（几十 TB/s 超高速）</text>
+  <text x="612" y="328" text-anchor="middle" class="t-xs">TMA 专用硬件直接替 SM 线程完成四大脏活：</text>
+  <text x="458" y="352" class="t-xs"><tspan font-weight="700">1. 硬件多维张量寻址</tspan>：原生理解 (x,y,z) 边界与跨步</text>
+  <text x="458" y="376" class="t-xs"><tspan font-weight="700">2. 异步非阻塞搬运</tspan>：算当前块同时后台预取下一块</text>
+  <text x="458" y="400" class="t-xs"><tspan font-weight="700">3. 零开销硬件转置 / Swizzle</tspan>：搬运途中顺手将 B</text>
+  <text x="474" y="420" class="t-xs">子块重排为无 Bank Conflict 的连续内积布局！</text>
+  <text x="458" y="444" class="t-xs"><tspan font-weight="700">4. 结构化稀疏解压缩</tspan>：2:4 稀疏权重硬件直拷展开</text>
+  <text x="612" y="478" text-anchor="middle" class="t-xs" fill="#047857" font-weight="700">SM 算术线程完全解放，零地址计算指令开销！</text>
+
+  <!-- Panel 3: SIMT + SIMD = Tensor Core -->
+  <rect x="820" y="84" width="352" height="432" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <rect x="820" y="84" width="352" height="32" rx="10" fill="#7C3AED"/>
+  <text x="996" y="105" text-anchor="middle" class="t-badge">③ SIMT + SIMD = Tensor Core 矩阵核</text>
+
+  <rect x="838" y="128" width="316" height="122" rx="6" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="996" y="150" text-anchor="middle" class="t-box" fill="#5B21B6">单条指令完成整个子矩阵混合精度乘累加</text>
+  <text x="996" y="180" text-anchor="middle" font-family="Menlo, monospace" font-size="15px" font-weight="700" fill="#4C1D95">D(m×n) += A(m×k) × B(k×n)</text>
+  <text x="996" y="206" text-anchor="middle" class="t-mono-sm">wgmma.mma_async / tcgen05.mma</text>
+  <text x="996" y="228" text-anchor="middle" class="t-xs">整个 Warp / Warpgroup 协同喂入 FP16 / BF16 / FP8 分块</text>
+  <text x="996" y="243" text-anchor="middle" class="t-xs">内部以 FP32 高精度累加，取指译码能耗趋近于 0！</text>
+
+  <!-- Visual mini matrix equation -->
+  <rect x="846" y="268" width="68" height="68" rx="5" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="880" y="306" text-anchor="middle" class="t-mono">D_tile</text>
+  <text x="927" y="307" text-anchor="middle" class="t-title">+=</text>
+  <rect x="946" y="268" width="68" height="68" rx="5" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="980" y="306" text-anchor="middle" class="t-mono">A_tile</text>
+  <text x="1028" y="307" text-anchor="middle" class="t-title">×</text>
+  <rect x="1044" y="268" width="68" height="68" rx="5" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+  <text x="1078" y="306" text-anchor="middle" class="t-mono">B^T</text>
+
+  <rect x="838" y="356" width="316" height="144" rx="6" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="996" y="378" text-anchor="middle" class="t-box" fill="#5B21B6">软件生态如何驾驭这套复杂硬件？</text>
+  <text x="852" y="402" class="t-xs">• <tspan font-weight="700">手工极致调优库</tspan>：NVIDIA cuBLAS / DeepSeek <tspan font-weight="700">DeepGEMM</tspan></text>
+  <text x="852" y="424" class="t-xs">• <tspan font-weight="700">算子融合内核</tspan>：<tspan font-weight="700">FlashAttention-2/3</tspan>（TMA + WGMMA 流水）</text>
+  <text x="852" y="446" class="t-xs">• <tspan font-weight="700">分块领域编译器</tspan>：OpenAI <tspan font-weight="700">Triton</tspan> / TileLang / cuTile</text>
+  <text x="854" y="468" class="t-xs">  程序员只写以 Tile 为单位的计算图，编译器自动排布</text>
+  <text x="854" y="486" class="t-xs">  Shared Memory 双缓冲、Swizzle 与 Tensor Core 指令！</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="782" y1="310" x2="836" y2="310" stroke="#7C3AED" stroke-width="2.6" marker-end="url(#arr-purple)"/>
+
+  <!-- Bottom takeaway -->
+  <rect x="28" y="532" width="1144" height="52" rx="8" fill="#0F172A"/>
+  <text x="600" y="563" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13px" fill="#F8FAFC">
+    蒋老师课堂点睛：“造出矩阵乘电路只解决了最表层的一步；现代 GPU 架构与 MLSys 真正的较量，90% 都在多级存储层次之间的数据移动与布局变换！”
+  </text>
+</svg>

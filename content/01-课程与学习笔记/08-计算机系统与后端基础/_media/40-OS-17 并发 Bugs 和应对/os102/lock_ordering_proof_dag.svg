@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="100%" height="100%">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15.5px; font-weight: 700; fill: #1e293b; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+    .code-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+  </style>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1078" height="498" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="540" y="34" text-anchor="middle" class="title">严格锁排序（Lock Ordering）与锁组（Lock Group）无死锁极值证明（据课堂板书重绘）</text>
+  <text x="540" y="56" text-anchor="middle" class="subtitle">命题：系统中锁总数有限，若所有线程均严格按锁编号从小到大申请（i &lt; j 才允许持 L_i 申 L_j），则任意时刻绝无死锁</text>
+
+  <!-- Left: DAG of locks & Groups -->
+  <rect x="24" y="76" width="536" height="402" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="292" y="102" text-anchor="middle" class="h2" fill="#1e40af">有向无环锁层级（Lock Hierarchy DAG &amp; Lock Groups）</text>
+
+  <!-- Group 1 -->
+  <rect x="48" y="120" width="136" height="226" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="5,3"/>
+  <text x="116" y="142" text-anchor="middle" class="h3" fill="#1d4ed8">Group 1 (VFS层)</text>
+  <circle cx="116" cy="188" r="25" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="116" y="193" text-anchor="middle" class="code" font-weight="700">L1</text>
+  <circle cx="116" cy="292" r="25" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="116" y="297" text-anchor="middle" class="code" font-weight="700">L2</text>
+  <line x1="116" y1="213" x2="116" y2="265" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- Group 2 -->
+  <rect x="224" y="120" width="136" height="226" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-dasharray="5,3"/>
+  <text x="292" y="142" text-anchor="middle" class="h3" fill="#15803d">Group 2 (MM层)</text>
+  <circle cx="292" cy="188" r="25" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="292" y="193" text-anchor="middle" class="code" font-weight="700">L5</text>
+  <circle cx="292" cy="292" r="25" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="292" y="297" text-anchor="middle" class="code" font-weight="700">L7</text>
+  <line x1="292" y1="213" x2="292" y2="265" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Group 3 (Max) -->
+  <rect x="400" y="120" width="136" height="226" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="468" y="142" text-anchor="middle" class="h3" fill="#047857">Group 3 (叶锁层)</text>
+  <circle cx="468" cy="240" r="31" fill="#10b981" stroke="#047857" stroke-width="2.5"/>
+  <text x="468" y="237" text-anchor="middle" font-family="'SF Mono', monospace" font-size="12.5" font-weight="700" fill="#ffffff">L_max</text>
+  <text x="468" y="255" text-anchor="middle" font-family="'SF Mono', monospace" font-size="11" fill="#ecfdf5">(L12)</text>
+
+  <!-- Forward arrows -->
+  <line x1="141" y1="188" x2="265" y2="188" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <line x1="141" y1="292" x2="265" y2="292" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <line x1="139" y1="200" x2="267" y2="278" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="317" y1="188" x2="436" y2="230" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="317" y1="292" x2="436" y2="250" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+  <!-- Forbidden backward edge cleanly below Group boxes -->
+  <path d="M 468 346 C 420 382, 170 382, 116 348" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <rect x="168" y="362" width="248" height="22" rx="4" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="292" y="377" text-anchor="middle" class="small" fill="#dc2626" font-weight="700">✗ 严禁任何从大号指向小号的逆向请求边</text>
+
+  <text x="292" y="410" text-anchor="middle" class="txt" font-weight="700" fill="#065f46">Rusty Russell 最佳工程实践：叶锁（Leaf Lock）永不暴露在头文件</text>
+  <text x="292" y="432" text-anchor="middle" class="small">若一把锁在持有期间绝不再调用外部函数获取其他锁，它天然处于 DAG 最右端叶子层，</text>
+  <text x="292" y="452" text-anchor="middle" class="small">开发者无需理解内核其余 5000 把锁的全局层级，也可 100% 保证该锁绝不参与死锁环！</text>
+
+  <!-- Right: Extremal Induction Proof -->
+  <rect x="576" y="76" width="480" height="402" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="816" y="102" text-anchor="middle" class="h2">极值归纳证明（课堂“世界最大编号锁”推演）</text>
+
+  <rect x="596" y="122" width="440" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="612" y="145" class="h3">Step 1：考察当前已被持有的最大编号锁 L_max</text>
+  <text x="612" y="167" class="small">任意时刻系统中的活跃锁集合有限。设当前所有线程已持有的锁中，</text>
+  <text x="612" y="184" class="small">编号最大的一把为 <tspan class="code-sm">L_max</tspan>，持有它的线程记为 <tspan class="code-sm">T*</tspan>。</text>
+
+  <line x1="816" y1="194" x2="816" y2="216" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <rect x="596" y="218" width="440" height="76" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="612" y="241" class="h3" fill="#1e40af">Step 2：证明线程 T* 绝不可能阻塞</text>
+  <text x="612" y="263" class="small">由严格递增规则，<tspan class="code-sm">T*</tspan> 若还需申请新锁 <tspan class="code-sm">L_next</tspan>，必有 <tspan class="code-sm">L_next &gt; L_max</tspan>。</text>
+  <text x="612" y="282" class="small">但根据 <tspan class="code-sm">L_max</tspan> 的极值定义，所有编号 <tspan class="code-sm">&gt; L_max</tspan> 的锁此刻<tspan font-weight="700" fill="#1d4ed8">必定空闲无人持有</tspan>！</text>
+
+  <line x1="816" y1="294" x2="816" y2="316" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <rect x="596" y="318" width="440" height="76" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="612" y="341" class="h3" fill="#065f46">Step 3：T* 必能向前推进并释放全部锁（归纳消解）</text>
+  <text x="612" y="363" class="small">只要临界区代码不写死循环且不漏写 <tspan class="code-sm">unlock</tspan>（由 RAII 保证），<tspan class="code-sm">T*</tspan> 100%</text>
+  <text x="612" y="382" class="small">能顺利拿齐所需锁、完成工作并释放所有锁，唤醒等待它的其他线程。</text>
+
+  <rect x="596" y="408" width="440" height="54" rx="8" fill="#fefce8" stroke="#fde047"/>
+  <text x="612" y="430" class="small" fill="#854d0e" font-weight="700">推广到锁组（Lock Group）：</text>
+  <text x="612" y="449" class="small" fill="#854d0e">按组号从小到大申请且组内无环 ⇒ 持有最大组号锁的线程同样必能前进！</text>
+
+</svg>

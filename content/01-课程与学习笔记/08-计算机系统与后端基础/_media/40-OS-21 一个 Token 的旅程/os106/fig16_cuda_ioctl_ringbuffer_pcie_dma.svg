@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650">
+  <title>CPU ioctl 初始化、User-Mode 命令环、MMIO 门铃与 PCIe DMA 异步 Kernel 发射时序图</title>
+  <defs>
+    <style>
+      .t-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .t-sub { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; fill: #475569; }
+      .t-sec { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .t-box { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0F172A; }
+      .t-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; fill: #334155; }
+      .t-xs { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11px; fill: #475569; }
+      .t-mono { font-family: Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .t-mono-sm { font-family: Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .t-badge { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="650" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="600" y="36" text-anchor="middle" class="t-title">揭秘 kernel&lt;&lt;&lt;grid, block&gt;&gt;&gt; 为什么“立即返回”：CPU 命令环、MMIO 门铃与 GPU 异步流水线</text>
+  <text x="600" y="59" text-anchor="middle" class="t-sub">区分慢路径（ioctl 内核态资源分配）与热路径（User-Mode Pushbuffer + Doorbell 绕过内核微秒级发射），消除 GPU 调度气泡</text>
+
+  <!-- 4 Horizontal Swimlanes across time -->
+  <!-- Lane 1: CPU User Space -->
+  <rect x="28" y="84" width="1144" height="122" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="28" y="84" width="152" height="122" rx="8" fill="#2563EB"/>
+  <text x="104" y="138" text-anchor="middle" class="t-badge">CPU 用户态进程</text>
+  <text x="104" y="158" text-anchor="middle" font-family="Menlo, monospace" font-size="11px" fill="#DBEAFE">PyTorch / libcuda.so</text>
+
+  <!-- Slow path box -->
+  <rect x="196" y="98" width="198" height="94" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-dasharray="4,2"/>
+  <text x="295" y="118" text-anchor="middle" class="t-box" fill="#1E40AF">① 初始化慢路径 (仅一次)</text>
+  <text x="295" y="138" text-anchor="middle" class="t-mono-sm">cudaMalloc / StreamCreate</text>
+  <text x="295" y="156" text-anchor="middle" class="t-xs">调用 ioctl(/dev/nvidia0)</text>
+  <text x="295" y="174" text-anchor="middle" class="t-xs">映射 Ring Buffer 与 Doorbell</text>
+
+  <!-- Fast path launch boxes -->
+  <rect x="416" y="98" width="214" height="94" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="523" y="118" text-anchor="middle" class="t-box" fill="#1D4ED8">② 发射 H2D DMA + Kernel k4</text>
+  <text x="523" y="138" text-anchor="middle" class="t-mono-sm">cudaMemcpyAsync(H2D)</text>
+  <text x="523" y="156" text-anchor="middle" class="t-mono-sm">matmul_k4&lt;&lt;&lt;grid,blk&gt;&gt;&gt;</text>
+  <text x="523" y="175" text-anchor="middle" class="t-xs" fill="#059669" font-weight="700">写用户态命令环+敲门铃 (~4μs 返回!)</text>
+
+  <rect x="648" y="98" width="214" height="94" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="755" y="118" text-anchor="middle" class="t-box" fill="#1D4ED8">③ CPU 不等 GPU，超前排入 k5/k6</text>
+  <text x="755" y="138" text-anchor="middle" class="t-mono-sm">flash_attn_k5&lt;&lt;&lt;...&gt;&gt;&gt;</text>
+  <text x="755" y="156" text-anchor="middle" class="t-mono-sm">rmsnorm_swiglu_k6&lt;&lt;&lt;...&gt;&gt;&gt;</text>
+  <text x="755" y="175" text-anchor="middle" class="t-xs">把 Python 解释器开销完全藏在后台!</text>
+
+  <rect x="880" y="98" width="274" height="94" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="1017" y="118" text-anchor="middle" class="t-box">④ 拷回 4 字节新 Token ID 并同步</text>
+  <text x="1017" y="138" text-anchor="middle" class="t-mono-sm">cudaMemcpyAsync(&amp;tok, D2H, 4B)</text>
+  <text x="1017" y="156" text-anchor="middle" class="t-mono-sm">cudaStreamSynchronize(stream)</text>
+  <text x="1017" y="175" text-anchor="middle" class="t-xs">直到最后一步 CPU 才等待结果就绪</text>
+
+  <!-- Lane 2: Linux Kernel & Host Pinned Memory -->
+  <rect x="28" y="220" width="1144" height="114" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="28" y="220" width="152" height="114" rx="8" fill="#D97706"/>
+  <text x="104" y="268" text-anchor="middle" class="t-badge">Linux 内核与主机内存</text>
+  <text x="104" y="288" text-anchor="middle" font-family="Menlo, monospace" font-size="11px" fill="#FEF3C7">nvidia.ko / Pinned RAM</text>
+
+  <rect x="196" y="234" width="198" height="86" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="295" y="255" text-anchor="middle" class="t-box">nvidia.ko 驱动内核态</text>
+  <text x="295" y="274" text-anchor="middle" class="t-xs">分配 GPU 页表、锁页物理内存</text>
+  <text x="295" y="292" text-anchor="middle" class="t-xs">mmap 暴露 BAR 门铃地址给用户态</text>
+  <text x="295" y="309" text-anchor="middle" class="t-xs" fill="#B45309">（后续发射无需再陷入内核 syscall!）</text>
+
+  <rect x="416" y="234" width="446" height="86" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="639" y="255" text-anchor="middle" class="t-box">主机锁页内存 (Pinned Memory) 中的 Command Ring Buffer (Pushbuffer)</text>
+  <rect x="434" y="268" width="96" height="36" rx="4" fill="#FEF3C7" stroke="#D97706"/><text x="482" y="290" text-anchor="middle" class="t-mono-sm">DMA_H2D</text>
+  <rect x="538" y="268" width="96" height="36" rx="4" fill="#DBEAFE" stroke="#2563EB"/><text x="586" y="290" text-anchor="middle" class="t-mono-sm">LAUNCH k4</text>
+  <rect x="642" y="268" width="96" height="36" rx="4" fill="#DBEAFE" stroke="#2563EB"/><text x="690" y="290" text-anchor="middle" class="t-mono-sm">LAUNCH k5</text>
+  <rect x="746" y="268" width="100" height="36" rx="4" fill="#DBEAFE" stroke="#2563EB"/><text x="796" y="290" text-anchor="middle" class="t-mono-sm">LAUNCH k6</text>
+
+  <rect x="880" y="234" width="274" height="86" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="1017" y="256" text-anchor="middle" class="t-box">Pinned Host Buffer (结果槽)</text>
+  <text x="1017" y="278" text-anchor="middle" class="t-mono-sm">next_token_id = 19824</text>
+  <text x="1017" y="298" text-anchor="middle" class="t-xs">物理页锁定不被 swap，供 DMA 直写</text>
+
+  <!-- Lane 3: PCIe Interconnect -->
+  <rect x="28" y="348" width="1144" height="72" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+  <rect x="28" y="348" width="152" height="72" rx="8" fill="#475569"/>
+  <text x="104" y="381" text-anchor="middle" class="t-badge">PCIe 5.0 总线</text>
+  <text x="104" y="400" text-anchor="middle" font-family="Menlo, monospace" font-size="11px" fill="#E2E8F0">MMIO + Bus-Master DMA</text>
+
+  <text x="676" y="378" text-anchor="middle" class="t-sm" font-weight="700" fill="#DC2626">① CPU 写 4B MMIO Doorbell 门铃寄存器 → ② GPU 命令处理器经 PCIe DMA 自动拉取命令包与输入数据</text>
+  <text x="676" y="401" text-anchor="middle" class="t-xs" fill="#334155">注意：PCIe 带宽 (~64 GB/s) 远低于 GPU HBM3e (~3,350–8,000 GB/s)，大模型权重与 KV Cache 常驻 HBM，每步仅跨 PCIe 传 4B Token ID！</text>
+
+  <!-- Lane 4: GPU Hardware -->
+  <rect x="28" y="434" width="1144" height="134" rx="8" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <rect x="28" y="434" width="152" height="134" rx="8" fill="#7C3AED"/>
+  <text x="104" y="492" text-anchor="middle" class="t-badge">GPU 硬件流水线</text>
+  <text x="104" y="512" text-anchor="middle" font-family="Menlo, monospace" font-size="11px" fill="#EDE9FE">GigaThread + SMs + HBM</text>
+
+  <rect x="444" y="452" width="106" height="96" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="497" y="485" text-anchor="middle" class="t-box">Copy Engine</text>
+  <text x="497" y="506" text-anchor="middle" class="t-xs">H2D 异步 DMA</text>
+  <text x="497" y="524" text-anchor="middle" class="t-xs">写入 HBM</text>
+
+  <rect x="562" y="452" width="136" height="96" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="630" y="482" text-anchor="middle" class="t-box">SM 执行 k4</text>
+  <text x="630" y="502" text-anchor="middle" class="t-mono-sm">QKV MatMul</text>
+  <text x="630" y="522" text-anchor="middle" class="t-xs">k4_done 硬件直接</text>
+  <text x="630" y="538" text-anchor="middle" class="t-xs">触发同流下一算子!</text>
+
+  <rect x="710" y="452" width="144" height="96" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="782" y="482" text-anchor="middle" class="t-box">SM 执行 k5</text>
+  <text x="782" y="502" text-anchor="middle" class="t-mono-sm">FlashAttention</text>
+  <text x="782" y="522" text-anchor="middle" class="t-xs">融合 QK^T·Softmax·V</text>
+  <text x="782" y="538" text-anchor="middle" class="t-xs">免回写 HBM 中间矩阵</text>
+
+  <rect x="866" y="452" width="136" height="96" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="934" y="482" text-anchor="middle" class="t-box">SM 执行 k6</text>
+  <text x="934" y="502" text-anchor="middle" class="t-mono-sm">FFN + Sample</text>
+  <text x="934" y="524" text-anchor="middle" class="t-xs">产出 int32 Token ID</text>
+
+  <rect x="1014" y="452" width="140" height="96" rx="6" fill="#DCFCE7" stroke="#10B981" stroke-width="1.6"/>
+  <text x="1084" y="482" text-anchor="middle" class="t-box">D2H DMA 写回</text>
+  <text x="1084" y="503" text-anchor="middle" class="t-xs">4 字节拷回主机内存</text>
+  <text x="1084" y="523" text-anchor="middle" class="t-xs">发中断/置完成标志</text>
+
+  <!-- Vertical & diagonal causal arrows -->
+  <line x1="295" y1="192" x2="295" y2="232" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="523" y1="192" x2="523" y2="232" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="755" y1="192" x2="720" y2="232" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 550 192 L 550 448" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3" fill="none" marker-end="url(#arr-red)"/>
+  <line x1="550" y1="500" x2="560" y2="500" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <line x1="698" y1="500" x2="708" y2="500" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <line x1="854" y1="500" x2="864" y2="500" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <line x1="1002" y1="500" x2="1012" y2="500" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 1084 452 L 1045 322" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arr-green)"/>
+
+  <!-- Bottom note -->
+  <rect x="28" y="582" width="1144" height="52" rx="8" fill="#0F172A"/>
+  <text x="600" y="613" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13px" fill="#F8FAFC">
+    关键洞察：CUDA Stream 本质是硬件 FIFO 命令队列（课堂板书 k4 → k4_done → 下一个 kernel）；CUDA Graph 更进一步将整层数十个算子打包为单次发射，彻底消灭调度空泡！
+  </text>
+</svg>

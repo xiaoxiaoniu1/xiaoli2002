@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="100%" height="100%">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15.5px; font-weight: 700; fill: #1e293b; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+    .code-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+  </style>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1098" height="558" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="550" y="34" text-anchor="middle" class="title">手写 Lockdep 动态死锁预测器原理：在无死锁运行中揪出潜在环路（据 lockdep.c 重绘）</text>
+  <text x="550" y="56" text-anchor="middle" class="subtitle">核心洞见：无需等线上撞上 0.0001% 死锁交错窗口！只要历史轨迹曾出现 A→B，今日出现持 B 求 A，有向图即成环报警</text>
+
+  <!-- Col 1 -->
+  <rect x="20" y="76" width="352" height="462" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="20" y="76" width="352" height="38" rx="9" fill="#eff6ff"/>
+  <text x="196" y="101" text-anchor="middle" class="h2" fill="#1e40af">1. 一次完全没死锁的正常执行流</text>
+
+  <rect x="36" y="128" width="320" height="148" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="50" y="150" class="h3" fill="#15803d">时刻 t1~t4：线程 T1 先后完整执行</text>
+  <text x="50" y="174" class="code-sm">t1: pthread_mutex_lock(&amp;A);   // held=[A]</text>
+  <text x="50" y="196" class="code-sm" fill="#1d4ed8" font-weight="700">t2: pthread_mutex_lock(&amp;B);   // 记边 A→B</text>
+  <text x="50" y="218" class="code-sm">t3: pthread_mutex_unlock(&amp;B); // held=[A]</text>
+  <text x="50" y="240" class="code-sm">t4: pthread_mutex_unlock(&amp;A); // held=[]</text>
+  <text x="50" y="264" class="small" fill="#166534">✓ T1 顺利释放全部锁，此时 A、B 均空闲！</text>
+
+  <line x1="196" y1="276" x2="196" y2="302" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="208" y="294" class="small">10 分钟后（零锁竞争！）</text>
+
+  <rect x="36" y="306" width="320" height="156" rx="8" fill="#fff1f2" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="50" y="328" class="h3" fill="#9f1239">时刻 t5~t6：线程 T2 走罕见分支（如 Ctrl+C）</text>
+  <text x="50" y="352" class="code-sm">t5: pthread_mutex_lock(&amp;B);   // held=[B]</text>
+  <text x="50" y="374" class="code-sm" fill="#dc2626" font-weight="700">t6: pthread_mutex_lock(&amp;A);   // 欲加 B→A!</text>
+  <text x="50" y="398" class="small" fill="#991b1b" font-weight="700">⚡ Lockdep 拦截：查图发现已有路径 A → B！</text>
+  <text x="50" y="418" class="small" fill="#991b1b">当场向 stderr 打印 potential deadlock 告警！</text>
+  <text x="50" y="442" class="code-sm" fill="#475569">t7: unlock(&amp;A); unlock(&amp;B);   // 正常退出</text>
+
+  <rect x="36" y="474" width="320" height="50" rx="6" fill="#fefce8" stroke="#fde047"/>
+  <text x="196" y="495" text-anchor="middle" class="small" fill="#854d0e" font-weight="700">传统压测跑 100 万次没撞上交错就以为没 Bug；</text>
+  <text x="196" y="513" text-anchor="middle" class="small" fill="#854d0e" font-weight="700">Lockdep 只需该路径被执行过 1 次即可 100% 捕获！</text>
+
+  <!-- Col 2 -->
+  <rect x="386" y="76" width="372" height="462" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="386" y="76" width="372" height="38" rx="9" fill="#f5f3ff"/>
+  <text x="572" y="101" text-anchor="middle" class="h2" fill="#6d28d9">2. lockdep.c 核心状态与判环算法</text>
+
+  <rect x="402" y="128" width="340" height="106" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="416" y="150" class="h3">线程局部存储（__thread TLS 私有，免锁读）</text>
+  <text x="416" y="172" class="code-sm">__thread int held[MAX_HELD]; // 当前持锁栈</text>
+  <text x="416" y="192" class="code-sm">__thread int nheld;          // 当前持锁数</text>
+  <text x="416" y="212" class="code-sm" fill="#7c3aed" font-weight="700">__thread int in_lockdep;     // 防 fprintf 递归!</text>
+
+  <rect x="402" y="246" width="340" height="156" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="416" y="268" class="h3">全局锁依赖有向图（由原子自旋锁 g_spin 保护）</text>
+  <text x="416" y="290" class="code-sm">edge[prev][id] = 1  (曾持 prev 时申请 id)</text>
+
+  <circle cx="486" cy="350" r="25" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="486" y="355" text-anchor="middle" class="code" font-weight="700">A(0)</text>
+  <circle cx="656" cy="350" r="25" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="656" y="355" text-anchor="middle" class="code" font-weight="700">B(1)</text>
+
+  <path d="M 511 336 Q 571 306 631 336" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <text x="571" y="316" text-anchor="middle" class="small" fill="#1d4ed8" font-weight="700">t2 已记: edge[A][B] = 1</text>
+
+  <path d="M 631 364 Q 571 394 511 364" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="571" y="395" text-anchor="middle" class="small" fill="#dc2626" font-weight="700">t6 欲加: B → A (触发成环!)</text>
+
+  <rect x="402" y="414" width="340" height="110" rx="8" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="416" y="436" class="h3" fill="#1e40af">t6 判环逻辑（加边前 DFS 可达性搜索）：</text>
+  <text x="416" y="458" class="code-sm">for prev in held[0..nheld-1]: // prev = B</text>
+  <text x="416" y="478" class="code-sm" fill="#dc2626" font-weight="700">  if has_path(id=A, target=B): // A→B 命中!</text>
+  <text x="416" y="498" class="code-sm">    report_cycle(prev, id);</text>
+  <text x="416" y="516" class="code-sm">  edge[prev][id] = 1;</text>
+
+  <!-- Col 3 -->
+  <rect x="772" y="76" width="308" height="462" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="772" y="76" width="308" height="38" rx="9" fill="#ecfdf5"/>
+  <text x="926" y="101" text-anchor="middle" class="h2" fill="#065f46">3. 动态劫持与三大底层细节</text>
+
+  <rect x="788" y="128" width="276" height="116" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="800" y="150" class="h3">① 零侵入符号劫持</text>
+  <text x="800" y="172" class="small">无需重编译目标程序，通过环境变量</text>
+  <text x="800" y="190" class="code-sm">LD_PRELOAD=./lockdep.so</text>
+  <text x="800" y="210" class="small">（macOS 为 <tspan class="code-sm">DYLD_INSERT_LIBRARIES</tspan>）</text>
+  <text x="800" y="230" class="small">调 <tspan class="code-sm">dlsym(RTLD_NEXT, ...)</tspan> 取真函数</text>
+
+  <rect x="788" y="258" width="276" height="128" rx="8" fill="#fff5f5" stroke="#fca5a5"/>
+  <text x="800" y="280" class="h3" fill="#991b1b">② 为什么不能用 pthread_mutex？</text>
+  <text x="800" y="302" class="small">Lockdep 自身正拦截 <tspan class="code-sm">pthread_mutex_lock</tspan>！</text>
+  <text x="800" y="322" class="small">若内部再用 pthread 锁或调 <tspan class="code-sm">fprintf(stderr)</tspan></text>
+  <text x="800" y="342" class="small">（stdio 内部会锁文件流），将无限递归爆栈！</text>
+  <text x="800" y="364" class="small" fill="#991b1b" font-weight="700">解：原子自旋锁 + in_lockdep 守卫直通</text>
+
+  <rect x="788" y="400" width="276" height="124" rx="8" fill="#fefce8" stroke="#fde047"/>
+  <text x="800" y="422" class="h3" fill="#854d0e">③ 宁可错杀绝不放过的心智减负</text>
+  <text x="800" y="444" class="small">若 T1 走完 <tspan class="code-sm">A→B</tspan> 后才 <tspan class="code-sm">spawn(T2)</tspan> 跑 <tspan class="code-sm">B→A</tspan>，</text>
+  <text x="800" y="464" class="small">因时间完全错开实际上不会死锁（假阳性），</text>
+  <text x="800" y="484" class="small">但一旦日后代码复用就会炸雷，故工程上</text>
+  <text x="800" y="504" class="small" fill="#854d0e" font-weight="700">一律判定违规，强制全局统一加锁顺序！</text>
+
+</svg>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 720" width="1220" height="720">
+  <title>一个 Token 的端到端全栈系统旅程全景图</title>
+  <defs>
+    <style>
+      .t-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .t-sub { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; fill: #475569; }
+      .t-sec { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .t-box { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0F172A; }
+      .t-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; fill: #334155; }
+      .t-xs { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11px; fill: #475569; }
+      .t-mono { font-family: Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .t-mono-sm { font-family: Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .t-badge { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1220" height="720" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="610" y="38" text-anchor="middle" class="t-title">一个 Token 的端到端全栈旅程：从终端敲下回车到 GPU Tensor Core 与 SSE 流式归途</text>
+  <text x="610" y="62" text-anchor="middle" class="t-sub">串联南大 OS 第 21 讲三大篇章：客户端用户态/内核协议栈 → 互联网边缘 CDN 与数据中心网关/FaaS → LLM 推理引擎与 GPU 硅片执行</text>
+
+  <!-- Top Row: Request Forward Path (Stations 1 -> 4) -->
+  <!-- Domain 1: Client Machine -->
+  <rect x="28" y="88" width="272" height="235" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <rect x="28" y="88" width="272" height="32" rx="10" fill="#2563EB"/>
+  <text x="164" y="109" text-anchor="middle" class="t-badge">① 客户端机器（用户态 + Linux 内核）</text>
+
+  <rect x="44" y="132" width="240" height="76" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="164" y="152" text-anchor="middle" class="t-box">终端 PTY 与 Python 进程 (chat.py)</text>
+  <text x="164" y="171" text-anchor="middle" class="t-mono-sm">requests.post(stream=True)</text>
+  <text x="164" y="189" text-anchor="middle" class="t-xs">OpenSSL 用户态封装 TLS 1.3 密文记录</text>
+
+  <line x1="164" y1="208" x2="164" y2="226" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="44" y="228" width="240" height="82" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="164" y="248" text-anchor="middle" class="t-box">Linux 内核协议栈与网卡 DMA</text>
+  <text x="164" y="267" text-anchor="middle" class="t-mono-sm">TCP_NODELAY · connect(:443)</text>
+  <text x="164" y="285" text-anchor="middle" class="t-xs">sk_buff 发送队列 → NIC TX Ring DMA</text>
+  <text x="164" y="301" text-anchor="middle" class="t-xs">无需 CPU 逐字节搬运，直发物理链路</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="300" y1="205" x2="332" y2="205" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="316" y="195" text-anchor="middle" class="t-xs" font-weight="700" fill="#1D4ED8">TLS/TCP</text>
+
+  <!-- Domain 2: Internet & Edge Gateway -->
+  <rect x="336" y="88" width="272" height="235" rx="10" fill="#F0FDF4" stroke="#10B981" stroke-width="1.8"/>
+  <rect x="336" y="88" width="272" height="32" rx="10" fill="#059669"/>
+  <text x="472" y="109" text-anchor="middle" class="t-badge">② 广域网路由与数据中心边缘网关</text>
+
+  <rect x="352" y="132" width="240" height="76" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3"/>
+  <text x="472" y="152" text-anchor="middle" class="t-box">DNS 负载均衡与骨干网逐跳转发</text>
+  <text x="472" y="171" text-anchor="middle" class="t-mono-sm">CNAME: *.eo.dnse1.com (EdgeOne)</text>
+  <text x="472" y="189" text-anchor="middle" class="t-xs">多 A 记录就近接入 · 同城 &lt;5ms / 跨国 ~200ms</text>
+
+  <line x1="472" y1="208" x2="472" y2="226" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="352" y="228" width="240" height="82" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3"/>
+  <text x="472" y="248" text-anchor="middle" class="t-box">L4/L7 负载均衡器 (OpenResty)</text>
+  <text x="472" y="267" text-anchor="middle" class="t-mono-sm">TLS 卸载 · HTTP/2 多路复用</text>
+  <text x="472" y="285" text-anchor="middle" class="t-xs">注入 x-ds-trace-id · 关闭代理响应缓冲</text>
+  <text x="472" y="301" text-anchor="middle" class="t-xs">epoll 事件驱动支撑单机 C10K+ 并发长连接</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="608" y1="205" x2="640" y2="205" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="624" y="195" text-anchor="middle" class="t-xs" font-weight="700" fill="#047857">RPC</text>
+
+  <!-- Domain 3: Distributed Control & CRUD -->
+  <rect x="644" y="88" width="268" height="235" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <rect x="644" y="88" width="268" height="32" rx="10" fill="#D97706"/>
+  <text x="778" y="109" text-anchor="middle" class="t-badge">③ 数据中心业务层（CAP 与 FaaS）</text>
+
+  <rect x="660" y="132" width="236" height="82" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="778" y="152" text-anchor="middle" class="t-box">API Key 鉴权、配额与 429 限流</text>
+  <text x="778" y="171" text-anchor="middle" class="t-mono-sm">Bearer DEEPSEEK_API_KEY</text>
+  <text x="778" y="188" text-anchor="middle" class="t-xs">CAP 权衡：本地缓存鉴权保高可用 (AP)</text>
+  <text x="778" y="204" text-anchor="middle" class="t-xs">异步令牌桶同步，规避跨机房 ms 级锁</text>
+
+  <line x1="778" y1="214" x2="778" y2="230" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <rect x="660" y="232" width="236" height="78" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="778" y="252" text-anchor="middle" class="t-box">存算分离与幂等工作流调度</text>
+  <text x="778" y="270" text-anchor="middle" class="t-mono-sm">request_id 去重: S.add(k)</text>
+  <text x="778" y="288" text-anchor="middle" class="t-xs">读取会话上下文 / Prefix 路由至推理池</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="912" y1="205" x2="942" y2="205" stroke="#D97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+
+  <!-- Domain 4: LLM Inference Engine (vLLM / SGLang) -->
+  <rect x="946" y="88" width="246" height="235" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <rect x="946" y="88" width="246" height="32" rx="10" fill="#7C3AED"/>
+  <text x="1069" y="109" text-anchor="middle" class="t-badge">④ 推理调度引擎 (vLLM / SGLang)</text>
+
+  <rect x="960" y="132" width="218" height="54" rx="7" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.3"/>
+  <text x="1069" y="151" text-anchor="middle" class="t-box">Tokenizer 分词编码</text>
+  <text x="1069" y="171" text-anchor="middle" class="t-mono-sm">"Hello!" → [15496, 0]</text>
+
+  <rect x="960" y="194" width="218" height="56" rx="7" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.3"/>
+  <text x="1069" y="213" text-anchor="middle" class="t-box">Continuous Batching 调度器</text>
+  <text x="1069" y="232" text-anchor="middle" class="t-xs">逐迭代动态插入新请求、剔除完成序列</text>
+
+  <rect x="960" y="258" width="218" height="54" rx="7" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.3"/>
+  <text x="1069" y="277" text-anchor="middle" class="t-box">PagedAttention 块表管理</text>
+  <text x="1069" y="296" text-anchor="middle" class="t-xs">按页分配 KV Cache · Prefix 命中免重算</text>
+
+  <!-- Downward Arrow 4 -> 5 -->
+  <path d="M 1069 323 L 1069 366" stroke="#7C3AED" stroke-width="2.8" fill="none" marker-end="url(#arr-purple)"/>
+  <text x="1132" y="349" text-anchor="middle" class="t-xs" font-weight="700" fill="#6D28D9">异步发射 Kernel</text>
+
+  <!-- Bottom Row: GPU Execution & SSE Return Path (Stations 5 -> 8) -->
+  <!-- Domain 5: CPU-GPU Driver & PCIe Bus -->
+  <rect x="850" y="370" width="342" height="232" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+  <rect x="850" y="370" width="342" height="32" rx="10" fill="#DC2626"/>
+  <text x="1021" y="391" text-anchor="middle" class="t-badge">⑤ CPU-GPU 异步命令环与 PCIe DMA</text>
+
+  <rect x="866" y="414" width="310" height="82" rx="7" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3"/>
+  <text x="1021" y="434" text-anchor="middle" class="t-box">CUDA Driver 用户态命令环 + MMIO 门铃</text>
+  <text x="1021" y="453" text-anchor="middle" class="t-mono-sm">kernel&lt;&lt;&lt;grid, block&gt;&gt;&gt; (~3-5 μs 立即返回)</text>
+  <text x="1021" y="471" text-anchor="middle" class="t-xs">初始化走 ioctl(/dev/nvidia0)；热路径写 Ring Buffer</text>
+  <text x="1021" y="487" text-anchor="middle" class="t-xs">敲响 GPU BAR 空间 Doorbell，CPU 零阻塞继续排队</text>
+
+  <rect x="866" y="506" width="310" height="82" rx="7" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3"/>
+  <text x="1021" y="526" text-anchor="middle" class="t-box">锁页内存 (Pinned RAM) 与 PCIe / NVLink</text>
+  <text x="1021" y="545" text-anchor="middle" class="t-xs">输入 Token IDs 经 PCIe DMA 拷入 HBM</text>
+  <text x="1021" y="563" text-anchor="middle" class="t-xs">多机多卡 TP / PP / EP 经 NVLink / RDMA 高速归约</text>
+
+  <!-- Arrow 5 -> 6 (Leftward) -->
+  <line x1="850" y1="486" x2="814" y2="486" stroke="#DC2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+
+  <!-- Domain 6: GPU Silicon (Tensor Core + HBM) -->
+  <rect x="444" y="370" width="366" height="232" rx="10" fill="#FDF4FF" stroke="#C026D3" stroke-width="1.8"/>
+  <rect x="444" y="370" width="366" height="32" rx="10" fill="#A21CAF"/>
+  <text x="627" y="391" text-anchor="middle" class="t-badge">⑥ GPU 硅片执行：Prefill 算力战 vs Decode 带宽战</text>
+
+  <rect x="460" y="414" width="162" height="114" rx="7" fill="#FFFFFF" stroke="#F0ABFC" stroke-width="1.3"/>
+  <text x="541" y="434" text-anchor="middle" class="t-box">Prefill 预填充阶段</text>
+  <text x="541" y="453" text-anchor="middle" class="t-xs" fill="#9333EA" font-weight="700">[Compute-Bound]</text>
+  <text x="541" y="472" text-anchor="middle" class="t-xs">并行算完整个 Prompt</text>
+  <text x="541" y="489" text-anchor="middle" class="t-xs">构建每层 K/V “书库”</text>
+  <text x="541" y="506" text-anchor="middle" class="t-xs">写入 HBM KV Cache</text>
+
+  <rect x="632" y="414" width="162" height="114" rx="7" fill="#FFFFFF" stroke="#F0ABFC" stroke-width="1.3"/>
+  <text x="713" y="434" text-anchor="middle" class="t-box">Decode 自回归阶段</text>
+  <text x="713" y="453" text-anchor="middle" class="t-xs" fill="#C026D3" font-weight="700">[Memory-BW-Bound]</text>
+  <text x="713" y="472" text-anchor="middle" class="t-xs">每步读取全量权重+KV</text>
+  <text x="713" y="489" text-anchor="middle" class="t-xs">算当前 Q 短时记忆</text>
+  <text x="713" y="506" text-anchor="middle" class="t-xs">采样出 1 个新 Token ID</text>
+
+  <rect x="460" y="536" width="334" height="54" rx="7" fill="#FAF5FF" stroke="#D8B4FE" stroke-width="1.3"/>
+  <text x="627" y="555" text-anchor="middle" class="t-mono-sm">TMA (cp.async.bulk.tensor) + Tensor Core MMA</text>
+  <text x="627" y="574" text-anchor="middle" class="t-xs">HBM3e ↔ 片上 SRAM 分块 (FlashAttention) → 输出 32-bit Token ID</text>
+
+  <!-- Arrow 6 -> 7 (Leftward) -->
+  <line x1="444" y1="486" x2="408" y2="486" stroke="#2563EB" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <text x="426" y="473" text-anchor="middle" class="t-xs" font-weight="700" fill="#1D4ED8">int32</text>
+
+  <!-- Domain 7: Return SSE Stream -->
+  <rect x="28" y="370" width="376" height="232" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.8"/>
+  <rect x="28" y="370" width="376" height="32" rx="10" fill="#0E7490"/>
+  <text x="216" y="391" text-anchor="middle" class="t-badge">⑦ 归途：UTF-8 解码、异步记账与 SSE 流式蹦字</text>
+
+  <rect x="44" y="414" width="344" height="78" rx="7" fill="#FFFFFF" stroke="#67E8F9" stroke-width="1.3"/>
+  <text x="216" y="434" text-anchor="middle" class="t-box">4 字节 DMA 拷回 → Detokenize + 审计记账</text>
+  <text x="216" y="453" text-anchor="middle" class="t-xs">Token ID 转 UTF-8 · 安全审计 · 追加写计费日志 (WAL)</text>
+  <text x="216" y="471" text-anchor="middle" class="t-mono-sm">data: {"choices":[{"delta":{"content":"Oh"}}]}</text>
+
+  <rect x="44" y="504" width="344" height="84" rx="7" fill="#FFFFFF" stroke="#67E8F9" stroke-width="1.3"/>
+  <text x="216" y="524" text-anchor="middle" class="t-box">HTTP/2 text/event-stream 穿越网关直达屏幕</text>
+  <text x="216" y="543" text-anchor="middle" class="t-xs">X-Accel-Buffering: no 零缓冲透传 → 客户端 RX DMA</text>
+  <text x="216" y="561" text-anchor="middle" class="t-mono-sm">iter_lines() → print(end="", flush=True)</text>
+  <text x="216" y="578" text-anchor="middle" class="t-xs">终端渲染字形；GPU 同步进入下一轮 Decode 循环</text>
+
+  <!-- Return Arrow 7 -> 1 -->
+  <path d="M 164 370 L 164 326" stroke="#0891B2" stroke-width="2.6" stroke-dasharray="5,3" fill="none" marker-end="url(#arr-blue)"/>
+  <text x="232" y="352" text-anchor="middle" class="t-xs" font-weight="700" fill="#0E7490">流式逐块唤醒终端显示</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="28" y="622" width="1164" height="78" rx="9" fill="#0F172A"/>
+  <text x="610" y="648" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="14px" font-weight="700" fill="#F8FAFC">
+    端到端延迟构成：TTFT (首字延迟) = 网络 RTT + 网关鉴权 + 排队调度 + Prefill 矩阵计算  ｜  TPOT (逐字间隔) = 单步 Decode 访存耗时 (~15–40 ms)
+  </text>
+  <text x="610" y="674" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12.5px" fill="#94A3B8">
+    全栈核心矛盾转移：客户端与网关拼的是 I/O 多路复用 (epoll) 与零缓冲流式转发；数据中心拼的是 CAP 权衡与幂等容错；GPU 推理拼的是显存分页 (PagedAttention) 与 HBM 带宽利用率
+  </text>
+</svg>

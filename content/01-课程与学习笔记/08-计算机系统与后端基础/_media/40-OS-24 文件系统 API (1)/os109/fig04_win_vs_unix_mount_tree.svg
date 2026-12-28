@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif'>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1020" height="560" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1020" height="62" rx="12" fill="#0f172a"/>
+  <rect x="0" y="50" width="1020" height="12" fill="#0f172a"/>
+  <text x="24" y="28" fill="#ffffff" font-size="18" font-weight="700">多存储设备的命名空间组织：Windows 盘符森林 vs Unix 单根 mount 嫁接</text>
+  <text x="24" y="49" fill="#94a3b8" font-size="12.5">据课堂例子重绘与补充示意 · Windows NT 内核对象树与 \??\ 盘符映射 vs Unix 统一单根 / 透明子树覆盖</text>
+
+  <!-- Left Panel: Windows -->
+  <rect x="20" y="78" width="475" height="462" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="20" y="78" width="475" height="36" rx="10" fill="#eff6ff"/>
+  <text x="36" y="101" fill="#1e40af" font-size="15" font-weight="700">A. Windows：用户层暴露多盘符森林，内核隐藏单根对象树</text>
+
+  <!-- User visible forest -->
+  <text x="36" y="136" fill="#334155" font-size="13" font-weight="700">① 用户与 Win32 应用视角（\??\ 每用户盘符命名空间）</text>
+  <rect x="36" y="148" width="135" height="76" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="103" y="170" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>C:\</text>
+  <text x="103" y="190" text-anchor="middle" fill="#475569" font-size="12">Windows\, Users\</text>
+  <text x="103" y="209" text-anchor="middle" fill="#64748b" font-size="11">系统主分区树</text>
+
+  <rect x="188" y="148" width="135" height="76" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="255" y="170" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>E:\ (或明日 F:\)</text>
+  <text x="255" y="190" text-anchor="middle" fill="#475569" font-size="12">report.docx</text>
+  <text x="255" y="209" text-anchor="middle" fill="#dc2626" font-size="11">U 盘盘符随插入顺序漂移</text>
+
+  <rect x="340" y="148" width="138" height="76" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="409" y="170" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>\\srv\share</text>
+  <text x="409" y="190" text-anchor="middle" fill="#475569" font-size="12">UNC 网络路径</text>
+  <text x="409" y="209" text-anchor="middle" fill="#64748b" font-size="11">脱离盘符的第二套语法</text>
+
+  <!-- Arrows down to NT Object Manager -->
+  <line x1="103" y1="224" x2="145" y2="292" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <line x1="255" y1="224" x2="255" y2="292" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <line x1="409" y1="224" x2="375" y2="292" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <text x="258" y="264" text-anchor="middle" fill="#1e40af" font-size="11.5">内核符号链接转发：\??\C: → \Device\HarddiskVolume1</text>
+
+  <!-- NT Object Manager single root -->
+  <rect x="36" y="276" width="442" height="168" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="50" y="298" fill="#0f172a" font-size="13" font-weight="700">② NT Object Manager 真实单根 `\`（不能 cd，仅 Win32/NT API 可达）</text>
+  <rect x="215" y="310" width="84" height="28" rx="6" fill="#0f172a"/>
+  <text x="257" y="329" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>根 \</text>
+
+  <rect x="48" y="362" width="132" height="66" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="114" y="382" text-anchor="middle" fill="#0f172a" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>\Device\</text>
+  <text x="114" y="399" text-anchor="middle" fill="#0f172a" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>HarddiskVolume1</text>
+  <text x="114" y="417" text-anchor="middle" fill="#64748b" font-size="11">NVMe 分区 1</text>
+
+  <rect x="192" y="362" width="132" height="66" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="258" y="382" text-anchor="middle" fill="#0f172a" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>\Device\</text>
+  <text x="258" y="399" text-anchor="middle" fill="#0f172a" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>CdRom0 / USB</text>
+  <text x="258" y="417" text-anchor="middle" fill="#64748b" font-size="11">可移动块设备</text>
+
+  <rect x="336" y="362" width="132" height="66" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="402" y="382" text-anchor="middle" fill="#0f172a" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>\Device\</text>
+  <text x="402" y="399" text-anchor="middle" fill="#0f172a" font-size="10.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>LanmanRedirector</text>
+  <text x="402" y="417" text-anchor="middle" fill="#64748b" font-size="11">SMB 网络重定向器</text>
+
+  <line x1="235" y1="338" x2="125" y2="362" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="257" y1="338" x2="257" y2="362" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="279" y1="338" x2="390" y2="362" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="36" y="456" width="442" height="70" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="50" y="477" fill="#991b1b" font-size="12.5" font-weight="700">历史包袱代价：</text>
+  <text x="50" y="496" fill="#7f1d1d" font-size="12">• 路径硬编码了物理设备盘符（如 C:\、E:\），换盘扩容或拔插顺序变化即失效</text>
+  <text x="50" y="514" fill="#7f1d1d" font-size="12">• 访问裸盘需特殊转义前缀 CreateFile(&quot;\\\\.\\PhysicalDrive0&quot;, ...)</text>
+
+  <!-- Right Panel: Unix -->
+  <rect x="515" y="78" width="485" height="462" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="515" y="78" width="485" height="36" rx="10" fill="#ecfdf5"/>
+  <text x="531" y="101" fill="#065f46" font-size="15" font-weight="700">B. Unix / Linux：全局唯一单根 `/` + `mount` 透明子树嫁接</text>
+
+  <!-- Root node -->
+  <rect x="695" y="128" width="130" height="34" rx="7" fill="#065f46"/>
+  <text x="760" y="150" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>/ (mmcblk0p2)</text>
+
+  <!-- Level 1 children -->
+  <rect x="532" y="196" width="132" height="42" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="598" y="215" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>/dev</text>
+  <text x="598" y="231" text-anchor="middle" fill="#64748b" font-size="11">设备节点目录 (devtmpfs)</text>
+
+  <rect x="688" y="196" width="144" height="42" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="760" y="215" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>/boot/firmware</text>
+  <text x="760" y="231" text-anchor="middle" fill="#047857" font-size="11">挂载点 1：mmcblk0p1</text>
+
+  <rect x="852" y="196" width="132" height="42" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="918" y="215" text-anchor="middle" fill="#b45309" font-size="12.5" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>/mnt</text>
+  <text x="918" y="231" text-anchor="middle" fill="#b45309" font-size="11">挂载点 2：/dev/sr0</text>
+
+  <line x1="725" y1="162" x2="612" y2="196" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="760" y1="162" x2="760" y2="196" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="795" y1="162" x2="904" y2="196" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- /dev children -->
+  <rect x="532" y="268" width="132" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="598" y="288" text-anchor="middle" fill="#334155" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>mmcblk0 (179:0)</text>
+  <text x="598" y="306" text-anchor="middle" fill="#334155" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>sr0     (Win98 CD)</text>
+  <text x="598" y="324" text-anchor="middle" fill="#334155" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>loop0   (fs.img)</text>
+  <line x1="598" y1="238" x2="598" y2="268" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Shadowed original /mnt vs Mounted ISO9660 subtree -->
+  <rect x="684" y="272" width="136" height="82" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5,3"/>
+  <text x="752" y="293" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="700">原 /mnt 本地旧文件</text>
+  <text x="752" y="312" text-anchor="middle" fill="#94a3b8" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>old_note.txt</text>
+  <text x="752" y="330" text-anchor="middle" fill="#64748b" font-size="10.5">挂载期间被暂时遮蔽</text>
+  <text x="752" y="345" text-anchor="middle" fill="#059669" font-size="10.5">umount 后完好重现！</text>
+
+  <rect x="836" y="272" width="150" height="106" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="911" y="293" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">ISO 9660 光盘目录树</text>
+  <text x="911" y="313" text-anchor="middle" fill="#78350f" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>/mnt/setup.exe</text>
+  <text x="911" y="331" text-anchor="middle" fill="#78350f" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>/mnt/readme.txt</text>
+  <text x="911" y="349" text-anchor="middle" fill="#78350f" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>/mnt/win98/</text>
+  <text x="911" y="368" text-anchor="middle" fill="#b45309" font-size="10.5">(0x8000 魔数 &quot;CD001&quot;)</text>
+
+  <line x1="918" y1="238" x2="918" y2="272" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <line x1="885" y1="238" x2="775" y2="272" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+  <!-- mount call callout -->
+  <rect x="532" y="394" width="454" height="50" rx="7" fill="#0f172a"/>
+  <text x="548" y="415" fill="#38bdf8" font-size="12.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>$ sudo mount -t iso9660 /dev/sr0 /mnt</text>
+  <text x="548" y="434" fill="#cbd5e1" font-size="11.5">把块设备 /dev/sr0 上的文件系统根覆盖嫁接到目录项 /mnt 上</text>
+
+  <rect x="532" y="456" width="454" height="70" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="546" y="477" fill="#065f46" font-size="12.5" font-weight="700">Unix 单根挂载核心优势：</text>
+  <text x="546" y="496" fill="#064e3b" font-size="12">• 路径与物理介质彻底解耦：/home 可随时迁往新 NVMe 或 NFS，应用零感知</text>
+  <text x="546" y="514" fill="#064e3b" font-size="12">• 开机仅需极简 initramfs 内存根，随后逐层 mount 生长出整棵系统目录树</text>
+
+</svg>

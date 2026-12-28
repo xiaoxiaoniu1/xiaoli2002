@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 530" width="1120" height="530">
+  <rect width="1120" height="530" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #1e293b; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .lbl-sm { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; fill: #334155; }
+      .code { font-family: 'SF Mono', 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+      .code-sm { font-family: 'SF Mono', 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+
+  <text x="560" y="34" text-anchor="middle" class="title">单个 Linux 内核线程的资源解剖 vs 100 万并发流跨语言物理内存账本</text>
+  <text x="560" y="55" text-anchor="middle" class="subtitle">结合课堂 Linux thread-cost/measure.py（N=1000）实测与本机（macOS arm64）四语言协程对照实验</text>
+
+  <!-- Left Panel: Anatomy of 1 OS Thread -->
+  <rect x="28" y="74" width="484" height="434" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="270" y="100" text-anchor="middle" class="sec-hdr" fill="#991b1b">单个 Linux OS 线程（pthread）的双重账本</text>
+
+  <!-- User Space Stack Box -->
+  <rect x="46" y="116" width="448" height="170" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="60" y="138" class="lbl-b" fill="#b91c1c">用户态地址空间（/proc/[pid]/status &amp; smaps）</text>
+  <rect x="60" y="148" width="420" height="32" rx="5" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="74" y="168" class="lbl-sm"><tspan font-weight="700">虚拟地址预留 VmSize：</tspan>默认 8 MB 用户栈 + 4 KB Guard Page</text>
+  <rect x="60" y="188" width="246" height="36" rx="5" fill="#fecaca" stroke="#dc2626"/>
+  <text x="74" y="210" class="lbl-sm"><tspan font-weight="700">实测驻留物理内存 VmRSS：</tspan>+16.9 KB</text>
+  <rect x="316" y="188" width="164" height="36" rx="5" fill="#fef2f2" stroke="#f87171" stroke-dasharray="3,2"/>
+  <text x="398" y="210" text-anchor="middle" class="lbl-sm">smaps Rss: +17.7 KB</text>
+  <text x="60" y="246" class="lbl-sm">• 按需分页（Demand Paging）仅提交已触碰的栈顶页、TLS 与 pthread TCB</text>
+  <text x="60" y="268" class="lbl-sm">• 每线程新增 2 个 VMA 映射区（mapped_regions），额外消耗页表项 VmPTE</text>
+
+  <!-- Kernel Space Box -->
+  <rect x="46" y="300" width="448" height="190" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="60" y="322" class="lbl-b" fill="#991b1b">内核态不可换出开销（/proc/meminfo &amp; 内核调度对象）</text>
+  <rect x="60" y="332" width="420" height="58" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="72" y="353" class="lbl-sm"><tspan font-weight="700">① 独立内核栈 KernelStack（8~16 KB）：</tspan>常驻物理内存，不可换出到 Swap！</text>
+  <text x="72" y="375" class="lbl-sm"><tspan font-weight="700">② 调度描述符 task_struct（~2–4 KB）+ PID：</tspan>受 pid_max / threads-max 限制</text>
+  <text x="60" y="414" class="lbl-sm">• <tspan font-weight="700" fill="#b91c1c">切换代价：</tspan>每次抢占中断或阻塞 I/O 均需 Ring3 ↔ Ring0 特权级陷入、</text>
+  <text x="60" y="435" class="lbl-sm">  保存与恢复全套硬件寄存器上下文、执行内核调度器并冲刷 CPU 缓存</text>
+  <text x="60" y="468" class="lbl-b" fill="#dc2626">⇒ 100 万连接若“一连接一线程”：仅物理内存就需 ~25–33 GB，直接崩盘！</text>
+
+  <!-- Right Panel: Bar Comparison for 1,000,000 Concurrent Tasks -->
+  <rect x="534" y="74" width="558" height="434" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="813" y="100" text-anchor="middle" class="sec-hdr">承载 1,000,000 个并发执行流的物理内存量级对比</text>
+  <text x="813" y="120" text-anchor="middle" class="lbl-sm" fill="#475569">（单个执行流越轻，越能实现“随时随地像普通函数调用一样启动并发节点”）</text>
+
+  <!-- Row 1: OS Thread -->
+  <text x="554" y="150" class="lbl-b" fill="#991b1b">① Linux OS 内核线程（pthread）</text>
+  <text x="1072" y="150" text-anchor="end" class="code-sm" fill="#dc2626">~17–30 KB/个 ⇒ 100万需 ~17–30 GB</text>
+  <rect x="554" y="158" width="518" height="24" rx="4" fill="#ef4444"/>
+  <text x="566" y="174" class="badge" fill="#ffffff">虚拟栈总计 8 TB！通常数万线程即触发 pthread_create 返回 EAGAIN</text>
+
+  <!-- Row 2: C Stackful Coroutine (co_c.c) -->
+  <text x="554" y="210" class="lbl-b" fill="#b45309">② C 有栈协程（co_c.c · 4KB 独立栈）</text>
+  <text x="1072" y="210" text-anchor="end" class="code-sm" fill="#b45309">实测 4.66 KB/个 ⇒ 100万需 ~4.45 GB</text>
+  <rect x="554" y="218" width="286" height="24" rx="4" fill="#f59e0b"/>
+  <text x="566" y="234" class="badge" fill="#ffffff">10万协程实测 RSS 444.7 MB（切换 12.82s）</text>
+
+  <!-- Row 3: Go Goroutine (goroutine.go) -->
+  <text x="554" y="270" class="lbl-b" fill="#1d4ed8">③ Go Goroutine + Channel</text>
+  <text x="1072" y="270" text-anchor="end" class="code-sm" fill="#1d4ed8">实测 3.01 KB/对 ⇒ 100万对占 2.80 GB</text>
+  <rect x="554" y="278" width="196" height="24" rx="4" fill="#3b82f6"/>
+  <text x="760" y="294" class="lbl-sm" fill="#1e40af">裸 G 初始弹性栈仅 2 KB（含 100万个带缓冲 chan）</text>
+
+  <!-- Row 4: Python Generator (generator.py) -->
+  <text x="554" y="330" class="lbl-b" fill="#6d28d9">④ Python 3.13 生成器（generator.py）</text>
+  <text x="1072" y="330" text-anchor="end" class="code-sm" fill="#6d28d9">实测 269 B/个 ⇒ 100万仅占 256.4 MB</text>
+  <rect x="554" y="338" width="48" height="24" rx="4" fill="#8b5cf6"/>
+  <text x="612" y="354" class="lbl-sm" fill="#5b21b6">无独立机器栈！仅在堆上存字节码栈帧对象（1000万次 send 6.11s）</text>
+
+  <!-- Row 5: C++20 Stackless Coroutine (co_cpp.cpp) -->
+  <text x="554" y="390" class="lbl-b" fill="#047857">⑤ C++20 无栈协程（co_cpp.cpp）</text>
+  <text x="1072" y="390" text-anchor="end" class="code-sm" fill="#047857">实测 57.7 B/个 ⇒ 100万仅占 55.0 MB！</text>
+  <rect x="554" y="398" width="16" height="24" rx="3" fill="#10b981"/>
+  <text x="580" y="414" class="lbl-sm" fill="#065f46">编译器把局部变量压成紧凑状态机结构体，1000万次 resume 仅 2.63s！</text>
+
+  <!-- Takeaway box inside right panel -->
+  <rect x="554" y="438" width="518" height="52" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="568" y="459" class="lbl-sm" fill="#065f46"><tspan font-weight="700">量级跨越：</tspan>从 OS 线程（~17 KB）到 C++20 无栈协程（~58 B），内存开销下降近 <tspan font-weight="700">300 倍</tspan>；</text>
+  <text x="568" y="479" class="lbl-sm" fill="#065f46">且上下文切换全程留在用户态（零系统调用），单核每秒可轻松完成数百万次切换。</text>
+
+</svg>

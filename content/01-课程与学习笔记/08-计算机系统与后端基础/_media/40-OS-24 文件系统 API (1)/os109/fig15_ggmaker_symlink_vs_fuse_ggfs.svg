@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 580" width="1020" height="580" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif'>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1020" height="580" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1020" height="62" rx="12" fill="#0f172a"/>
+  <rect x="0" y="50" width="1020" height="12" fill="#0f172a"/>
+  <text x="24" y="28" fill="#ffffff" font-size="18" font-weight="700">万物皆可为目录树：ggmaker 符号链接有向状态图 vs ggfs (FUSE) 用户态文件系统</text>
+  <text x="24" y="49" fill="#94a3b8" font-size="12.5">据课堂代码重绘 · script.json《夕立ちのあとで》的两种文件系统映射架构对比</text>
+
+  <!-- Left Half: Symlink State Graph -->
+  <rect x="20" y="78" width="478" height="482" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="20" y="78" width="478" height="36" rx="10" fill="#eff6ff"/>
+  <text x="34" y="101" fill="#1e40af" font-size="14.5" font-weight="700">A. `ggmaker.py + start.sh`：静态符号链接有向图</text>
+
+  <text x="34" y="132" fill="#475569" font-size="12">每个场景是一个真实目录；`.scene.jpg` 与 `.description` 利用 `.` 前缀隐藏，</text>
+  <text x="34" y="149" fill="#475569" font-size="12">每个选项是一条指向 `../目标场景` 的相对符号链接（支持任意有向环！）：</text>
+
+  <!-- State nodes -->
+  <rect x="186" y="166" width="146" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="259" y="187" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>start/</text>
+  <text x="259" y="206" text-anchor="middle" fill="#334155" font-size="10.5">.scene.jpg  .description</text>
+
+  <rect x="44" y="266" width="166" height="62" rx="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="127" y="287" text-anchor="middle" fill="#1e40af" font-size="12.5" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>fridge/</text>
+  <text x="127" y="305" text-anchor="middle" fill="#475569" font-size="10.5">1.美味しい? → ../ask_milk</text>
+  <text x="127" y="320" text-anchor="middle" fill="#b45309" font-size="10.5">3.まだ見て回る → ../snacks</text>
+
+  <rect x="308" y="266" width="168" height="62" rx="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="392" y="287" text-anchor="middle" fill="#1e40af" font-size="12.5" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>snacks/</text>
+  <text x="392" y="305" text-anchor="middle" fill="#475569" font-size="10.5">1.塩ポテト → ../snack_share</text>
+  <text x="392" y="320" text-anchor="middle" fill="#b45309" font-size="10.5">3.飲み物へ → ../fridge</text>
+
+  <rect x="36" y="370" width="182" height="48" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="127" y="391" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>ask_milk/ &amp; snack_share/</text>
+  <text x="127" y="409" text-anchor="middle" fill="#059669" font-size="10.5">snack_share/3 → ../start (大环)</text>
+
+  <rect x="282" y="370" width="202" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="383" y="391" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>end_sunshine / daily / alone</text>
+  <text x="384" y="409" text-anchor="middle" fill="#047857" font-size="10.5">无选项软链，剧情终态节点</text>
+
+  <!-- Edges -->
+  <line x1="220" y1="220" x2="145" y2="266" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="152" y="240" fill="#1d4ed8" font-size="10.5">1.飲料</text>
+  <line x1="298" y1="220" x2="372" y2="266" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="348" y="240" fill="#1d4ed8" font-size="10.5">2.お菓子</text>
+
+  <!-- Bidirectional cycle between fridge and snacks -->
+  <path d="M 210 286 Q 259 270 308 286" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <path d="M 308 308 Q 259 324 210 308" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <text x="259" y="299" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700">双向环!</text>
+
+  <line x1="127" y1="328" x2="127" y2="370" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="392" y1="328" x2="392" y2="370" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="218" y1="394" x2="282" y2="394" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- Bash PWD trick box -->
+  <rect x="36" y="434" width="446" height="112" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="48" y="455" fill="#0f172a" font-size="12.5" font-weight="700">课堂妙招与局限（Bash 逻辑路径 `$PWD` vs 剧透风险）：</text>
+  <text x="48" y="475" fill="#334155" font-size="11.5">• <tspan font-weight="700" fill="#1d4ed8">时光回溯</tspan>：Bash `cd` 默认拼接逻辑路径 `$PWD = .../start/1.飲料/3.まだ...`，</text>
+  <text x="48" y="493" fill="#334155" font-size="11.5">  完整记录玩家历史轨迹！执行 `cd ..` 按逻辑栈退回上一幕（`cd -P ..` 才走物理父目录）</text>
+  <text x="48" y="513" fill="#dc2626" font-size="11.5">• <tspan font-weight="700">局限（可作弊）</tspan>：所有结局目录真实躺在磁盘上，`ls ..` 即可偷看全部隐藏结局！</text>
+  <text x="48" y="532" fill="#475569" font-size="11.5">  能否像 `/proc` 一样，只向玩家动态呈现“当前状态”的文件？──► 引出右侧 FUSE！</text>
+
+  <!-- Right Half: FUSE ggfs.c -->
+  <rect x="518" y="78" width="482" height="482" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="518" y="78" width="482" height="36" rx="10" fill="#ecfdf5"/>
+  <text x="532" y="101" fill="#065f46" font-size="14.5" font-weight="700">B. `ggfs.c`：FUSE 用户态文件系统（状态彻底隐藏于内存）</text>
+
+  <!-- User Player Box -->
+  <rect x="536" y="128" width="205" height="96" rx="8" fill="#0f172a"/>
+  <text x="638" y="149" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="700">① 玩家进程 (访问 /tmp/ggfs)</text>
+  <text x="548" y="170" fill="#e2e8f0" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>$ ls /tmp/ggfs</text>
+  <text x="548" y="188" fill="#e2e8f0" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>$ cat /tmp/ggfs/.description</text>
+  <text x="548" y="206" fill="#fbbf24" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>$ echo 1 &gt; &quot;1.飲料コーナーへ&quot;</text>
+
+  <!-- /dev/tty display box -->
+  <rect x="775" y="128" width="208" height="96" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="879" y="149" text-anchor="middle" fill="#92400e" font-size="12.5" font-weight="700">⑤ 终端演出 (/dev/tty)</text>
+  <text x="787" y="170" fill="#78350f" font-size="11">`show_scene()` 子进程直写终端：</text>
+  <text x="787" y="188" fill="#78350f" font-size="11">• `kitten icat` 渲染新场景 CG</text>
+  <text x="787" y="206" fill="#78350f" font-size="11">• 打字机输出剧情 + 列出新选项</text>
+
+  <!-- Kernel VFS + fuse.ko -->
+  <rect x="536" y="254" width="447" height="72" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="759" y="276" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700">② Linux 内核态：VFS 虚拟文件系统 ──► `fuse.ko` 内核模块</text>
+  <text x="759" y="297" text-anchor="middle" fill="#78350f" font-size="11.5">将系统调用 (`getdents64 / stat / read / write`) 序列化为 FUSE 请求帧，</text>
+  <text x="759" y="314" text-anchor="middle" fill="#78350f" font-size="11.5">经字符设备管道 `/dev/fuse` 转发给用户态守护进程，挂起等待响应</text>
+
+  <!-- Userspace ggfs daemon -->
+  <rect x="536" y="356" width="447" height="190" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="552" y="379" fill="#065f46" font-size="13.5" font-weight="700">③ 用户态守护进程 ./ggfs (struct fuse_operations 回调表)</text>
+
+  <rect x="550" y="391" width="248" height="142" rx="6" fill="#0f172a"/>
+  <text x="560" y="411" fill="#4ade80" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>.getattr : 仅当前幕返 0，余返 -ENOENT</text>
+  <text x="560" y="431" fill="#38bdf8" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>.readdir : filler() 注入当前幕选项</text>
+  <text x="560" y="451" fill="#e2e8f0" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>.read    : 返回当前幕 CG 字节或台词文本</text>
+  <text x="560" y="473" fill="#fbbf24" font-size="11" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>.write   : 写某选项文件 == 触发状态转移！</text>
+  <text x="560" y="492" fill="#f472b6" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>           game.current = next_idx;</text>
+  <text x="560" y="510" fill="#f472b6" font-size="11" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>           fork() -&gt; show_scene(j);</text>
+  <text x="560" y="526" fill="#94a3b8" font-size="10.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>.mkdir/.unlink/.rename : 皆返 -EACCES</text>
+
+  <rect x="810" y="391" width="160" height="142" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="890" y="413" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">④ 隐藏内存状态机</text>
+  <text x="890" y="435" text-anchor="middle" fill="#0f172a" font-size="11.5" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>static Game game;</text>
+  <text x="890" y="455" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700" font-family='"SF Mono", "Menlo", "Monaco", "Consolas", monospace'>game.current = 1</text>
+  <text x="890" y="473" text-anchor="middle" fill="#64748b" font-size="11">(当前: fridge)</text>
+  <text x="890" y="496" text-anchor="middle" fill="#334155" font-size="10.5">`pthread_mutex_t`</text>
+  <text x="890" y="512" text-anchor="middle" fill="#334155" font-size="10.5">保护并发回调互斥</text>
+  <text x="890" y="528" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="700">零子目录，防剧透！</text>
+
+  <!-- Vertical round-trip arrows -->
+  <line x1="615" y1="224" x2="615" y2="254" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="665" y1="254" x2="665" y2="224" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="615" y1="326" x2="615" y2="356" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <line x1="665" y1="356" x2="665" y2="326" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="680" y="345" fill="#065f46" font-size="11" font-weight="700">/dev/fuse 往返</text>
+  <path d="M 950 391 L 950 224" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+
+</svg>

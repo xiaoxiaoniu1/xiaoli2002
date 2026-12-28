@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 550" width="1120" height="550">
+  <rect width="1120" height="550" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #1e293b; }
+      .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .lbl-sm { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; fill: #334155; }
+      .code { font-family: 'SF Mono', 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+      .code-sm { font-family: 'SF Mono', 'Menlo', 'JetBrains Mono', 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+
+  <text x="560" y="34" text-anchor="middle" class="title">单线程事件循环（Event Loop）与两次连续 await 串行退化 vs Promise.all 并发扇出</text>
+  <text x="560" y="55" text-anchor="middle" class="subtitle">用“描述动态计算图（Computation DAG）”视角看清异步代码到底在串行干等还是并发执行</text>
+
+  <!-- Top Panel: Single-Threaded Event Loop -->
+  <rect x="28" y="72" width="1064" height="162" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="96" class="sec-hdr">单线程事件循环铁律：禁止计算节点并行 + 严禁阻塞 I/O + Run-to-Completion（执行到底）</text>
+
+  <!-- Event Queue -->
+  <rect x="48" y="112" width="430" height="62" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="62" y="132" class="lbl-b">事件与微任务队列（Event &amp; Microtask Queue）</text>
+  <rect x="62" y="141" width="96" height="24" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="110" y="157" text-anchor="middle" class="code-sm">click 回调</text>
+  <rect x="168" y="141" width="106" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="221" y="157" text-anchor="middle" class="code-sm">fetch.then()</text>
+  <rect x="284" y="141" width="96" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="332" y="157" text-anchor="middle" class="code-sm">timer 回调</text>
+  <text x="394" y="157" class="lbl-sm">… 排队</text>
+
+  <path d="M 482 143 L 542 143" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="512" y="132" text-anchor="middle" class="lbl-sm" fill="#1d4ed8">逐个取出</text>
+
+  <!-- Single JS/Asyncio Thread -->
+  <rect x="546" y="112" width="246" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="669" y="136" text-anchor="middle" class="lbl-b" fill="#1d4ed8">唯一事件循环主线程</text>
+  <text x="669" y="158" text-anchor="middle" class="lbl-sm" fill="#1e40af">一次只跑完一个节点，天然无数据竞争</text>
+
+  <path d="M 796 143 L 854 143" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="825" y="132" text-anchor="middle" class="lbl-sm" fill="#047857">发起异步</text>
+
+  <!-- Background OS/Browser I/O -->
+  <rect x="858" y="112" width="214" height="62" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="965" y="136" text-anchor="middle" class="lbl-b" fill="#047857">底层非阻塞网络 / 计时器</text>
+  <text x="965" y="158" text-anchor="middle" class="lbl-sm" fill="#065f46">I/O 完成后把新回调排入队尾</text>
+
+  <text x="48" y="198" class="lbl-sm" fill="#b91c1c"><tspan font-weight="700">线上第一大坑：</tspan>若某个回调在单线程内跑重计算或误调同步阻塞 SDK（如 Python <tspan class="code-sm">async def</tspan> 里调同步 <tspan class="code-sm">requests.get()</tspan> / <tspan class="code-sm">time.sleep(5)</tspan>），</text>
+  <text x="48" y="218" class="lbl-sm" fill="#b91c1c">事件循环被彻底卡住无法取下一事件，整个浏览器页面 UI 或整台 FastAPI / Agent 服务器上的成千上万并发请求将瞬间全部假死！</text>
+
+  <!-- Bottom Left: Sequential await trap (5s) -->
+  <rect x="28" y="250" width="518" height="280" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="44" y="262" width="300" height="24" rx="12" fill="#dc2626"/>
+  <text x="194" y="278" text-anchor="middle" class="badge" fill="#ffffff">反例：两次连续 await 退化成 5 秒串行</text>
+
+  <rect x="44" y="296" width="486" height="64" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="58" y="316" class="code-sm">const a = await fetchA(); // 耗时 2s（必须等 A 回包才往下走！）</text>
+  <text x="58" y="335" class="code-sm">const b = await fetchB(); // 耗时 3s（第 2s 才刚把 B 发出去！）</text>
+  <text x="58" y="352" class="lbl-sm" fill="#991b1b">编译器展开：Promise.resolve(fetchA()).then(a =&gt; Promise.resolve(fetchB()).then(...))</text>
+
+  <!-- DAG & Timeline for Sequential -->
+  <text x="58" y="382" class="lbl-b" fill="#991b1b">构造出的计算图（人为强加了 A → B 串行依赖边！）：</text>
+  <circle cx="105" cy="412" r="18" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="105" y="417" text-anchor="middle" class="lbl-b">A</text>
+  <path d="M 125 412 L 210 412" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <circle cx="232" cy="412" r="18" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="232" y="417" text-anchor="middle" class="lbl-b">B</text>
+  <path d="M 252 412 L 335 412" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <rect x="339" y="396" width="118" height="32" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="398" y="417" text-anchor="middle" class="lbl-b" fill="#991b1b">后续汇总 (5s)</text>
+
+  <!-- Timeline bars -->
+  <text x="58" y="452" class="lbl-sm">时间轴（总耗时 = 2s + 3s = 5s）：</text>
+  <rect x="58" y="462" width="160" height="22" rx="4" fill="#ef4444"/>
+  <text x="138" y="477" text-anchor="middle" class="badge" fill="#ffffff">请求 A (0s–2s)</text>
+  <rect x="218" y="488" width="240" height="22" rx="4" fill="#f87171"/>
+  <text x="338" y="503" text-anchor="middle" class="badge" fill="#ffffff">请求 B 被迫干等 2s 后才发出 (2s–5s)</text>
+  <line x1="458" y1="456" x2="458" y2="516" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="468" y="490" class="lbl-b" fill="#dc2626">5.0s</text>
+
+  <!-- Bottom Right: Concurrent Fan-out Promise.all (3s) -->
+  <rect x="568" y="250" width="524" height="280" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="584" y="262" width="332" height="24" rx="12" fill="#059669"/>
+  <text x="750" y="278" text-anchor="middle" class="badge" fill="#ffffff">正例：先并发发起再 Promise.all 汇合仅需 3 秒</text>
+
+  <rect x="584" y="296" width="492" height="64" rx="6" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="598" y="316" class="code-sm">const pA = fetchA(); const pB = fetchB(); // 0ms 立即双双发出！</text>
+  <text x="598" y="335" class="code-sm" fill="#047857">const [a, b] = await Promise.all([pA, pB]); // 等最慢分支汇合</text>
+  <text x="598" y="352" class="lbl-sm" fill="#065f46">（Python FastAPI / Agent 等价写法：await asyncio.gather(fetch_a(), fetch_b())）</text>
+
+  <!-- DAG & Timeline for Concurrent -->
+  <text x="598" y="380" class="lbl-b" fill="#065f46">构造出的计算图（无依赖分叉并发 Fan-out + Join 节点）：</text>
+  <circle cx="640" cy="398" r="13" fill="#a7f3d0" stroke="#059669" stroke-width="1.5"/>
+  <text x="640" y="403" text-anchor="middle" class="lbl-b">A</text>
+  <circle cx="640" cy="427" r="13" fill="#a7f3d0" stroke="#059669" stroke-width="1.5"/>
+  <text x="640" y="432" text-anchor="middle" class="lbl-b">B</text>
+  <path d="M 655 398 L 744 410" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <path d="M 655 427 L 744 416" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="748" y="397" width="194" height="32" rx="6" fill="#d1fae5" stroke="#059669"/>
+  <text x="845" y="418" text-anchor="middle" class="lbl-b" fill="#065f46">Promise.all 汇合点 (3s)</text>
+
+  <!-- Timeline bars -->
+  <text x="598" y="455" class="lbl-sm">时间轴（总耗时 = max(2s, 3s) = 3s）：</text>
+  <rect x="598" y="462" width="160" height="22" rx="4" fill="#10b981"/>
+  <text x="678" y="477" text-anchor="middle" class="badge" fill="#ffffff">请求 A (0s–2s)</text>
+  <rect x="598" y="488" width="240" height="22" rx="4" fill="#059669"/>
+  <text x="718" y="503" text-anchor="middle" class="badge" fill="#ffffff">请求 B 同时在网络飞行 (0s–3s)</text>
+  <line x1="838" y1="456" x2="838" y2="516" stroke="#047857" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="848" y="490" class="lbl-b" fill="#047857">3.0s 全部完成！（提速 40%）</text>
+
+</svg>

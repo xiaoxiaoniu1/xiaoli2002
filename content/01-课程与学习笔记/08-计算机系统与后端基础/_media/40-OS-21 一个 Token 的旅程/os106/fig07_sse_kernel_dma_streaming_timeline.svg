@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" width="1180" height="620">
+  <title>HTTP/2 SSE 流式帧穿越内核缓冲区、网卡 DMA 与反向代理时间线</title>
+  <defs>
+    <style>
+      .t-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .t-sub { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; fill: #475569; }
+      .t-sec { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+      .t-box { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0F172A; }
+      .t-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; fill: #334155; }
+      .t-xs { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11px; fill: #475569; }
+      .t-mono { font-family: Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .t-mono-sm { font-family: Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .t-badge { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="620" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="590" y="36" text-anchor="middle" class="t-title">HTTP/2 SSE (text/event-stream) 流式数据块穿越内核协议栈与反向代理缓冲机制</text>
+  <text x="590" y="59" text-anchor="middle" class="t-sub">解释为什么 strace 看不到明文、网卡如何通过 Ring Buffer DMA 收发包，以及为什么反向代理未关缓冲会吞掉“打字机流式感”</text>
+
+  <!-- 4 Column Swimlanes -->
+  <!-- Col 1: Inference Server -->
+  <rect x="28" y="82" width="255" height="438" rx="9" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="155" y="106" text-anchor="middle" class="t-sec" fill="#5B21B6">推理后端 (vLLM / Go / Python)</text>
+  <line x1="44" y1="118" x2="266" y2="118" stroke="#DDD6FE" stroke-width="1.5"/>
+
+  <rect x="44" y="132" width="222" height="66" rx="6" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="155" y="152" text-anchor="middle" class="t-box">1. 生成 SSE 帧并立即 Flush</text>
+  <text x="155" y="170" text-anchor="middle" class="t-mono-sm">data: {"delta":{"content":"Hi"}}</text>
+  <text x="155" y="187" text-anchor="middle" class="t-mono-sm">+ "\n\n" (双换行帧边界)</text>
+
+  <line x1="155" y1="198" x2="155" y2="222" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text x="206" y="214" text-anchor="middle" class="t-xs">write() 系统调用</text>
+
+  <rect x="44" y="224" width="222" height="74" rx="6" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="155" y="245" text-anchor="middle" class="t-box">内核 Socket Send Buffer</text>
+  <text x="155" y="264" text-anchor="middle" class="t-xs">拷贝至内核态 sk_buff 链表</text>
+  <text x="155" y="282" text-anchor="middle" class="t-mono-sm">TCP_NODELAY=1 禁 Nagle 攒包</text>
+
+  <line x1="155" y1="298" x2="155" y2="322" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr-purple)"/>
+
+  <rect x="44" y="324" width="222" height="74" rx="6" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="155" y="345" text-anchor="middle" class="t-box">NIC TX Ring Buffer + DMA</text>
+  <text x="155" y="364" text-anchor="middle" class="t-xs">驱动写描述符 + 敲网卡 MMIO 门铃</text>
+  <text x="155" y="382" text-anchor="middle" class="t-xs">网卡 DMA 主控直读内存发往交换机</text>
+
+  <!-- Col 2: Reverse Proxy (OpenResty / Nginx / Go Gateway) -->
+  <rect x="318" y="82" width="304" height="438" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="470" y="106" text-anchor="middle" class="t-sec" fill="#B45309">边缘网关 / 反向代理 (OpenResty / Go)</text>
+  <line x1="334" y1="118" x2="606" y2="118" stroke="#FDE68A" stroke-width="1.5"/>
+
+  <!-- Good path -->
+  <rect x="334" y="132" width="272" height="128" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="470" y="153" text-anchor="middle" class="t-box" fill="#065F46">正确流式配置（零积压立即透传）</text>
+  <text x="470" y="174" text-anchor="middle" class="t-mono-sm">Content-Type: text/event-stream</text>
+  <text x="470" y="192" text-anchor="middle" class="t-mono-sm">X-Accel-Buffering: no</text>
+  <text x="470" y="210" text-anchor="middle" class="t-mono-sm">Go: w.(http.Flusher).Flush()</text>
+  <text x="470" y="231" text-anchor="middle" class="t-xs" fill="#047857">每收到上游 1 个 chunk (~20ms) 立即加密封装</text>
+  <text x="470" y="248" text-anchor="middle" class="t-xs" fill="#047857">HTTP/2 DATA Frame 推入下游客户端连接</text>
+
+  <!-- Bad path trap -->
+  <rect x="334" y="278" width="272" height="130" rx="7" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="470" y="300" text-anchor="middle" class="t-box" fill="#991B1B">常见工程事故：默认开启代理缓冲！</text>
+  <text x="470" y="321" text-anchor="middle" class="t-mono-sm">proxy_buffering on (如 4KB/8KB 缓冲池)</text>
+  <text x="470" y="341" text-anchor="middle" class="t-xs" fill="#B91C1C">单个 Token 的 SSE JSON 仅 ~180 Bytes</text>
+  <text x="470" y="359" text-anchor="middle" class="t-xs" fill="#B91C1C">代理层攒够 20~40 个 Token 才吐出一次！</text>
+  <text x="470" y="377" text-anchor="middle" class="t-xs" fill="#B91C1C">现象：前端卡顿数秒后突然蹦出一整段话</text>
+  <text x="470" y="395" text-anchor="middle" class="t-xs" fill="#B91C1C">甚至触发网关 idle timeout 断流</text>
+
+  <!-- Col 3: Client Linux Kernel -->
+  <rect x="656" y="82" width="242" height="438" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="777" y="106" text-anchor="middle" class="t-sec" fill="#1D4ED8">客户端 Linux 内核态</text>
+  <line x1="672" y1="118" x2="882" y2="118" stroke="#BFDBFE" stroke-width="1.5"/>
+
+  <rect x="672" y="136" width="210" height="80" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="777" y="157" text-anchor="middle" class="t-box">1. 网卡 RX Ring DMA + NAPI</text>
+  <text x="777" y="176" text-anchor="middle" class="t-xs">报文 DMA 写入主机内存 Ring</text>
+  <text x="777" y="194" text-anchor="middle" class="t-xs">硬中断触发 NET_RX_SOFTIRQ 软中断</text>
+
+  <line x1="777" y1="216" x2="777" y2="244" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="672" y="246" width="210" height="82" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="777" y="267" text-anchor="middle" class="t-box">2. TCP 重组与接收队列</text>
+  <text x="777" y="286" text-anchor="middle" class="t-xs">校验序号、发送 ACK、按序入队</text>
+  <text x="777" y="304" text-anchor="middle" class="t-xs">放入 Socket Receive Buffer</text>
+  <text x="777" y="319" text-anchor="middle" class="t-xs">（此时仍是 TLS 加密密文！）</text>
+
+  <line x1="777" y1="328" x2="777" y2="356" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="672" y="358" width="210" height="68" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="777" y="379" text-anchor="middle" class="t-box">3. 唤醒阻塞等待的进程</text>
+  <text x="777" y="398" text-anchor="middle" class="t-mono-sm">epoll_wait / read(fd=3)</text>
+  <text x="777" y="414" text-anchor="middle" class="t-xs">strace 仅在此处截获密文字节流</text>
+
+  <!-- Col 4: Client User Space -->
+  <rect x="928" y="82" width="224" height="438" rx="9" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5"/>
+  <text x="1040" y="106" text-anchor="middle" class="t-sec" fill="#047857">客户端用户态 (chat.py)</text>
+  <line x1="942" y1="118" x2="1138" y2="118" stroke="#A7F3D0" stroke-width="1.5"/>
+
+  <rect x="942" y="136" width="196" height="80" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+  <text x="1040" y="157" text-anchor="middle" class="t-box">1. OpenSSL 用户态解密</text>
+  <text x="1040" y="176" text-anchor="middle" class="t-xs">libssl 用会话密钥解密 TLS 记录</text>
+  <text x="1040" y="194" text-anchor="middle" class="t-xs">还原出明文 data: {...} 行</text>
+
+  <line x1="1040" y1="216" x2="1040" y2="244" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="942" y="246" width="196" height="82" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+  <text x="1040" y="267" text-anchor="middle" class="t-box">2. iter_lines() 逐行解析</text>
+  <text x="1040" y="286" text-anchor="middle" class="t-mono-sm">strip b"data: "</text>
+  <text x="1040" y="304" text-anchor="middle" class="t-mono-sm">json.loads(payload)</text>
+  <text x="1040" y="320" text-anchor="middle" class="t-xs">遇 b"[DONE]" 正常退出循环</text>
+
+  <line x1="1040" y1="328" x2="1040" y2="356" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="942" y="358" width="196" height="82" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+  <text x="1040" y="379" text-anchor="middle" class="t-box">3. 标准输出强制刷盘</text>
+  <text x="1040" y="398" text-anchor="middle" class="t-mono-sm">print(c, end='', flush=True)</text>
+  <text x="1040" y="416" text-anchor="middle" class="t-xs">绕过 stdio 行缓冲直写 PTY fd=1</text>
+  <text x="1040" y="431" text-anchor="middle" class="t-xs">屏幕立即蹦出单个 Token！</text>
+
+  <!-- Cross-column connectors -->
+  <path d="M 266 360 C 295 360, 295 196, 334 196" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#arr-green)"/>
+  <path d="M 606 196 C 635 196, 635 176, 672 176" stroke="#2563EB" stroke-width="2.4" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 882 392 C 912 392, 912 176, 942 176" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#arr-green)"/>
+
+  <!-- Bottom note bar -->
+  <rect x="28" y="536" width="1124" height="64" rx="8" fill="#1E293B"/>
+  <text x="590" y="561" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13.5px" font-weight="700" fill="#F8FAFC">
+    三级“缓冲陷阱”核查清单（任何一级未及时 Flush 都会破坏流式体验）：
+  </text>
+  <text x="590" y="584" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12.5px" fill="#CBD5E1">
+    ① 服务端应用层：HTTP chunk / Flusher.Flush() + TCP_NODELAY  ｜  ② 网关代理层：X-Accel-Buffering: no / FlushInterval: -1  ｜  ③ 客户端输出层：print(..., flush=True) 避免无换行符滞留行缓冲
+  </text>
+</svg>

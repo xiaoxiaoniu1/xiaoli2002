@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 545" width="100%" height="100%">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15.5px; font-weight: 700; fill: #1e293b; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+    .code-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+  </style>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1098" height="543" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="550" y="34" text-anchor="middle" class="title">“没有 Data Race ≠ 没有并发 Bug”：锁粒度过细引发的原子性违反（ABA）与 TOCTTOU</text>
+  <text x="550" y="56" text-anchor="middle" class="subtitle">给每次单步读写都套上小锁虽能令 ThreadSanitizer / go test -race 零报错，但两把锁之间的缝隙仍会被他线程强势插入</text>
+
+  <!-- Left: Fine-grained lock ABA -->
+  <rect x="20" y="76" width="526" height="450" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="20" y="76" width="526" height="38" rx="9" fill="#fff1f2"/>
+  <text x="283" y="101" text-anchor="middle" class="h2" fill="#9f1239">1. 线程级 ABA：TSan 零报错却破坏业务不变量</text>
+
+  <text x="150" y="134" text-anchor="middle" class="h3" fill="#1e40af">线程 T1（初值 balance=100）</text>
+  <text x="418" y="134" text-anchor="middle" class="h3" fill="#b45309">线程 T2（并发扣款 80）</text>
+
+  <rect x="42" y="148" width="216" height="64" rx="8" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="150" y="170" text-anchor="middle" class="code-sm" font-weight="700">[A1] GetBalance() &gt;= 80</text>
+  <text x="150" y="190" text-anchor="middle" class="code-sm">lock(mu); b=100; unlock(mu);</text>
+  <text x="150" y="206" text-anchor="middle" class="small" fill="#059669">✓ 有锁保护，返回 100 &gt;= 80</text>
+
+  <rect x="42" y="220" width="484" height="74" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="6,4"/>
+  <text x="150" y="250" text-anchor="middle" class="small" fill="#dc2626" font-weight="700">⚠ 锁已释放！原子性真空期！</text>
+  <text x="150" y="272" text-anchor="middle" class="small" fill="#991b1b">（课堂偶数例子：两次 lock(A) 之间）</text>
+
+  <rect x="296" y="228" width="220" height="58" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="406" y="250" text-anchor="middle" class="code-sm" fill="#991b1b" font-weight="700">[B] T2 强势插入检查并扣款!</text>
+  <text x="406" y="272" text-anchor="middle" class="code-sm" fill="#991b1b">lock(mu); bal:100→20; unlock</text>
+
+  <rect x="42" y="304" width="216" height="64" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="150" y="326" text-anchor="middle" class="code-sm" fill="#991b1b" font-weight="700">[A2] Deduct(80) 基于过期判断!</text>
+  <text x="150" y="346" text-anchor="middle" class="code-sm" fill="#991b1b">lock(mu); bal:20→-60; unlock</text>
+  <text x="150" y="362" text-anchor="middle" class="small" fill="#991b1b">☠ 账户余额被打穿为 -60！</text>
+
+  <rect x="42" y="382" width="484" height="130" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="56" y="405" class="h3" fill="#065f46">为什么 TSan / go test -race 完全不报警？如何真正修复？</text>
+  <text x="56" y="427" class="small" fill="#064e3b">• 每次读写 <tspan class="code-sm">balance</tspan> 均在 <tspan class="code-sm">mu.Lock()</tspan> 内，访问间均有 <tspan class="code-sm">unlock →_hb lock</tspan> 偏序边！</text>
+  <text x="56" y="448" class="small" fill="#064e3b">• 错误在于：<tspan font-weight="700">锁只包住了物理变量单步读写，没包住“检查并行动”完整事务</tspan>。</text>
+  <text x="56" y="470" class="small" fill="#047857" font-weight="700">• 正解：将锁边界扩大到整个 Check-Then-Act 事务 <tspan class="code-sm">TryDeduct(80)</tspan>（或 SQL</text>
+  <text x="56" y="492" class="small" fill="#047857" font-weight="700">  悲观锁 <tspan class="code-sm">SELECT ... FOR UPDATE</tspan> / CAS 乐观锁 <tspan class="code-sm">WHERE balance &gt;= 80</tspan>）。</text>
+
+  <!-- Right: OS Resource-level TOCTTOU -->
+  <rect x="562" y="76" width="518" height="450" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="562" y="76" width="518" height="38" rx="9" fill="#eff6ff"/>
+  <text x="821" y="101" text-anchor="middle" class="h2" fill="#1e40af">2. 操作系统级 ABA：跨系统调用 TOCTTOU 提权漏洞</text>
+
+  <text x="692" y="134" text-anchor="middle" class="h3" fill="#1d4ed8">Sendmail 进程（root 权限）</text>
+  <text x="950" y="134" text-anchor="middle" class="h3" fill="#dc2626">攻击者进程（普通用户 abc）</text>
+
+  <rect x="580" y="148" width="224" height="66" rx="8" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="692" y="170" text-anchor="middle" class="code-sm" font-weight="700">[Time of Check] lstat()</text>
+  <text x="692" y="190" text-anchor="middle" class="small">检查 <tspan class="code-sm">/home/abc/mailbox</tspan></text>
+  <text x="692" y="206" text-anchor="middle" class="small" fill="#059669">不是符号链接 ✓（普通文件）</text>
+
+  <rect x="828" y="218" width="234" height="76" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="945" y="240" text-anchor="middle" class="h3" fill="#991b1b">在两条 syscall 间隙偷换目录项!</text>
+  <text x="945" y="262" text-anchor="middle" class="code-sm">unlink("/home/abc/mailbox");</text>
+  <text x="945" y="282" text-anchor="middle" class="code-sm" fill="#dc2626">symlink("/etc/passwd","mailbox")</text>
+
+  <path d="M 804 202 L 826 232" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <path d="M 826 282 L 806 312" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <rect x="580" y="300" width="224" height="70" rx="8" fill="#7f1d1d"/>
+  <text x="692" y="322" text-anchor="middle" font-family="'SF Mono', monospace" font-size="11" font-weight="700" fill="#ffffff">[Time of Use] open() + write()</text>
+  <text x="692" y="342" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="11.5" fill="#fecaca">以 root 身份跟随符号链接打开了</text>
+  <text x="692" y="360" text-anchor="middle" font-family="'SF Mono', monospace" font-size="11.5" font-weight="700" fill="#fde047">/etc/passwd 追加特权账号!</text>
+
+  <rect x="580" y="382" width="482" height="130" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="594" y="405" class="h3">深层启示：操作系统文件系统同样是并发共享内存！</text>
+  <text x="594" y="427" class="small">• 共享状态位于内核 VFS 目录树中，用户态加 <tspan class="code-sm">pthread_mutex</tspan> 锁不住外部攻击进程！</text>
+  <text x="594" y="448" class="small">• 根因：路径解析被拆成了两次非原子系统调用（Check 解析一次、Use 重新解析一次）。</text>
+  <text x="594" y="470" class="small" fill="#1d4ed8" font-weight="700">• 系统级防御：① 用内核原子标志 <tspan class="code-sm">open(..., O_NOFOLLOW)</tspan> 拒绝符号链接，之后仅对</text>
+  <text x="594" y="492" class="small" fill="#1d4ed8" font-weight="700">  已绑定的文件描述符 <tspan class="code-sm">fstat(fd)</tspan> 操作；② 最小权限原则（先降权为用户再写邮箱）。</text>
+
+</svg>

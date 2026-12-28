@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 535" width="100%" height="100%">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15.5px; font-weight: 700; fill: #1e293b; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+    .code-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+  </style>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1098" height="533" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="550" y="34" text-anchor="middle" class="title">顺序违反（Order Violation, BA）的同步修复与处理器投机执行 GhostRace（据课堂黑板重绘）</text>
+  <text x="550" y="56" text-anchor="middle" class="subtitle">互斥锁只能保证“不重叠（A then B 或 B then A）”，唯有条件变量 / 信号量 / join 才能钉死“必然 A 先于 B”的因果序</text>
+
+  <!-- Left: Concurrent UAF & Semaphore fix -->
+  <rect x="20" y="76" width="528" height="440" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="20" y="76" width="528" height="38" rx="9" fill="#f5f3ff"/>
+  <text x="284" y="101" text-anchor="middle" class="h2" fill="#6d28d9">1. 并发 Use-After-Free（BA 顺序颠倒）与信号量修复</text>
+
+  <rect x="38" y="128" width="492" height="154" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="52" y="150" class="h3" fill="#9f1239">✗ 错误假设：以为工作线程很快用完 ptr，清理线程直接 free(ptr)</text>
+  <text x="52" y="176" class="code-sm">工作线程 T1..T3:  /* 调度延迟... */        [A] deref(*ptr); // ☠ UAF 崩溃!</text>
+  <text x="52" y="206" class="code-sm" fill="#dc2626">清理线程 T_clean: [B] free(ptr);</text>
+  <path d="M 255 202 L 322 182" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="336" y="206" class="small" fill="#dc2626" font-weight="700">(抢在 [A] 前释放!)</text>
+  <text x="52" y="236" class="small" fill="#881337">• 哪怕给 <tspan class="code-sm">deref</tspan> 和 <tspan class="code-sm">free</tspan> 加同一把锁，若 <tspan class="code-sm">T_clean</tspan> 先抢到锁，解锁后 T1 仍踩悬垂指针！</text>
+  <text x="52" y="258" class="small" fill="#881337">• Mozilla <tspan class="code-sm">io_pending</tspan> 同理：回调抢在主线程置 <tspan class="code-sm">TRUE</tspan> 前先置 <tspan class="code-sm">FALSE</tspan>，主线程死循环。</text>
+
+  <rect x="38" y="296" width="492" height="204" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+  <text x="52" y="320" class="h3" fill="#065f46">✓ 正确修复：用信号量（桌上的玩具）或条件变量强制建立 A →_hb B</text>
+  <text x="52" y="344" class="code-sm">sem_t done; SEM_INIT(&amp;done, 0); // 初始桌上 0 个完成凭证</text>
+  <text x="52" y="368" class="code-sm" fill="#065f46">工作线程 T_i (1..3):  use(*ptr); /* 绝不再访问后 */ V(&amp;done);</text>
+  <text x="52" y="396" class="code-sm" fill="#1d4ed8">清理线程 T_clean:     for (k=0; k&lt;3; k++) P(&amp;done);  free(ptr);</text>
+  <line x1="415" y1="373" x2="415" y2="385" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="52" y="424" class="small" fill="#064e3b">• 课堂易错警示：<tspan class="code-sm">V(&amp;done)</tspan> 必须放在最后一次访问 <tspan class="code-sm">ptr</tspan> <tspan font-weight="700">之后</tspan>！</text>
+  <text x="52" y="446" class="small" fill="#064e3b">  若提前归还凭证（<tspan class="code-sm">V</tspan> 之后还顺手读一眼 <tspan class="code-sm">ptr-&gt;id</tspan>），瞬间退化回并发 UAF！</text>
+  <text x="52" y="472" class="small" fill="#047857" font-weight="700">• Go 工程等价物：<tspan class="code-sm">sync.WaitGroup</tspan>（<tspan class="code-sm">wg.Done() → wg.Wait()</tspan>）或 Channel 同步。</text>
+
+  <!-- Right: Speculative Execution GhostRace -->
+  <rect x="564" y="76" width="516" height="440" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="564" y="76" width="516" height="38" rx="9" fill="#fefce8"/>
+  <text x="822" y="101" text-anchor="middle" class="h2" fill="#854d0e">2. 硬件幽灵竞态 GhostRace：当正确互斥锁遇上 CPU 投机执行</text>
+
+  <rect x="582" y="128" width="480" height="146" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="596" y="150" class="h3">软件层面 100% 正确的指针置空保护：</text>
+  <text x="596" y="174" class="code-sm">T1 (释放者): lock(&amp;lk); free(ptr); ptr = NULL; unlock(&amp;lk);</text>
+  <text x="596" y="196" class="code-sm">T2 (使用者): lock(&amp;lk); if (ptr) { x = secret[*ptr]; } unlock(&amp;lk);</text>
+  <text x="596" y="222" class="small">展开 <tspan class="code-sm">lock(&amp;lk)</tspan> 底层指令：<tspan class="code-sm">if (atomic_xchg(&amp;lk, 1) == 0) { /* 进临界区 */ }</tspan></text>
+  <text x="596" y="246" class="small" fill="#059669">架构语义上：T1 未 unlock 前，<tspan class="code-sm">xchg</tspan> 必返回 1，T2 绝不会进入临界区读旧 <tspan class="code-sm">ptr</tspan>。</text>
+
+  <line x1="822" y1="274" x2="822" y2="298" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <rect x="582" y="300" width="480" height="200" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="596" y="324" class="h3" fill="#b45309">微架构层面：分支预测器“猜”拿锁成功，偷跑进临界区！</text>
+  <text x="596" y="348" class="small">1. T1 刚执行 <tspan class="code-sm">free(ptr)</tspan>，尚未执行 <tspan class="code-sm">ptr = NULL</tspan>（内存中 <tspan class="code-sm">ptr</tspan> 仍非空！）</text>
+  <text x="596" y="370" class="small">2. T2 在另一核调用 <tspan class="code-sm">lock(&amp;lk)</tspan>，CPU 分支预测器预测 <tspan class="code-sm">if (xchg == 0)</tspan> 为真，</text>
+  <text x="596" y="392" class="small" fill="#dc2626" font-weight="700">   在投机窗口（Speculative Window）内无视互斥锁，直接读取旧 ptr 并访存！</text>
+  <text x="596" y="416" class="small">3. 数十周期后 CPU 发现锁其实被 T1 占着，回滚寄存器状态（架构结果看似没错），</text>
+  <text x="596" y="438" class="small" fill="#991b1b" font-weight="700">   但投机访存已在 L1 Cache 留下痕迹（Cache 侧信道），攻击者可计时窃密！</text>
+  <text x="596" y="472" class="small" fill="#78350f">防御：在内核高敏锁原语出口插入投机屏障指令（如 x86 <tspan class="code-sm">lfence</tspan>）阻断跨锁投机。</text>
+
+</svg>
