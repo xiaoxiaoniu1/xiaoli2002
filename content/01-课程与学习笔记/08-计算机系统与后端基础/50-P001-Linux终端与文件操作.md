@@ -21,6 +21,9 @@
 
 **补充理解**　同心圆按职责分层。一个已经运行的编辑器可以直接借助系统接口读写文件，无须把每个按键再交给 Shell。后面同样的字母 `i` 在不同地方效果不同，正因为接收它的程序和状态变了。
 
+![输入 cat hello.txt，谁在读取文件](figures/P001/vG10-P001-terminal.svg)
+[00:00:48–00:01:50](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=48)　结合课堂同心圆与后面的读文件操作补画，箭头表示逻辑顺序。先沿上排看谁决定启动哪个程序，再跟着读请求和返回字节，最后看标准输出为什么仍会回到窗口。绿色回路线省略了输出端的系统调用。
+
 **原课与勘误** [00:01:50–00:02:40](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=110)　把内核、库、系统工具、软件包和配置组合起来，才有方便安装使用的发行版。讲师选 Ubuntu 带练，另举了小巧、常用于容器的 Alpine 和面向安全工作的 Kali。图中还列了 FreeBSD，按 [FreeBSD 项目的说明](https://www.freebsd.org/about/)，它源自 BSD，应单独归类。课上提到开源允许依相应许可使用、修改和再发布。这里的 GPL 授权针对 [Linux 内核](https://docs.kernel.org/process/license-rules.html)，不能据此推断每个配套应用的许可证。不同发行版即使都能运行 `ls`，预装的命令、选项和默认配置也可能有差别。
 
 ### 让命令落到正确的环境
@@ -177,6 +180,9 @@ hello world hello linux hello vi
 | `:1,5s/hello/world/g` | 第 1 到 5 行中，第 2 行已无匹配。只有 1、3、4、5 四行各有三处 | 12 | 288 |
 | `:1,$s/hello/world/g` | `$` 在行地址里表示末行。第 6 到 101 行共 96 行仍有匹配 | 288 | 0 |
 
+![四次替换，最后撤销的是哪一批](figures/P001/vG10-P001-vim.svg)
+[00:19:38–00:20:56](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=1178)　据课堂分步替换与本节隔离重放的读数绘制。先盯第 2 行的三个位置，再比较最后两列。撤销使第 6 至 101 行各恢复三处，前五行没有恢复，因此还剩 96 × 3 处。
+
 ![Vim 状态栏显示在 96 行中完成 288 次替换](figures/P001/vim-288-replacements.png)
 [00:20:29–00:20:49](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=1229)　最下面的行号是 101，状态栏却说 `288 substitutions on 96 lines`。101 是总行数，96 是这一步改过的行数。对照 [00:20:14–00:20:28](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=1214) 可知前五行已经改完了。
 
@@ -323,6 +329,9 @@ fi
 [00:26:23–00:26:51](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=1583)　先读上半屏的 `cat hard2.txt`，再读下半屏仍然存在的 `link.txt -> hello.txt`。第一组还有两个名字，第二组指向的路径已不存在。Ubuntu 在此用红色提醒，其他终端可能完全没有颜色。
 
 **本机实测**　两条硬链接的编号相同，计数都是 2，仍能读到 15 字节。`ls -l link.txt` 看得见链接，`cat link.txt` 却报告 `No such file or directory`。诊断时用 `readlink link.txt` 取得目标名，再检查那个目标。若前一步能读出 `hello.txt` 而当前目录里已经没有它，故障就在路径解析这一步。
+
+![删掉一个名字，另外两个为何仍然可读](figures/P001/vG10-P001-inode.svg)
+[00:24:59–00:26:58](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=1499)　依原片目录编号、长度与前后画面重绘。沿两条绿色线走到同一个编号。若通过 hardlink.txt 写入，再从 hard2.txt 读，读到的也会是改写后的内容。红叉只标记被移除的目录项。
 
 **原课与补充验证** [00:29:52–00:30:36](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=1792) [00:30:40–00:31:05](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=1840)　讲师接着用 `touch` 和 `echo` 示范建文件。现在可以回答开篇的问题了。照顺序做，在两次 `touch` 之间留意大小与修改时间。
 
@@ -505,6 +514,9 @@ fi
 3. `mv now.txt logs/` 使相对目标的起点从 `rotation` 变为 `rotation/logs`。相同的字符串 `live.txt` 这次找到 `logs/live.txt`，最终打印 `edit`。若误答 `new`，多半是把相对链接的起点记成了创建它时的工作目录。
 
 **本机实测**　第一条读取报错，其余四次读取与推演相符。`ls -li` 中 `keep.txt` 与 `logs/live.txt` 编号一致、链接数都是 2，`live.txt` 与 `copy.txt` 各有自己的编号。真正有诊断价值的是这几列之间的关系。
+
+![符号链接搬到 logs 后，去哪里找 live.txt](figures/P001/vG10-P001-rotate.svg)
+[00:23:36–00:24:23](https://www.bilibili.com/video/BV1cq421w72c/?p=1&t=1416)　依软链接机制补画自测二的本机结果，文件名为练习设定。比较中间和最下两行，先找到链接所在的目录，再接上它保存的相对目标字符串。两次查找抵达了不同的文件。
 
 ### 以后遇到问题从哪里查
 

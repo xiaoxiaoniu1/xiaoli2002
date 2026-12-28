@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="467" viewBox="0 0 1120 467" role="img" aria-labelledby="title description"><title id="title">重放后，原来那条提交的父节点换了吗</title><desc id="description">重放后，原来那条提交的父节点换了吗</desc>
+<rect x="1" y="1" width="1118" height="465" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">重放后，原来那条提交的父节点换了吗</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">变基前后</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="34" y="106" width="518" height="279" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="293" y="145.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">之前　B 与 A 从 O 分开</text>
+<polyline points="253.2,219.9 139.1,256.1" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.8,258.1 146.1,260.6 142.3,248.4" fill="#2259A3"/>
+<polyline points="253.2,312.1 139.1,275.9" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.8,273.9 142.3,283.6 146.1,271.4" fill="#007466"/>
+<circle cx="108" cy="266" r="26" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="108" y="273.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">O</text>
+<circle cx="278" cy="212" r="26" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="278" y="219.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">a</text>
+<circle cx="278" cy="320" r="26" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="278" y="327.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">b</text>
+<text x="278" y="179.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<text x="426" y="326.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B ← HEAD</text>
+<rect x="569" y="106" width="518" height="279" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="828" y="145.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">之后　B 指向新提交</text>
+<polyline points="787.0,266.0 675.6,266.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="669.0,266.0 681.0,272.4 681.0,259.6" fill="#2259A3"/>
+<polyline points="962.0,266.0 845.6,266.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="839.0,266.0 851.0,272.4 851.0,259.6" fill="#007466"/>
+<circle cx="643" cy="266" r="26" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="643" y="273.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">O</text>
+<circle cx="813" cy="266" r="26" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="813" y="273.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">a</text>
+<circle cx="988" cy="266" r="26" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="988" y="273.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">b′</text>
+<text x="813" y="225.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<text x="984" y="336.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B ← HEAD</text>
+<rect x="28" y="392" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="428.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">线从子提交指向父提交。b 的父提交仍是 O。重放创建的 b′ 以 a 为父提交。A 始终指向 a。</text>
+</svg>
