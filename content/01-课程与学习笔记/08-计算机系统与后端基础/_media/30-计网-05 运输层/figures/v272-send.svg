@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="519" viewBox="0 0 1120 519" role="img" aria-labelledby="title description"><title id="title">同一个 20 B 窗口，可新发额度怎样从 9 变成 12 再变成 0</title><desc id="description">同一个 20 B 窗口，可新发额度怎样从 9 变成 12 再变成 0</desc>
+<rect x="1" y="1" width="1118" height="517" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一个 20 B 窗口，可新发额度怎样从 9 变成 12 再变成 0</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发送端</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="253" y="126.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">31</text>
+<polyline points="253.0,142.0 253.0,407.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="355" y="126.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">34</text>
+<polyline points="355.0,142.0 355.0,407.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="627" y="126.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">42</text>
+<polyline points="627.0,142.0 627.0,407.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="933" y="126.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">51</text>
+<polyline points="933.0,142.0 933.0,407.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="1035" y="126.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">54</text>
+<polyline points="1035.0,142.0 1035.0,407.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="35" y="189.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">等待新确认</text>
+<rect x="253" y="151" width="372" height="62" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="439" y="189.935" font-size="23" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">待确认 11 B</text>
+<rect x="627" y="151" width="304" height="62" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="779" y="189.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可新发 9 B</text>
+<text x="35" y="280.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收到 ACK 34</text>
+<rect x="355" y="242" width="270" height="62" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="490" y="280.935" font-size="23" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">待确认 8 B</text>
+<rect x="627" y="242" width="406" height="62" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="830" y="280.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可新发 12 B</text>
+<text x="35" y="371.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发完 42–53</text>
+<rect x="355" y="333" width="678" height="62" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="694" y="371.935" font-size="23" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">待确认 20 B</text>
+<text x="644" y="420.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">P₁ = 34                                      P₂ 与 P₃ 重合在 54</text>
+<rect x="28" y="444" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="480.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">窗口宽度始终等于橙色加绿色。只发送新字节时，右端不动，绿色缩短，橙色等量增加。</text>
+</svg>

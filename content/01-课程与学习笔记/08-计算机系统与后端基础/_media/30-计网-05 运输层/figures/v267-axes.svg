@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="477" viewBox="0 0 1120 477" role="img" aria-labelledby="title description"><title id="title">同一份报文有两个数，各自沿哪条数轴读</title><desc id="description">同一份报文有两个数，各自沿哪条数轴读</desc>
+<rect x="1" y="1" width="1118" height="475" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一份报文有两个数，各自沿哪条数轴读</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP · 双向</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="45" y="125.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">客户发给服务器的字节</text>
+<text x="1074" y="125.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">客户写 seq = 201</text>
+<rect x="43" y="146" width="205.8" height="61" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="146.4" y="184.78" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">≤ 200</text>
+<rect x="249.8" y="146" width="516" height="61" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="508.3" y="184.78" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">201–300　这次发 100 B</text>
+<rect x="766.8" y="146" width="309.2" height="61" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="921.9" y="184.78" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">301 起</text>
+<text x="766" y="237.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">服务器回 ack = 301</text>
+<text x="45" y="267.59" font-size="22" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">服务器发给客户的字节</text>
+<text x="1074" y="267.935" font-size="23" font-weight="650" fill="#007466" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">客户写 ack = 800</text>
+<rect x="43" y="288" width="619.4" height="61" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="353.2" y="326.78" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到 799 已连续到达</text>
+<rect x="663.4" y="288" width="412.6" height="61" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="870.2" y="326.78" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从 800 发新数据</text>
+<text x="698" y="379.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">服务器用 seq = 800</text>
+<rect x="28" y="402" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="438.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">上排新到的 100 字节只会推进蓝色方向的确认号，不能把下面的 800 也加上 100。</text>
+</svg>

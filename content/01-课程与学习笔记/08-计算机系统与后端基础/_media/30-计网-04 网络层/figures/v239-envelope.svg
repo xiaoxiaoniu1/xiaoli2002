@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500" role="img" aria-labelledby="title description"><title id="title">报文层层封装，两个目的地址各在什么位置</title><desc id="description">报文层层封装，两个目的地址各在什么位置</desc>
+<rect x="1" y="1" width="1118" height="498" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">报文层层封装，两个目的地址各在什么位置</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H1 发出</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="47" y="132.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">应用报文</text>
+<text x="47" y="210.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">运输层</text>
+<text x="47" y="288.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">网际层</text>
+<text x="47" y="366.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">链路层</text>
+<rect x="165" y="332" width="189" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="260" y="366.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">目的 MAC3</text>
+<polyline points="355.0,256.0 355.0,308.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<rect x="355" y="254" width="199" height="54" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="455" y="288.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">目的 IP2</text>
+<rect x="355" y="332" width="199" height="54" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="455" y="366.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">目的 IP2</text>
+<polyline points="555.0,178.0 555.0,230.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<rect x="555" y="176" width="189" height="54" rx="3" fill="#75439A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="650" y="210.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">运输层首部</text>
+<rect x="555" y="254" width="189" height="54" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="650" y="288.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">运输层首部</text>
+<rect x="555" y="332" width="189" height="54" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="650" y="366.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">运输层首部</text>
+<polyline points="745.0,100.0 745.0,152.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<rect x="745" y="98" width="234" height="54" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="862.5" y="132.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">应用数据</text>
+<rect x="745" y="176" width="234" height="54" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="862.5" y="210.935" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">应用数据</text>
+<rect x="745" y="254" width="234" height="54" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="862.5" y="288.935" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">应用数据</text>
+<rect x="745" y="332" width="234" height="54" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="862.5" y="366.935" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">应用数据</text>
+<rect x="980" y="332" width="101" height="54" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="1031" y="366.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">帧尾</text>
+<rect x="28" y="425" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="461.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只突出本例要用的字段，方块宽度不代表实际字节数。帧首部先把本帧交给 R1。</text>
+</svg>

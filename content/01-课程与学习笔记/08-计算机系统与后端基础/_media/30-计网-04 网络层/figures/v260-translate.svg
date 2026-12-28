@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="478" viewBox="0 0 1120 478" role="img" aria-labelledby="title description"><title id="title">两端都支持 IPv6，流标号 X 能穿过中间一段吗</title><desc id="description">两端都支持 IPv6，流标号 X 能穿过中间一段吗</desc>
+<rect x="1" y="1" width="1118" height="476" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两端都支持 IPv6，流标号 X 能穿过中间一段吗</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv4 过渡</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="244" y="127.935" font-size="23" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到 R1 前</text>
+<text x="565" y="127.935" font-size="23" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2、R3 之间</text>
+<text x="895" y="127.935" font-size="23" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">经过 R4 后</text>
+<text x="33" y="209.935" font-size="23" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">翻译</text>
+<rect x="119" y="160" width="248" height="86" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="243" y="194.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv6</text>
+<text x="243" y="227.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">流标号 X</text>
+<polyline points="372.0,203.0 415.4,203.0" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="422.0,203.0 410.0,196.6 410.0,209.4" fill="#54697B"/>
+<rect x="429" y="160" width="280" height="86" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="569" y="194.875" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv4</text>
+<text x="569" y="227.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">无流标号字段</text>
+<polyline points="715.0,203.0 759.4,203.0" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="766.0,203.0 754.0,196.6 754.0,209.4" fill="#54697B"/>
+<rect x="771" y="160" width="248" height="86" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="895" y="194.875" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv6</text>
+<text x="895" y="227.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">推不回原值</text>
+<text x="33" y="345.935" font-size="23" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">隧道</text>
+<rect x="119" y="296" width="248" height="86" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="243" y="330.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv6</text>
+<text x="243" y="363.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">流标号 X</text>
+<polyline points="372.0,339.0 415.4,339.0" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="422.0,339.0 410.0,332.6 410.0,345.4" fill="#54697B"/>
+<rect x="429" y="285" width="280" height="109" rx="9" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="569" y="316.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv4　协议号 41</text>
+<rect x="446" y="331" width="246" height="51" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="569" y="363.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv6　仍有 X</text>
+<polyline points="715.0,339.0 759.4,339.0" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="766.0,339.0 754.0,332.6 754.0,345.4" fill="#54697B"/>
+<rect x="771" y="296" width="248" height="86" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="895" y="330.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv6</text>
+<text x="895" y="363.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">流标号 X</text>
+<rect x="28" y="403" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="439.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">观察中列里面还有没有原来的 IPv6 首部。下面一排的橙色外层只在 R1 到 R4 之间出现。</text>
+</svg>

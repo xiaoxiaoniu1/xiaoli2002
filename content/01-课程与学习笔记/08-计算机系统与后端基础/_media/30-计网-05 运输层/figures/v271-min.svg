@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="474" viewBox="0 0 1120 474" role="img" aria-labelledby="title description"><title id="title">先量窗口上限，再扣掉已经在途的数据</title><desc id="description">先量窗口上限，再扣掉已经在途的数据</desc>
+<rect x="1" y="1" width="1118" height="472" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先量窗口上限，再扣掉已经在途的数据</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发送额度</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="42" y="155.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接收缓存</text>
+<rect x="185" y="119" width="887" height="59" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="629" y="155.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">rwnd = 24 000 B</text>
+<text x="42" y="241.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">路径估计</text>
+<rect x="185" y="205" width="591" height="59" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="481" y="241.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">cwnd = 16 000 B</text>
+<rect x="777" y="205" width="295" height="59" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="925" y="241.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">受限</text>
+<text x="42" y="327.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">实际分配</text>
+<rect x="185" y="291" width="369" height="59" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="370" y="327.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">待确认 10 000 B</text>
+<rect x="555" y="291" width="221" height="59" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="666" y="327.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可新发 6 000 B</text>
+<rect x="777" y="291" width="295" height="59" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="925" y="327.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">受限</text>
+<polyline points="777.0,107.0 777.0,362.0" stroke="#122C42" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="777" y="390.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取较小的右边界</text>
+<rect x="28" y="399" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="435.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">RTT = 40 ms 时，16 000 B ÷ 0.040 s 给出速率量级。此刻可新发的额度只有 6 000 B。</text>
+</svg>

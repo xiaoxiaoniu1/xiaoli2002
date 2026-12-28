@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="447" viewBox="0 0 1120 447" role="img" aria-labelledby="title description"><title id="title">切分与重组共用一把尺｜原载荷的字节编号</title><desc id="description">切分与重组共用一把尺｜原载荷的字节编号</desc>
+<rect x="1" y="1" width="1118" height="445" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">切分与重组共用一把尺｜原载荷的字节编号</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ID 23333</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="47" y="139" width="377" height="53" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="236" y="173.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0–1399</text>
+<rect x="425" y="139" width="377" height="53" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="614" y="173.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1400–2799</text>
+<rect x="803" y="139" width="269" height="53" rx="3" fill="#75439A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="938" y="173.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2800–3799</text>
+<text x="47" y="121.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<polyline points="47.0,130.0 47.0,207.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="425" y="121.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1400</text>
+<polyline points="425.0,130.0 425.0,207.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="803" y="121.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2800</text>
+<polyline points="803.0,130.0 803.0,207.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="1073" y="121.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3800</text>
+<polyline points="1073.0,130.0 1073.0,207.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="236.0,199.0 236.0,233.4" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="236.0,240.0 242.4,228.0 229.6,228.0" fill="#2259A3"/>
+<rect x="47" y="249" width="92" height="57" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="93.5" y="285.435" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首部</text>
+<rect x="140" y="249" width="278" height="57" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="279.5" y="285.435" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1400 B</text>
+<text x="236" y="348.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">偏移 0　MF 1</text>
+<polyline points="614.0,199.0 614.0,233.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="614.0,240.0 620.4,228.0 607.6,228.0" fill="#007466"/>
+<rect x="425" y="249" width="92" height="57" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="471.5" y="285.435" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首部</text>
+<rect x="518" y="249" width="278" height="57" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="657.5" y="285.435" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1400 B</text>
+<text x="614" y="348.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">偏移 175　MF 1</text>
+<polyline points="938.0,199.0 938.0,233.4" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="938.0,240.0 944.4,228.0 931.6,228.0" fill="#75439A"/>
+<rect x="803" y="249" width="65" height="57" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="836" y="285.435" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首部</text>
+<rect x="869" y="249" width="197" height="57" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="968" y="285.435" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1000 B</text>
+<text x="938" y="348.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">偏移 350　MF 0</text>
+<rect x="28" y="372" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="408.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">上面按数据长度等比画，下面把三个首部放大。最后一片的起点为 350 × 8 = 2800。</text>
+</svg>

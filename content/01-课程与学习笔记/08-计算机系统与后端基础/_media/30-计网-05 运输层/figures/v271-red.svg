@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="494" viewBox="0 0 1120 494" role="img" aria-labelledby="title description"><title id="title">同一个队列入口，可以在不同阶段发出信号</title><desc id="description">同一个队列入口，可以在不同阶段发出信号</desc>
+<rect x="1" y="1" width="1118" height="492" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一个队列入口，可以在不同阶段发出信号</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">队列管理</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="41" y="127.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">尾部丢弃 · 一条队列服务多条连接</text>
+<rect x="43" y="155" width="57" height="55" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="71.5" y="191.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<rect x="110" y="155" width="57" height="55" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="138.5" y="191.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<rect x="177" y="155" width="57" height="55" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="205.5" y="191.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<rect x="244" y="155" width="57" height="55" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="272.5" y="191.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<rect x="311" y="155" width="57" height="55" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="339.5" y="191.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<rect x="378" y="155" width="57" height="55" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="406.5" y="191.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<rect x="445" y="155" width="57" height="55" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="473.5" y="191.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<rect x="512" y="155" width="57" height="55" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="540.5" y="191.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<rect x="579" y="155" width="57" height="55" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="607.5" y="191.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<rect x="646" y="155" width="57" height="55" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="674.5" y="191.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<rect x="713" y="155" width="57" height="55" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="741.5" y="191.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<polyline points="782.0,137.0 782.0,230.0" stroke="#B23547" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="822" y="155" width="62" height="55" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="853" y="191.125" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<polyline points="830.0,161.0 874.0,205.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="874.0,161.0 830.0,205.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="906" y="155" width="62" height="55" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="937" y="191.125" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<polyline points="914.0,161.0 958.0,205.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="958.0,161.0 914.0,205.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="990" y="155" width="62" height="55" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="1021" y="191.125" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<polyline points="998.0,161.0 1042.0,205.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="1042.0,161.0 998.0,205.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="945" y="244.59" font-size="22" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">队满后连续丢弃</text>
+<text x="41" y="294.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">RED · 用平均队长判断当前在哪一段</text>
+<rect x="41" y="315" width="310.4" height="63" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="196.7" y="354.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">通常入队</text>
+<rect x="352.4" y="315" width="518" height="63" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="611.9" y="354.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">按概率丢弃</text>
+<rect x="871.4" y="315" width="206.6" height="63" rx="3" fill="#B23547" stroke="#FFFFFF" stroke-width="1"/>
+<text x="975.2" y="354.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">丢弃</text>
+<polyline points="352.0,309.0 352.0,388.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="352" y="411.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下门限</text>
+<polyline points="871.0,309.0 871.0,388.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="871" y="411.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">上门限</text>
+<rect x="28" y="419" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="455.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A、B、C 分别代表三条连接。上排画实际排队的包，下排画平均队长的取值范围，两排尺度不同。</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="417" viewBox="0 0 1120 417" role="img" aria-labelledby="title description"><title id="title">16 位反码加法｜最高位的进位要加回来</title><desc id="description">16 位反码加法｜最高位的进位要加回来</desc>
+<rect x="1" y="1" width="1118" height="415" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16 位反码加法｜最高位的进位要加回来</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">校验算例</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="45" y="141.66" font-size="28" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A17B + AB03</text>
+<polyline points="273.0,132.0 339.4,132.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="346.0,132.0 334.0,125.6 334.0,138.4" fill="#2259A3"/>
+<rect x="368" y="106" width="97.8" height="55" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="417.4" y="142.47" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="466.8" y="106" width="394.2" height="55" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="664.4" y="142.47" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4 C 7 E</text>
+<text x="809" y="198.59" font-size="22" font-weight="500" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">低 16 位</text>
+<polyline points="418.0,168.0 418.0,224.0 844.4,224.0" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="851.0,224.0 839.0,217.6 839.0,230.4" fill="#A84B10"/>
+<text x="614" y="202.935" font-size="23" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">回卷进位 +1</text>
+<rect x="860" y="191" width="217" height="62" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="968.5" y="231.66" font-size="28" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4 C 7 F</text>
+<rect x="37" y="281" width="312" height="104" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="193" y="324.875" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">14 个字相加</text>
+<text x="193" y="357.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">96ED</text>
+<rect x="404" y="281" width="312" height="104" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="324.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">逐位取反</text>
+<text x="560" y="357.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6912</text>
+<polyline points="354.0,333.0 392.4,333.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="399.0,333.0 387.0,326.6 387.0,339.4" fill="#007466"/>
+<rect x="771" y="281" width="312" height="104" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="927" y="324.875" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接收时加回</text>
+<text x="927" y="357.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">FFFF</text>
+<polyline points="721.0,333.0 759.4,333.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="766.0,333.0 754.0,326.6 754.0,339.4" fill="#75439A"/>
+</svg>

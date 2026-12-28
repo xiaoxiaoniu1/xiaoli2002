@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480" role="img" aria-labelledby="title description"><title id="title">从 R2 出发，直连代价 10 如何被替换成 3</title><desc id="description">从 R2 出发，直连代价 10 如何被替换成 3</desc>
+<rect x="1" y="1" width="1118" height="478" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从 R2 出发，直连代价 10 如何被替换成 3</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">最短路径树</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="33" y="105" width="514" height="272" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="290" y="144.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">起步　R2 只看见直接代价</text>
+<circle cx="105" cy="299" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="105" y="306.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2</text>
+<circle cx="225" cy="200" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="225" y="207.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1</text>
+<circle cx="345" cy="299" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="345" y="306.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R3</text>
+<circle cx="477" cy="299" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="477" y="306.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R4</text>
+<polyline points="128.1,279.9 196.8,223.3" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="201.9,219.1 188.6,221.8 196.6,231.6" fill="#2259A3"/>
+<text x="148" y="241.09" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<polyline points="248.1,219.1 321.9,279.9" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="302" y="241.09" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<polyline points="375.0,299.0 447.0,299.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="411" y="282.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6</text>
+<polyline points="135.0,299.0 308.4,299.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="315.0,299.0 303.0,292.6 303.0,305.4" fill="#2259A3"/>
+<text x="225" y="282.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">10</text>
+<text x="290" y="357.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到 R3 暂记 10，到 R4 未知</text>
+<rect x="571" y="105" width="514" height="272" rx="13" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="828" y="144.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">计算后　沿实线读前驱</text>
+<circle cx="643" cy="299" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="643" y="306.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2</text>
+<circle cx="763" cy="200" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="763" y="207.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1</text>
+<circle cx="883" cy="299" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="883" y="306.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R3</text>
+<circle cx="1015" cy="299" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="1015" y="306.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R4</text>
+<polyline points="666.1,279.9 734.8,223.3" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="739.9,219.1 726.6,221.8 734.6,231.6" fill="#007466"/>
+<text x="686" y="241.09" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<polyline points="786.1,219.1 854.8,275.7" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="859.9,279.9 854.6,267.4 846.6,277.2" fill="#007466"/>
+<text x="840" y="241.09" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<polyline points="913.0,299.0 978.4,299.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="985.0,299.0 973.0,292.6 973.0,305.4" fill="#007466"/>
+<text x="949" y="282.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6</text>
+<polyline points="673.0,299.0 853.0,299.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="763" y="282.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">10</text>
+<text x="828" y="357.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到 R3 为 3，到 R4 为 9</text>
+<rect x="28" y="405" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="441.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">去 R4 的前驱链为 R4 ← R3 ← R1 ← R2。反过来走，出发后的第一站就是 R1。</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="579" viewBox="0 0 1120 579" role="img" aria-labelledby="title description"><title id="title">从第 4 轮到第 5 轮，为什么没有涨到 32</title><desc id="description">从第 4 轮到第 5 轮，为什么没有涨到 32</desc>
+<rect x="1" y="1" width="1118" height="577" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从第 4 轮到第 5 轮，为什么没有涨到 32</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">慢开始</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="39" y="146.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 1 轮</text>
+<rect x="172" y="117" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="191" y="144.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<text x="1077" y="146.935" font-size="23" font-weight="650" fill="#007466" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 → 2 MSS</text>
+<text x="39" y="214.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 轮</text>
+<rect x="172" y="185" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="191" y="212.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="214" y="185" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="233" y="212.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<text x="1077" y="214.935" font-size="23" font-weight="650" fill="#007466" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2 → 4 MSS</text>
+<text x="39" y="282.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 3 轮</text>
+<rect x="172" y="253" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="191" y="280.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3</text>
+<rect x="214" y="253" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="233" y="280.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4</text>
+<rect x="256" y="253" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="275" y="280.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">5</text>
+<rect x="298" y="253" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="317" y="280.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6</text>
+<text x="1077" y="282.935" font-size="23" font-weight="650" fill="#007466" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4 → 8 MSS</text>
+<text x="39" y="350.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 4 轮</text>
+<rect x="172" y="321" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="191" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">7</text>
+<rect x="214" y="321" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="233" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">8</text>
+<rect x="256" y="321" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="275" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">9</text>
+<rect x="298" y="321" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="317" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">10</text>
+<rect x="340" y="321" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="359" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">11</text>
+<rect x="382" y="321" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="401" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">12</text>
+<rect x="424" y="321" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="443" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">13</text>
+<rect x="466" y="321" width="38" height="43" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="485" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">14</text>
+<text x="1077" y="350.935" font-size="23" font-weight="650" fill="#007466" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">8 → 16 MSS</text>
+<text x="39" y="418.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 5 轮</text>
+<rect x="172" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="191" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">15</text>
+<rect x="214" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="233" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16</text>
+<rect x="256" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="275" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">17</text>
+<rect x="298" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="317" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">18</text>
+<rect x="340" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="359" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">19</text>
+<rect x="382" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="401" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">20</text>
+<rect x="424" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="443" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">21</text>
+<rect x="466" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="485" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">22</text>
+<rect x="508" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="527" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">23</text>
+<rect x="550" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="569" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">24</text>
+<rect x="592" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="611" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">25</text>
+<rect x="634" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="653" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">26</text>
+<rect x="676" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="695" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">27</text>
+<rect x="718" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="737" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">28</text>
+<rect x="760" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="779" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">29</text>
+<rect x="802" y="389" width="38" height="43" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="821" y="416.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">30</text>
+<text x="1077" y="418.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16 → 17 MSS</text>
+<polyline points="36.0,378.0 1085.0,378.0" stroke="#A84B10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<text x="39" y="468.59" font-size="22" font-weight="600" fill="#A84B10" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">虚线以后到达门限，本例改为拥塞避免。</text>
+<rect x="28" y="504" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="540.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">小格里是段编号，数格子才得到发送量。前四轮每段的新确认各增加 1，第五轮合计只增加 1。</text>
+</svg>

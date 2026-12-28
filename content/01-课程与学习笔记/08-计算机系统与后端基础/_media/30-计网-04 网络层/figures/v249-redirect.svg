@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="424" viewBox="0 0 1120 424" role="img" aria-labelledby="title description"><title id="title">报告返回源主机，后续数据改交给谁</title><desc id="description">报告返回源主机，后续数据改交给谁</desc>
+<rect x="1" y="1" width="1118" height="422" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">报告返回源主机，后续数据改交给谁</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ICMP · 重定向</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="32" y="105" width="515" height="224" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="289.5" y="144.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第一次　按默认路由走</text>
+<circle cx="112" cy="246" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="112" y="253.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H1</text>
+<circle cx="283" cy="190" r="29" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="283" y="197.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1</text>
+<circle cx="283" cy="282" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="283" y="289.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R4</text>
+<circle cx="466" cy="246" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="466" y="253.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">N2</text>
+<polyline points="140.5,236.7 248.2,201.4" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="254.5,199.3 241.1,197.0 245.1,209.1" fill="#2259A3"/>
+<polyline points="251.0,184.0 112.0,184.0 112.0,207.4" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="112.0,214.0 118.4,202.0 105.6,202.0" fill="#A84B10"/>
+<text x="150" y="170.9" font-size="20" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">通知 H1</text>
+<polyline points="283.0,220.0 283.0,245.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<polygon points="283.0,252.0 289.4,240.0 276.6,240.0" fill="#007466"/>
+<polyline points="312.4,276.2 430.1,253.1" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="436.6,251.8 423.6,247.9 426.0,260.3" fill="#007466"/>
+<rect x="572" y="105" width="515" height="224" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="829.5" y="144.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接受重定向后　下次发往 N2</text>
+<circle cx="652" cy="246" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="652" y="253.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H1</text>
+<circle cx="823" cy="190" r="29" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="823" y="197.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1</text>
+<circle cx="823" cy="282" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="823" y="289.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R4</text>
+<circle cx="1006" cy="246" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="1006" y="253.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">N2</text>
+<polyline points="681.4,252.2 787.2,274.5" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="793.6,275.8 783.2,267.1 780.6,279.6" fill="#007466"/>
+<polyline points="852.4,276.2 970.1,253.1" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="976.6,251.8 963.6,247.9 966.0,260.3" fill="#007466"/>
+<rect x="28" y="349" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="385.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H1、R1、R4 在同一条本地链路上。只调整去 N2 的下一跳，其他目的仍可沿用默认配置。</text>
+</svg>

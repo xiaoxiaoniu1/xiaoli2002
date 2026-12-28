@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="426" viewBox="0 0 1120 426" role="img" aria-labelledby="title description"><title id="title">从普遍查询到两份有效报告</title><desc id="description">从普遍查询到两份有效报告</desc>
+<rect x="1" y="1" width="1118" height="424" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从普遍查询到两份有效报告</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IGMPv2</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="208" y="127.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0 秒</text>
+<polyline points="208.0,146.0 208.0,339.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 6"/>
+<text x="456" y="127.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2 秒</text>
+<polyline points="456.0,146.0 456.0,339.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 6"/>
+<text x="704" y="127.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4 秒</text>
+<polyline points="704.0,146.0 704.0,339.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 6"/>
+<text x="952" y="127.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6 秒</text>
+<polyline points="952.0,146.0 952.0,339.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 6"/>
+<text x="57" y="180.59" font-size="22" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B · G1</text>
+<rect x="208" y="162" width="248" height="22" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<circle cx="456" cy="173" r="11" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="474" y="180.245" font-size="21" font-weight="650" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发报告</text>
+<text x="57" y="251.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A · G1</text>
+<rect x="208" y="233" width="248" height="22" rx="3" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<polyline points="463.0,244.0 704.0,244.0" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="446.0,234.0 466.0,254.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="466.0,234.0 446.0,254.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="729" y="251.59" font-size="22" font-weight="650" fill="#B23547" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">剩 2 秒时取消</text>
+<text x="57" y="322.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C · G2</text>
+<rect x="208" y="304" width="744" height="22" rx="3" fill="#2259A3" stroke="none" stroke-width="1.5"/>
+<circle cx="952" cy="315" r="11" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="970" y="322.245" font-size="21" font-weight="650" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发报告</text>
+<polyline points="456.0,184.0 456.0,231.0" stroke="#B23547" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<rect x="28" y="351" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="387.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">虚线是 A 原本还要等的 2 秒。C 的等待不受影响，它要回答的是另一个组。</text>
+</svg>

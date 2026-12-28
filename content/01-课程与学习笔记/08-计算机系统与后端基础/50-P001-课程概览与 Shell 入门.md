@@ -24,6 +24,9 @@ printf '<%s>\n' hello     world "hello     world"
 
 `printf` 每个参数打印一行，依次得到 `<hello>`、`<world>`、`<hello     world>`。前一组空格分隔了两个词，后一组是一个参数里的数据。处理 `My Photos` 这类路径，可写 `"My Photos"` 或 `My\ Photos`。双引号保留变量展开，单引号通常原样保留内容。后面 `awk` 的 `$2` 就要留给 awk 自己解释。
 
+![同样的输出，参数边界不同](figures/P001/words.svg)
+[00:13:42–00:18:26](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=822)　补充示意。沿引号下方的连线数参数，第二行只有一个参数。换用上面的 `printf`，每个尖括号对才对应一个实参。
+
 **查用法** [00:19:55–00:21:10](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=1195)　课堂打开 `man echo`，在分页器里用 `/` 搜索、`q` 退出。手册描述的外部程序和实际运行的内建命令可能不同。在 Bash 先用 `type echo` 确认，若是内建可用 `help echo`。
 
 ### 在哪个目录找什么
@@ -36,6 +39,9 @@ printf '<%s>\n' hello     world "hello     world"
 在练习目录执行 `mkdir bin`、`cd bin`，再试一次 `cd bin`。本机第二次报找不到目录，`pwd` 仍以 `/bin` 结尾。用 `cd ..` 回练习目录。若报错后还盲目执行后续写入，就可能写到意外的位置。把依赖切换成功的步骤用 `&&` 连起来。
 
 **找程序是另一个问题。** 对不含斜线的外部命令，Shell 沿 `PATH` 中以冒号分隔的目录搜索。课堂 `which -a sh` 显示两个路径，`-a` 用于列出多个候选。Bash 的 `type -a` 还可显示内建等解析结果。`./lecture.sh` 指定了路径，跳过这次按名搜索。让任意当前目录抢先提供一个叫 `ls` 的程序会有风险，讲师在 [01:13:30–01:14:09](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=4410) 专门解释了这一点。
+
+![给出路径和只给名字，查找路线不同](figures/P001/search.svg)
+[00:29:00–00:31:50](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=1740)　补充示意。假设当前目录有脚本，两个搜索目录中都没有。下排直接定位当前文件，之后仍要检查执行权限和脚本依赖。
 
 ## 从起点到筛选结果
 
@@ -54,15 +60,24 @@ find . -type f -name '*.md' -exec grep -l TODO {} \;
 
 第一组输出依次为 3、31、4、3，末尾的 3 离开了第一组。第二组为 3、31、4。最后得到一行 `./a/a b.md`，含空格的路径仍作为一个参数交给 `grep`。
 
+![合并连续的段，还是合并所有同值行](figures/P001/runs.svg)
+[00:34:41–00:34:57](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=2081)　补充示意。先沿上排看最后一个 3，它与前两个 3 被隔开。下排排序后，三个 3 才落在同一段。
+
 **课堂拆解** [00:43:10–00:47:10](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=2590) [00:48:05–00:51:40](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=2885)　讲师在下载目录先按类型和名字选文件，再按时间或尺寸筛选，列出约 260M 和 1.2G 的大文件。最后回到课程目录按深度找包含 TODO 的 Markdown。
 
 - `find .` 从当前目录走访，`-type f` 留普通文件。`-name '*.md'` 的引号防止外层 Shell 提前展开通配符。`grep` 的模式作用于内容，`grep -l` 则只打印命中的文件名。`{}` 代表当前路径，转义过的分号结束 `-exec`，避免 Shell 把它当成自己的分隔符。
 - 在课上的工具中，`-mtime +30` 按经过的完整天数判断，`-size +100M` 按尺寸筛选。`-maxdepth 0` 只看起点，设为 1 才看直接子项，2 才能命中 `./a/a b.md`。把全局深度选项放在起点之后、各测试之前。不同系统的 `find` 扩展有差异。
 - 讲师展示了 `sed` 替换后如何从差异中识别被改的文字。`s/grep/jon/g` 对每行的全部匹配动手。`-i` 可能原地修改文件且在 macOS 与 GNU 上用法有差别。初学先让结果打印到屏幕。课上带删除动作的长命令被中断，核对名单和执行修改应分开做。
 
+![从起点算深度，命中文件还要检查内容](figures/P001/depth.svg)
+[00:48:05–00:51:40](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=2885)　补充示意。沿目录树往下走两条边才能到达含空格的文件名。深度只设为 1 时，内容检查根本没有机会运行。
+
 ## 让小程序接力
 
 **课堂** [00:51:35–00:53:30](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=3095)　`awk '{print $2}'` 在三行 `a b c`、`d e f`、`g h i` 中取出 b、e、h。加 `-F,` 后第二列全空。没有逗号时整行是第一列，字段不存在并不一定报错。本机用 `awk -F, '{print "[" $2 "]"}'` 观察到三行 `[]`。处理真实数据之前先看一个分隔符样本。
+
+![第二列去哪了](figures/P001/fields.svg)
+[00:51:35–00:53:30](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=3095)　据课堂例子重绘。相同的五个字符，空白分隔能得到三个字段。改用逗号后整行只占一个字段，第二个位置空着。
 
 **课堂** [00:53:30–00:59:10](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=3210)　讲师想从断开连接的记录里统计最常出现的用户名，再拼成一行。课堂远端调用被中断，未据此断言统计结果。下面完全在本地用虚构数据做同样的变换，取前两名方便手算。
 
@@ -86,7 +101,17 @@ grep 'Disconnected from' events |
 | `sort -nk1,1` 再 `tail` | 1 bo、2 ana | 按第一列数值升序，取末尾两行。入选的是高频项，顺序仍是升序 |
 | `awk` 再 `paste` | `bo,ana` | 仅保留第二列，按逗号串联。本机输出与手算一致 |
 
+![名字如何变成带频次的排名](figures/P001/pipe-count.svg)
+[00:58:29–00:59:09](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=3509)　补充示意，采用上面四条虚构日志。跟着两个蓝色的 ana 走，先把它们排到一起，再合成一条计数。右端按频次升序读。
+
+把最后的 `tail -n 2` 改成 `tail -n 1`，保留下来的是 `2 ana`。想打印第一名时，先看排序方向，再决定从哪端取。
+
 **课堂** [00:59:05–01:01:45](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=3545)　`date > thedate.txt` 把输出写进文件，原内容会被截断。`date >> thedate.txt` 追加一行。`cat thedate.txt` 把路径当参数，`cat < thedate.txt` 则由 Shell 打开文件交给标准输入。`sort < thedate.txt` 换了处理程序，输入来源不变。普通管道不包含标准错误。
+
+![重定向从左向右，复制的是当时的去向](figures/P001/streams.svg)
+[00:59:05–01:01:45](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=3545)　补充示意。用 `1` 表示标准输出，`2` 表示标准错误。先看中间一列，第二行复制时 1 还连着终端。图中的复制操作也出现在课堂测试循环中。
+
+**补充实测**　让同一个命令分别向 1、2 写入 `OUT`、`ERR`。按上排写，文件里依次有两行。按下排写，文件里只有 `OUT`，`ERR` 留在原终端。`2>&1` 完成时不会留下一个以后跟着 1 变化的引用。
 
 ## 让退出状态决定下一步
 
@@ -128,3 +153,6 @@ cat last.log
 ```
 
 最后只有 `failed 3`。若把两处 `>` 都改成 `>>` 并从空文件开始，就会保留前两轮成功和第三轮失败。课末 [01:14:08–01:14:43](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=4448) 建议回到讲义和练习继续试。最有用的检查是改一个输入，先写出哪一步的输出或返回值会先发生变化，再运行那一步。
+
+![同一份日志的三次快照](figures/P001/last-log.svg)
+[01:09:44–01:10:04](https://www.bilibili.com/video/BV1vyzXB6Eps/?p=1&t=4184)　补充示意。沿上排看覆盖写怎样丢掉前两轮。下排只改为追加写，从空文件开始，第三轮失败后仍能回溯前两轮。

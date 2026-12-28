@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="542" viewBox="0 0 1120 542" role="img" aria-labelledby="title description"><title id="title">沿一条分支切四次，正好得到五块</title><desc id="description">沿一条分支切四次，正好得到五块</desc>
+<rect x="1" y="1" width="1118" height="540" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿一条分支切四次，正好得到五块</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">CIDR · 二分</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="37" y="114" width="199" height="57" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="136.5" y="151.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16.0/20</text>
+<polyline points="236.0,142.0 278.4,142.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="285.0,142.0 273.0,135.6 273.0,148.4" fill="#007466"/>
+<rect x="291" y="114" width="164" height="57" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="373" y="150.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16.0/21</text>
+<text x="469" y="149.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2048 项</text>
+<polyline points="122.0,171.0 122.0,211.0 193.4,211.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="200.0,211.0 188.0,204.6 188.0,217.4" fill="#2259A3"/>
+<rect x="206" y="183" width="199" height="57" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="305.5" y="220.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">24.0/21</text>
+<polyline points="405.0,211.0 447.4,211.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="454.0,211.0 442.0,204.6 442.0,217.4" fill="#007466"/>
+<rect x="460" y="183" width="164" height="57" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="542" y="219.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">24.0/22</text>
+<text x="638" y="218.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1024 项</text>
+<polyline points="291.0,240.0 291.0,280.0 362.4,280.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="369.0,280.0 357.0,273.6 357.0,286.4" fill="#2259A3"/>
+<rect x="375" y="252" width="199" height="57" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="474.5" y="289.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">28.0/22</text>
+<polyline points="574.0,280.0 616.4,280.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="623.0,280.0 611.0,273.6 611.0,286.4" fill="#007466"/>
+<rect x="629" y="252" width="164" height="57" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="711" y="288.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">28.0/23</text>
+<text x="807" y="287.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">512 项</text>
+<polyline points="460.0,309.0 460.0,349.0 531.4,349.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="538.0,349.0 526.0,342.6 526.0,355.4" fill="#2259A3"/>
+<rect x="544" y="321" width="199" height="57" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="643.5" y="358.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">30.0/23</text>
+<polyline points="743.0,349.0 785.4,349.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="792.0,349.0 780.0,342.6 780.0,355.4" fill="#007466"/>
+<rect x="798" y="321" width="164" height="57" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="880" y="357.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">30.0/24</text>
+<text x="976" y="356.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">256 项</text>
+<polyline points="629.0,378.0 629.0,418.0 700.4,418.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="707.0,418.0 695.0,411.6 695.0,424.4" fill="#2259A3"/>
+<rect x="713" y="390" width="199" height="57" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="812.5" y="427.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">31.0/24</text>
+<text x="974" y="424.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">256 项</text>
+<text x="38" y="447.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">各地址均省略 101.200.　　蓝色继续切分，绿色保留为叶子。</text>
+<rect x="28" y="467" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="503.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每个分叉都会多出一块，5 块只允许 4 个分叉。最深前缀为 /20 + 4 = /24。</text>
+</svg>
