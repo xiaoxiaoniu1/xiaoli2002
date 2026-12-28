@@ -25,6 +25,6 @@
 
 ## ACM 输入输出
 
-第一轮约每 4 题改写 1 题，第二轮每个练习日从空文件写 1 题，投递期每周 2 场双题模拟。[[LC30-ACM与面试表达|查看输入格式与边界]]。
+第一轮约每 4 题改写 1 题，第二轮每个练习日从空文件写 1 题，投递期每周 2 场双题模拟。[[ACM与面试表达|查看输入格式与边界]]。
 
 参考：[Python 数据结构教程](https://docs.python.org/3/tutorial/datastructures.html)、[collections](https://docs.python.org/3/library/collections.html)、[heapq](https://docs.python.org/3/library/heapq.html)、[bisect](https://docs.python.org/3/library/bisect.html)、[functools](https://docs.python.org/3/library/functools.html)。
