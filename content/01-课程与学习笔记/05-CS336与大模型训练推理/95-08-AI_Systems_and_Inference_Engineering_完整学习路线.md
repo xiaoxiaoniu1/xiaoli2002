@@ -299,6 +299,11 @@ CS106L 并不是零基础编程课。遇到不熟悉的 C++ 基础时，可以�
 
 **计算机组成原理不单独作为必修课**，其必要内容由 CSAPP、并行计算和 GPU 体系结构课程补充。
 
+> [!IMPORTANT] 端侧 AI 直通剪枝：拒绝“四大系统神课全刷完才碰推理”的超长前置陷阱
+> 如果你的重心是 **端侧大模型推理（On-device AI）**，千万不要把 `CS106L + 全本 CSAPP + OSTEP + MIT 6.1810 + CS144 + CMU 15-418` 全部线性刷完（耗时往往超过一年）才开始学量化和推理引擎：
+> - **端侧推理真正必修的底层前置（2.5 门核心）**：① **C 指针与现代 C++ 核心（`Stanford CS106L`）** → ② **本库 [[01-课程与知识笔记/01-后端与计算机系统/04-操作系统与CSAPP/01-CMU-CSAPP/课程目录|CMU CSAPP]] 的 4 个关键模块**（`Ch2 / P002–004` 整数与浮点表示 → 量化位宽底座；`Ch3 & Ch5 / P005–010` 机器指令与循环优化 + `Ch6 / P011–012` 高速缓存 Cache 局部性 → 算子访存提速；`Ch9 / P018–019` 虚拟内存与 `mmap` → 权重零拷贝按需加载）→ ③ **`CMU 15-418` 前半部分**（SIMD 向量化、多线程同步与内存带宽，配本库 [[01-课程与知识笔记/02-大模型与Agent/CS336/课程/Lec05-GPU与TPU硬件架构及性能优化|CS336 Lec05 Roofline]] 与 [[01-课程与知识笔记/02-大模型与Agent/CS336/课程/Lec09-大模型推理加速与系统优化|Lec09 推理加速]]）。
+> - **明确从端侧必修前置中拿掉**：`MIT 6.1810`（手写 xv6 操作系统内核）与 `Stanford CS144`（手写 TCP 协议栈）**不是端侧推理引擎研发的前置条件**，全部降为纯兴趣选修；打通上面三块后直接进入 **阶段六 `MIT 6.5940` 与阶段七 B 端侧源码三级跳**。
+
 ---
 # 六、阶段五：分布式系统、并行计算、异构计算
 
@@ -508,7 +513,23 @@ Stanford CS149 可以作为替代课程，不需要两门都完整学习。
 
 # 九、阶段七 B：端侧 AI Systems
 
-这一阶段首先以你的 Mac mini 作为实验平台。
+这一阶段首先以你的 Apple Silicon Mac 作为端侧实验平台，配合实验室 GPU 节点完成训练后量化校准与精度对照。
+
+## 端侧 AI 免绕弯直通路径
+
+```mermaid
+flowchart LR
+    S0["Step 0 · 赛题先行借力<br/>ModelScope 5.1 接入本机<br/>llama.cpp / MLX / PolyStrata<br/>产出首份端侧 TTFT 与降本报告"] --> S1["Step 1 · 部署与格式破冰<br/>Microsoft Edge AI for Beginners<br/>Safetensors / GGUF / ONNX<br/>跑通端云协同网关"]
+    S1 --> S2["Step 2 · 精准系统底座<br/>CS106L 现代 C++<br/>CSAPP 四大核心章 (浮点/优化/Cache/mmap)<br/>CMU 15-418 SIMD 与多线程"]
+    S2 --> S3["Step 3 · 量化与压缩王牌课<br/>MIT 6.5940 (Lab 1 / 4 / 5)<br/>GPU 跑 AWQ / GPTQ / SmoothQuant<br/>对比 GGUF 精度—延迟—内存"]
+    S3 --> S4["Step 4 · 推理引擎源码三级跳<br/>llama2.c (700行纯C)<br/>→ TinyChat Tutorial (NEON/SIMD算子)<br/>→ llama.cpp / GGML & 主流端侧框架对比"]
+```
+
+1. **Step 0 · 投递前顺手攒下第一份端侧真机证据**：无需等底层课学完，直接在 `ModelScope 5.1`（端侧低并发常驻 Personal Agent）对照实验中，把模拟接口替换为 Mac 本机运行的 `llama.cpp` / `MLX-LM` / `PolyStrata` 量化小模型，固定 `concurrency=1` 实测 **首字延迟（TTFT）、解码吞吐（TPOT）、峰值内存与 80%+ Token 节省率**。
+2. **Step 1 · 部署与模型格式破冰**：跟微软 [Edge AI for Beginners](https://github.com/microsoft/edgeai-for-beginners) 理清 `Safetensors`、`GGUF`、`ONNX` 的适用边界，跑通本地量化推理服务与端云路由降级。
+3. **Step 2 · 最小必要 C++ 与硬件访存底座**：只攻克 `CS106L`、`CSAPP` 四个推理相关章节与 `CMU 15-418` 的 SIMD/多线程/带宽模型，跳过 `MIT 6.1810` 与 `CS144`。
+4. **Step 3 · `MIT 6.5940` + 真实量化消融实验**：精学 `MIT 6.5940` 量化、剪枝蒸馏与长文本 KV 压缩（优先做完 `Lab 1 / Lab 4 / Lab 5`），用 GPU 节点跑通一次 **`FP16` vs `INT8 SmoothQuant` vs `INT4 AWQ/GPTQ/GGUF`** 的困惑度/任务准确率、延迟与内存三维对比表。
+5. **Step 4 · 源码三级跳 + 工业界移动端推理框架视野**：按下方 **`llama2.c` → `TinyChat Tutorial` → `llama.cpp (GGML)`** 逐级动手写算子优化；同时建立国内大厂与移动端主流 Runtime 的横向架构认知——除桌面/通用端侧的 `llama.cpp`、`MLX`、`ONNX Runtime` 外，理解移动端常用的阿里 **[MNN](https://github.com/alibaba/MNN)**、Meta **[ExecuTorch](https://github.com/pytorch/executorch)**、腾讯 `ncnn` 以及手机/车机 NPU 侧的 **高通 `QNN` / Apple `Core ML`** 各自解决的图优化与异构后端适配问题（深入吃透 `llama.cpp` 一套源码，其余掌握架构分工即可）。
 
 ```mermaid
 flowchart TD
@@ -553,6 +574,10 @@ TinyChat Tutorial 尤其适合将前面的 CSAPP、C/C++ 和并行计算应用�
 ---
 
 # 十、阶段七 C：嵌入式 AI
+
+> [!WARNING] 岗位边界提醒：先吃透端侧推理与量化，暂缓传统嵌入式 BSP（`Bootlin / U-Boot / 设备树`）
+> 企业招聘中，**「端侧 AI 推理/算法优化岗」**（核心考察 INT4/INT8/FP8 量化校准、KV Cache 压缩、ARM NEON / Metal / CUDA / NPU 算子加速，以及 `llama.cpp / MNN / ExecuTorch / TensorRT` 推理引擎）与 **「传统嵌入式系统开发岗」**（考察 `U-Boot` 引导、`Buildroot/Yocto`、设备树 `Device Tree` 与 Linux 内核驱动）是两条职责分明的岗位线。
+> **执行原则**：先把精力和产出全部集中在上面的 **阶段六 `MIT 6.5940` + 阶段七 B（Mac 端侧推理与 GPU 量化对照）**；本节的 `Bootlin Embedded Linux`、`U-Boot` 与设备树**一律延后**，仅在未来明确拿到机器人、智能汽车或边缘硬件板端适配需求时再按需选学。
 
 这就是今天讨论的另一条路线需要额外加入的部分。
 
