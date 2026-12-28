@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 12px; }
+      .code-sm { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 11px; }
+      .badge { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="620" rx="14"/>
+  <text class="title" x="36" y="42">文件系统监控三层演进：CRUD 轮询 vs inotify 事件队列 vs eBPF 内核探针</text>
+  <text class="subtitle" x="36" y="66">从用户态暴力遍历 O(N) 到内核 VFS 固定钩子 O(1)，再到内核态安全虚拟机任意可编程观测（据课堂讲解重绘）</text>
+
+  <!-- User / Kernel boundary dashed line across all 3 columns -->
+  <line x1="28" y1="304" x2="1092" y2="304" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="7,5"/>
+  <rect x="488" y="292" width="144" height="24" rx="12" fill="#E2E8F0"/>
+  <text class="badge" x="560" y="308" text-anchor="middle" fill="#334155">用户态 / 内核态边界</text>
+
+  <!-- Column 1: CRUD Polling -->
+  <rect x="36" y="92" width="328" height="500" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+  <rect x="36" y="92" width="328" height="44" rx="12" fill="#FEE2E2"/>
+  <text class="h2" x="200" y="120" text-anchor="middle" fill="#991B1B">① 纯 CRUD 轮询 (stat Polling)</text>
+
+  <rect x="56" y="152" width="288" height="114" rx="8" fill="#FEF2F2" stroke="#F87171" stroke-width="1.4"/>
+  <text class="h3" x="70" y="175" fill="#991B1B">用户态：周期性全量扫描对比</text>
+  <text class="code-sm" x="70" y="198" fill="#7F1D1D">diff &lt;(stat -c '%n %y' **) \</text>
+  <text class="code-sm" x="70" y="215" fill="#7F1D1D">     &lt;(sleep 2; stat -c '%n %y' **)</text>
+  <text class="small" x="70" y="238">• 或 Python watchdog PollingObserver()</text>
+  <text class="small" x="70" y="256">• 每轮保存全目录树 mtime 快照做集合求差</text>
+
+  <line x1="172" y1="266" x2="172" y2="336" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <line x1="228" y1="336" x2="228" y2="266" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <text class="small" x="242" y="286" fill="#B91C1C" font-weight="700">每轮 N 次 stat()</text>
+  <text class="small" x="242" y="324" fill="#B91C1C">百万文件 = 百万陷入</text>
+
+  <rect x="56" y="340" width="288" height="116" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+  <text class="h3" x="70" y="363" fill="#9F1239">内核态：VFS 元数据缓存被动查询</text>
+  <text class="small" x="70" y="386">• 逐路径查 dentry cache / inode cache</text>
+  <text class="small" x="70" y="406">• 热数据在 Page Cache 中，免去慢速盘寻道</text>
+  <text class="small" x="70" y="426">• 但无事发生时仍白白消耗 O(N) 系统调用</text>
+  <text class="small" x="70" y="445">• 内核不主动通知，完全靠用户态死循环拉取</text>
+
+  <rect x="56" y="472" width="288" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text class="h3" x="70" y="494" fill="#B91C1C">代价：O(N) 复杂度 · 秒级盲区</text>
+  <text class="small" x="70" y="516">• 形式化意义：完美定义了监控的语义规约</text>
+  <text class="small" x="70" y="536">• 致命缺陷：大仓库占满 CPU；两次 sleep 之间</text>
+  <text class="small" x="70" y="555">  瞬时创建又删除的临时文件会被彻底漏检</text>
+
+  <!-- Column 2: inotify -->
+  <rect x="396" y="92" width="328" height="500" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="396" y="92" width="328" height="44" rx="12" fill="#DBEAFE"/>
+  <text class="h2" x="560" y="120" text-anchor="middle" fill="#1E40AF">② VFS 事件队列 (Linux inotify)</text>
+
+  <rect x="416" y="152" width="288" height="114" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+  <text class="h3" x="430" y="175" fill="#1E40AF">用户态：文件描述符 + epoll 阻塞订阅</text>
+  <text class="code-sm" x="430" y="198" fill="#1E3A8A">fd = inotify_init();</text>
+  <text class="code-sm" x="430" y="215" fill="#1E3A8A">wd = inotify_add_watch(fd, path, mask);</text>
+  <text class="small" x="430" y="238">• 无事件时进程零 CPU 睡眠，可塞入 epoll</text>
+  <text class="small" x="430" y="256">• watchdog Observer 为每个子目录递归注册 wd</text>
+
+  <line x1="560" y1="336" x2="560" y2="268" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <text class="small" x="572" y="287" fill="#1D4ED8" font-weight="700">read(fd) 读事件流</text>
+  <text class="code-sm" x="572" y="324" fill="#1E40AF">struct inotify_event</text>
+
+  <rect x="416" y="340" width="288" height="116" rx="8" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.4"/>
+  <text class="h3" x="430" y="363" fill="#0369A1">内核态：VFS 固定 Hook 挂载点</text>
+  <text class="small" x="430" y="386">• vfs_create / vfs_write / vfs_rename 执行时</text>
+  <text class="small" x="430" y="406">  顺手检查目标 inode 是否挂有 watch 链表</text>
+  <text class="small" x="430" y="426">• 命中则将 (wd, mask, cookie, name) 入队</text>
+  <text class="small" x="430" y="445">• 队列满溢时投递 IN_Q_OVERFLOW 告警</text>
+
+  <rect x="416" y="472" width="288" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text class="h3" x="430" y="494" fill="#1D4ED8">代价：O(1) 实时唤醒 · 固定语义边界</text>
+  <text class="small" x="430" y="516">• 适用：IDE 热重载、文件管理器、tail -f</text>
+  <text class="small" x="430" y="536">• 局限：单 wd 不递归；不支持 NFS；不报告</text>
+  <text class="small" x="430" y="555">  触发进程 PID；mmap 内存写入不触发 MODIFY</text>
+
+  <!-- Column 3: eBPF -->
+  <rect x="756" y="92" width="328" height="500" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+  <rect x="756" y="92" width="328" height="44" rx="12" fill="#D1FAE5"/>
+  <text class="h2" x="920" y="120" text-anchor="middle" fill="#065F46">③ 内核可编程探针 (eBPF VM)</text>
+
+  <rect x="776" y="152" width="288" height="114" rx="8" fill="#ECFDF5" stroke="#34D399" stroke-width="1.4"/>
+  <text class="h3" x="790" y="175" fill="#065F46">用户态：编译字节码注入 + 消费聚合结果</text>
+  <text class="code-sm" x="790" y="198" fill="#064E3B">C / bpftrace -&gt; LLVM BPF Bytecode</text>
+  <text class="code-sm" x="790" y="215" fill="#064E3B">bpf(BPF_PROG_LOAD, ...) 注入内核</text>
+  <text class="small" x="790" y="238">• 通过 BPF Map / Ring Buffer 零拷贝读统计</text>
+  <text class="small" x="790" y="256">• 例：bio-trace.bt 追踪全系统块设备 I/O</text>
+
+  <line x1="888" y1="266" x2="888" y2="336" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="948" y1="336" x2="948" y2="266" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text class="small" x="780" y="287" fill="#047857" font-weight="700">注入字节码</text>
+  <text class="small" x="958" y="324" fill="#047857" font-weight="700">RingBuf / Map</text>
+
+  <rect x="776" y="340" width="288" height="116" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.4"/>
+  <text class="h3" x="790" y="363" fill="#166534">内核态：Verifier 门神 + 只读 RISC 虚拟机</text>
+  <text class="small" x="790" y="386">• Verifier 静态证明：无死循环、指针不越界</text>
+  <text class="small" x="790" y="406">• JIT 编译为本机指令，11 寄存器 r0-r10 (r1=ctx)</text>
+  <text class="small" x="790" y="426">• 挂载任意 tracepoint / kprobe / syscall 入口</text>
+  <text class="small" x="790" y="445">• 仅许调用受控 BPF_CALL helper（如取 PID）</text>
+
+  <rect x="776" y="472" width="288" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text class="h3" x="790" y="494" fill="#047857">代价：内核全路径可观测 · 无需改内核</text>
+  <text class="small" x="790" y="516">• 把 strace / inotify 泛化为可编程内核探针</text>
+  <text class="small" x="790" y="536">• 既能拿 PID/延迟分布，又能跨 VFS、Block I/O、</text>
+  <text class="small" x="790" y="555">  网络栈与输入子系统做毫秒级联合诊断</text>
+</svg>

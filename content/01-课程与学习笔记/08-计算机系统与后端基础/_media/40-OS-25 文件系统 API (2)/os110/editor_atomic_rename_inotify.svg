@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 12px; }
+      .code-sm { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 11px; }
+      .badge { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="560" rx="14"/>
+  <text class="title" x="36" y="42">工程陷阱与修复：编辑器“写临时文件 + rename 原子替换”为何令单文件监听脱钩</text>
+  <text class="subtitle" x="36" y="66">延伸解释：Vim / VS Code / 配置中心热更新中 inode 偷梁换柱的状态转移，以及微服务 fsnotify 父目录监听标准范式</text>
+
+  <!-- Top Box: Wrong approach -->
+  <rect x="36" y="88" width="1048" height="224" rx="12" fill="#FFF7ED" stroke="#FB923C" stroke-width="2"/>
+  <rect x="36" y="88" width="1048" height="38" rx="12" fill="#FFEDD5"/>
+  <text class="h2" x="56" y="113" fill="#9A3412">❌ 错误姿势：直接把 watch 绑在单文件上  inotify_add_watch(fd, "config.yaml", IN_MODIFY)</text>
+
+  <!-- Step 1 -->
+  <rect x="56" y="140" width="300" height="154" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+  <text class="h3" x="72" y="164" fill="#C2410C">1. 初态：wd_1 绑定的是旧 inode #101</text>
+  <rect x="72" y="176" width="268" height="44" rx="6" fill="#FEF3C7"/>
+  <text class="code-sm" x="84" y="195" fill="#92400E">dentry "config.yaml" ──► inode #101</text>
+  <text class="small" x="84" y="212" fill="#92400E">内容: port: 8080 (nlink = 1)</text>
+  <rect x="72" y="230" width="268" height="50" rx="6" fill="#FEE2E2"/>
+  <text class="small" x="84" y="250" fill="#991B1B" font-weight="700">内核真相：inotify 监控挂载在 inode 结构体</text>
+  <text class="code-sm" x="84" y="269" fill="#991B1B">wd_1 ──► struct inode (#101)</text>
+
+  <line x1="356" y1="217" x2="404" y2="217" stroke="#EA580C" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Step 2 -->
+  <rect x="408" y="140" width="310" height="154" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+  <text class="h3" x="424" y="164" fill="#C2410C">2. 编辑器保存：新建临时文件 + rename</text>
+  <text class="small" x="424" y="187">为防写一半断电损坏原文件，Vim/VS Code 执行：</text>
+  <text class="code-sm" x="424" y="208" fill="#7C2D12">① open("config.yaml.tmp", O_CREAT)</text>
+  <text class="small" x="438" y="226">分配全新 inode #209，写入 port: 9090 + fsync</text>
+  <text class="code-sm" x="424" y="248" fill="#7C2D12">② rename("config.yaml.tmp", "config.yaml")</text>
+  <text class="small" x="438" y="267">目录项瞬间改指 #209，旧 #101 引用计数归零！</text>
+
+  <line x1="718" y1="217" x2="766" y2="217" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+  <!-- Step 3 -->
+  <rect x="770" y="140" width="294" height="154" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+  <text class="h3" x="786" y="164" fill="#991B1B">3. 终态：wd_1 随旧 inode 陪葬，彻底失联</text>
+  <rect x="786" y="176" width="262" height="44" rx="6" fill="#DCFCE7"/>
+  <text class="code-sm" x="796" y="195" fill="#166534">现役 "config.yaml" ──► inode #209</text>
+  <text class="small" x="796" y="212" fill="#166534">无任何 watch 绑定！(后续修改零通知)</text>
+  <rect x="786" y="230" width="262" height="50" rx="6" fill="#FEE2E2"/>
+  <text class="code-sm" x="796" y="250" fill="#991B1B">废弃 inode #101 销毁 ─► IN_IGNORED</text>
+  <text class="small" x="796" y="269" fill="#991B1B">Agent / 微服务永远停留在旧配置状态！</text>
+
+  <!-- Bottom Box: Right approach -->
+  <rect x="36" y="332" width="1048" height="204" rx="12" fill="#F0FDF4" stroke="#22C55E" stroke-width="2"/>
+  <rect x="36" y="332" width="1048" height="38" rx="12" fill="#DCFCE7"/>
+  <text class="h2" x="56" y="357" fill="#166534">✅ 生产级正确姿势（Go fsnotify / 常驻 Agent 规范）：监听父目录 "/etc/app/" 并按文件名过滤</text>
+
+  <!-- Good Step A -->
+  <rect x="56" y="384" width="300" height="134" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text class="h3" x="72" y="408" fill="#15803D">A. 监听父目录恒定 inode #50</text>
+  <text class="code-sm" x="72" y="432" fill="#14532D">inotify_add_watch(fd, "/etc/app",</text>
+  <text class="code-sm" x="72" y="449" fill="#14532D">  IN_MODIFY | IN_MOVED_TO | IN_CREATE)</text>
+  <text class="small" x="72" y="475">• 无论子文件如何重建替换，父目录 "/etc/app"</text>
+  <text class="small" x="72" y="495">  自身的目录 inode #50 始终存活不变</text>
+
+  <line x1="356" y1="451" x2="404" y2="451" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Good Step B -->
+  <rect x="408" y="384" width="310" height="134" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text class="h3" x="424" y="408" fill="#15803D">B. 原子替换必改父目录项，100% 捕获</text>
+  <text class="small" x="424" y="432">• 原地覆盖写 (`echo &gt; config.yaml`)：</text>
+  <text class="code-sm" x="438" y="450" fill="#166534">收到 mask=IN_MODIFY, name="config.yaml"</text>
+  <text class="small" x="424" y="474">• 编辑器原子替换 (`rename` 进目标名)：</text>
+  <text class="code-sm" x="438" y="492" fill="#166534">收到 mask=IN_MOVED_TO, name="config.yaml"</text>
+
+  <line x1="718" y1="451" x2="766" y2="451" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Good Step C -->
+  <rect x="770" y="384" width="294" height="134" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text class="h3" x="786" y="408" fill="#15803D">C. 匹配 event.name + 重新按路径打开</text>
+  <text class="code-sm" x="786" y="432" fill="#14532D">if ev.Name == "config.yaml" {</text>
+  <text class="code-sm" x="786" y="449" fill="#14532D">    reload("/etc/app/config.yaml")</text>
+  <text class="code-sm" x="786" y="466" fill="#14532D">}</text>
+  <text class="small" x="786" y="492">• 重新走路径解析拿到新 inode #209，永不丢事件</text>
+</svg>

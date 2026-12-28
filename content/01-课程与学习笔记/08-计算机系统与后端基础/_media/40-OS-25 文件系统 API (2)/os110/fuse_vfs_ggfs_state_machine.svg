@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" width="1120" height="610">
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 12px; }
+      .code-sm { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 11px; }
+      .badge { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="610" rx="14"/>
+  <text class="title" x="36" y="42">终极虚拟化 FUSE：用户态文件系统请求回路与《夕立ちのあとで》Galgame 状态机</text>
+  <text class="subtitle" x="36" y="66">内核转发 VFS 请求至用户态 struct fuse_operations：当目录不再对应磁盘块，而是图灵完备的 C 程序（据 ggfs.c 绘制）</text>
+
+  <!-- Left Panel: VFS <-> /dev/fuse <-> ggfs daemon -->
+  <rect x="36" y="88" width="516" height="496" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text class="h2" x="54" y="116" fill="#1E40AF">1. FUSE 跨态转发回路 (Everything is a Callback)</text>
+
+  <!-- Shell App -->
+  <rect x="54" y="132" width="210" height="96" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text class="h3" x="68" y="154" fill="#1E3A8A">普通 Shell / UNIX 工具</text>
+  <text class="code-sm" x="68" y="176" fill="#1E40AF">$ ls /tmp/ggfs</text>
+  <text class="code-sm" x="68" y="194" fill="#1E40AF">$ echo &gt; "2.お菓子コーナーへ"</text>
+  <text class="small" x="68" y="215">完全不知底层是 Galgame</text>
+
+  <!-- ggfs Daemon -->
+  <rect x="296" y="132" width="236" height="196" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text class="h3" x="310" y="154" fill="#065F46">用户态守护进程 ./ggfs</text>
+  <text class="code-sm" x="310" y="175" fill="#047857">struct fuse_operations {</text>
+  <text class="code-sm" x="318" y="193" fill="#064E3B">.getattr = ggfs_getattr,</text>
+  <text class="code-sm" x="318" y="210" fill="#064E3B">.readdir = ggfs_readdir,</text>
+  <text class="code-sm" x="318" y="227" fill="#064E3B">.read    = ggfs_read,</text>
+  <text class="code-sm" x="318" y="244" fill="#B45309" font-weight="700">.write   = ggfs_write,</text>
+  <text class="code-sm" x="310" y="261" fill="#047857">};</text>
+  <text class="small" x="310" y="284">• write 命中选项名 → 推进内存状态</text>
+  <text class="code-sm" x="318" y="302" fill="#065F46">game.current = next_idx;</text>
+  <text class="small" x="310" y="320">• fork 写 /dev/tty 刷立绘与台词</text>
+
+  <!-- Kernel VFS + FUSE Driver -->
+  <rect x="54" y="262" width="210" height="118" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text class="h3" x="68" y="284" fill="#92400E">Linux 内核 (VFS + FUSE)</text>
+  <text class="small" x="68" y="306">1. VFS 查挂载表命中 fuse.ggfs</text>
+  <text class="small" x="68" y="326">2. 封装请求写入 /dev/fuse 管道</text>
+  <text class="small" x="68" y="346">3. 收到用户态返回值后唤醒 ls</text>
+  <text class="small" x="68" y="366">（支持 setxattr 等完整语义）</text>
+
+  <line x1="158" y1="228" x2="158" y2="260" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text class="small" x="72" y="249" fill="#1D4ED8">syscall</text>
+
+  <line x1="264" y1="304" x2="294" y2="266" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <line x1="294" y1="292" x2="264" y2="330" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text class="code-sm" x="235" y="256" fill="#92400E">/dev/fuse</text>
+
+  <!-- Hidden Directory Hack Card -->
+  <rect x="54" y="398" width="478" height="168" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+  <text class="h3" x="70" y="422" fill="#5B21B6">课堂脑洞拆解：如何用 FUSE 实现“真·隐藏目录” .学习资料114514 ？</text>
+  <text class="small" x="70" y="446">• 传统点文件（如 .git）只是 ls 默认过滤，执行 ls -a（调 getdents64）立刻原形毕露。</text>
+  <text class="small" x="70" y="468">• 在 FUSE（以及内核 /proc）中，“列出目录”与“按名查找进入”是两个独立回调函数：</text>
+  <text class="code-sm" x="74" y="491" fill="#6D28D9">1) readdir("/")         ─► 故意不填 ".学习资料114514" (ls -a 盲区)</text>
+  <text class="code-sm" x="74" y="511" fill="#047857">2) getattr("/.学习...") ─► 精确匹配口令时返回 S_IFDIR | 0755</text>
+  <text class="small" x="70" y="536">• 效果：任何程序执行 ls -la / find / getdents64 均完全看不到它，但输入</text>
+  <text class="code-sm" x="82" y="554" fill="#5B21B6">cd .学习资料114514</text>
+  <text class="small" x="232" y="554">（触发 lookup/getattr + chdir）却能畅通无阻直接进入！</text>
+
+  <!-- Right Panel: Galgame State Machine -->
+  <rect x="568" y="88" width="516" height="496" rx="12" fill="#FFFFFF" stroke="#FDBA74" stroke-width="2"/>
+  <text class="h2" x="586" y="116" fill="#9A3412">2.《夕立ちのあとで》有向有环图状态机 (script.json)</text>
+
+  <!-- State Nodes -->
+  <!-- start -->
+  <rect x="592" y="138" width="142" height="54" rx="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text class="h3" x="663" y="162" text-anchor="middle" fill="#1E40AF">start (放学后)</text>
+  <text class="small" x="663" y="180" text-anchor="middle" fill="#1E3A8A">便利店入口</text>
+
+  <!-- fridge -->
+  <rect x="592" y="236" width="148" height="56" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text class="h3" x="666" y="259" text-anchor="middle" fill="#92400E">fridge (饮料柜)</text>
+  <text class="small" x="666" y="278" text-anchor="middle" fill="#78350F">半价草莓酸奶</text>
+
+  <!-- snacks -->
+  <rect x="816" y="236" width="152" height="56" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text class="h3" x="892" y="259" text-anchor="middle" fill="#92400E">snacks (零食架)</text>
+  <text class="small" x="892" y="278" text-anchor="middle" fill="#78350F">隔着货架对视</text>
+
+  <!-- ask_milk -->
+  <rect x="592" y="336" width="148" height="56" rx="10" fill="#E0E7FF" stroke="#6366F1" stroke-width="1.8"/>
+  <text class="h3" x="666" y="359" text-anchor="middle" fill="#3730A3">ask_milk</text>
+  <text class="small" x="666" y="378" text-anchor="middle" fill="#312E81">递来一瓶尝尝</text>
+
+  <!-- snack_share -->
+  <rect x="784" y="336" width="164" height="56" rx="10" fill="#E0E7FF" stroke="#6366F1" stroke-width="1.8"/>
+  <text class="h3" x="866" y="359" text-anchor="middle" fill="#3730A3">snack_share</text>
+  <text class="small" x="866" y="378" text-anchor="middle" fill="#312E81">草坪聊到晚霞变紫</text>
+
+  <!-- Endings -->
+  <rect x="592" y="424" width="142" height="44" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+  <text class="h3" x="663" y="444" text-anchor="middle" fill="#166534">Ending A/B</text>
+  <text class="small" x="663" y="460" text-anchor="middle" fill="#15803D">苺ミルク / チャイム</text>
+
+  <rect x="916" y="424" width="148" height="44" rx="8" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.6"/>
+  <text class="h3" x="990" y="444" text-anchor="middle" fill="#991B1B">Ending C</text>
+  <text class="small" x="990" y="460" text-anchor="middle" fill="#B91C1C">半額のアイス (错过)</text>
+
+  <!-- Transitions -->
+  <line x1="663" y1="192" x2="663" y2="234" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text class="small" x="606" y="218">1.飲料へ</text>
+
+  <line x1="726" y1="184" x2="848" y2="234" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text class="small" x="786" y="204">2.お菓子へ</text>
+
+  <!-- Cycle fridge <-> snacks -->
+  <line x1="740" y1="256" x2="814" y2="256" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="814" y1="274" x2="740" y2="274" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text class="small" x="756" y="249" fill="#B45309">3.互跳环</text>
+
+  <!-- fridge -> ask_milk & snack_share -->
+  <line x1="663" y1="292" x2="663" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text class="small" x="588" y="318">1.美味しい?</text>
+
+  <line x1="718" y1="292" x2="820" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text class="small" x="742" y="324">2.アイス</text>
+
+  <!-- snacks -> snack_share & Ending C -->
+  <line x1="882" y1="292" x2="872" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text class="small" x="886" y="318">1.塩ポテト</text>
+
+  <line x1="952" y1="292" x2="990" y2="422" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text class="small" x="984" y="396" style="fill:#B91C1C;font-weight:600">2.看手机</text>
+
+  <!-- ask_milk / snack_share -> Ending A/B -->
+  <line x1="663" y1="392" x2="663" y2="422" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="824" y1="392" x2="718" y2="422" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- Big back-edge cycle: snack_share (3.水を買いに戻る) -> start -->
+  <path d="M 948 364 C 1066 364, 1066 154, 736 154" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-purple)"/>
+  <text class="small" x="942" y="168" style="fill:#6D28D9;font-weight:700">3.水を買いに戻る</text>
+  <text class="small" x="942" y="185" style="fill:#6D28D9">(有向环回到 start!)</text>
+
+  <!-- Bottom Comparison Card -->
+  <rect x="586" y="482" width="480" height="86" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4"/>
+  <text class="h3" x="600" y="503" fill="#9A3412">同一份状态机的两种 UNIX 文件系统化身：</text>
+  <text class="small" x="600" y="525">• Symlink 版 (ggmaker.py)：真实目录 + ../next 符号链接成环，靠覆写 bash cd() 推进</text>
+  <text class="small" x="600" y="547">• FUSE 版 (ggfs.c)：磁盘零子目录，单层 / 随 game.current 动态变脸，echo 写入即转移</text>
+</svg>

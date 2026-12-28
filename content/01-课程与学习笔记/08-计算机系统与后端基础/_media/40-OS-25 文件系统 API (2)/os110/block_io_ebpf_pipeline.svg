@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580">
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 12px; }
+      .code-sm { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 11px; }
+      .badge { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="580" rx="14"/>
+  <text class="title" x="36" y="42">课堂 bio 演示全链路架构：从 dd conv=fsync 到内核 Block 层 Tracepoint 与用户态状态机</text>
+  <text class="subtitle" x="36" y="66">剖析 bio-trace.bt → bio-state → bio-tui 三级观测管线与块请求 (dev, sector) 四态生命周期（据课堂源码绘制）</text>
+
+  <!-- Kernel Region -->
+  <rect x="36" y="88" width="1048" height="218" rx="12" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2"/>
+  <text class="badge" x="56" y="112" fill="#1E40AF">LINUX 内核空间 I/O 通路与 eBPF 静态 Tracepoint 挂载点</text>
+
+  <!-- Box 1: dd -->
+  <rect x="54" y="126" width="196" height="158" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text class="h3" x="68" y="150" fill="#1E3A8A">1. 测试负载 (make load)</text>
+  <text class="code-sm" x="68" y="174" fill="#1E40AF">dd if=/dev/zero</text>
+  <text class="code-sm" x="68" y="191" fill="#1E40AF">  of=/tmp/bio-load.tmp</text>
+  <text class="code-sm" x="68" y="208" fill="#1E40AF">  bs=4096 count=500</text>
+  <text class="code-sm" x="68" y="225" fill="#B91C1C" font-weight="700">  conv=fsync</text>
+  <text class="small" x="68" y="252">写入 2MB 脏页并调用</text>
+  <text class="small" x="68" y="270">fsync 强制穿透缓存落盘</text>
+
+  <line x1="250" y1="205" x2="284" y2="205" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 2: VFS / Page Cache / jbd2 -->
+  <rect x="288" y="126" width="214" height="158" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text class="h3" x="302" y="150" fill="#1E3A8A">2. Page Cache 与文件系统</text>
+  <text class="small" x="302" y="175">• 普通 write 仅改内存页缓存</text>
+  <text class="small" x="302" y="197">• fsync 触发后台线程与日志：</text>
+  <text class="code-sm" x="312" y="217" fill="#0369A1">kworker/*  (脏页写回)</text>
+  <text class="code-sm" x="312" y="235" fill="#0369A1">jbd2/mmc*  (ext4 日志提交)</text>
+  <text class="small" x="302" y="262">构造 struct bio 提交至块层</text>
+
+  <line x1="502" y1="205" x2="536" y2="205" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 3: Block Layer with 4 Tracepoints -->
+  <rect x="540" y="126" width="322" height="158" rx="8" fill="#FEFCE8" stroke="#F59E0B" stroke-width="2"/>
+  <text class="h3" x="556" y="150" fill="#92400E">3. 通用块层调度队列 (4 大 Tracepoint)</text>
+
+  <rect x="556" y="162" width="136" height="48" rx="6" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text class="code-sm" x="564" y="181" fill="#1E40AF" font-weight="700">[I] rq_insert</text>
+  <text class="small" x="564" y="199">进入调度器排队</text>
+
+  <line x1="692" y1="186" x2="718" y2="186" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <rect x="722" y="162" width="124" height="48" rx="6" fill="#FEF3C7" stroke="#D97706"/>
+  <text class="code-sm" x="730" y="181" fill="#92400E" font-weight="700">[D] rq_issue</text>
+  <text class="small" x="730" y="199">派发给设备驱动</text>
+
+  <rect x="556" y="222" width="136" height="48" rx="6" fill="#FEE2E2" stroke="#EF4444"/>
+  <text class="code-sm" x="564" y="241" fill="#991B1B" font-weight="700">[R] rq_requeue</text>
+  <text class="small" x="564" y="259">设备忙退回队列</text>
+
+  <rect x="722" y="222" width="124" height="48" rx="6" fill="#DCFCE7" stroke="#10B981"/>
+  <text class="code-sm" x="730" y="241" fill="#065F46" font-weight="700">[C] rq_complete</text>
+  <text class="small" x="730" y="259">硬件中断确认落盘</text>
+
+  <line x1="862" y1="186" x2="896" y2="186" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <line x1="896" y1="246" x2="862" y2="246" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Box 4: Physical Disk -->
+  <rect x="900" y="126" width="166" height="158" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text class="h3" x="914" y="150" fill="#334155">4. 物理块设备</text>
+  <text class="small" x="914" y="178">• NVMe SSD / SD 卡</text>
+  <text class="small" x="914" y="200">• 执行扇区 DMA 读写</text>
+  <text class="small" x="914" y="222">• 处理硬件写缓存</text>
+  <text class="code-sm" x="914" y="244" fill="#9D174D" font-weight="700">REQ_PREFLUSH (FF)</text>
+  <text class="small" x="914" y="266">返回完成中断</text>
+
+  <!-- eBPF Ringbuf downward arrow -->
+  <line x1="700" y1="284" x2="215" y2="352" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-green)"/>
+  <rect x="378" y="311" width="320" height="26" rx="13" fill="#D1FAE5" stroke="#34D399"/>
+  <text class="badge" x="538" y="328" text-anchor="middle" fill="#065F46">eBPF VM 提取 args (nsecs, dev, sector, rwbs, comm)</text>
+
+  <!-- User Space Pipeline -->
+  <rect x="36" y="350" width="1048" height="206" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text class="badge" x="56" y="374" fill="#334155">用户态三级流式管线：sudo bpftrace bio-trace.bt  |  python3 bio-state  |  python3 bio-tui</text>
+
+  <!-- Stage A -->
+  <rect x="54" y="388" width="296" height="150" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text class="h3" x="68" y="412" fill="#065F46">Stage 1 · bio-trace.bt</text>
+  <text class="small" x="68" y="434">每触发一次探针输出一行 JSON 事件：</text>
+  <text class="code-sm" x="68" y="456" fill="#064E3B">{"type":"I","ts":81920010,</text>
+  <text class="code-sm" x="68" y="473" fill="#064E3B"> "dev":187695106,"sector":40960,</text>
+  <text class="code-sm" x="68" y="490" fill="#064E3B"> "bytes":4096,"rwbs":"WS",</text>
+  <text class="code-sm" x="68" y="507" fill="#064E3B"> "comm":"jbd2/mmcblk0p2-"}</text>
+  <text class="small" x="68" y="527">零状态聚合，最小化内核态开销</text>
+
+  <line x1="350" y1="463" x2="390" y2="463" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <text class="code-sm" x="356" y="453" fill="#475569">pipe</text>
+
+  <!-- Stage B -->
+  <rect x="394" y="388" width="346" height="150" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text class="h3" x="410" y="412" fill="#1E40AF">Stage 2 · bio-state (有限状态机)</text>
+  <text class="small" x="410" y="434">• 扫描 /sys/block/*/dev 将 major&lt;&lt;20|minor 转设备名</text>
+  <text class="small" x="410" y="454">• 普通请求以 key=(dev, sector) 存入 in_flight 字典</text>
+  <text class="small" x="410" y="474">• 特判 Flush ("F" in rwbs, sector 为 0 或 2^64-1)：</text>
+  <text class="small" x="422" y="492">无 Insert 直接 Issue，单独用 (dev, flush_N) 追踪</text>
+  <text class="code-sm" x="410" y="516" fill="#1D4ED8">端到端延迟 latency_ns = ts_Complete - ts_Insert</text>
+
+  <line x1="740" y1="463" x2="780" y2="463" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <text class="code-sm" x="746" y="453" fill="#475569">pipe</text>
+
+  <!-- Stage C -->
+  <rect x="784" y="388" width="282" height="150" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.6"/>
+  <text class="h3" x="800" y="412" style="fill:#F8FAFC">Stage 3 · bio-tui 可视化面板</text>
+  <text class="small" x="800" y="436" style="fill:#E2E8F0">• 对数缩放瀑布图 log10(lat)/log10(max)：</text>
+  <rect x="812" y="446" width="12" height="12" fill="#22D3EE"/>
+  <text class="small" x="830" y="457" style="fill:#22D3EE;font-weight:600">青色 = Read / Read Ahead</text>
+  <rect x="812" y="466" width="12" height="12" fill="#FACC15"/>
+  <text class="small" x="830" y="477" style="fill:#FACC15;font-weight:600">黄色 = Write / Write Meta</text>
+  <rect x="812" y="486" width="12" height="12" fill="#E879F9"/>
+  <text class="small" x="830" y="497" style="fill:#E879F9;font-weight:600">洋红 = Flush (硬件刷缓存)</text>
+  <text class="small" x="800" y="522" style="fill:#CBD5E1">• 7 档微秒/毫秒直方图 + 进程 I/O 榜</text>
+</svg>

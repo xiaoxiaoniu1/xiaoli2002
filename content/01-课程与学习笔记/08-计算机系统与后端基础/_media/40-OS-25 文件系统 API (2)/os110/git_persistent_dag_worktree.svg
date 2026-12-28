@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650">
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; fill: #1E293B; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 12px; }
+      .code-sm { font-family: "JetBrains Mono", "Menlo", "Consolas", monospace; font-size: 11px; }
+      .badge { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="650" rx="14"/>
+  <text class="title" x="36" y="42">Git 持久化数据结构全景：内容寻址 DAG、引用指针、Stash 双亲与多 Worktree 并发</text>
+  <text class="subtitle" x="36" y="66">Random Read + Append-only Write = 永不覆写历史的时间回溯与 Agent Swarm 零拷贝分支隔离（据课堂板书与实测绘制）</text>
+
+  <!-- Left Top Panel: Git Objects & Refs -->
+  <rect x="36" y="88" width="656" height="302" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text class="h2" x="54" y="114" fill="#1E40AF">1. 可变指针层 (refs/ &amp; HEAD) 与 不可变对象池 (.git/objects/ zlib + SHA-1)</text>
+
+  <!-- Mutable Pointers row -->
+  <rect x="54" y="128" width="172" height="46" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text class="code-sm" x="62" y="147" fill="#92400E" font-weight="700">.git/HEAD (指针的指针)</text>
+  <text class="code-sm" x="62" y="164" fill="#78350F">ref: refs/heads/master</text>
+
+  <line x1="226" y1="151" x2="250" y2="151" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <rect x="254" y="128" width="154" height="46" rx="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+  <text class="code-sm" x="262" y="147" fill="#1E40AF" font-weight="700">refs/heads/master</text>
+  <text class="code-sm" x="262" y="164" fill="#1E3A8A">755ebd91c1a5... (40B)</text>
+
+  <!-- Stash commit & index commit (Verified erratum!) -->
+  <rect x="424" y="126" width="250" height="74" rx="6" fill="#FCE7F3" stroke="#EC4899" stroke-width="1.5"/>
+  <text class="code-sm" x="434" y="145" fill="#9D174D" font-weight="700">refs/stash (2f6efd: WIP commit)</text>
+  <text class="small" x="434" y="164" fill="#831843">• Parent 1 指向当时的 HEAD 提交</text>
+  <text class="small" x="434" y="181" fill="#831843">• Parent 2 指向暂存区快照 (index commit)</text>
+  <text class="small" x="434" y="196" fill="#9D174D">※ 多次 stash 栈由 logs/refs/stash 维护</text>
+
+  <!-- Immutable Objects area -->
+  <rect x="54" y="212" width="620" height="164" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text class="badge" x="68" y="232" fill="#475569">只追加不可变对象区 (.git/objects/XX/YYYY... —— 只要不执行 git gc，任何孤儿节点均可从 reflog 恢复)</text>
+
+  <!-- Root Commit CA -->
+  <rect x="68" y="246" width="136" height="52" rx="6" fill="#DCFCE7" stroke="#10B981" stroke-width="1.5"/>
+  <text class="code-sm" x="76" y="264" fill="#065F46" font-weight="700">commit ba1ce3</text>
+  <text class="small" x="76" y="281" fill="#065F46">"add a.txt" (初版)</text>
+  <text class="code-sm" x="76" y="294" fill="#047857">← .git/TAIL 指针</text>
+
+  <!-- Commit B -->
+  <rect x="246" y="246" width="144" height="52" rx="6" fill="#DCFCE7" stroke="#10B981" stroke-width="1.8"/>
+  <text class="code-sm" x="254" y="264" fill="#065F46" font-weight="700">commit 755ebd</text>
+  <text class="small" x="254" y="282" fill="#065F46">"modify a.txt"</text>
+  <text class="code-sm" x="254" y="295" fill="#047857">parent: ba1ce3</text>
+
+  <line x1="246" y1="272" x2="206" y2="272" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="316" y1="174" x2="316" y2="244" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="424" y1="176" x2="365" y2="244" stroke="#DB2777" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Tree & Blob for CA -->
+  <rect x="68" y="316" width="164" height="46" rx="6" fill="#E0F2FE" stroke="#0284C7"/>
+  <text class="code-sm" x="76" y="334" fill="#075985">tree a69b2f (a.txt)</text>
+  <text class="code-sm" x="76" y="351" fill="#0369A1">└─► blob e965 ("Hello")</text>
+  <line x1="136" y1="298" x2="136" y2="314" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Tree & Blob for B -->
+  <rect x="242" y="316" width="214" height="46" rx="6" fill="#E0F2FE" stroke="#0284C7"/>
+  <text class="code-sm" x="249" y="334" fill="#075985">tree 25086a (100644 a.txt)</text>
+  <text class="code-sm" x="249" y="351" fill="#0369A1">└─► blob 3fa0d4 ("Hello,World")</text>
+  <line x1="318" y1="298" x2="318" y2="314" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Index snapshot commit for Stash -->
+  <rect x="466" y="256" width="198" height="106" rx="6" fill="#FDF2F8" stroke="#F472B6"/>
+  <text class="code-sm" x="466" y="276" fill="#9D174D" font-weight="700">commit 32bcad (index 快照)</text>
+  <text class="small" x="466" y="296" fill="#831843">保存 git add 暂存区目录树</text>
+  <text class="small" x="466" y="316" fill="#831843">使 git stash pop --index 能</text>
+  <text class="small" x="466" y="336" fill="#831843">精确还原“已暂存 vs 未暂存”</text>
+  <line x1="550" y1="200" x2="550" y2="254" stroke="#DB2777" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Right Top Panel: Merge vs Rebase -->
+  <rect x="708" y="88" width="376" height="302" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2"/>
+  <text class="h2" x="726" y="114" fill="#5B21B6">2. 分叉提交收敛：Merge vs Rebase</text>
+
+  <!-- Merge Box -->
+  <rect x="724" y="126" width="344" height="114" rx="8" fill="#F5F3FF" stroke="#A78BFA"/>
+  <text class="h3" x="738" y="147" fill="#5B21B6">Merge：只追加双亲合并节点 E（安全保真）</text>
+  <text class="code-sm" x="738" y="172" fill="#4C1D95">      ┌──► A ──► B ──┐</text>
+  <text class="code-sm" x="738" y="189" fill="#4C1D95">CA ───┤              ├──► E (parent: B, D)</text>
+  <text class="code-sm" x="738" y="206" fill="#4C1D95">      └──► C ──► D ──┘</text>
+  <text class="small" x="738" y="228">保留真实并发开发拓扑，绝不篡改已有 commit hash</text>
+
+  <!-- Rebase Box -->
+  <rect x="724" y="250" width="344" height="126" rx="8" fill="#FEF2F2" stroke="#F87171"/>
+  <text class="h3" x="738" y="271" fill="#991B1B">Rebase：reset 到 D 后逐个重放补丁 Δ1, Δ2</text>
+  <text class="code-sm" x="738" y="294" fill="#7F1D1D">CA ──► C ──► D ──(Δ1)──► A' ──(Δ2)──► B'</text>
+  <text class="code-sm" x="738" y="311" fill="#94A3B8">  └─(旧 A → B 沦为无主分支，留存 reflog)</text>
+  <text class="small" x="738" y="334" fill="#991B1B">• 本质：cherry-pick = git diff CA A | git apply</text>
+  <text class="small" x="738" y="354" fill="#991B1B">• 风险：连环冲突 + 无语法冲突的静默语义逻辑炸弹！</text>
+
+  <!-- Bottom Full-Width Panel: Git Worktree for AI Agent Swarms -->
+  <rect x="36" y="408" width="1048" height="218" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="2"/>
+  <text class="h2" x="56" y="435" fill="#065F46">3. 从单线程 Git 到多 Agent 并发 (Agent Swarm)：git worktree 零拷贝共享持久化对象池</text>
+
+  <!-- Shared .git/objects center box -->
+  <rect x="374" y="452" width="372" height="156" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text class="h3" x="560" y="476" text-anchor="middle" fill="#065F46">主仓库共享内核 (/repo/.git/)</text>
+  <rect x="392" y="488" width="336" height="46" rx="6" fill="#D1FAE5"/>
+  <text class="code-sm" x="560" y="508" text-anchor="middle" fill="#064E3B" font-weight="700">.git/objects/* (只读持久化对象库，全员共享 1 份)</text>
+  <text class="small" x="560" y="525" text-anchor="middle" fill="#065F46">复制快照代价 = O(1) 新建几个字节的引用指针！</text>
+  <rect x="392" y="544" width="336" height="50" rx="6" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text class="code-sm" x="404" y="564" fill="#166534">.git/worktrees/hot-fix/ {HEAD, index, commondir}</text>
+  <text class="code-sm" x="404" y="582" fill="#166534">.git/worktrees/agent-2/ {HEAD, index, commondir}</text>
+
+  <!-- Left: Main Worktree -->
+  <rect x="56" y="458" width="272" height="144" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text class="h3" x="72" y="482" fill="#047857">主工作区 /repo (主控 Agent)</text>
+  <text class="small" x="72" y="506">• 独立工作树文件 + 主 .git/HEAD (main)</text>
+  <text class="small" x="72" y="528">• 告别老板连环夺命电话下的 git stash 地狱</text>
+  <text class="small" x="72" y="550">• 汇总审阅各 Sub-agent 分支并执行</text>
+  <text class="code-sm" x="72" y="572" fill="#065F46">git merge hot-fix / agent-2</text>
+
+  <line x1="328" y1="528" x2="372" y2="528" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Right: Linked Worktrees -->
+  <rect x="792" y="458" width="272" height="144" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text class="h3" x="808" y="482" fill="#047857">子工作区 ../hot-fix (Sub-agent)</text>
+  <text class="code-sm" x="808" y="505" fill="#065F46">$ git worktree add ../hot-fix</text>
+  <text class="small" x="808" y="527">• 目录内 .git 不是文件夹，而是 50B 文本文件：</text>
+  <text class="code-sm" x="808" y="547" fill="#B45309">gitdir: /repo/.git/worktrees/hot-fix</text>
+  <text class="small" x="808" y="570">• 独立 HEAD 与 index，并行改代码跑测试</text>
+  <text class="small" x="808" y="589">  互不踩踏工作区，Test-time Scaling 刚需</text>
+
+  <line x1="792" y1="546" x2="748" y2="562" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+</svg>
