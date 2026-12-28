@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="325" viewBox="0 0 1000 325" role="img"><title>错误消息到了哪里，又多了什么线索</title><rect width="1000" height="325" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">错误消息到了哪里，又多了什么线索</text>
+<text x="187" y="103.48" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="22" fill="#205CA3" font-weight="700">simple.queue  ·  0</text>
+<polyline points="56,140 316,140" stroke="#486076" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="56,194 316,194" stroke="#486076" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="329,164 601,164" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="590.1946347717678,158.78041359066523 601,164 590.1946347717678,169.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="465.0" y="154.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">恢复器另行发布</text>
+<text x="771" y="103.48" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="22" fill="#087568" font-weight="700">error.queue  ·  1</text>
+<polyline points="635,140 895,140" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="635,194 895,194" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="640" y="146" width="60" height="42" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="670.0" y="173.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">M</text>
+<polyline points="666,199 666,230 249,230 249,253" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="254.21958640933477,242.19463477176788 249,253 243.78041359066523,242.19463477176788" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<polyline points="667,230 777,230" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="766.1946347717678,224.78041359066523 777,230 766.1946347717678,235.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<polyline points="777,230 777,252" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="46" y="256" width="408" height="45" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="250.0" y="284.96" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">正文   hello, error queue</text>
+<rect x="508" y="256" width="451" height="45" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="733.5" y="284.96" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">x-exception-message   / by zero</text>
+</svg>

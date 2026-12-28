@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="374" viewBox="0 0 920 374" role="img" aria-labelledby="t d"><title id="t">课堂讲义中的两条路由，第二次发布从哪里开始？</title>
+<desc id="d">normal_queue 在拒绝不重排后触发死信发布，dlx_exchange 凭 dlx_key 转到 dlx_queue</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="372" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">课堂讲义中的两条路由，第二次发布从哪里开始？</text>
+<rect x="24" y="69" width="872" height="121" rx="10" fill="#fff6f2" stroke="#d88671" stroke-width="1.5"/>
+<rect x="24" y="222" width="872" height="126" rx="10" fill="#fffaeb" stroke="#d8ad4a" stroke-width="1.5"/>
+<rect x="41" y="102" width="108" height="52" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="95.0" y="134.1" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">生产者</text>
+<polyline points="149,128 186,128" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#ab361c" points="186,128 175.4,133.5 175.4,122.5"/>
+<rect x="186" y="102" width="190" height="52" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="281.0" y="134.1" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">normal_exchange</text>
+<polyline points="376,128 589,128" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#ab361c" points="589,128 578.4,133.5 578.4,122.5"/>
+<text x="483" y="113.8" text-anchor="middle" font-size="17" font-weight="450" fill="#ab361c">normal_routing_key</text>
+<rect x="589" y="102" width="160" height="52" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="669.0" y="134.1" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">normal_queue</text>
+<polyline points="749,116 784,116" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#ab361c" points="784,116 773.4,121.5 773.4,110.5"/>
+<rect x="784" y="93" width="97" height="69" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="832.5" y="121.3" text-anchor="middle" font-size="17" font-weight="550" fill="#ab361c">普通</text>
+<text x="832.5" y="145.3" text-anchor="middle" font-size="17" font-weight="550" fill="#ab361c">消费者</text>
+<polyline points="833,162 833,175 670,175 670,154" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#ab361c" points="670,154 675.5,164.6 664.5,164.6"/>
+<text x="513" y="177.8" text-anchor="middle" font-size="17" font-weight="450" fill="#ab361c">消费者拒绝且不重排</text>
+<polyline points="627,154 627,205 266,205 266,254" stroke="#915500" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#915500" points="266,254 260.5,243.4 271.5,243.4"/>
+<text x="117" y="270.8" text-anchor="middle" font-size="17" font-weight="450" fill="#915500">死信交换机</text>
+<rect x="186" y="254" width="190" height="52" rx="10" fill="#fff5d8" stroke="#915500" stroke-width="1.5"/>
+<text x="281.0" y="286.1" text-anchor="middle" font-size="18" font-weight="550" fill="#915500">dlx_exchange</text>
+<polyline points="376,280 589,280" stroke="#915500" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#915500" points="589,280 578.4,285.5 578.4,274.5"/>
+<text x="483" y="266.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">dlx_key</text>
+<rect x="589" y="254" width="160" height="52" rx="10" fill="#fff5d8" stroke="#915500" stroke-width="1.5"/>
+<text x="669.0" y="286.1" text-anchor="middle" font-size="18" font-weight="550" fill="#915500">dlx_queue</text>
+<polyline points="749,280 784,280" stroke="#915500" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#915500" points="784,280 773.4,285.5 773.4,274.5"/>
+<rect x="784" y="245" width="97" height="70" rx="10" fill="#fff5d8" stroke="#915500" stroke-width="1.5"/>
+<text x="832.5" y="273.8" text-anchor="middle" font-size="17" font-weight="550" fill="#915500">死信</text>
+<text x="832.5" y="297.8" text-anchor="middle" font-size="17" font-weight="550" fill="#915500">消费者</text>
+<text x="459" y="331.8" text-anchor="middle" font-size="17" font-weight="450" fill="#915500">普通队列上的两个参数决定第二跳去哪个交换机、带哪个键。</text>
+</g></svg>

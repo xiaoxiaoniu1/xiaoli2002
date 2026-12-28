@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img"><title>业务语言、线上协议和服务端实现各约束哪一层</title><rect width="1000" height="270" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">业务语言、线上协议和服务端实现各约束哪一层</text>
+<rect x="36" y="90" width="244" height="104" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="158.0" y="135.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">Java 业务</text>
+<text x="158.0" y="162.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">客户端库</text>
+<rect x="716" y="90" width="247" height="104" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="839.5" y="135.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">RabbitMQ 服务端</text>
+<text x="839.5" y="162.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">Erlang 实现</text>
+<polyline points="284,142 710,142" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="699.1946347717678,136.78041359066523 710,142 699.1946347717678,147.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="497.0" y="132.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">AMQP 0-9-1  消息帧</text>
+<polyline points="710,170 284,170" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="294.8053652282321,175.21958640933477 284,170 294.8053652282321,164.78041359066523" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="499" y="236.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#486076" font-weight="500">举例：双方都支持这个版本时，客户端才能按相同规则读写。</text>
+</svg>

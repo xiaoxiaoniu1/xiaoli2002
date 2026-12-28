@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="305" viewBox="0 0 920 305" role="img" aria-labelledby="t d"><title id="t">一个生产者只发十次，两名消费者从同一处领取</title>
+<desc id="d">队首 0 交给 A，下一条 1 给 B，首轮两边最终各得五条</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="303" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">一个生产者只发十次，两名消费者从同一处领取</text>
+<rect x="24" y="116" width="172" height="78" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="110.0" y="148.5" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">生产者</text>
+<text x="110.0" y="174.5" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">消息 0 至 9</text>
+<polyline points="196,155 258,155" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="258,155 247.4,160.5 247.4,149.5"/>
+<rect x="258" y="116" width="264" height="78" rx="10" fill="#ffffff" stroke="#455f77" stroke-width="1.5"/>
+<text x="390" y="98.5" text-anchor="middle" font-size="19" font-weight="600" fill="#455f77">队列 jiandan</text>
+<circle cx="293" cy="155" r="20" fill="#eaf1ff" stroke="#2452ad" stroke-width="2"/>
+<text x="293" y="161.1" text-anchor="middle" font-size="18" font-weight="600" fill="#2452ad">9</text>
+<circle cx="350" cy="155" r="20" fill="#eaf1ff" stroke="#2452ad" stroke-width="2"/>
+<text x="350" y="161.1" text-anchor="middle" font-size="18" font-weight="600" fill="#2452ad">…</text>
+<circle cx="407" cy="155" r="20" fill="#eaf1ff" stroke="#2452ad" stroke-width="2"/>
+<text x="407" y="161.1" text-anchor="middle" font-size="18" font-weight="600" fill="#2452ad">1</text>
+<circle cx="485" cy="155" r="20" fill="#eaf1ff" stroke="#2452ad" stroke-width="2"/>
+<text x="485" y="161.1" text-anchor="middle" font-size="18" font-weight="600" fill="#2452ad">0</text>
+<text x="483" y="221.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">队首</text>
+<polyline points="522,155 561,155 561,102 624,102" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="624,102 613.4,107.5 613.4,96.5"/>
+<polyline points="522,155 561,155 561,211 624,211" stroke="#915500" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#915500" points="624,211 613.4,216.5 613.4,205.5"/>
+<text x="746" y="73.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">窗口 A</text>
+<rect x="624" y="77" width="267" height="50" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<circle cx="652" cy="102" r="17" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="652" y="108.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">0</text>
+<circle cx="704" cy="102" r="17" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="704" y="108.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">2</text>
+<circle cx="756" cy="102" r="17" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="756" y="108.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">4</text>
+<circle cx="808" cy="102" r="17" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="808" y="108.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">6</text>
+<circle cx="860" cy="102" r="17" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="860" y="108.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">8</text>
+<text x="746" y="182.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">窗口 B</text>
+<rect x="624" y="186" width="267" height="50" rx="10" fill="#fff5d8" stroke="#915500" stroke-width="1.5"/>
+<circle cx="652" cy="211" r="17" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="652" y="217.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">1</text>
+<circle cx="704" cy="211" r="17" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="704" y="217.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">3</text>
+<circle cx="756" cy="211" r="17" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="756" y="217.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">5</text>
+<circle cx="808" cy="211" r="17" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="808" y="217.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">7</text>
+<circle cx="860" cy="211" r="17" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="860" y="217.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">9</text>
+<text x="460" y="277.1" text-anchor="middle" font-size="18" font-weight="450" fill="#455f77">右侧是本轮两份打印记录。每个编号只沿一个分支走，先启动好两个消费者。</text>
+</g></svg>

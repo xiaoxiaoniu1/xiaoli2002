@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="237" viewBox="0 0 960 237"><rect width="960" height="237" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="237" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">同名字段，两种解释</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="41.0" y="124.0" width="166" height="40" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="124" y="151.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">i_mode</text>
+<path d="M211 144 L320.3353843497871 101.80037797025761" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="325,100 316.5020581328487,109.83793596353 312.0960748301081,98.42243377006565" fill="#087D78"/>
+<rect x="331.0" y="78.0" width="262" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="462" y="107.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">普通 · 789</text>
+<path d="M602 100 L687.0 100.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="692,100 680.5296728380684,106.11813654622506 680.5296728380684,93.88186345377494" fill="#087D78"/>
+<rect x="698.5" y="80.0" width="215" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="806" y="107.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">数据块 789</text>
+<path d="M211 144 L320.3353843497871 186.1996220297424" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="325,188 312.0960748301081,189.57756622993435 316.5020581328487,178.16206403647" fill="#087D78"/>
+<rect x="331.0" y="166.0" width="262" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="462" y="195.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">字符 · 0x0402</text>
+<path d="M602 188 L687.0 188.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="692,188 680.5296728380684,194.11813654622506 680.5296728380684,181.88186345377494" fill="#087D78"/>
+<rect x="698.5" y="168.0" width="215" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="806" y="195.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">主 4，次 2</text>
+</svg>

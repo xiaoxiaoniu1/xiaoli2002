@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="408" viewBox="0 0 920 408" role="img" aria-labelledby="t d"><title id="t">管理端只收到发布确认时，D7 走到了哪一步？</title>
+<desc id="d">管理端得到发布确认，节点向队列确认投递，管理端另收 D7 的执行结果</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="406" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">管理端只收到发布确认时，D7 走到了哪一步？</text>
+<rect x="33" y="65" width="182" height="43" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="124.0" y="93.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">管理端</text>
+<polyline points="124,108 124,351" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.8" stroke-dasharray="7 6"/>
+<rect x="369" y="65" width="182" height="43" rx="10" fill="#f1f5f9" stroke="#455f77" stroke-width="1.5"/>
+<text x="460.0" y="93.0" text-anchor="middle" font-size="19" font-weight="550" fill="#455f77">RabbitMQ</text>
+<polyline points="460,108 460,351" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.8" stroke-dasharray="7 6"/>
+<rect x="705" y="65" width="182" height="43" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="796.0" y="93.0" text-anchor="middle" font-size="19" font-weight="550" fill="#006f63">节点 A</text>
+<polyline points="796,108 796,351" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.8" stroke-dasharray="7 6"/>
+<circle cx="124" cy="155" r="4" fill="#2452ad" stroke="none" stroke-width="2"/>
+<polyline points="124,155 460,155" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="460,155 449.4,160.5 449.4,149.5"/>
+<text x="292.0" y="143.1" text-anchor="middle" font-size="18" font-weight="450" fill="#2452ad">发布任务 D7</text>
+<circle cx="460" cy="199" r="4" fill="#2452ad" stroke="none" stroke-width="2"/>
+<polyline points="460,199 124,199" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="124,199 134.6,193.5 134.6,204.5"/>
+<text x="292.0" y="187.1" text-anchor="middle" font-size="18" font-weight="450" fill="#2452ad">发布确认</text>
+<circle cx="460" cy="243" r="4" fill="#006f63" stroke="none" stroke-width="2"/>
+<polyline points="460,243 796,243" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="796,243 785.4,248.5 785.4,237.5"/>
+<text x="628.0" y="231.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">投递 D7</text>
+<circle cx="796" cy="287" r="4" fill="#006f63" stroke="none" stroke-width="2"/>
+<polyline points="796,287 460,287" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="460,287 470.6,281.5 470.6,292.5"/>
+<text x="628.0" y="275.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">消费 ACK</text>
+<rect x="630" y="165" width="235" height="46" rx="10" fill="#fff5d8" stroke="#915500" stroke-width="1.5"/>
+<text x="747.5" y="194.1" text-anchor="middle" font-size="18" font-weight="550" fill="#915500">已路由，尚未执行</text>
+<text x="240" y="270.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">管理端尚无执行结果</text>
+<circle cx="796" cy="343" r="4" fill="#915500" stroke="none" stroke-width="2"/>
+<polyline points="796,343 124,343" stroke="#915500" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#915500" points="124,343 134.6,337.5 134.6,348.5"/>
+<text x="460.0" y="331.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">回报 D7/A 执行结果（独立路径）</text>
+<text x="460" y="386.1" text-anchor="middle" font-size="18" font-weight="450" fill="#455f77">一种可能的顺序。节点已保存执行结果，才发出消费 ACK。</text>
+</g></svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="503" viewBox="0 0 1120 503" role="img" aria-labelledby="title description"><title id="title">知道末尾在哪里，不等于已经收齐</title><desc id="description">知道末尾在哪里，不等于已经收齐</desc>
+<rect x="1" y="1" width="1118" height="501" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">知道末尾在哪里，不等于已经收齐</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">乱序重组</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="44" y="195.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第三片先到</text>
+<rect x="232" y="156" width="612.568" height="64" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="538.784" y="195.935" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">还缺前 2960 B</text>
+<rect x="845.568" y="156" width="210.432" height="64" rx="3" fill="#FFEDD7" stroke="#FFFFFF" stroke-width="1"/>
+<text x="951.284" y="195.935" font-size="23" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第三片</text>
+<text x="44" y="291.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">再到第一片</text>
+<rect x="232" y="252" width="305.784" height="64" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="385.392" y="291.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第一片</text>
+<rect x="538.784" y="252" width="305.784" height="64" rx="3" fill="#FDE6E8" stroke="#FFFFFF" stroke-width="1"/>
+<text x="692.176" y="291.935" font-size="23" font-weight="600" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">仍缺 1480 B</text>
+<rect x="845.568" y="252" width="210.432" height="64" rx="3" fill="#FFEDD7" stroke="#FFFFFF" stroke-width="1"/>
+<text x="951.284" y="291.935" font-size="23" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第三片</text>
+<text x="44" y="387.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">最后到第二片</text>
+<rect x="232" y="348" width="305.784" height="64" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="385.392" y="387.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第一片</text>
+<rect x="538.784" y="348" width="305.784" height="64" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="692.176" y="387.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">补齐中间</text>
+<rect x="845.568" y="348" width="210.432" height="64" rx="3" fill="#FFEDD7" stroke="#FFFFFF" stroke-width="1"/>
+<text x="951.284" y="387.935" font-size="23" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第三片</text>
+<text x="232" y="126.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<polyline points="232.0,137.0 232.0,149.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="538.784" y="126.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1480</text>
+<polyline points="538.8,137.0 538.8,149.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="845.568" y="126.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2960</text>
+<polyline points="845.6,137.0 845.6,149.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="1057" y="126.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3980</text>
+<polyline points="1057.0,137.0 1057.0,149.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="28" y="428" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="463.901" font-size="22.9" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从 0 起数原载荷字节，最右的 3980 是开区间端点。第二行已经收到 2500 B，中间那段仍不能跳过。</text>
+</svg>

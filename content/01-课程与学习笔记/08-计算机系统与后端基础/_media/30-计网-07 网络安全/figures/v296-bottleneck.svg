@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="413" viewBox="0 0 1120 413" role="img" aria-labelledby="title description"><title id="title">入口已经拥挤，后端却可能很空闲</title><desc id="description">入口已经拥挤，后端却可能很空闲</desc>
+<rect x="1" y="1" width="1118" height="411" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入口已经拥挤，后端却可能很空闲</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可用性</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="194" y="132.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">正常请求到达入口</text>
+<text x="565" y="132.59" font-size="22" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接入容量有限</text>
+<text x="936" y="132.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">实际送达服务的请求</text>
+<polyline points="75.0,172.0 348.0,172.0" stroke="#2259A3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="362" cy="172" r="6" fill="#A84B10" stroke="none" stroke-width="2"/>
+<polyline points="75.0,195.0 348.0,195.0" stroke="#2259A3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="362.0,195.0 700.4,195.0" stroke="#A84B10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="707.0,195.0 695.0,188.6 695.0,201.4" fill="#A84B10"/>
+<polyline points="720.0,195.0 1033.4,195.0" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="1040.0,195.0 1028.0,188.6 1028.0,201.4" fill="#007466"/>
+<polyline points="75.0,218.0 348.0,218.0" stroke="#2259A3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="362" cy="218" r="6" fill="#A84B10" stroke="none" stroke-width="2"/>
+<polyline points="75.0,241.0 348.0,241.0" stroke="#2259A3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="362.0,241.0 700.4,241.0" stroke="#A84B10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="707.0,241.0 695.0,234.6 695.0,247.4" fill="#A84B10"/>
+<polyline points="720.0,241.0 1033.4,241.0" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="1040.0,241.0 1028.0,234.6 1028.0,247.4" fill="#007466"/>
+<polyline points="75.0,264.0 348.0,264.0" stroke="#2259A3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="362" cy="264" r="6" fill="#A84B10" stroke="none" stroke-width="2"/>
+<polyline points="75.0,287.0 348.0,287.0" stroke="#2259A3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="362.0,287.0 700.4,287.0" stroke="#A84B10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="707.0,287.0 695.0,280.6 695.0,293.4" fill="#A84B10"/>
+<polyline points="720.0,287.0 1033.4,287.0" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="1040.0,287.0 1028.0,280.6 1028.0,293.4" fill="#007466"/>
+<polyline points="75.0,310.0 348.0,310.0" stroke="#2259A3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="362" cy="310" r="6" fill="#A84B10" stroke="none" stroke-width="2"/>
+<rect x="28" y="338" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="373.762" font-size="22.5" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">示意同一时间段内只有部分请求越过入口。应用只看得到送达自己的那部分，无法由空闲反推外部可用。</text>
+</svg>

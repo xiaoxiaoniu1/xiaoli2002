@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="329" viewBox="0 0 1000 329" role="img"><title>监听方法抛异常时，谁决定本次投递结束</title><rect width="1000" height="329" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">监听方法抛异常时，谁决定本次投递结束</text>
+<rect x="27" y="76" width="146" height="60" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="100.0" y="113.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">none</text>
+<polyline points="178,106 263,106" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="252.19463477176788,100.78041359066523 263,106 252.19463477176788,111.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="268" y="76" width="264" height="60" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="400.0" y="113.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">投递即不再等回执</text>
+<polyline points="537,106 621,106" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="610.1946347717678,100.78041359066523 621,106 610.1946347717678,111.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="626" y="76" width="343" height="60" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="797.5" y="113.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">业务抛错也无法靠它补回</text>
+<rect x="27" y="160" width="146" height="60" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="100.0" y="197.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">auto</text>
+<polyline points="178,190 263,190" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="252.19463477176788,184.78041359066523 263,190 252.19463477176788,195.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="268" y="160" width="264" height="60" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="400.0" y="197.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">Spring 看方法结果</text>
+<polyline points="537,190 621,190" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="610.1946347717678,184.78041359066523 621,190 610.1946347717678,195.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="626" y="160" width="343" height="60" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="797.5" y="197.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">抛异常后进入失败策略</text>
+<rect x="27" y="244" width="146" height="60" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="100.0" y="281.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">manual</text>
+<polyline points="178,274 263,274" stroke="#674F9B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="252.19463477176788,268.78041359066526 263,274 252.19463477176788,279.21958640933474" stroke="#674F9B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#674F9B" stroke-dasharray="none"/>
+<rect x="268" y="244" width="264" height="60" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="400.0" y="281.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">代码显式选择</text>
+<polyline points="537,274 621,274" stroke="#674F9B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="610.1946347717678,268.78041359066526 621,274 610.1946347717678,279.21958640933474" stroke="#674F9B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#674F9B" stroke-dasharray="none"/>
+<rect x="626" y="244" width="343" height="60" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="797.5" y="281.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">确认，或拒绝并决定去向</text>
+</svg>

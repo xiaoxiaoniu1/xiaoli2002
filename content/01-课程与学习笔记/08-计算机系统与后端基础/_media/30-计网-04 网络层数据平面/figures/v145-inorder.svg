@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480" role="img" aria-labelledby="title description"><title id="title">四份分组各自都按时，为什么 C 先于 B 到</title><desc id="description">四份分组各自都按时，为什么 C 先于 B 到</desc>
+<rect x="1" y="1" width="1118" height="478" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">四份分组各自都按时，为什么 C 先于 B 到</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">顺序与时限</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="45" y="159.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发出</text>
+<polyline points="160.0,152.0 1053.0,152.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="45" y="333.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到达</text>
+<polyline points="160.0,326.0 1053.0,326.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="190.0,175.0 513.8,300.6" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="520.0,303.0 511.1,292.7 506.5,304.6" fill="#2259A3"/>
+<circle cx="190" cy="152" r="19" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="190" y="159.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<text x="190" y="120.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="520" cy="326" r="19" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="520" y="333.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<text x="520" y="376.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">20</text>
+<polyline points="355.0,175.0 926.1,301.6" stroke="#A84B10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="932.5,303.0 922.2,294.2 919.4,306.6" fill="#A84B10"/>
+<circle cx="355" cy="152" r="19" fill="#A84B10" stroke="none" stroke-width="2"/>
+<text x="355" y="159.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<text x="355" y="120.245" font-size="21" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">10</text>
+<circle cx="932.5" cy="326" r="19" fill="#A84B10" stroke="none" stroke-width="2"/>
+<text x="932.5" y="333.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<text x="932.5" y="376.245" font-size="21" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">45</text>
+<polyline points="520.0,175.0 679.8,299.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="685.0,303.0 679.4,290.6 671.6,300.7" fill="#007466"/>
+<circle cx="520" cy="152" r="19" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="520" y="159.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<text x="520" y="120.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">20</text>
+<circle cx="685" cy="326" r="19" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="685" y="333.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<text x="685" y="376.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">30</text>
+<polyline points="685.0,175.0 1008.8,300.6" stroke="#75439A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="1015.0,303.0 1006.1,292.7 1001.5,304.6" fill="#75439A"/>
+<circle cx="685" cy="152" r="19" fill="#75439A" stroke="none" stroke-width="2"/>
+<text x="685" y="159.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">D</text>
+<text x="685" y="120.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">30</text>
+<circle cx="1015" cy="326" r="19" fill="#75439A" stroke="none" stroke-width="2"/>
+<text x="1015" y="333.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">D</text>
+<text x="1015" y="376.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">50</text>
+<rect x="28" y="405" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="441.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">标号旁的数字是毫秒时刻。B 在 10 发出、45 到达，走了 35 ms。C 在 20 发出，只走了 10 ms。</text>
+</svg>

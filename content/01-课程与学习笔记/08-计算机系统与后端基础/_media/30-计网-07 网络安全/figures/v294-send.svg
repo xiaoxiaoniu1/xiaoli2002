@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="476" viewBox="0 0 1120 476" role="img" aria-labelledby="title description"><title id="title">发信时，长正文和短密钥分别走哪条路</title><desc id="description">发信时，长正文和短密钥分别走哪条路</desc>
+<rect x="1" y="1" width="1118" height="474" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发信时，长正文和短密钥分别走哪条路</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">PGP 模型</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="32" y="129" width="316" height="78" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="190" y="175.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">原文 X 与 A 的签名</text>
+<polyline points="356.0,168.0 428.4,168.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="435.0,168.0 423.0,161.6 423.0,174.4" fill="#007466"/>
+<rect x="439" y="129" width="265" height="78" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="571.5" y="175.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">用会话密钥 K 保护</text>
+<polyline points="710.0,168.0 809.4,168.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="816.0,168.0 804.0,161.6 804.0,174.4" fill="#007466"/>
+<rect x="823" y="129" width="260" height="78" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="953" y="175.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">正文密文 C</text>
+<rect x="32" y="287" width="316" height="78" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="190" y="333.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本封信的 K</text>
+<polyline points="356.0,326.0 428.4,326.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="435.0,326.0 423.0,319.6 423.0,332.4" fill="#2259A3"/>
+<rect x="439" y="287" width="265" height="78" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="571.5" y="333.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">用 B 的公钥保护</text>
+<polyline points="710.0,326.0 809.4,326.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="816.0,326.0 804.0,319.6 804.0,332.4" fill="#2259A3"/>
+<rect x="823" y="287" width="260" height="78" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="953" y="333.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">密钥密文 W_B</text>
+<polyline points="191.0,281.0 191.0,251.0 566.0,251.0 566.0,219.6" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="566.0,213.0 559.6,225.0 572.4,225.0" fill="#75439A"/>
+<text x="794" y="258.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一把 K 也供上面这一层使用</text>
+<rect x="28" y="401" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="437.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">右侧两份结果一起发送。B 先从下排取回 K，才有上排需要的材料。A 的签名私钥始终由 A 保管。</text>
+</svg>

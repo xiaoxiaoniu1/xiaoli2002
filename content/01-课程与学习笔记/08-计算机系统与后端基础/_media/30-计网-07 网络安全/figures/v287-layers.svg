@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="389" viewBox="0 0 1120 389" role="img" aria-labelledby="title description"><title id="title">解密通过以后，仍要核实发件人的签名</title><desc id="description">解密通过以后，仍要核实发件人的签名</desc>
+<rect x="1" y="1" width="1118" height="387" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">解密通过以后，仍要核实发件人的签名</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收件人 B</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="37" y="112" width="227.75" height="97" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="150.875" y="169.125" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收到密文</text>
+<rect x="309.75" y="112" width="227.75" height="97" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="423.625" y="152.375" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 的私钥</text>
+<text x="423.625" y="184.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">打开保密层</text>
+<polyline points="269.8,160.5 298.1,160.5" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="304.8,160.5 292.8,154.1 292.8,166.9" fill="#2259A3"/>
+<rect x="582.5" y="112" width="227.75" height="97" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="696.375" y="169.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">得到原文和签名</text>
+<polyline points="542.5,160.5 570.9,160.5" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="577.5,160.5 565.5,154.1 565.5,166.9" fill="#75439A"/>
+<rect x="855.25" y="112" width="227.75" height="97" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="969.125" y="152.375" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A 的公钥</text>
+<text x="969.125" y="184.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">核验来源</text>
+<polyline points="815.2,160.5 843.6,160.5" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="850.2,160.5 838.2,154.1 838.2,166.9" fill="#007466"/>
+<polyline points="904.0,216.0 904.0,244.4" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="904.0,251.0 910.4,239.0 897.6,239.0" fill="#B23547"/>
+<text x="898" y="282.59" font-size="22" font-weight="600" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">失败就停止采信</text>
+<text x="43" y="281.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">若是公开发布，直接从“原文和签名”开始。</text>
+<rect x="28" y="314" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="350.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">要保密，看谁能打开外层。要核实签署者，看最后选用的是谁的公钥。</text>
+</svg>

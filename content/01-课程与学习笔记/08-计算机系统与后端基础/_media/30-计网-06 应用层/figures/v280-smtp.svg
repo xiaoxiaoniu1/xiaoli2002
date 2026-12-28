@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="622" viewBox="0 0 1120 622" role="img" aria-labelledby="title description"><title id="title">沿时间线找出“这封邮件被接收”的那一次 250</title><desc id="description">沿时间线找出“这封邮件被接收”的那一次 250</desc>
+<rect x="1" y="1" width="1118" height="620" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿时间线找出“这封邮件被接收”的那一次 250</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">SMTP</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="25" y="102" width="202" height="49" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="126" y="134.09" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发件服务器</text>
+<polyline points="126.0,153.0 126.0,526.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="654" y="102" width="202" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="755" y="134.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收件服务器</text>
+<polyline points="755.0,153.0 755.0,526.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="755.0,194.0 132.6,194.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="126.0,194.0 138.0,200.4 138.0,187.6" fill="#007466"/>
+<text x="441" y="175.245" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">220</text>
+<text x="816" y="186.59" font-size="22" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已就绪</text>
+<polyline points="126.0,240.0 749.5,240.0" stroke="#2259A3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="755.0,240.0 745.0,234.7 745.0,245.3" fill="#2259A3"/>
+<polyline points="755.0,251.0 131.5,251.0" stroke="#2259A3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="126.0,251.0 136.0,256.3 136.0,245.7" fill="#2259A3"/>
+<text x="441" y="228.245" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">HELO    →    250</text>
+<text x="816" y="239.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">问候</text>
+<polyline points="126.0,293.0 749.5,293.0" stroke="#2259A3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="755.0,293.0 745.0,287.7 745.0,298.3" fill="#2259A3"/>
+<polyline points="755.0,304.0 131.5,304.0" stroke="#2259A3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="126.0,304.0 136.0,309.3 136.0,298.7" fill="#2259A3"/>
+<text x="441" y="281.245" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">MAIL FROM    →    250</text>
+<text x="816" y="292.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接纳发件地址</text>
+<polyline points="126.0,346.0 749.5,346.0" stroke="#2259A3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="755.0,346.0 745.0,340.7 745.0,351.3" fill="#2259A3"/>
+<polyline points="755.0,357.0 131.5,357.0" stroke="#2259A3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="126.0,357.0 136.0,362.3 136.0,351.7" fill="#2259A3"/>
+<text x="441" y="334.245" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">RCPT TO    →    250</text>
+<text x="816" y="345.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接纳投递目标</text>
+<polyline points="126.0,399.0 749.5,399.0" stroke="#A84B10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="755.0,399.0 745.0,393.7 745.0,404.3" fill="#A84B10"/>
+<polyline points="755.0,410.0 131.5,410.0" stroke="#A84B10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="126.0,410.0 136.0,415.3 136.0,404.7" fill="#A84B10"/>
+<text x="441" y="387.245" font-size="21" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">DATA    →    354</text>
+<text x="816" y="398.59" font-size="22" font-weight="600" fill="#A84B10" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可以传内容</text>
+<polyline points="126.0,452.0 749.5,452.0" stroke="#007466" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="755.0,452.0 745.0,446.7 745.0,457.3" fill="#007466"/>
+<polyline points="755.0,463.0 131.5,463.0" stroke="#007466" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="126.0,463.0 136.0,468.3 136.0,457.7" fill="#007466"/>
+<text x="441" y="440.245" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">内容及结束行    →    250</text>
+<text x="816" y="451.59" font-size="22" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已接受整封信</text>
+<polyline points="126.0,505.0 749.5,505.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="755.0,505.0 745.0,499.7 745.0,510.3" fill="#54697B"/>
+<polyline points="755.0,516.0 131.5,516.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="126.0,516.0 136.0,521.3 136.0,510.7" fill="#54697B"/>
+<text x="441" y="493.245" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">QUIT    →    221</text>
+<text x="816" y="504.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">会话结束</text>
+<rect x="28" y="547" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="583.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每行先看客户的命令，再看服务器的应答。按顺序数，第四个 250 才是正文结束后那一次。</text>
+</svg>

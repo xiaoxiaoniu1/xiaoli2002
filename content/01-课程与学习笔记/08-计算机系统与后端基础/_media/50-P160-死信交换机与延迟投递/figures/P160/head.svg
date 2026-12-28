@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="337" viewBox="0 0 1000 337" role="img"><title>后来的短消息先到期，却可能后转发</title><rect width="1000" height="337" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">后来的短消息先到期，却可能后转发</text>
+<text x="111" y="111.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">0 秒</text>
+<polyline points="222,77 418,77" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="222,131 418,131" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="227" y="83" width="91" height="42" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="272.5" y="110.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">A</text>
+<polyline points="427,104 557,104" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="546.1946347717678,98.78041359066523 557,104 546.1946347717678,109.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="588" y="111" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="21" fill="#205CA3" font-weight="600">A 的期限在第 10 秒</text>
+<text x="111" y="193.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">1 秒</text>
+<polyline points="222,159 418,159" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="222,213 418,213" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="227" y="165" width="91" height="42" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="272.5" y="192.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">A</text>
+<rect x="321" y="165" width="91" height="42" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="366.5" y="192.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">B</text>
+<polyline points="427,186 557,186" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="546.1946347717678,180.78041359066523 557,186 546.1946347717678,191.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="588" y="193" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="21" fill="#087568" font-weight="600">B 的期限在第 2 秒</text>
+<text x="111" y="275.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">2 秒</text>
+<polyline points="222,241 418,241" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="222,295 418,295" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="227" y="247" width="91" height="42" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="272.5" y="274.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">A</text>
+<rect x="321" y="247" width="91" height="42" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="366.5" y="274.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">B</text>
+<polyline points="427,268 557,268" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="546.1946347717678,262.78041359066526 557,268 546.1946347717678,273.21958640933474" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<text x="588" y="275" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="21" fill="#B53735" font-weight="600">B 已过期，前面仍有 A</text>
+<text x="272" y="69.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#486076" font-weight="500">队头</text>
+</svg>

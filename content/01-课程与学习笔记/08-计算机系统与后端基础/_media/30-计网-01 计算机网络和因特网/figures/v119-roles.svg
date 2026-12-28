@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="595" viewBox="0 0 1120 595" role="img" aria-labelledby="title description"><title id="title">服务器先等待，客户先发起请求</title><desc id="description">服务器先等待，客户先发起请求</desc>
+<rect x="1" y="1" width="1118" height="593" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">服务器先等待，客户先发起请求</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C/S</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="39" y="101" width="272" height="53" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="175" y="135.435" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">订单客户</text>
+<polyline points="175.0,158.0 175.0,482.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="809" y="101" width="272" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="945" y="135.435" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">订单服务器</text>
+<polyline points="945.0,158.0 945.0,482.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="834" y="177" width="222" height="47" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="945" y="208.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">等待服务请求</text>
+<polyline points="175.0,289.0 937.3,289.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="945.0,289.0 931.0,281.6 931.0,296.4" fill="#2259A3"/>
+<circle cx="175" cy="289" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="560" y="272.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">询问订单状态</text>
+<rect x="834" y="333" width="222" height="47" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="945" y="364.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">查找订单</text>
+<polyline points="945.0,445.0 182.7,445.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="175.0,445.0 189.0,452.4 189.0,437.6" fill="#007466"/>
+<circle cx="945" cy="445" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="560" y="428.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">返回状态</text>
+<rect x="28" y="520" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="556.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从上往下读。把“已经准备好接待”和“谁先提出这次问题”分开，两个先后就不会矛盾。</text>
+</svg>

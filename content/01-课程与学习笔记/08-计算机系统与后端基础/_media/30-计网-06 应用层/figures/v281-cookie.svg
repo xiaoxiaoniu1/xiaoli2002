@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="673" viewBox="0 0 1120 673" role="img" aria-labelledby="title description"><title id="title">先由网站发出标识，下一次由浏览器带回来</title><desc id="description">先由网站发出标识，下一次由浏览器带回来</desc>
+<rect x="1" y="1" width="1118" height="671" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先由网站发出标识，下一次由浏览器带回来</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Cookie</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="16" y="101" width="232" height="53" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="132" y="135.435" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">浏览器</text>
+<polyline points="132.0,158.0 132.0,560.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="444" y="101" width="232" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="135.435" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">网站服务</text>
+<polyline points="560.0,158.0 560.0,560.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="872" y="101" width="232" height="53" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="988" y="135.435" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">后端记录</text>
+<polyline points="988.0,158.0 988.0,560.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="132.0,211.0 552.3,211.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="560.0,211.0 546.0,203.6 546.0,218.4" fill="#2259A3"/>
+<circle cx="132" cy="211" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="346" y="194.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第一次访问</text>
+<polyline points="560.0,276.0 980.3,276.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="988.0,276.0 974.0,268.6 974.0,283.4" fill="#007466"/>
+<circle cx="560" cy="276" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="774" y="259.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">建一条记录，关联标识 K</text>
+<polyline points="560.0,341.0 139.7,341.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.0,341.0 146.0,348.4 146.0,333.6" fill="#007466"/>
+<circle cx="560" cy="341" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="346" y="324.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Set-Cookie 下发 K</text>
+<polyline points="132.0,406.0 552.3,406.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="560.0,406.0 546.0,398.6 546.0,413.4" fill="#2259A3"/>
+<circle cx="132" cy="406" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="346" y="389.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下次请求用 Cookie 带回 K</text>
+<polyline points="560.0,471.0 980.3,471.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="988.0,471.0 974.0,463.6 974.0,478.4" fill="#75439A"/>
+<circle cx="560" cy="471" r="5" fill="#75439A" stroke="none" stroke-width="2"/>
+<text x="774" y="454.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">按 K 找回记录</text>
+<polyline points="560.0,536.0 139.7,536.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.0,536.0 146.0,543.4 146.0,528.6" fill="#007466"/>
+<circle cx="560" cy="536" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="346" y="519.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">返回匹配的页面</text>
+<rect x="28" y="598" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="634.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">K 是为读图取的占位符。两次请求可以走不同的 TCP 连接，关联它们的是应用层保存的标识。</text>
+</svg>

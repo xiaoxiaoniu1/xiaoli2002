@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350" role="img" aria-labelledby="t d"><title id="t">打印了“等待”，进程真的还在等吗？</title>
+<desc id="d">主函数不等子协程就会退出，直接在主流程遍历可留在接收循环中</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="348" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">打印了“等待”，进程真的还在等吗？</text>
+<text x="52" y="90.1" text-anchor="start" font-size="18" font-weight="450" fill="#455f77">先启动订阅</text>
+<polyline points="171,84 878,84" stroke="#455f77" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#455f77" points="878,84 867.4,89.5 867.4,78.5"/>
+<text x="787" y="73.4" text-anchor="middle" font-size="16" font-weight="450" fill="#455f77">事件先后</text>
+<text x="48" y="140.1" text-anchor="start" font-size="18" font-weight="450" fill="#2452ad">主流程</text>
+<text x="48" y="198.1" text-anchor="start" font-size="18" font-weight="450" fill="#ab361c">子协程</text>
+<polyline points="145,134 488,134" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="5" stroke-dasharray="none"/>
+<circle cx="226" cy="134" r="6" fill="#2452ad" stroke="none" stroke-width="2"/>
+<text x="227" y="118.8" text-anchor="middle" font-size="17" font-weight="450" fill="#2452ad">启动协程</text>
+<polyline points="226,134 226,192 486,192" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="7 6"/>
+<polyline points="490,106 490,211" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="3" stroke-dasharray="none"/>
+<text x="512" y="141.1" text-anchor="start" font-size="18" font-weight="450" fill="#ab361c">main 返回，进程结束</text>
+<text x="512" y="196.1" text-anchor="start" font-size="18" font-weight="450" fill="#ab361c">子协程没有独立的存活保证</text>
+<text x="359" y="176.8" text-anchor="middle" font-size="17" font-weight="450" fill="#ab361c">计划接收</text>
+<polyline points="25,225 895,225" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="none"/>
+<text x="48" y="278.1" text-anchor="start" font-size="18" font-weight="450" fill="#006f63">修复后</text>
+<polyline points="145,272 874,272" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="874,272 863.4,277.5 863.4,266.5"/>
+<circle cx="226" cy="272" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="226" y="257.8" text-anchor="middle" font-size="17" font-weight="450" fill="#006f63">直接进入 range</text>
+<circle cx="474" cy="272" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="474" y="257.8" text-anchor="middle" font-size="17" font-weight="450" fill="#006f63">等消息</text>
+<circle cx="692" cy="272" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="692" y="257.8" text-anchor="middle" font-size="17" font-weight="450" fill="#006f63">收到并处理</text>
+<text x="460" y="324.1" text-anchor="middle" font-size="18" font-weight="450" fill="#455f77">下面的循环只要仍在等下一条，主函数就不会因启动完订阅而直接返回。</text>
+</g></svg>

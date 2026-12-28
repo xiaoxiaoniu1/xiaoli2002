@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="345" viewBox="0 0 1000 345" role="img"><title>重发之前，先把失败与未知分开</title><rect width="1000" height="345" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">重发之前，先把失败与未知分开</text>
+<rect x="24" y="164" width="169" height="69" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="108.5" y="205.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">事件 1001</text>
+<polyline points="197,198 259,198 259,100 317,100" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="306.1946347717679,94.78041359066523 317,100 306.1946347717679,105.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="322" y="71" width="222" height="58" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="433.0" y="107.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">ACK 且无退回</text>
+<polyline points="552,100 642,100" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="631.1946347717678,94.78041359066523 642,100 631.1946347717678,105.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="647" y="71" width="318" height="58" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="806.0" y="107.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">核目标队列与业务记录</text>
+<polyline points="197,198 259,198 259,199 317,199" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="306.1946347717679,193.78041359066523 317,199 306.1946347717679,204.21958640933477" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<rect x="322" y="170" width="222" height="58" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="433.0" y="206.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">已知无路由</text>
+<polyline points="552,199 642,199" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="631.1946347717678,193.78041359066523 642,199 631.1946347717678,204.21958640933477" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<rect x="647" y="170" width="318" height="58" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="806.0" y="206.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">修正绑定或键后补发</text>
+<polyline points="197,198 259,198 259,298 317,298" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="306.1946347717679,292.78041359066526 317,298 306.1946347717679,303.21958640933474" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="322" y="269" width="222" height="58" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="433.0" y="305.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">超时 · 结果未知</text>
+<polyline points="552,298 642,298" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="631.1946347717678,292.78041359066526 642,298 631.1946347717678,303.21958640933474" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="647" y="269" width="318" height="58" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="806.0" y="305.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">先核对，防止重复处理</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="268" viewBox="0 0 960 268"><rect width="960" height="268" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="268" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">两个工作目录，同一个对象库</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="47.0" y="84.0" width="402" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="248" y="111.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">main · 暂存区甲 · 目录甲</text>
+<path d="M248 128 L475.19630641884015 193.6127264226823" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="480,195 467.28250677308523,197.69543429216466 470.6775184422852,185.9395729898604" fill="#087D78"/>
+<rect x="501.0" y="84.0" width="402" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="702" y="111.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">experiment · 暂存区乙 · 目录乙</text>
+<path d="M702 128 L484.7867510976733 193.55534989394545" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="480,195 489.2134069045375,185.82867876413545 492.74883354868166,197.5430774954786" fill="#087D78"/>
+<rect x="295.0" y="200.0" width="370" height="40" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="480" y="227.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">共享提交、树和内容对象</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="484" viewBox="0 0 1120 484" role="img" aria-labelledby="title description"><title id="title">家庭与企业示例共用哪一段保护范围</title><desc id="description">家庭与企业示例共用哪一段保护范围</desc>
+<rect x="1" y="1" width="1118" height="482" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">家庭与企业示例共用哪一段保护范围</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">无线接入</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="37" y="175.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">课堂企业模式</text>
+<rect x="249" y="137" width="168" height="62" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="333" y="175.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">终端</text>
+<rect x="597" y="137" width="168" height="62" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="681" y="175.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AP</text>
+<rect x="897" y="137" width="168" height="62" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="981" y="175.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">后续网络</text>
+<polyline points="424.0,168.0 590.0,168.0" stroke="#007466" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="507" y="144.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">帧保护</text>
+<polyline points="772.0,168.0 891.0,168.0" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<text x="485" y="232.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AS 参与鉴别</text>
+<text x="37" y="321.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">课堂个人模式</text>
+<rect x="249" y="283" width="168" height="62" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="333" y="321.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">终端</text>
+<rect x="597" y="283" width="168" height="62" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="681" y="321.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AP</text>
+<rect x="897" y="283" width="168" height="62" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="981" y="321.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">后续网络</text>
+<polyline points="424.0,314.0 590.0,314.0" stroke="#007466" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="507" y="290.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">帧保护</text>
+<polyline points="772.0,314.0 891.0,314.0" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<text x="485" y="378.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">示例预置 PSK</text>
+<rect x="28" y="409" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="445.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">不同的是接入时取得密钥材料的方式。无论哪一行，这段无线链路的保护都在 AP 结束。</text>
+</svg>

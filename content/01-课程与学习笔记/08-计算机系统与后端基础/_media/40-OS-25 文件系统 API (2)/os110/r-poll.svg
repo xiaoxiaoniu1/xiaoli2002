@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="266" viewBox="0 0 960 266"><rect width="960" height="266" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="266" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">两张相同的清单，可能来自不同历史</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M205 102 L205 242" stroke="#18344A" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<text x="205" y="94" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">第 0 秒</text>
+<path d="M850 102 L850 242" stroke="#18344A" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<text x="850" y="94" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">第 2 秒</text>
+<text x="95" y="155" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">无活动</text>
+<path d="M205 149 L845.0 149.0" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="850,149 838.5296728380684,155.11813654622506 838.5296728380684,142.88186345377494" fill="#5D6C81"/>
+<text x="95" y="220" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">临时项</text>
+<path d="M205 214 L845.0 214.0" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="850,214 838.5296728380684,220.11813654622506 838.5296728380684,207.88186345377494" fill="#5D6C81"/>
+<rect x="384.0" y="194.0" width="260" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="514" y="221.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">存在</text>
+<text x="381" y="182" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">创建</text>
+<text x="642" y="182" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">删除</text>
+</svg>

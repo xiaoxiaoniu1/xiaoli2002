@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="473" viewBox="0 0 1120 473" role="img" aria-labelledby="title description"><title id="title">网络在等什么，等候期间占用什么</title><desc id="description">网络在等什么，等候期间占用什么</desc>
+<rect x="1" y="1" width="1118" height="471" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">网络在等什么，等候期间占用什么</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">正常状态</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="37" y="116" width="310" height="73" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="192" y="161.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP 等最后确认</text>
+<rect x="405" y="116" width="310" height="73" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="560" y="161.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">握手未完成的状态</text>
+<polyline points="352.0,152.5 393.4,152.5" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="400.0,152.5 388.0,146.1 388.0,158.9" fill="#2259A3"/>
+<rect x="773" y="116" width="310" height="73" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="928" y="161.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">完成或超时后释放</text>
+<polyline points="720.0,152.5 761.4,152.5" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="768.0,152.5 756.0,146.1 756.0,158.9" fill="#2259A3"/>
+<rect x="37" y="211" width="310" height="73" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="192" y="256.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP 等其余分片</text>
+<rect x="405" y="211" width="310" height="73" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="560" y="256.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已到的分片和记录</text>
+<polyline points="352.0,247.5 393.4,247.5" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="400.0,247.5 388.0,241.1 388.0,253.9" fill="#75439A"/>
+<rect x="773" y="211" width="310" height="73" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="928" y="256.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">重组完成或超时回收</text>
+<polyline points="720.0,247.5 761.4,247.5" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="768.0,247.5 756.0,241.1 756.0,253.9" fill="#75439A"/>
+<rect x="37" y="306" width="310" height="73" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="192" y="351.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入口等链路发送</text>
+<rect x="405" y="306" width="310" height="73" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="351.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">队列与出口带宽</text>
+<polyline points="352.0,342.5 393.4,342.5" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="400.0,342.5 388.0,336.1 388.0,348.9" fill="#007466"/>
+<rect x="773" y="306" width="310" height="73" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="928" y="351.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">逐份发送，队列回落</text>
+<polyline points="720.0,342.5 761.4,342.5" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="768.0,342.5 756.0,336.1 756.0,348.9" fill="#007466"/>
+<rect x="28" y="398" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="434.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先确认哪一类等待在增长，再对照正常业务的完成率。队列曾出现积压，并不能单独证明其原因。</text>
+</svg>

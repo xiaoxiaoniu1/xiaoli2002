@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="373" viewBox="0 0 1000 373" role="img"><title>一条消息为什么会收到两种反馈</title><rect width="1000" height="373" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">一条消息为什么会收到两种反馈</text>
+<rect x="47.5" y="72" width="219" height="42" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="157.0" y="99.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">发布者</text>
+<polyline points="157,115 157,333" stroke="#C4D3E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<rect x="390.5" y="72" width="219" height="42" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="500.0" y="99.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">普通交换机</text>
+<polyline points="500,115 500,333" stroke="#C4D3E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<rect x="720.5" y="72" width="219" height="42" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="830.0" y="99.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">目标队列</text>
+<polyline points="830,115 830,333" stroke="#C4D3E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="157,159 500,159" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="489.1946347717679,153.78041359066523 500,159 489.1946347717679,164.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="328.5" y="149.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#205CA3" font-weight="600">发布 · mandatory</text>
+<circle cx="157" cy="159" r="4" fill="#205CA3"/>
+<polyline points="501,201 791,201" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="780.1946347717678,195.78041359066523 791,201 780.1946347717678,206.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<text x="646.0" y="191.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">无匹配绑定</text>
+<circle cx="807" cy="201" r="14" fill="#B53735"/>
+<polyline points="802,196 812,206" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="802,206 812,196" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="500,256 157,256" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="167.80536522823212,261.21958640933474 157,256 167.80536522823212,250.78041359066523" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<text x="328.5" y="246.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#B53735" font-weight="600">先 return  /  312</text>
+<circle cx="500" cy="256" r="4" fill="#B53735"/>
+<polyline points="500,318 157,318" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="167.80536522823212,323.21958640933474 157,318 167.80536522823212,312.78041359066526" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="328.5" y="308.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#087568" font-weight="600">再 confirm  /  ACK</text>
+<circle cx="500" cy="318" r="4" fill="#087568"/>
+<text x="826" y="288.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">入队 0 条</text>
+</svg>

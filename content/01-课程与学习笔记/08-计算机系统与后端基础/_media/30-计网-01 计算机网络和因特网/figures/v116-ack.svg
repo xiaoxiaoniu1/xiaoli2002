@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="486" viewBox="0 0 1120 486" role="img" aria-labelledby="title description"><title id="title">顾客都在等，商店里却有两种结果</title><desc id="description">顾客都在等，商店里却有两种结果</desc>
+<rect x="1" y="1" width="1118" height="484" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">顾客都在等，商店里却有两种结果</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">订单回执</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="34" y="187.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">请求没到</text>
+<rect x="179" y="143" width="176" height="73" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="267" y="187.09" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发出请求</text>
+<rect x="419" y="143" width="176" height="73" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="507" y="187.09" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">没有收到</text>
+<polyline points="360.0,180.0 376.6,180.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="381.0,180.0 373.0,175.8 373.0,184.2" fill="#B23547"/>
+<polyline points="388.0,170.0 408.0,190.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="408.0,170.0 388.0,190.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="659" y="143" width="176" height="73" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="747" y="187.09" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">尚未入库</text>
+<polyline points="602.0,180.0 653.0,180.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<rect x="899" y="143" width="176" height="73" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="987" y="187.09" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">页面等待</text>
+<polyline points="842.0,180.0 893.0,180.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="34" y="333.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">回执丢失</text>
+<rect x="179" y="289" width="176" height="73" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="267" y="333.09" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发出请求</text>
+<rect x="419" y="289" width="176" height="73" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="507" y="333.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收到请求</text>
+<polyline points="360.0,326.0 405.4,326.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="412.0,326.0 400.0,319.6 400.0,332.4" fill="#007466"/>
+<rect x="659" y="289" width="176" height="73" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="747" y="333.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入库成功</text>
+<polyline points="600.0,326.0 645.4,326.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="652.0,326.0 640.0,319.6 640.0,332.4" fill="#007466"/>
+<rect x="899" y="289" width="176" height="73" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="987" y="333.09" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">页面等待</text>
+<polyline points="840.0,326.0 856.6,326.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="861.0,326.0 853.0,321.8 853.0,330.2" fill="#B23547"/>
+<polyline points="868.0,316.0 888.0,336.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="888.0,316.0 868.0,336.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="519" y="259.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">商店端的实际状态</text>
+<rect x="28" y="411" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="446.762" font-size="22.5" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把中间两列遮住，顾客的观察完全相同。能从收到成功回执推出已入库，不能从没收到回执推出未入库。</text>
+</svg>

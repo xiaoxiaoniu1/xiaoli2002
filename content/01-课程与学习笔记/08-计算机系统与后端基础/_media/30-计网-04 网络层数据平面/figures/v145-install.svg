@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="457" viewBox="0 0 1120 457" role="img" aria-labelledby="title description"><title id="title">控制器算出新路后，第二包会走哪一口</title><desc id="description">控制器算出新路后，第二包会走哪一口</desc>
+<rect x="1" y="1" width="1118" height="455" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">控制器算出新路后，第二包会走哪一口</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本机查表</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="212.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">安装及时</text>
+<rect x="218" y="171" width="246" height="71" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="341" y="215.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0101 → 2</text>
+<rect x="525" y="171" width="246" height="71" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="648" y="215.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0111 → 1</text>
+<polyline points="467.0,206.0 513.4,206.0" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="520.0,206.0 508.0,199.6 508.0,212.4" fill="#455E73"/>
+<rect x="832" y="171" width="246" height="71" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="955" y="215.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0100 → 3</text>
+<polyline points="774.0,206.0 820.4,206.0" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="827.0,206.0 815.0,199.6 815.0,212.4" fill="#455E73"/>
+<polyline points="494.0,151.0 494.0,258.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 4"/>
+<text x="494" y="136.245" font-size="21" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">安装新表</text>
+<text x="36" y="349.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">安装较晚</text>
+<rect x="218" y="308" width="246" height="71" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="341" y="352.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0101 → 2</text>
+<rect x="525" y="308" width="246" height="71" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="648" y="352.125" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0111 → 2</text>
+<polyline points="467.0,343.0 513.4,343.0" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="520.0,343.0 508.0,336.6 508.0,349.4" fill="#455E73"/>
+<rect x="832" y="308" width="246" height="71" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="955" y="352.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0100 → 3</text>
+<polyline points="774.0,343.0 820.4,343.0" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="827.0,343.0 815.0,336.6 815.0,349.4" fill="#455E73"/>
+<polyline points="801.0,288.0 801.0,395.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 4"/>
+<text x="801" y="273.245" font-size="21" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">安装新表</text>
+<rect x="28" y="382" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="418.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">控制平面都已决定让 0111 改从 1 号口走。包到时设备真正使用的是当时已安装的表。</text>
+</svg>

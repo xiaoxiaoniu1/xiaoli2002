@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="504" viewBox="0 0 1120 504" role="img" aria-labelledby="title description"><title id="title">要先知道谁的地址，才能去问网站地址</title><desc id="description">要先知道谁的地址，才能去问网站地址</desc>
+<rect x="1" y="1" width="1118" height="502" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">要先知道谁的地址，才能去问网站地址</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">父区委派</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="44" y="112" width="305" height="82" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="196.5" y="161.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">.com 父区</text>
+<rect x="536" y="110" width="538" height="82" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="805" y="159.625" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">dns1.networkutopia.com</text>
+<polyline points="354.0,153.0 521.4,153.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="528.0,153.0 516.0,146.6 516.0,159.4" fill="#75439A"/>
+<text x="440" y="132.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">NS 指向</text>
+<rect x="45" y="266" width="303" height="80" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="196.5" y="314.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">212.212.212.1</text>
+<polyline points="196.0,197.0 196.0,254.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="196.0,261.0 202.4,249.0 189.6,249.0" fill="#007466"/>
+<text x="215" y="236.245" font-size="21" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">附上胶水地址</text>
+<rect x="533" y="267" width="541" height="80" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="803.5" y="315.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到达该公司的权威 DNS</text>
+<polyline points="355.0,307.0 518.4,307.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="525.0,307.0 513.0,300.6 513.0,313.4" fill="#007466"/>
+<text x="440" y="286.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此时能问</text>
+<polyline points="809.0,197.0 809.0,254.4" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="809.0,261.0 815.4,249.0 802.6,249.0" fill="#B23547"/>
+<text x="833" y="234.245" font-size="21" font-weight="600" fill="#B23547" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只有名字还不够</text>
+<text x="558" y="399.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">再向它查询 www 的 A 记录，才能取得这里要用的网站 IPv4 地址。</text>
+<rect x="28" y="429" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="465.004" font-size="23.2" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">父区附上的地址属于名字服务器。同一个域里的 www 和 mail 分别指向哪里，要看子区自己的记录。</text>
+</svg>

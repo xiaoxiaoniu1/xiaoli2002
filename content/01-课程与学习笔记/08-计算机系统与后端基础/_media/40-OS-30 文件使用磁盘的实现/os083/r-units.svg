@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="226" viewBox="0 0 960 226"><rect width="960" height="226" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="226" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">789 号盘块，分区内的两个扇区</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="71" y="115" width="157.9609375" height="43" fill="#245BAD" stroke="none" stroke-width="2" rx="3"/>
+<text x="150.98046875" y="143.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">0…199</text>
+<rect x="230.9609375" y="115" width="8.3974609375" height="43" fill="#BA3F32" stroke="none" stroke-width="2" rx="3"/>
+<rect x="241.3583984375" y="115" width="237.1416015625" height="43" fill="#245BAD" stroke="none" stroke-width="2" rx="3"/>
+<text x="360.92919921875" y="143.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">213…511</text>
+<rect x="480.5" y="115" width="407.5" height="43" fill="#087D78" stroke="none" stroke-width="2" rx="3"/>
+<text x="685.25" y="143.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">512…1023</text>
+<text x="276" y="90" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">扇区 1578</text>
+<text x="671" y="90" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">扇区 1579</text>
+<path d="M237 188 L237.0 164.0" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="237,159 243.11813654622506,170.47032716193158 230.88186345377494,170.47032716193158" fill="#BA3F32"/>
+<text x="237" y="212" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#BA3F32" text-anchor="middle" font-weight="500">200…212</text>
+</svg>

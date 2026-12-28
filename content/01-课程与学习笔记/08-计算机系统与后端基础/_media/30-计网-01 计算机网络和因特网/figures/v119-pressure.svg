@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="453" viewBox="0 0 1120 453" role="img" aria-labelledby="title description"><title id="title">同样是下载慢，哪里在堆积</title><desc id="description">同样是下载慢，哪里在堆积</desc>
+<rect x="1" y="1" width="1118" height="451" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同样是下载慢，哪里在堆积</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两种控制</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="31" y="210.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">情形 1</text>
+<text x="311" y="134.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">路径上的队列</text>
+<rect x="171" y="176" width="27" height="56" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="202" y="176" width="27" height="56" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="176" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="264" y="176" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="295" y="176" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="326" y="176" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="357" y="176" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="388" y="176" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="419" y="176" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="628" y="134.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">手机接收缓存</text>
+<rect x="488" y="176" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="519" y="176" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="550" y="176" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="581" y="176" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="612" y="176" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="643" y="176" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="674" y="176" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="705" y="176" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="736" y="176" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="938" y="211.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先看流量控制</text>
+<text x="31" y="321.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">情形 2</text>
+<rect x="171" y="287" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="202" y="287" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="287" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="264" y="287" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="295" y="287" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="326" y="287" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="357" y="287" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="388" y="287" width="27" height="56" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="419" y="287" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="488" y="287" width="27" height="56" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="519" y="287" width="27" height="56" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="550" y="287" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="581" y="287" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="612" y="287" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="643" y="287" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="674" y="287" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="705" y="287" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="736" y="287" width="27" height="56" rx="4" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="938" y="322.59" font-size="22" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先看拥塞控制</text>
+<rect x="28" y="378" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="414.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">深色格表示已有占用。上排网络较空、手机来不及读，下排手机有余量、共享出口正在排队。</text>
+</svg>

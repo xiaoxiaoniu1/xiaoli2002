@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240"><rect width="960" height="240" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="240" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">两个环  ·  一个描述现在，一个记录历史</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="57.0" y="126.0" width="116" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="115" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">甲持 A</text>
+<rect x="317.0" y="126.0" width="116" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="375" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">乙持 B</text>
+<path d="M175 133 L310.0 133.0" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="315,133 303.52967283806845,139.11813654622506 303.52967283806845,126.88186345377494" fill="#BA3F32"/>
+<path d="M315 160 L180.0 160.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="175,160 186.47032716193158,153.88186345377494 186.47032716193158,166.11813654622506" fill="#087D78"/>
+<text x="245" y="111" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">甲等乙放 B</text>
+<text x="245" y="204" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">乙等甲放 A</text>
+<rect x="517.0" y="126.0" width="116" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="575" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">锁 A</text>
+<rect x="777.0" y="126.0" width="116" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="835" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">锁 B</text>
+<path d="M635 133 L770.0 133.0" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="775,133 763.5296728380684,139.11813654622506 763.5296728380684,126.88186345377494" fill="#BA3F32"/>
+<path d="M775 160 L640.0 160.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="635,160 646.4703271619316,153.88186345377494 646.4703271619316,166.11813654622506" fill="#087D78"/>
+<text x="705" y="111" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">先 A 后 B</text>
+<text x="705" y="204" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">先 B 后 A</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="253" viewBox="0 0 960 253"><rect width="960" height="253" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="253" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">同一用户启动两个不同程序</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="51.5" y="129.0" width="191" height="40" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="147" y="156.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">组允许读</text>
+<path d="M248 149 L370.2988750814154 104.70276965555033" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="375,103 366.29886728283026,112.6586898406667 362.13175637906005,101.15384017156202" fill="#087D78"/>
+<rect x="381.5" y="81.0" width="255" height="44" fill="white" stroke="#087D78" stroke-width="2" rx="7"/>
+<text x="509" y="110.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">审计工具允许</text>
+<path d="M645 103 L715.0 103.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="720,103 708.5296728380684,109.11813654622506 708.5296728380684,96.88186345377494" fill="#087D78"/>
+<rect x="722.5" y="83.0" width="189" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="817" y="110.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">可读</text>
+<path d="M248 149 L370.33516791386904 196.20018289590223" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="375,198 362.09626460310005,199.57911773050387 366.5008753235407,188.16308586323942" fill="#BA3F32"/>
+<rect x="381.5" y="176.0" width="255" height="44" fill="white" stroke="#BA3F32" stroke-width="2" rx="7"/>
+<text x="509" y="205.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#BA3F32" text-anchor="middle" font-weight="500">阅读器不允许</text>
+<path d="M645 198 L715.0 198.0" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="720,198 708.5296728380684,204.11813654622506 708.5296728380684,191.88186345377494" fill="#BA3F32"/>
+<rect x="722.5" y="178.0" width="189" height="40" fill="#BA3F32" stroke="none" stroke-width="2" rx="7"/>
+<text x="817" y="205.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">拒绝</text>
+</svg>

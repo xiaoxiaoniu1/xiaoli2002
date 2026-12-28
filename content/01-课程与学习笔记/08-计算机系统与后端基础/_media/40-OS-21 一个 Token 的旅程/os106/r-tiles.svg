@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344"><rect width="960" height="344" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="344" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">输出的四个块，浅灰区没有对应元素</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="144" y="74" width="126" height="126" fill="#DFE7F0" stroke="none" stroke-width="2" rx="0"/>
+<rect x="144" y="74" width="126" height="126" fill="#245BAD" stroke="none" stroke-width="2" rx="0"/>
+<rect x="273" y="74" width="126" height="126" fill="#DFE7F0" stroke="none" stroke-width="2" rx="0"/>
+<rect x="273" y="74" width="23" height="126" fill="#087D78" stroke="none" stroke-width="2" rx="0"/>
+<rect x="144" y="203" width="126" height="126" fill="#DFE7F0" stroke="none" stroke-width="2" rx="0"/>
+<rect x="144" y="203" width="126" height="15" fill="#087D78" stroke="none" stroke-width="2" rx="0"/>
+<rect x="273" y="203" width="126" height="126" fill="#DFE7F0" stroke="none" stroke-width="2" rx="0"/>
+<rect x="273" y="203" width="23" height="15" fill="#087D78" stroke="none" stroke-width="2" rx="0"/>
+<text x="635" y="119" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">左上   16 × 16 = 256</text>
+<text x="635" y="177" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">右上   16 × 3 = 48</text>
+<text x="635" y="235" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">左下   2 × 16 = 32</text>
+<text x="635" y="293" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">右下   2 × 3 = 6</text>
+</svg>

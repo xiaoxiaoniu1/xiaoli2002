@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="441" viewBox="0 0 1000 441" role="img"><title>扩大容量能挺过活动，为什么十分钟后还有积压</title><rect width="1000" height="441" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">扩大容量能挺过活动，为什么十分钟后还有积压</text>
+<polyline points="134,350.0 942,350.0" stroke="#C4D3E0" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="122" y="355.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="end" font-size="17" fill="#486076" font-weight="500">0</text>
+<polyline points="134,315.7142857142857 942,315.7142857142857" stroke="#C4D3E0" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="122" y="320.7142857142857" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="end" font-size="17" fill="#486076" font-weight="500">12,000</text>
+<polyline points="134,212.85714285714286 942,212.85714285714286" stroke="#C4D3E0" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="122" y="217.85714285714286" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="end" font-size="17" fill="#486076" font-weight="500">48,000</text>
+<polyline points="134,178.57142857142858 942,178.57142857142858" stroke="#B53735" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="122" y="183.57142857142858" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="end" font-size="17" fill="#486076" font-weight="500">60,000</text>
+<polyline points="134,110.0 942,110.0" stroke="#C4D3E0" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="122" y="115.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="end" font-size="17" fill="#486076" font-weight="500">84,000</text>
+<polyline points="146.0,108 146.0,355" stroke="#C4D3E0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="146.0" y="382.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#486076" font-weight="500">0</text>
+<polyline points="236.0,108 236.0,355" stroke="#C4D3E0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="236.0" y="382.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#486076" font-weight="500">300</text>
+<polyline points="386.0,108 386.0,355" stroke="#C4D3E0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="386.0" y="382.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#486076" font-weight="500">800</text>
+<polyline points="506.0,108 506.0,355" stroke="#C4D3E0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="506.0" y="382.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#486076" font-weight="500">1200</text>
+<polyline points="686.0,108 686.0,355" stroke="#C4D3E0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="686.0" y="382.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#486076" font-weight="500">1800</text>
+<polyline points="926.0,108 926.0,355" stroke="#C4D3E0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="926.0" y="382.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#486076" font-weight="500">2600</text>
+<polyline points="146.0,315.7142857142857 506.0,110.0 926.0,350.0" stroke="#A55511" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="146.0,315.7142857142857 236.0,350.0 926.0,350.0" stroke="#087568" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="386.0" cy="178.57142857142858" r="7" fill="#A55511"/>
+<circle cx="506.0" cy="110.0" r="7" fill="#A55511"/>
+<circle cx="686.0" cy="212.85714285714286" r="7" fill="#A55511"/>
+<circle cx="926.0" cy="350.0" r="7" fill="#A55511"/>
+<text x="510" y="89.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#A55511" font-weight="600">活动结束</text>
+<text x="807" y="200.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="600">10 分钟后</text>
+<text x="192" y="93.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">待处理 / 条</text>
+<text x="511" y="423.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="600">活动开始后的秒数</text>
+<text x="478" y="297.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">3 人 · 第 300 秒清空</text>
+<text x="637" y="255.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="600">2 人 · 已扩容</text>
+</svg>

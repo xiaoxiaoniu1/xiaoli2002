@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="393" viewBox="0 0 1120 393" role="img" aria-labelledby="title description"><title id="title">读到的位完全相同，为什么动作仍然错了</title><desc id="description">读到的位完全相同，为什么动作仍然错了</desc>
+<rect x="1" y="1" width="1118" height="391" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">读到的位完全相同，为什么动作仍然错了</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">语法与语义</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="254" y="137.935" font-size="23" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发送进程</text>
+<rect x="91" y="164" width="326" height="72" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="254" y="209.66" font-size="28" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0       1       1</text>
+<polyline points="254.0,242.0 254.0,270.4" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="254.0,277.0 260.4,265.0 247.6,265.0" fill="#2259A3"/>
+<text x="254" y="308.28" font-size="24" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">查询库存</text>
+<text x="870" y="137.935" font-size="23" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接收进程</text>
+<rect x="707" y="164" width="326" height="72" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="870" y="209.66" font-size="28" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0       1       1</text>
+<polyline points="870.0,242.0 870.0,270.4" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="870.0,277.0 876.4,265.0 863.6,265.0" fill="#A84B10"/>
+<text x="870" y="308.28" font-size="24" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">确认收到</text>
+<polyline points="427.0,200.0 688.4,200.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="695.0,200.0 683.0,193.6 683.0,206.4" fill="#007466"/>
+<text x="560" y="177.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">完整交付</text>
+<rect x="28" y="318" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="354.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">三位的位置和顺序都对。分歧出现在向下查含义的那一步，换一条可靠传输通道也不会改变字典。</text>
+</svg>

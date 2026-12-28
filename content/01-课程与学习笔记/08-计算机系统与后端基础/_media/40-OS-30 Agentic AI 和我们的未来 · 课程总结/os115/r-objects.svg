@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="255" viewBox="0 0 960 255"><rect width="960" height="255" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="255" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">变量的位置和指针的目标</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="167" y="98" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">静态存储</text>
+<text x="479" y="98" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">自动变量</text>
+<text x="791" y="98" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">动态分配</text>
+<rect x="46.5" y="126.0" width="241" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="167" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">global = 42</text>
+<rect x="358.5" y="126.0" width="241" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="479" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">local = 7</text>
+<rect x="670.5" y="190.0" width="241" height="40" fill="#A15D08" stroke="none" stroke-width="2" rx="7"/>
+<text x="791" y="217.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">对象值 999</text>
+<rect x="46.5" y="190.0" width="241" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="167" y="217.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">local_static = 100</text>
+<rect x="367.5" y="190.0" width="223" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="479" y="217.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">heap 存放地址</text>
+<path d="M596 210 L659.0 210.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="664,210 652.5296728380684,216.11813654622506 652.5296728380684,203.88186345377494" fill="#087D78"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="437" viewBox="0 0 1120 437" role="img" aria-labelledby="title description"><title id="title">接收方为什么要独立得到两份摘要</title><desc id="description">接收方为什么要独立得到两份摘要</desc>
+<rect x="1" y="1" width="1118" height="435" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接收方为什么要独立得到两份摘要</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">课堂模型</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="32" y="116" width="248" height="83" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="156" y="165.435" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收到的完整报文</text>
+<polyline points="287.0,157.0 340.4,157.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="347.0,157.0 335.0,150.6 335.0,163.4" fill="#2259A3"/>
+<rect x="354" y="116" width="236" height="83" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="472" y="165.09" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">按相同算法计算</text>
+<polyline points="597.0,157.0 657.4,157.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="664.0,157.0 652.0,150.6 652.0,163.4" fill="#2259A3"/>
+<rect x="671" y="116" width="173" height="83" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="757.5" y="165.09" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本地摘要</text>
+<polyline points="850.0,157.0 949.9,197.5" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="956.0,200.0 947.3,189.6 942.5,201.4" fill="#2259A3"/>
+<rect x="32" y="245" width="248" height="83" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="156" y="294.435" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">附带的受保护摘要</text>
+<polyline points="287.0,286.0 340.4,286.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="347.0,286.0 335.0,279.6 335.0,292.4" fill="#007466"/>
+<rect x="354" y="245" width="236" height="83" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="472" y="294.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">用共享密钥恢复</text>
+<polyline points="597.0,286.0 657.4,286.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="664.0,286.0 652.0,279.6 652.0,292.4" fill="#007466"/>
+<rect x="671" y="245" width="173" height="83" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="757.5" y="294.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">对方的摘要</text>
+<polyline points="850.0,286.0 950.0,240.7" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="956.0,238.0 942.4,237.2 947.7,248.7" fill="#007466"/>
+<rect x="962" y="175" width="122" height="91" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="1023" y="229.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">比对</text>
+<rect x="28" y="362" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="397.762" font-size="22.5" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">上排读完所有收到的字节，下排只处理附带的短值。两路在接收端会合，不能只读下排就声称内容完整。</text>
+</svg>

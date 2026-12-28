@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="438" viewBox="0 0 1120 438" role="img" aria-labelledby="title description"><title id="title">两边都调用本机接口，订单却由远端来解释</title><desc id="description">两边都调用本机接口，订单却由远端来解释</desc>
+<rect x="1" y="1" width="1118" height="436" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两边都调用本机接口，订单却由远端来解释</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">服务接口</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="38" y="120" width="403" height="70" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="239.5" y="163.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下单应用进程</text>
+<rect x="38" y="296" width="403" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="239.5" y="330.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本机协议栈</text>
+<text x="246" y="248.59" font-size="22" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Socket API</text>
+<polyline points="120.0,195.0 120.0,284.4" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="120.0,291.0 126.4,279.0 113.6,279.0" fill="#75439A"/>
+<rect x="675" y="120" width="403" height="70" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="876.5" y="163.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">处理订单的服务进程</text>
+<rect x="675" y="296" width="403" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="876.5" y="330.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本机协议栈</text>
+<text x="883" y="248.59" font-size="22" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Socket API</text>
+<polyline points="757.0,291.0 757.0,201.6" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="757.0,195.0 750.6,207.0 763.4,207.0" fill="#75439A"/>
+<polyline points="446.0,155.0 662.4,155.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polygon points="669.0,155.0 657.0,148.6 657.0,161.4" fill="#2259A3"/>
+<text x="556" y="135.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">逻辑联系</text>
+<polyline points="446.0,322.0 662.4,322.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="669.0,322.0 657.0,315.6 657.0,328.4" fill="#007466"/>
+<text x="556" y="301.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">网络交付</text>
+<rect x="28" y="363" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="399.108" font-size="23.5" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">客户调用本机的发送接口，服务进程从自己的接收接口取走数据。怎样认出订单号由应用协议约定。</text>
+</svg>

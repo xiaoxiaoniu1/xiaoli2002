@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="376" viewBox="0 0 1000 376" role="img"><title>两条 COPY 路径在容器入口汇合</title><rect width="1000" height="376" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">两条 COPY 路径在容器入口汇合</text>
+<text x="140" y="95.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">上下文里的材料</text>
+<text x="553" y="95.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">镜像中可用的路径</text>
+<rect x="26" y="114" width="218" height="60" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="135.0" y="151.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">jdk8.tar.gz</text>
+<rect x="26" y="269" width="218" height="60" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="135.0" y="306.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">docker-demo.jar</text>
+<polyline points="249,144 350,144" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="339.1946347717679,138.78041359066523 350,144 339.1946347717679,149.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="299.5" y="134.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">COPY</text>
+<polyline points="249,299 350,299" stroke="#674F9B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="339.1946347717679,293.78041359066526 350,299 339.1946347717679,304.21958640933474" stroke="#674F9B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#674F9B" stroke-dasharray="none"/>
+<text x="299.5" y="289.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#674F9B" font-weight="600">COPY</text>
+<rect x="356" y="114" width="381" height="60" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="546.5" y="151.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">/usr/local/jdk8.tar.gz</text>
+<rect x="356" y="269" width="381" height="60" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="546.5" y="306.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">/tmp/app.jar</text>
+<polyline points="404,175 404,207" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="409.21958640933474,196.19463477176788 404,207 398.78041359066526,196.19463477176788" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="549" y="198.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#205CA3" font-weight="500">解包并改名</text>
+<rect x="356" y="210" width="381" height="46" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="546.5" y="240.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">/usr/local/java8/bin/java</text>
+<rect x="819" y="189" width="154" height="116" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="896.0" y="227.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">启动</text>
+<text x="896.0" y="254.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">java -jar</text>
+<text x="896.0" y="281.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">应用包</text>
+<polyline points="739,233 814,233" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="803.1946347717678,227.78041359066523 814,233 803.1946347717678,238.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<polyline points="739,300 778,300 778,278 814,278" stroke="#674F9B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="803.1946347717678,272.78041359066526 814,278 803.1946347717678,283.21958640933474" stroke="#674F9B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#674F9B" stroke-dasharray="none"/>
+</svg>

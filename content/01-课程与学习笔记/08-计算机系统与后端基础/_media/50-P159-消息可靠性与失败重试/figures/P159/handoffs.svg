@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="367" viewBox="0 0 1000 367" role="img"><title>遇到消息缺失，先找最后一个有证据的交接点</title><rect width="1000" height="367" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">遇到消息缺失，先找最后一个有证据的交接点</text>
+<rect x="273" y="72" width="444" height="203" rx="9" fill="#FFFFFF" stroke="#C4D3E0" stroke-width="2"/>
+<text x="494" y="101.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">RabbitMQ</text>
+<rect x="30" y="132" width="161" height="62" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="110.5" y="170.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">发布者</text>
+<rect x="294" y="132" width="161" height="62" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="374.5" y="170.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">交换机</text>
+<rect x="536" y="132" width="161" height="62" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="616.5" y="170.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">队列</text>
+<rect x="797" y="132" width="161" height="62" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="877.5" y="170.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">消费者</text>
+<polyline points="195,163 288,163" stroke="#486076" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="277.1946347717679,157.78041359066523 288,163 277.1946347717679,168.21958640933477" stroke="#486076" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#486076" stroke-dasharray="none"/>
+<text x="241.5" y="153.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#486076" font-weight="600">发布</text>
+<polyline points="460,163 530,163" stroke="#486076" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="519.1946347717678,157.78041359066523 530,163 519.1946347717678,168.21958640933477" stroke="#486076" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#486076" stroke-dasharray="none"/>
+<text x="495.0" y="153.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#486076" font-weight="600">路由</text>
+<polyline points="701,163 790,163" stroke="#486076" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="779.1946347717678,157.78041359066523 790,163 779.1946347717678,168.21958640933477" stroke="#486076" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#486076" stroke-dasharray="none"/>
+<text x="745.5" y="153.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#486076" font-weight="600">投递</text>
+<polyline points="880,199 880,240 615,240 615,200" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="609.7804135906653,210.80536522823212 615,200 620.2195864093347,210.80536522823212" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="767" y="226.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">消费确认</text>
+<polyline points="380,270 380,304 113,304 113,199" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="107.78041359066523,209.80536522823212 113,199 118.21958640933477,209.80536522823212" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="242" y="290.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#205CA3" font-weight="600">发布确认</text>
+<text x="32" y="343" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="18" fill="#486076" font-weight="500">等待发布确认  →  核路由  →  查队列状态  →  对业务结果。检查次序不表示协议时序。</text>
+</svg>

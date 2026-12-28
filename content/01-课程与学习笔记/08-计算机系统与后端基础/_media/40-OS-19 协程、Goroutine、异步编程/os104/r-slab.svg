@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="231" viewBox="0 0 960 231"><rect width="960" height="231" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="231" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">本地空闲链  ·  申请 22 B，选 32 B 档</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="95" y="116" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">分配前</text>
+<rect x="167.5" y="90.0" width="135" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="235" y="117.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">0x1000</text>
+<rect x="317.5" y="90.0" width="135" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="385" y="117.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">0x1020</text>
+<rect x="467.5" y="88.0" width="135" height="44" fill="white" stroke="#087D78" stroke-width="2" rx="7"/>
+<text x="535" y="117.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">0x1040</text>
+<rect x="617.5" y="88.0" width="135" height="44" fill="white" stroke="#087D78" stroke-width="2" rx="7"/>
+<text x="685" y="117.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">0x1060</text>
+<rect x="767.5" y="88.0" width="135" height="44" fill="white" stroke="#087D78" stroke-width="2" rx="7"/>
+<text x="835" y="117.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">0x1080</text>
+<text x="95" y="193" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">分配后</text>
+<rect x="167.5" y="167.0" width="135" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="235" y="194.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">0x1000</text>
+<rect x="317.5" y="167.0" width="135" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="385" y="194.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">0x1020</text>
+<rect x="467.5" y="167.0" width="135" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="535" y="194.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">0x1040</text>
+<rect x="617.5" y="165.0" width="135" height="44" fill="white" stroke="#087D78" stroke-width="2" rx="7"/>
+<text x="685" y="194.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">0x1060</text>
+<rect x="767.5" y="165.0" width="135" height="44" fill="white" stroke="#087D78" stroke-width="2" rx="7"/>
+<text x="835" y="194.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">0x1080</text>
+</svg>

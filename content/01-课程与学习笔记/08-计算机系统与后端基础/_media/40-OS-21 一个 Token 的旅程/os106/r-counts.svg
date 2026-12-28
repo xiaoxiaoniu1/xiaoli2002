@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="266" viewBox="0 0 960 266"><rect width="960" height="266" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="266" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">从两份记录分别统计 A 和 B</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="45.0" y="90.0" width="166" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="128" y="117.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">A A B A</text>
+<path d="M217 110 L319.0 110.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="324,110 312.52967283806845,116.11813654622506 312.52967283806845,103.88186345377494" fill="#087D78"/>
+<rect x="334.0" y="88.0" width="178" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="423" y="117.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">A:3   B:1</text>
+<path d="M519 110 L709.1566806697798 158.7581232486615" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="714,160 701.3695142388791,163.0774712733218 704.4087028541876,151.22463567361837" fill="#087D78"/>
+<rect x="45.0" y="190.0" width="166" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="128" y="217.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">B B</text>
+<path d="M217 210 L319.0 210.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="324,210 312.52967283806845,216.11813654622506 312.52967283806845,203.88186345377494" fill="#087D78"/>
+<rect x="334.0" y="188.0" width="178" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="423" y="217.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">A:0   B:2</text>
+<path d="M519 210 L709.1566806697798 161.2418767513385" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="714,160 704.4087028541876,168.77536432638163 701.3695142388791,156.9225287266782" fill="#087D78"/>
+<rect x="731.0" y="140.0" width="188" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="825" y="167.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">A:3   B:3</text>
+</svg>

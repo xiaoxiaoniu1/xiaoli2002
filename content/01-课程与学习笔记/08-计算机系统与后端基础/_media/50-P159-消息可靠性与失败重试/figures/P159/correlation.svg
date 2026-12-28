@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="342" viewBox="0 0 1000 342" role="img"><title>两次调用共用一个模板，各自等自己的结果</title><rect width="1000" height="342" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">两次调用共用一个模板，各自等自己的结果</text>
+<rect x="35" y="75" width="187" height="68" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="128.5" y="116.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">记录 A  /  cdA</text>
+<polyline points="228,109 403,109" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="392.1946347717679,103.78041359066523 403,109 392.1946347717679,114.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="315.5" y="99.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">带上 cdA</text>
+<polyline points="754,149 231,149" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="241.80536522823212,154.21958640933477 231,149 241.80536522823212,143.78041359066523" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="491" y="179.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#205CA3" font-weight="600">回到 A 的 future</text>
+<rect x="35" y="210" width="187" height="68" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="128.5" y="251.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">记录 B  /  cdB</text>
+<polyline points="228,244 403,244" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="392.1946347717679,238.78041359066523 403,244 392.1946347717679,249.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="315.5" y="234.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">带上 cdB</text>
+<polyline points="754,284 231,284" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="241.80536522823212,289.21958640933474 231,284 241.80536522823212,278.78041359066526" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="491" y="314.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">回到 B 的 future</text>
+<rect x="408" y="77" width="234" height="63" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="525.0" y="115.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">模板 · 发送 A</text>
+<rect x="408" y="212" width="234" height="63" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="525.0" y="250.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">同一模板 · 发送 B</text>
+<polyline points="646,109 780,109" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="769.1946347717678,103.78041359066523 780,109 769.1946347717678,114.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="786" y="82" width="170" height="55" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="871.0" y="116.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">A  后返回</text>
+<polyline points="873,138 873,149 753,149" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="763.8053652282322,154.21958640933477 753,149 763.8053652282322,143.78041359066523" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<polyline points="646,244 780,244" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="769.1946347717678,238.78041359066523 780,244 769.1946347717678,249.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="786" y="217" width="170" height="55" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="871.0" y="251.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">B  先返回</text>
+<polyline points="873,273 873,284 753,284" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="763.8053652282322,289.21958640933474 753,284 763.8053652282322,278.78041359066526" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+</svg>

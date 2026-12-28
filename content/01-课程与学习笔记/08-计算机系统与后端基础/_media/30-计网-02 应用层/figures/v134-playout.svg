@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title description"><title id="title">同样是 8 秒的下一段，谁先耗完缓冲</title><desc id="description">同样是 8 秒的下一段，谁先耗完缓冲</desc>
+<rect x="1" y="1" width="1118" height="558" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同样是 8 秒的下一段，谁先耗完缓冲</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">DASH 选档</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="35" y="188.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">20 s 起步</text>
+<text x="35" y="222.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6 Mbit/s</text>
+<rect x="203" y="158" width="620" height="34" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<rect x="203" y="197" width="496" height="34" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="215" y="181.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可播 20 s</text>
+<text x="215" y="220.555" font-size="19" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下载 16 s</text>
+<polyline points="699.0,154.0 699.0,234.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 4"/>
+<text x="1072" y="204.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到货后 12 s</text>
+<text x="35" y="299.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">12 s 起步</text>
+<text x="35" y="333.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6 Mbit/s</text>
+<rect x="203" y="269" width="372" height="34" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<rect x="203" y="308" width="496" height="34" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="215" y="292.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可播 12 s</text>
+<text x="215" y="331.555" font-size="19" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下载 16 s</text>
+<rect x="577" y="269" width="122" height="34" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="638" y="292.555" font-size="19" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">停 4 s</text>
+<polyline points="699.0,265.0 699.0,345.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 4"/>
+<text x="1072" y="315.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到货后 8 s</text>
+<text x="35" y="410.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">12 s 起步</text>
+<text x="35" y="444.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2 Mbit/s</text>
+<rect x="203" y="380" width="372" height="34" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<rect x="203" y="419" width="165.333" height="34" rx="5" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="215" y="403.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可播 12 s</text>
+<text x="215" y="442.555" font-size="19" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下载 5.33 s</text>
+<polyline points="368.3,376.0 368.3,456.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 4"/>
+<text x="1072" y="426.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到货后 约 14.67 s</text>
+<text x="41" y="119.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下载速度固定为 3 Mbit/s　竖虚线是完整到货时刻，此刻才追加 8 秒内容</text>
+<rect x="28" y="485" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="521.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第二行和第三行从同一个 12 秒缓冲出发。第三行先剩下约 6.67 秒，再加 8 秒。</text>
+</svg>

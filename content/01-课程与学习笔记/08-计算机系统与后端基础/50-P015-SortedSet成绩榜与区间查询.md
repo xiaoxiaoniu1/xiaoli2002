@@ -62,6 +62,9 @@ ZRANGE stus 0 -1 WITHSCORES
 
 从低分端看，Rose 前面有两人，`ZRANK stus Rose` 返回 2。从高分端看，前面有三人，`ZREVRANK stus Rose` 返回 3。两个下标的和等于 6 − 1。给同学看的名次要在降序下标上加 1，所以她是第四名。实际程序先确认查到了该成员，缺失时没有可加 1 的下标。[升序排名](https://redis.io/docs/latest/commands/zrank/) · [降序排名](https://redis.io/docs/latest/commands/zrevrank/)
 
+![Rose 左侧两人、右侧三人，降序下标三对应第四名](figures/P015/rank-axis.svg)
+[00:10:42–00:11:51](https://www.bilibili.com/video/BV1cr4y1671t/?p=15&t=642) · 据课堂原例重绘。先确认 [00:09:26–00:10:06](https://www.bilibili.com/video/BV1cr4y1671t/?p=15&t=566) 已删最高分 Tom。沿蓝箭头从左数，再沿绿箭头从右数，两次都在紫色位置停下。
+
 **课堂** · [00:03:34–00:04:30](https://www.bilibili.com/video/BV1cr4y1671t/?p=15&t=214) 用不及格人数和优秀人数解释条件计数。[00:11:51–00:13:37](https://www.bilibili.com/video/BV1cr4y1671t/?p=15&t=711) 回到这六人，先问有多少人，再问有多少低分，最后给 Amy 加分。
 
 ```redis
@@ -104,6 +107,11 @@ ZINCRBY stus 2 Amy
 [00:14:18–00:16:15](https://www.bilibili.com/video/BV1cr4y1671t/?p=15&t=858) · 973 秒。第一组是 [00:13:38–00:15:09](https://www.bilibili.com/video/BV1cr4y1671t/?p=15&t=818) 里老师故意先做的升序尝试，第二组才是发奖名单。第三组对应 [00:15:09–00:16:15](https://www.bilibili.com/video/BV1cr4y1671t/?p=15&t=909) 的按分数查人。若把最后一行误写成 `ZRANGE stus 0 80`，在六人班里它会把现有六人全取出。
 
 **边界实测**　课堂说“80 分以下”，命令把 80 算在内，原数据恰好无人考 80。另加 `ZADD stus 80 Jim 80 Anna -1 Ace` 模拟允许扣分的积分榜，`ZCOUNT stus 0 80` 得 4，含两位 80，漏掉 Ace。严格小于 80 可以在交互式客户端输入 `ZCOUNT stus -inf (80`，得到 3，分别是 Ace、Miles、Jerry。左括号紧挨 80 表示排除这个端点。若满分 100，至少 90 分用 `ZCOUNT stus 90 100`。[ZCOUNT 区间](https://redis.io/docs/latest/commands/zcount/)
+
+![分数区间包含八十分与严格低于八十分的成员差异](figures/P015/score-boundary.svg)
+[00:15:09–00:16:15](https://www.bilibili.com/video/BV1cr4y1671t/?p=15&t=909) · 据隔离实测重绘。灰点为区间外的人，0 仅标出下界，双点是两个同分成员。看下行空心圈，再核对多出的 Ace。原片的名单不含这三位补充成员。
+
+可以从上行的 4 人直接复算下行。下界取消，加入 Ace，得 5 人。上界改成不含 80，去掉 Anna 和 Jim，最后剩 3 人。
 
 **版本补充**　保留课堂写法便于读旧代码。Redis 6.2 起，[ZRANGE](https://redis.io/docs/latest/commands/zrange/) 可用 `REV` 和 `BYSCORE`。本机在加边界数据前执行 `ZRANGE stus 0 2 REV WITHSCORES` 得 Amy 94、Lucy 89、Jack 85。加入边界数据后执行 `ZRANGE stus -inf (80 BYSCORE` 得 Ace、Miles、Jerry。分数降序需要先给高端再给低端，如 `ZREVRANGEBYSCORE stus 80 0`。不能机械地把 REV 插到任何命令名中。[原分数区间命令](https://redis.io/docs/latest/commands/zrangebyscore/)
 

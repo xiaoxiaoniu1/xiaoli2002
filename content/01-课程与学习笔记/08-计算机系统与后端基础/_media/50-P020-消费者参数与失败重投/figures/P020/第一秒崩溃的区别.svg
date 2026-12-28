@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="326" viewBox="0 0 920 326" role="img" aria-labelledby="t d"><title id="t">两秒钟的任务，第一秒进程崩溃</title>
+<desc id="d">自动确认在第一秒故障时已无未确认记录，手动确认可在通道关闭后重投</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="324" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">两秒钟的任务，第一秒进程崩溃</text>
+<text x="200" y="87.1" text-anchor="middle" font-size="18" font-weight="600" fill="#152c46">0 秒，收到</text>
+<polyline points="200,101 200,278" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="484" y="87.1" text-anchor="middle" font-size="18" font-weight="600" fill="#152c46">1 秒，崩溃</text>
+<polyline points="484,101 484,278" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="776" y="87.1" text-anchor="middle" font-size="18" font-weight="600" fill="#152c46">2 秒，原定完成</text>
+<polyline points="776,101 776,278" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="27" y="149.5" text-anchor="start" font-size="19" font-weight="600" fill="#ab361c">自动确认</text>
+<polyline points="200,143 484,143" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="5" stroke-dasharray="none"/>
+<circle cx="200" cy="143" r="6" fill="#ab361c" stroke="none" stroke-width="2"/>
+<text x="343" y="126.1" text-anchor="middle" font-size="18" font-weight="450" fill="#ab361c">服务端不再等 ACK</text>
+<polyline points="473,132 495,154" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="3" stroke-dasharray="none"/>
+<polyline points="473,154 495,132" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="3" stroke-dasharray="none"/>
+<polyline points="502,143 776,143" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="672" y="173.1" text-anchor="middle" font-size="18" font-weight="450" fill="#ab361c">无待确认投递可重排</text>
+<text x="27" y="241.5" text-anchor="start" font-size="19" font-weight="600" fill="#006f63">手动确认</text>
+<polyline points="200,235 484,235" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="5" stroke-dasharray="none"/>
+<circle cx="200" cy="235" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="343" y="218.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">Unacked = 1</text>
+<polyline points="473,224 495,246" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="3" stroke-dasharray="none"/>
+<polyline points="473,246 495,224" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="3" stroke-dasharray="none"/>
+<polyline points="502,235 776,235" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="672" y="265.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">通道关闭后可重新排队</text>
+<text x="460" y="304.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">虚线是未完成的原计划。手动模式原定做完再 ACK，假设队列仍存在。</text>
+</g></svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="433" viewBox="0 0 1120 433" role="img" aria-labelledby="title description"><title id="title">3 600 秒租期内，续租对象换了几次</title><desc id="description">3 600 秒租期内，续租对象换了几次</desc>
+<rect x="1" y="1" width="1118" height="431" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3 600 秒租期内，续租对象换了几次</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">DHCP 租约</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="44" y="126.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只有一直没有收到有效确认，才会一路走到最右端</text>
+<rect x="60" y="197" width="495.5" height="70" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="308.25" y="239.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">正常使用</text>
+<rect x="556.5" y="197" width="371.375" height="70" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="742.688" y="239.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">向原服务器单播</text>
+<rect x="928.875" y="197" width="123.125" height="70" rx="3" fill="#FFEDD7" stroke="#FFFFFF" stroke-width="1"/>
+<text x="990.938" y="239.935" font-size="23" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">广播</text>
+<polyline points="60.0,174.0 60.0,281.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="60" y="159.9" font-size="20" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">开始</text>
+<text x="60" y="311.245" font-size="21" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<polyline points="556.5,174.0 556.5,281.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="556.5" y="159.9" font-size="20" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">T1</text>
+<text x="556.5" y="311.245" font-size="21" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1800</text>
+<polyline points="928.9,174.0 928.9,281.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="928.875" y="159.9" font-size="20" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">T2</text>
+<text x="928.875" y="311.245" font-size="21" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3150</text>
+<polyline points="1053.0,174.0 1053.0,281.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="1053" y="159.9" font-size="20" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到期</text>
+<text x="1053" y="311.245" font-size="21" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3600</text>
+<rect x="28" y="358" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="394.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从 T2 到到期仅剩 450 秒。任何一次续租得到有效确认后，都要按新的租约重算时刻。</text>
+</svg>

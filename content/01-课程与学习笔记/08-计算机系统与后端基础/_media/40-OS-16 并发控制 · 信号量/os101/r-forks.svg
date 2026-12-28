@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400"><rect width="960" height="400" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="400" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">等叉子的方向  ·  同时上桌 5 人与 4 人</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M252.0 96.0 L346.8515401411549 155.329656349115" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="351.09057843279203,157.98117560456723 338.12147584942494,157.0854199559101 344.6104185933456,146.71141391874502" fill="#BA3F32"/>
+<path d="M395.60953396056817 185.82779073125684 L359.5257847329007 281.43750546292455" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="357.76030096412893,286.1154395221224 356.0863883838255,273.22365854843605 367.5344841151893,277.54424685543194" fill="#BA3F32"/>
+<path d="M340.75557309616346 331.1722092687432 L223.2728822234579 331.1722092687432" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="218.2728822234579,331.1722092687432 229.7432093853895,325.05407272251813 229.7432093853895,337.29034581496825" fill="#BA3F32"/>
+<path d="M163.24442690383657 331.1722092687432 L127.16067767616906 235.5624945370755" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="125.39519390739727,230.88456047787764 135.16937705845763,239.4557531445681 123.72128132709388,243.776341451564" fill="#BA3F32"/>
+<path d="M108.3904660394318 185.82779073125687 L203.2420061805867 126.49813438214186" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="207.48104447222386,123.84661512668963 201.00088463277746,135.11637681251182 194.51194188885677,124.74237077534674" fill="#BA3F32"/>
+<rect x="201.0" y="76.0" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="252.0" y="103.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T1 持 0</text>
+<rect x="344.60953396056817" y="165.82779073125684" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="395.60953396056817" y="192.82779073125684" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T2 持 1</text>
+<rect x="289.75557309616346" y="311.1722092687432" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="340.75557309616346" y="338.1722092687432" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T3 持 2</text>
+<rect x="112.24442690383657" y="311.1722092687432" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="163.24442690383657" y="338.1722092687432" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T4 持 3</text>
+<rect x="57.3904660394318" y="165.82779073125687" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="108.3904660394318" y="192.82779073125687" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T5 持 4</text>
+<text x="252" y="230" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">等成一圈</text>
+<path d="M710.0 96.0 L804.8515401411548 155.329656349115" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="809.090578432792,157.98117560456723 796.1214758494249,157.0854199559101 802.6104185933456,146.71141391874502" fill="#BA3F32"/>
+<path d="M853.6095339605681 185.82779073125684 L817.5257847329007 281.43750546292455" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="815.7603009641289,286.1154395221224 814.0863883838255,273.22365854843605 825.5344841151892,277.54424685543194" fill="#BA3F32"/>
+<path d="M798.7555730961634 331.1722092687432 L681.2728822234579 331.1722092687432" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="676.2728822234579,331.1722092687432 687.7432093853895,325.05407272251813 687.7432093853895,337.29034581496825" fill="#BA3F32"/>
+<path d="M621.2444269038366 331.1722092687432 L585.160677676169 235.5624945370755" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="583.3951939073972,230.88456047787764 593.1693770584576,239.4557531445681 581.7212813270938,243.776341451564" fill="#087D78"/>
+<rect x="659.0" y="76.0" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="710.0" y="103.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T1 持 0</text>
+<rect x="802.6095339605681" y="165.82779073125684" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="853.6095339605681" y="192.82779073125684" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T2 持 1</text>
+<rect x="747.7555730961634" y="311.1722092687432" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="798.7555730961634" y="338.1722092687432" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T3 持 2</text>
+<rect x="570.2444269038366" y="311.1722092687432" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="621.2444269038366" y="338.1722092687432" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T4 持 3</text>
+<rect x="515.3904660394318" y="165.82779073125687" width="102" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="566.3904660394318" y="192.82779073125687" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">叉 4 空</text>
+<text x="710" y="230" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">T4 可前进</text>
+</svg>

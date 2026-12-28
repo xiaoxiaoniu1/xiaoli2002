@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="329" viewBox="0 0 960 329"><rect width="960" height="329" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="329" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">候选漏掉 A，重排也无法恢复它</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<circle cx="205" cy="201" r="102" fill="white" stroke="#5D6C81" stroke-width="2"/>
+<circle cx="205" cy="201" r="72" fill="white" stroke="#5D6C81" stroke-width="2"/>
+<circle cx="205" cy="201" r="7" fill="#18344A" stroke="none" stroke-width="2"/>
+<text x="205" y="187" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">Q</text>
+<circle cx="277" cy="201" r="7" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="277" y="187" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">A</text>
+<circle cx="277" cy="129" r="7" fill="#087D78" stroke="none" stroke-width="2"/>
+<text x="277" y="115" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">B</text>
+<circle cx="421" cy="201" r="7" fill="#A15D08" stroke="none" stroke-width="2"/>
+<text x="421" y="187" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#A15D08" text-anchor="middle" font-weight="500">C</text>
+<text x="679" y="132" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">精确次序   A → B → C</text>
+<text x="679" y="194" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#5D6C81" text-anchor="middle" font-weight="500">候选集合   B 与 C</text>
+<text x="679" y="256" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">只重排候选   B 第一</text>
+</svg>

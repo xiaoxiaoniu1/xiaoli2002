@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="463" viewBox="0 0 1120 463" role="img" aria-labelledby="title description"><title id="title">同一个主文档、两张图片，串行等待可以省在哪一步</title><desc id="description">同一个主文档、两张图片，串行等待可以省在哪一步</desc>
+<rect x="1" y="1" width="1118" height="461" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一个主文档、两张图片，串行等待可以省在哪一步</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">往返时间</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="274" y="132.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 1 轮</text>
+<text x="419" y="132.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 轮</text>
+<text x="564" y="132.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 3 轮</text>
+<text x="709" y="132.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 4 轮</text>
+<text x="854" y="132.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 5 轮</text>
+<text x="999" y="132.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 6 轮</text>
+<text x="27" y="194.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">不持续</text>
+<rect x="203" y="157" width="140" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="273" y="194.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">建连</text>
+<rect x="348" y="157" width="140" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="418" y="194.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文档</text>
+<rect x="493" y="157" width="140" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="563" y="194.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">建连</text>
+<rect x="638" y="157" width="140" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="708" y="194.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">图甲</text>
+<rect x="783" y="157" width="140" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="853" y="194.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">建连</text>
+<rect x="928" y="157" width="140" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="998" y="194.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">图乙</text>
+<text x="27" y="273.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">持续 · 串行</text>
+<rect x="203" y="236" width="140" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="273" y="273.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">建连</text>
+<rect x="348" y="236" width="140" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="418" y="273.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文档</text>
+<rect x="493" y="236" width="140" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="563" y="273.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">图甲</text>
+<rect x="638" y="236" width="140" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="708" y="273.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">图乙</text>
+<text x="27" y="352.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">持续 · 流水线</text>
+<rect x="203" y="315" width="140" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="273" y="352.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">建连</text>
+<rect x="348" y="315" width="140" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="418" y="352.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文档</text>
+<rect x="493" y="315" width="140" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="563" y="352.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两图请求</text>
+<rect x="28" y="388" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="424.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每个格子是一轮 RTT，假定对象很小。蓝格结束才知道图片地址，所以流水线也不能省掉第二轮。</text>
+</svg>

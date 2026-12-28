@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="456" viewBox="0 0 1120 456" role="img" aria-labelledby="title description"><title id="title">终端选择了网络，到什么时候才可以保护数据</title><desc id="description">终端选择了网络，到什么时候才可以保护数据</desc>
+<rect x="1" y="1" width="1118" height="454" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">终端选择了网络，到什么时候才可以保护数据</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">课堂企业网</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="37" y="139" width="226.25" height="112" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="150.125" y="186.875" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">选择网络</text>
+<text x="150.125" y="219.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">知道能力</text>
+<rect x="310.25" y="139" width="226.25" height="112" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="423.375" y="186.875" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">终端与 AS</text>
+<text x="423.375" y="219.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">完成鉴别</text>
+<polyline points="268.2,195.0 298.6,195.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="305.2,195.0 293.2,188.6 293.2,201.4" fill="#2259A3"/>
+<rect x="583.5" y="139" width="226.25" height="112" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="696.625" y="186.875" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">终端与 AP</text>
+<text x="696.625" y="219.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取得匹配材料</text>
+<polyline points="541.5,195.0 571.9,195.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="578.5,195.0 566.5,188.6 566.5,201.4" fill="#75439A"/>
+<rect x="856.75" y="139" width="226.25" height="112" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="969.875" y="186.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">终端与 AP</text>
+<text x="969.875" y="219.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">使用数据密钥</text>
+<polyline points="814.8,195.0 845.1,195.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="851.8,195.0 839.8,188.6 839.8,201.4" fill="#007466"/>
+<text x="146" y="310.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">还没有 TK</text>
+<text x="420" y="310.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">图中记为 MK</text>
+<text x="694" y="310.59" font-size="22" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">PMK</text>
+<text x="968" y="310.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TK</text>
+<rect x="28" y="381" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="417.108" font-size="23.5" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第二步由接入点转交鉴别交互，最后一步直接保护终端与接入点间的数据。图中缩写沿用课堂记法。</text>
+</svg>

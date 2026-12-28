@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="337" viewBox="0 0 960 337"><rect width="960" height="337" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="337" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">历史有环，执行区间却分开</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="265.5" y="91" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="700">初始化</text>
+<path d="M265.5 105 L265.5 321" stroke="#A1B5C5" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<text x="700.5" y="91" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="700">工作者</text>
+<path d="M700.5 105 L700.5 321" stroke="#A1B5C5" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<rect x="124.5" y="119.0" width="282" height="36" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="265.5" y="143.65" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">持 A，再取 B</text>
+<rect x="124.5" y="172.0" width="282" height="36" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="265.5" y="196.65" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">释放 B、A</text>
+<path d="M265.5 253 L695.5 253.0" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="700.5,253 689.0296728380684,259.11813654622506 689.0296728380684,246.88186345377494" fill="#5D6C81"/>
+<circle cx="265.5" cy="253" r="4" fill="#5D6C81" stroke="none" stroke-width="2"/>
+<text x="483.0" y="244" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#5D6C81" text-anchor="middle" font-weight="500">创建并启动</text>
+<rect x="559.5" y="278.0" width="282" height="36" fill="#A15D08" stroke="none" stroke-width="2" rx="7"/>
+<text x="700.5" y="302.65" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">持 B，再取 A</text>
+</svg>

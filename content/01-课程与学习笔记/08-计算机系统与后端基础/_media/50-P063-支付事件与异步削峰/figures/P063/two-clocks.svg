@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="327" viewBox="0 0 1000 327" role="img"><title>用户看见支付结果时，下游刚能开始</title><rect width="1000" height="327" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">用户看见支付结果时，下游刚能开始</text>
+<polyline points="175.0,101 175.0,305" stroke="#C4D3E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="175.0" y="86.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#152D47" font-weight="500">0</text>
+<polyline points="352.5,101 352.5,305" stroke="#C4D3E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="341.5" y="86.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#152D47" font-weight="500">50</text>
+<polyline points="388.0,101 388.0,305" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="399.0" y="86.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#152D47" font-weight="500">60</text>
+<polyline points="920.5,101 920.5,305" stroke="#C4D3E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="920.5" y="86.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#152D47" font-weight="500">210</text>
+<text x="85" y="86.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#152D47" font-weight="500">毫秒</text>
+<text x="88" y="127.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">支付端</text>
+<rect x="175" y="102" width="174" height="38" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="262.0" y="127.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#205CA3" font-weight="600">支付 50</text>
+<rect x="353" y="102" width="35" height="38" rx="4" fill="#A55511" stroke="none" stroke-width="2"/>
+<text x="410" y="128" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#A55511" font-weight="600">发布 10 ms 后返回</text>
+<text x="88" y="180.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">订单</text>
+<rect x="388.0" y="155" width="532" height="38" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="654.0" y="180.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">处理 150 ms</text>
+<text x="88" y="233.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">仓储</text>
+<rect x="388.0" y="208" width="532" height="38" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="654.0" y="233.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">处理 150 ms</text>
+<text x="88" y="286.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">短信</text>
+<rect x="388.0" y="261" width="532" height="38" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="654.0" y="286.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">处理 150 ms</text>
+</svg>

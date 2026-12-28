@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img"><title>同一条 order.paid，在三种交换机中分别重放</title><rect width="1000" height="420" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">同一条 order.paid，在三种交换机中分别重放</text>
+<rect x="24" y="90" width="110" height="50" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="79.0" y="122.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">1001</text>
+<polyline points="140,115 247,115" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="236.19463477176788,109.78041359066523 247,115 236.19463477176788,120.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="253" y="85" width="130" height="60" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="318.0" y="122.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">Fanout</text>
+<polyline points="389,115 428,115 428,91 474,91" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="463.1946347717679,85.78041359066523 474,91 463.1946347717679,96.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="498" y="97" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#087568" font-weight="600">订单 · 已绑定</text>
+<rect x="787" y="72" width="143" height="38" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="858.5" y="97.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">收到 1001</text>
+<polyline points="389,115 428,115 428,141 474,141" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="463.1946347717679,135.78041359066523 474,141 463.1946347717679,146.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="498" y="147" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#087568" font-weight="600">短信 · 已绑定</text>
+<rect x="787" y="122" width="143" height="38" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="858.5" y="147.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">收到 1001</text>
+<rect x="24" y="206" width="110" height="50" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="79.0" y="238.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">1001</text>
+<polyline points="140,231 247,231" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="236.19463477176788,225.78041359066523 247,231 236.19463477176788,236.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="253" y="201" width="130" height="60" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="318.0" y="238.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">Direct</text>
+<polyline points="389,231 428,231 428,207 474,207" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="463.1946347717679,201.78041359066523 474,207 463.1946347717679,212.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="498" y="213" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#087568" font-weight="600">订单 · order.paid</text>
+<rect x="787" y="188" width="143" height="38" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="858.5" y="213.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">收到 1001</text>
+<polyline points="389,231 428,231 428,257 474,257" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="463.1946347717679,251.78041359066523 474,257 463.1946347717679,262.21958640933474" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<text x="498" y="263" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#B53735" font-weight="600">退款 · order.refund</text>
+<circle cx="823" cy="257" r="14" fill="#B53735"/>
+<polyline points="818,252 828,262" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="818,262 828,252" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="886" y="263.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="500">0 份</text>
+<rect x="24" y="322" width="110" height="50" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="79.0" y="354.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">1001</text>
+<polyline points="140,347 247,347" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="236.19463477176788,341.78041359066526 247,347 236.19463477176788,352.21958640933474" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="253" y="317" width="130" height="60" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="318.0" y="354.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">Topic</text>
+<polyline points="389,347 428,347 428,323 474,323" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="463.1946347717679,317.78041359066526 474,323 463.1946347717679,328.21958640933474" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="498" y="329" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#087568" font-weight="600">审计 · order.#</text>
+<rect x="787" y="304" width="143" height="38" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="858.5" y="329.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">收到 1001</text>
+<polyline points="389,347 428,347 428,373 474,373" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="463.1946347717679,367.78041359066526 474,373 463.1946347717679,378.21958640933474" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="498" y="379" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#087568" font-weight="600">通知 · *.paid</text>
+<rect x="787" y="354" width="143" height="38" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="858.5" y="379.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="600">收到 1001</text>
+</svg>

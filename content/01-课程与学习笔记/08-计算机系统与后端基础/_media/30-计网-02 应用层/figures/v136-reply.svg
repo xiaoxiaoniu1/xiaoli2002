@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="506" viewBox="0 0 1120 506" role="img" aria-labelledby="title description"><title id="title">一个 UDP 入口，先后接两份请求</title><desc id="description">一个 UDP 入口，先后接两份请求</desc>
+<rect x="1" y="1" width="1118" height="504" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">一个 UDP 入口，先后接两份请求</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">回环实测</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="46" y="136" width="253" height="101" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="172.5" y="178.375" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">客户 A</text>
+<text x="172.5" y="210.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">端口 53314</text>
+<polyline points="305.0,151.0 709.4,151.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="716.0,151.0 704.0,144.6 704.0,157.4" fill="#2259A3"/>
+<polyline points="717.0,224.0 311.6,224.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="305.0,224.0 317.0,230.4 317.0,217.6" fill="#2259A3"/>
+<text x="504" y="133.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">请求 net7</text>
+<text x="504" y="207.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">回复 NET7</text>
+<rect x="724" y="136" width="342" height="101" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="895" y="178.375" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一服务器套接字</text>
+<text x="895" y="210.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本次 cad 记 53314</text>
+<rect x="46" y="292" width="253" height="101" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="172.5" y="334.375" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">客户 B</text>
+<text x="172.5" y="366.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">端口 54365</text>
+<polyline points="305.0,307.0 709.4,307.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="716.0,307.0 704.0,300.6 704.0,313.4" fill="#007466"/>
+<polyline points="717.0,380.0 311.6,380.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="305.0,380.0 317.0,386.4 317.0,373.6" fill="#007466"/>
+<text x="504" y="289.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">请求 udp</text>
+<text x="504" y="363.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">回复 UDP</text>
+<rect x="724" y="292" width="342" height="101" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="895" y="334.375" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一服务器套接字</text>
+<text x="895" y="366.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本次 cad 记 54365</text>
+<polyline points="893.0,241.0 893.0,281.4" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="893.0,288.0 899.4,276.0 886.6,276.0" fill="#A84B10"/>
+<text x="912" y="271.245" font-size="21" font-weight="600" fill="#A84B10" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下次写回</text>
+<rect x="28" y="431" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="466.659" font-size="22.2" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每行先接收再回复。若要异步处理，在下次接收覆盖 cad 前，把这次的来源地址连同请求内容一起保存。</text>
+</svg>
