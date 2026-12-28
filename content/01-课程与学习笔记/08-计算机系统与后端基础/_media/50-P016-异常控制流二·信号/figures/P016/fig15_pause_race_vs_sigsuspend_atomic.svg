@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" width="1180" height="640">
+<title>while(!pid) pause() 睡死竞态窗口 vs sigsuspend 原子等待</title>
+<defs>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1180" height="640" fill="#F8FAFC" rx="12"/>
+<rect x="8" y="8" width="1164" height="624" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="10"/>
+<text x="590" y="40" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="bold" fill="#0F172A" text-anchor="middle">显式等待前台作业终止：while (!pid) pause() 永久挂起竞态 vs sigsuspend 原子闭环（据课堂第 41–44 页绘制）</text>
+<rect x="28" y="62" width="1124" height="262" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8" rx="10"/>
+<text x="48" y="90" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#991B1B" text-anchor="start">✗ 看似优雅实则致命的写法：解封 SIGCHLD 后执行  while (!pid) pause();</text>
+<rect x="48" y="110" width="220" height="128" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" rx="8"/>
+<text x="158" y="136" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">步骤 1：解封并读 pid</text>
+<text x="62" y="162" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="start">• Sigprocmask 解封 SIGCHLD</text>
+<text x="62" y="184" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="start">• CPU 执行条件判断 !pid：</text>
+<text x="62" y="206" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="start">  读出 pid == 0（测试通过，</text>
+<text x="62" y="224" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="start">  决定进入循环体调 pause）</text>
+<line x1="268" y1="174" x2="304" y2="174" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<rect x="306" y="104" width="306" height="140" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.4" rx="8" stroke-dasharray="6,3"/>
+<text x="459" y="130" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#B91C1C" text-anchor="middle">⚡ 致命竞态窗口（测试后、pause 前）</text>
+<text x="322" y="156" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#7F1D1D" text-anchor="start">• 恰在这两句机器指令的夹缝中，子进程退出！</text>
+<text x="322" y="178" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.2" font-weight="normal" fill="#7F1D1D" text-anchor="start">• SIGCHLD 已解封 -&gt; 立即切入 sigchld_handler</text>
+<text x="322" y="200" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#991B1B" text-anchor="start">• handler 调 Waitpid 回收子进程，设 pid = 3010</text>
+<text x="322" y="224" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.2" font-weight="normal" fill="#7F1D1D" text-anchor="start">• handler 返回 main（即将执行 pause 指令！）</text>
+<line x1="612" y1="174" x2="648" y2="174" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<rect x="650" y="110" width="220" height="128" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.8" rx="8"/>
+<text x="760" y="136" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">步骤 3：盲目踏入 pause()</text>
+<text x="664" y="162" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="start">• main 早已越过 !pid 检查，</text>
+<text x="664" y="184" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#B91C1C" text-anchor="start">  浑然不知 pid 已变成 3010</text>
+<text x="664" y="206" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="start">• 一头扎进 pause() 挂起睡眠</text>
+<line x1="870" y1="174" x2="906" y2="174" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<rect x="908" y="110" width="224" height="128" fill="#7F1D1D" stroke="#991B1B" stroke-width="2" rx="8"/>
+<text x="1020" y="138" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#FEF2F2" text-anchor="middle">步骤 4：永久睡死 (Hang)</text>
+<text x="922" y="166" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#FECACA" text-anchor="start">• 唯一的前台子进程早已死透</text>
+<text x="922" y="190" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FDE047" text-anchor="start">• 再也不会有下一个 SIGCHLD</text>
+<text x="922" y="214" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FDE047" text-anchor="start">• Shell 永远卡死，除非发信号!</text>
+<text x="590" y="274" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">病根剖析：“检查条件 (!pid)”与“解除阻塞并睡眠 (pause)”分成了非原子的两步，中间暴露了可被信号抢占的指令缝隙！</text>
+<text x="590" y="302" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.2" font-weight="normal" fill="#475569" text-anchor="middle">（若改用 while (!pid) sleep(1); 虽能在一秒后醒来重查 pid 避免永久死锁，但每次前台命令结束最慢要白等 1 秒，交互体验极差）</text>
+<rect x="28" y="342" width="1124" height="270" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8" rx="10"/>
+<text x="48" y="370" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#065F46" text-anchor="start">✓ 标准正解（sigsuspend.c）：全程保持 SIGCHLD 阻塞，仅在 sigsuspend(&amp;prev) 内核态原子解封并挂起</text>
+<rect x="48" y="392" width="285" height="152" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6" rx="8"/>
+<text x="190" y="418" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#065F46" text-anchor="middle">① 阻塞态下检查条件（零竞态）</text>
+<text x="62" y="444" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">• Fork 前已置 blocked[SIGCHLD] = 1</text>
+<text x="62" y="466" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E40AF" text-anchor="start">  prev 保存了原先未阻塞的掩码 (0)</text>
+<text x="62" y="488" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">• 设 pid = 0，测试 while (!pid)：</text>
+<text x="62" y="510" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#065F46" text-anchor="start">  即便子进程已退 (pending=1)，因仍被</text>
+<text x="62" y="528" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#065F46" text-anchor="start">  阻塞，handler 绝无法在此时抢跑！</text>
+<line x1="333" y1="468" x2="373" y2="468" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+<rect x="368" y="392" width="422" height="152" fill="#D1FAE5" stroke="#059669" stroke-width="2.2" rx="8"/>
+<text x="579" y="418" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#065F46" text-anchor="middle">② Sigsuspend(&amp;prev) 内核原子操作（零缝隙）</text>
+<text x="384" y="446" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#064E3B" text-anchor="start">在单次系统调用内【不可打断】地一气呵成：</text>
+<text x="384" y="472" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="True">(a) 用 prev 临时替换掩码 (SIG_SETMASK 解封!)</text>
+<text x="384" y="496" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">(b) 立即休眠（若 pending 已有信号则当场唤醒）</text>
+<text x="384" y="522" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#B45309" text-anchor="start">★ 课件 P43 勘误：此处是 SIG_SETMASK 而非 SIG_BLOCK</text>
+<line x1="790" y1="468" x2="822" y2="468" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+<rect x="822" y="392" width="310" height="152" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6" rx="8"/>
+<text x="977" y="418" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#065F46" text-anchor="middle">③ 唤醒恢复掩码并复查循环</text>
+<text x="836" y="444" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">• 若被 SIGCHLD 唤醒：handler 设</text>
+<text x="836" y="464" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">  pid=3010；sigsuspend 返回前自动把</text>
+<text x="836" y="484" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#065F46" text-anchor="start">  blocked 恢复为阻塞态；!pid 为假退出！</text>
+<text x="836" y="508" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">• 若被其他信号 (如 SIGINT) 唤醒：</text>
+<text x="836" y="528" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E40AF" text-anchor="start">  pid 仍为 0，while 继续下一轮挂起！</text>
+<text x="590" y="588" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#065F46" text-anchor="middle">循环结束后再调一次 Sigprocmask(SIG_SETMASK, &amp;prev, NULL) 正式解封 SIGCHLD：零 CPU 空转、零延迟、零竞态死锁！</text>
+</svg>

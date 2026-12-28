@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="682" viewBox="0 0 1056 682">
+
+  <style>
+    .bg { fill: #F8FAFC; }
+    .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 11.5px; fill: #1E293B; }
+    .badge-blue { fill: #DBEAFE; stroke: #3B82F6; stroke-width: 1.2; }
+    .badge-teal { fill: #CCFBF1; stroke: #14B8A6; stroke-width: 1.2; }
+    .badge-amber { fill: #FEF3C7; stroke: #F59E0B; stroke-width: 1.2; }
+    .badge-red { fill: #FFE4E6; stroke: #F43F5E; stroke-width: 1.2; }
+    .badge-purple { fill: #F3E8FF; stroke: #A855F7; stroke-width: 1.2; }
+    .badge-gray { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1056" height="682" rx="12"/>
+
+  <text class="title" x="28" y="34">Unix 内核表示打开文件的三张表与四大高频场景全景对照（据课堂第 28–34 页重绘）</text>
+  <text class="subtitle" x="28" y="55">描述符表（每进程私有）→ 打开文件表（全系统共享：存 file pos 与 refcnt）→ v-node 表（全系统共享：存 stat 元数据与磁盘块入口）</text>
+
+  <!-- Panel A: Top-Left -->
+  <rect class="card" x="22" y="70" width="498" height="290" rx="10"/>
+  <text class="sec-hdr" x="38" y="95" fill="#1D4ED8">(a) 常规场景：单进程打开两个不同文件（终端 + 磁盘文件）</text>
+  <text class="small" x="38" y="114">各自拥有独立的 Open File Table 表项与各自的 v-node 表项，refcnt 均为 1</text>
+
+  <!-- Desc table A -->
+  <text class="lbl-b" x="78" y="138" text-anchor="middle">描述符表(进程私有)</text>
+  <rect fill="#F1F5F9" stroke="#64748B" x="38" y="148" width="82" height="26"/><text class="code-sm" x="46" y="166">fd 0 (in)</text>
+  <rect fill="#DBEAFE" stroke="#2563EB" x="38" y="174" width="82" height="26"/><text class="code-sm" x="46" y="192">fd 1 (out)</text>
+  <rect fill="#F1F5F9" stroke="#64748B" x="38" y="200" width="82" height="26"/><text class="code-sm" x="46" y="218">fd 2 (err)</text>
+  <rect fill="#F8FAFC" stroke="#94A3B8" x="38" y="226" width="82" height="26"/><text class="code-sm" x="46" y="244" fill="#94A3B8">fd 3 (空)</text>
+  <rect fill="#CCFBF1" stroke="#0D9488" x="38" y="252" width="82" height="26"/><text class="code-sm" x="46" y="270">fd 4</text>
+
+  <!-- Open file table A -->
+  <text class="lbl-b" x="242" y="138" text-anchor="middle">打开文件表(全局共享)</text>
+  <rect class="badge-blue" x="176" y="152" width="132" height="72" rx="6"/>
+  <text class="lbl-b" x="242" y="171" text-anchor="middle">表项 A (终端)</text>
+  <text class="code-sm" x="242" y="190" text-anchor="middle">file pos = k₁</text>
+  <text class="code-b" x="242" y="209" text-anchor="middle">refcnt = 1</text>
+
+  <rect class="badge-teal" x="176" y="246" width="132" height="72" rx="6"/>
+  <text class="lbl-b" x="242" y="265" text-anchor="middle">表项 B (磁盘)</text>
+  <text class="code-sm" x="242" y="284" text-anchor="middle">file pos = 0</text>
+  <text class="code-b" x="242" y="303" text-anchor="middle">refcnt = 1</text>
+
+  <!-- v-node table A -->
+  <text class="lbl-b" x="430" y="138" text-anchor="middle">v-node 表(全局)</text>
+  <rect class="badge-gray" x="366" y="152" width="132" height="72" rx="6"/>
+  <text class="lbl-b" x="432" y="172" text-anchor="middle">v-node A</text>
+  <text class="small" x="432" y="191" text-anchor="middle">终端字符设备</text>
+  <text class="small" x="432" y="208" text-anchor="middle">(stat 元数据)</text>
+
+  <rect class="badge-gray" x="366" y="246" width="132" height="72" rx="6"/>
+  <text class="lbl-b" x="432" y="266" text-anchor="middle">v-node B</text>
+  <text class="small" x="432" y="285" text-anchor="middle">磁盘文件 B</text>
+  <text class="small" x="432" y="302" text-anchor="middle">st_size, 数据块</text>
+
+  <line x1="120" y1="187" x2="174" y2="187" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="308" y1="187" x2="364" y2="187" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="120" y1="265" x2="174" y2="280" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="308" y1="280" x2="364" y2="280" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Panel B: Top-Right -->
+  <rect class="card" x="536" y="70" width="498" height="290" rx="10"/>
+  <text class="sec-hdr" x="552" y="95" fill="#0F766E">(b) 文件共享一：同一进程对同一文件名调用两次 open()</text>
+  <text class="small" x="552" y="114">每次 open() 都新建独立的打开文件表项 → 拥有各自独立的 file pos，汇聚同一 v-node！</text>
+
+  <text class="lbl-b" x="592" y="138" text-anchor="middle">描述符表</text>
+  <rect fill="#F1F5F9" stroke="#64748B" x="552" y="152" width="82" height="26"/><text class="code-sm" x="560" y="170">fd 0..2</text>
+  <rect fill="#DBEAFE" stroke="#2563EB" x="552" y="196" width="82" height="28"/><text class="code-b" x="560" y="215">fd 3</text>
+  <rect fill="#FEF3C7" stroke="#D97706" x="552" y="256" width="82" height="28"/><text class="code-b" x="560" y="275">fd 4</text>
+
+  <text class="lbl-b" x="756" y="138" text-anchor="middle">打开文件表(两独立表项!)</text>
+  <rect class="badge-blue" x="690" y="156" width="136" height="74" rx="6"/>
+  <text class="lbl-b" x="758" y="175" text-anchor="middle">表项 E1 (第1次open)</text>
+  <text class="code-b" x="758" y="195" text-anchor="middle" fill="#1D4ED8">file pos₁ = 1</text>
+  <text class="code-sm" x="758" y="214" text-anchor="middle">refcnt = 1</text>
+
+  <rect class="badge-amber" x="690" y="248" width="136" height="74" rx="6"/>
+  <text class="lbl-b" x="758" y="267" text-anchor="middle">表项 E2 (第2次open)</text>
+  <text class="code-b" x="758" y="287" text-anchor="middle" fill="#B45309">file pos₂ = 0</text>
+  <text class="code-sm" x="758" y="306" text-anchor="middle">refcnt = 1</text>
+
+  <text class="lbl-b" x="946" y="138" text-anchor="middle">v-node 表</text>
+  <rect class="badge-teal" x="880" y="196" width="136" height="90" rx="6"/>
+  <text class="lbl-b" x="948" y="222" text-anchor="middle">同一 v-node</text>
+  <text class="code-sm" x="948" y="244" text-anchor="middle">"abcde.txt"</text>
+  <text class="small" x="948" y="266" text-anchor="middle">两个 fd 读位置互不影响</text>
+
+  <line x1="634" y1="210" x2="688" y2="195" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="634" y1="270" x2="688" y2="282" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="826" y1="195" x2="878" y2="228" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="826" y1="282" x2="878" y2="254" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- Panel C: Bottom-Left -->
+  <rect class="card" x="22" y="376" width="498" height="290" rx="10"/>
+  <text class="sec-hdr" x="38" y="401" fill="#B45309">(c) 文件共享二：fork() 创建子进程（父子共享同一打开文件表项!）</text>
+  <text class="small" x="38" y="420">子进程复制父进程描述符表指针：refcnt 全员 +1 变为 2，父子读写共同推进同一个 file pos！</text>
+
+  <!-- Parent desc -->
+  <text class="small" x="79" y="443" text-anchor="middle" font-weight="700">父进程描述符表</text>
+  <rect fill="#DBEAFE" stroke="#2563EB" x="38" y="450" width="82" height="26"/><text class="code-sm" x="46" y="468">父 fd 1</text>
+  <rect fill="#CCFBF1" stroke="#0D9488" x="38" y="476" width="82" height="26"/><text class="code-sm" x="46" y="494">父 fd 4</text>
+
+  <!-- Child desc -->
+  <text class="small" x="79" y="538" text-anchor="middle" font-weight="700">子进程描述符表(副本)</text>
+  <rect fill="#DBEAFE" stroke="#2563EB" x="38" y="545" width="82" height="26"/><text class="code-sm" x="46" y="563">子 fd 1</text>
+  <rect fill="#CCFBF1" stroke="#0D9488" x="38" y="571" width="82" height="26"/><text class="code-sm" x="46" y="589">子 fd 4</text>
+
+  <rect class="badge-blue" x="180" y="448" width="136" height="72" rx="6"/>
+  <text class="lbl-b" x="248" y="468" text-anchor="middle">表项 A (终端)</text>
+  <text class="code-sm" x="248" y="487" text-anchor="middle">共享 file pos</text>
+  <text class="code-b" x="248" y="506" text-anchor="middle" fill="#BE123C">refcnt = 2 (+1)</text>
+
+  <rect class="badge-teal" x="180" y="544" width="136" height="74" rx="6"/>
+  <text class="lbl-b" x="248" y="564" text-anchor="middle">表项 B (磁盘)</text>
+  <text class="code-b" x="248" y="583" text-anchor="middle" fill="#0F766E">父子共享 file pos!</text>
+  <text class="code-b" x="248" y="603" text-anchor="middle" fill="#BE123C">refcnt = 2 (+1)</text>
+
+  <rect class="badge-gray" x="370" y="452" width="128" height="64" rx="6"/>
+  <text class="lbl-b" x="434" y="480" text-anchor="middle">v-node A</text>
+  <text class="small" x="434" y="500" text-anchor="middle">终端</text>
+
+  <rect class="badge-gray" x="370" y="548" width="128" height="64" rx="6"/>
+  <text class="lbl-b" x="434" y="576" text-anchor="middle">v-node B</text>
+  <text class="small" x="434" y="596" text-anchor="middle">磁盘文件</text>
+
+  <line x1="120" y1="463" x2="178" y2="474" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="120" y1="558" x2="178" y2="494" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="120" y1="489" x2="178" y2="568" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="120" y1="584" x2="178" y2="590" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="316" y1="484" x2="368" y2="484" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="316" y1="580" x2="368" y2="580" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text class="small" x="38" y="646" fill="#BE123C">注：只有父子进程都调用 close(4) 使 refcnt 从 2 → 1 → 0，内核才会真正销毁表项 B！</text>
+
+  <!-- Panel D: Bottom-Right -->
+  <rect class="card" x="536" y="376" width="498" height="290" rx="10"/>
+  <text class="sec-hdr" x="552" y="401" fill="#BE123C">(d) I/O 重定向：调用 dup2(4, 1) 实现 Shell 的 ls &gt; foo.txt</text>
+  <text class="small" x="552" y="420">把 oldfd(4) 指针复制到 newfd(1)：先关原 fd 1 表项(ref-1)，新表项 ref+1</text>
+
+  <text class="lbl-b" x="592" y="443" text-anchor="middle">描述符表</text>
+  <rect fill="#F1F5F9" stroke="#64748B" x="552" y="454" width="82" height="26"/><text class="code-sm" x="560" y="472">fd 0 (in)</text>
+  <rect fill="#FFE4E6" stroke="#E11D48" stroke-width="2" x="552" y="480" width="82" height="28"/><text class="code-b" x="560" y="499" fill="#BE123C">fd 1 (out)</text>
+  <rect fill="#F1F5F9" stroke="#64748B" x="552" y="508" width="82" height="26"/><text class="code-sm" x="560" y="526">fd 2 (err)</text>
+  <rect fill="#CCFBF1" stroke="#0D9488" x="552" y="562" width="82" height="28"/><text class="code-b" x="560" y="581">fd 4</text>
+
+  <rect fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="5,3" x="690" y="448" width="140" height="72" rx="6"/>
+  <text class="lbl" x="760" y="468" text-anchor="middle" fill="#64748B">原表项 A (终端)</text>
+  <text class="code-b" x="760" y="489" text-anchor="middle" fill="#64748B">refcnt: 1 → 0</text>
+  <text class="small" x="760" y="508" text-anchor="middle" fill="#BE123C">(已自动关闭回收!)</text>
+
+  <rect class="badge-teal" x="690" y="544" width="140" height="76" rx="6"/>
+  <text class="lbl-b" x="760" y="564" text-anchor="middle">表项 B (foo.txt)</text>
+  <text class="code-sm" x="760" y="583" text-anchor="middle">fd 1 与 4 共享 pos</text>
+  <text class="code-b" x="760" y="604" text-anchor="middle" fill="#BE123C">refcnt: 1 → 2 (+1)</text>
+
+  <rect class="badge-gray" x="884" y="548" width="132" height="68" rx="6"/>
+  <text class="lbl-b" x="950" y="576" text-anchor="middle">v-node B</text>
+  <text class="code-sm" x="950" y="597" text-anchor="middle">"foo.txt"</text>
+
+  <line x1="634" y1="494" x2="688" y2="566" stroke="#E11D48" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="634" y1="576" x2="688" y2="586" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="830" y1="582" x2="882" y2="582" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <text class="small" x="552" y="646">注：dup2(oldfd=4, newfd=1) 让 fd 1 改指 4 的目标；随后常 close(4) 使 refcnt=1。</text>
+
+</svg>

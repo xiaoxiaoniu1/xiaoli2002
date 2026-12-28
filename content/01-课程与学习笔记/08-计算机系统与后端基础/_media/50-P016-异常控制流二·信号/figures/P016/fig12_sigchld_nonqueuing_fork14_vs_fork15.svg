@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" width="1180" height="640">
+<title>fork14 单次 wait 漏收僵尸 vs fork15 循环 wait 全部回收</title>
+<defs>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1180" height="640" fill="#F8FAFC" rx="12"/>
+<rect x="8" y="8" width="1164" height="624" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="10"/>
+<text x="590" y="40" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#0F172A" text-anchor="middle">信号不排队引发的漏收灾难：fork14 (if + wait) vs fork15 (while + wait)（据课堂第 34–35 页重绘）</text>
+<rect x="28" y="62" width="1124" height="276" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8" rx="10"/>
+<text x="48" y="90" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#991B1B" text-anchor="start">✗ fork14() 错误写法：在 child_handler 中仅执行单次 if ((pid = wait(NULL)) &lt; 0)，初值 ccount = 5</text>
+<rect x="48" y="108" width="245" height="165" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.5" rx="8"/>
+<text x="170" y="132" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">① 子进程 23240 率先终止</text>
+<text x="62" y="156" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start">• 内核置 pending[17] = 1</text>
+<text x="62" y="178" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start">• 进入第 1 次 handler：</text>
+<text x="62" y="198" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="start">  清 pending=0, 隐式置 blocked=1</text>
+<text x="62" y="220" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="start">• wait() 回收 23240 (ccount=4)</text>
+<text x="62" y="242" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B45309" text-anchor="start">• 执行 sleep(1) 模拟处理耗时</text>
+<line x1="293" y1="190" x2="323" y2="190" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<rect x="325" y="108" width="275" height="165" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" rx="8"/>
+<text x="462" y="132" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">② sleep(1) 期间其余 4 子全退！</text>
+<text x="339" y="156" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start">• 23241 退出 -&gt; pending: 0 -&gt; 1</text>
+<text x="339" y="178" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B91C1C" text-anchor="start">• 23242 退出 -&gt; pending: 1 -&gt; 1 (丢弃!)</text>
+<text x="339" y="200" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B91C1C" text-anchor="start">• 23243 退出 -&gt; pending: 1 -&gt; 1 (丢弃!)</text>
+<text x="339" y="222" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B91C1C" text-anchor="start">• 23244 退出 -&gt; pending: 1 -&gt; 1 (丢弃!)</text>
+<text x="339" y="248" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#7F1D1D" text-anchor="start">4 次终止事件被坍缩为单比特 1！</text>
+<line x1="600" y1="190" x2="630" y2="190" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<rect x="632" y="108" width="240" height="165" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.5" rx="8"/>
+<text x="752" y="132" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">③ 第 1 次返回 -&gt; 触发第 2 次</text>
+<text x="646" y="156" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start">• 解封 blocked=0，见 pending=1</text>
+<text x="646" y="178" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start">• 清 pending=0，进第 2 次 handler</text>
+<text x="646" y="200" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B91C1C" text-anchor="start">• 单次 wait() 仅回收 23241！</text>
+<text x="646" y="222" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start">• ccount 减为 3，随后返回</text>
+<text x="646" y="246" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#991B1B" text-anchor="start">此时 pending 已为 0，再无信号！</text>
+<line x1="872" y1="190" x2="902" y2="190" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<rect x="904" y="108" width="230" height="165" fill="#7F1D1D" stroke="#991B1B" stroke-width="2" rx="8"/>
+<text x="1019" y="134" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#FEF2F2" text-anchor="middle">④ 最终灾难后果</text>
+<text x="918" y="162" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#FECACA" text-anchor="start">终端仅输出 2 行：</text>
+<text x="918" y="184" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">reaped child 23240</text>
+<text x="918" y="202" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">reaped child 23241</text>
+<text x="918" y="228" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FDE047" text-anchor="start">• 剩 3 个永久僵尸进程！</text>
+<text x="918" y="250" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FDE047" text-anchor="start">• 父进程 ccount==3 死循环!</text>
+<text x="590" y="322" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">根本教训：信号到达只是一次“边沿/水平提醒”，绝不能假设 handler 执行次数 == 子进程退出个数！</text>
+<rect x="28" y="354" width="1124" height="258" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8" rx="10"/>
+<text x="48" y="382" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#065F46" text-anchor="start">✓ fork15() 正确范式：child_handler2 使用 while ((pid = wait(NULL)) &gt; 0) 循环抽干所有已终止子进程</text>
+<rect x="48" y="402" width="510" height="188" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6" rx="8"/>
+<text x="68" y="428" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#065F46" text-anchor="start">核心代码模式（Shell 回收后台子进程标准写法）：</text>
+<text x="68" y="452" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">while ((pid = wait(NULL)) &gt; 0) { /* 循环回收 */</text>
+<text x="68" y="473" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">    ccount--; /* 或用 waitpid(-1, NULL, WNOHANG) */</text>
+<text x="68" y="494" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">    Sio_puts(&quot;Handler reaped child &quot;);</text>
+<text x="68" y="515" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">    Sio_putl((long)pid); Sio_puts(&quot; \n&quot;);</text>
+<text x="68" y="536" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">}</text>
+<text x="68" y="557" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">if (errno != ECHILD) Sio_error(&quot;wait error&quot;);</text>
+<line x1="558" y1="496" x2="602" y2="496" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+<rect x="604" y="402" width="528" height="188" fill="#D1FAE5" stroke="#059669" stroke-width="1.8" rx="8"/>
+<text x="626" y="428" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#065F46" text-anchor="start">运行轨迹（whaleshark&gt; ./forks 15）：</text>
+<text x="626" y="454" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#064E3B" text-anchor="start">• 即便 4 个 SIGCHLD 被合并为 1 个 pending 位，只要进入 1 次 handler：</text>
+<text x="626" y="478" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="start">• while 循环连续调用 wait()，依次捞出 23246, 23247, 23248, 23249, 23250！</text>
+<text x="626" y="502" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#064E3B" text-anchor="start">• 当所有子进程均已回收完，下一次 wait() 返回 -1 且置 errno = ECHILD</text>
+<text x="626" y="526" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B45309" text-anchor="start">  （注意：若有仍在运行的后台子进程，Shell 中须改传 WNOHANG 防阻塞！）</text>
+<text x="626" y="554" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#065F46" text-anchor="start">✓ 5 个子进程无一遗漏全部回收，ccount 归 0，父进程正常退出返回提示符！</text>
+</svg>

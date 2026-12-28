@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="555" viewBox="0 0 1000 555">
+
+  <style>
+    .bg { fill: #F8FAFC; }
+    .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 11.5px; fill: #1E293B; }
+    .badge-blue { fill: #DBEAFE; stroke: #3B82F6; stroke-width: 1.2; }
+    .badge-teal { fill: #CCFBF1; stroke: #14B8A6; stroke-width: 1.2; }
+    .badge-amber { fill: #FEF3C7; stroke: #F59E0B; stroke-width: 1.2; }
+    .badge-red { fill: #FFE4E6; stroke: #F43F5E; stroke-width: 1.2; }
+    .badge-purple { fill: #F3E8FF; stroke: #A855F7; stroke-width: 1.2; }
+    .badge-gray { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="555" rx="12"/>
+
+  <text class="title" x="28" y="34">Unix“一切皆文件”统一字节流抽象与 open() 标志/权限掩码机制（补充示意）</text>
+  <text class="subtitle" x="28" y="55">上：五类内核对象统一收敛为文件描述符 fd 上的字节序列；下：flags 位掩码按位或组合与 mode &amp; ~umask 有效权限位计算</text>
+
+  <!-- Top Card: Everything is a File -->
+  <rect class="card" x="24" y="68" width="952" height="232" rx="10"/>
+  <text class="sec-hdr" x="42" y="93">① 统一接口层：用户进程仅持小整数 fd（0=stdin, 1=stdout, 2=stderr, 3...），无需感知底层物理设备差异</text>
+
+  <!-- User Process Pill -->
+  <rect class="badge-blue" x="42" y="106" width="916" height="36" rx="6"/>
+  <text class="code-sm" x="500" y="129" text-anchor="middle" font-weight="700">用户态系统调用：fd = open(path, flags, mode)  |  read(fd, buf, n)  |  write(fd, buf, n)  |  lseek(fd, off, whence)  |  close(fd)</text>
+
+  <!-- VFS Byte Stream Bar -->
+  <rect class="badge-gray" x="170" y="154" width="660" height="28" rx="5"/>
+  <text class="lbl-b" x="500" y="173" text-anchor="middle">内核 VFS 统一抽象：字节序列 B[0], B[1], ..., B[k-1],  B[k] (当前位置 k),  B[k+1], ..., B[m-1]</text>
+
+  <!-- Arrows down to 5 types -->
+  <line x1="125" y1="182" x2="125" y2="202" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="312" y1="182" x2="312" y2="202" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="500" y1="182" x2="500" y2="202" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="688" y1="182" x2="688" y2="202" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="875" y1="182" x2="875" y2="202" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+  <!-- 5 File Type Boxes -->
+  <rect class="badge-teal" x="40" y="205" width="170" height="82" rx="7"/>
+  <text class="lbl-b" x="125" y="225" text-anchor="middle">普通文件 Regular</text>
+  <text class="small" x="125" y="244" text-anchor="middle">文本/ELF/JPEG（内核不区分）</text>
+  <text class="small" x="125" y="261" text-anchor="middle">磁盘块 + Page Cache</text>
+  <text class="code-sm" x="125" y="279" text-anchor="middle" fill="#0F766E">✔ 支持 lseek 随机定位</text>
+
+  <rect class="badge-blue" x="227" y="205" width="170" height="82" rx="7"/>
+  <text class="lbl-b" x="312" y="225" text-anchor="middle">目录文件 Directory</text>
+  <text class="small" x="312" y="244" text-anchor="middle">文件名 → inode 链接数组</text>
+  <text class="small" x="312" y="261" text-anchor="middle">必含 . (自身) 与 .. (父目录)</text>
+  <text class="code-sm" x="312" y="279" text-anchor="middle" fill="#1D4ED8">推荐 opendir / readdir</text>
+
+  <rect class="badge-amber" x="415" y="205" width="170" height="82" rx="7"/>
+  <text class="lbl-b" x="500" y="225" text-anchor="middle">网络套接字 Socket</text>
+  <text class="small" x="500" y="244" text-anchor="middle">跨主机进程双工通信端点</text>
+  <text class="small" x="500" y="261" text-anchor="middle">内核 TCP/UDP 收发缓冲</text>
+  <text class="code-sm" x="500" y="279" text-anchor="middle" fill="#BE123C">✘ lseek 返 -1 (ESPIPE)</text>
+
+  <rect class="badge-purple" x="603" y="205" width="170" height="82" rx="7"/>
+  <text class="lbl-b" x="688" y="225" text-anchor="middle">管道 Pipe / FIFO</text>
+  <text class="small" x="688" y="244" text-anchor="middle">单向字节流通道 cmd1 | cmd2</text>
+  <text class="small" x="688" y="261" text-anchor="middle">内核环形缓冲区字节队列</text>
+  <text class="code-sm" x="688" y="279" text-anchor="middle" fill="#BE123C">✘ lseek 返 -1 (ESPIPE)</text>
+
+  <rect class="badge-red" x="790" y="205" width="170" height="82" rx="7"/>
+  <text class="lbl-b" x="875" y="225" text-anchor="middle">终端与设备 /dev/*</text>
+  <text class="small" x="875" y="244" text-anchor="middle">/dev/tty2、/dev/sda2</text>
+  <text class="small" x="875" y="261" text-anchor="middle">终端默认行缓冲至 \n 唤醒</text>
+  <text class="code-sm" x="875" y="279" text-anchor="middle" fill="#BE123C">✘ 终端不可回退 lseek</text>
+
+  <!-- Bottom Left Card: open flags -->
+  <rect class="card" x="24" y="314" width="462" height="226" rx="10"/>
+  <text class="sec-hdr" x="42" y="340">② open() 的 flags 位掩码或运算（Bitwise OR）</text>
+  <text class="code-sm" x="42" y="362">fd = open("out.log", O_WRONLY | O_CREAT | O_APPEND, DEF_MODE);</text>
+
+  <rect class="badge-blue" x="42" y="376" width="426" height="44" rx="6"/>
+  <text class="lbl-b" x="54" y="395">访问模式（三选一，互斥必选）：</text>
+  <text class="code-sm" x="54" y="413">O_RDONLY (只读)    |   O_WRONLY (只写)    |   O_RDWR (可读可写)</text>
+
+  <rect class="badge-amber" x="42" y="428" width="426" height="46" rx="6"/>
+  <text class="lbl-b" x="54" y="447">创建与截断掩码（按位或叠加）：</text>
+  <text class="code-sm" x="54" y="465">O_CREAT (不存在则创建，必传 mode)  |  O_TRUNC (存在则清空长度归 0)</text>
+
+  <rect class="badge-teal" x="42" y="482" width="426" height="46" rx="6"/>
+  <text class="lbl-b" x="54" y="501">写入定位状态掩码：</text>
+  <text class="code-sm" x="54" y="519">O_APPEND (每次 write 前由内核原子地将 file pos 移至文件末尾)</text>
+
+  <!-- Bottom Right Card: mode & ~umask -->
+  <rect class="card" x="502" y="314" width="474" height="226" rx="10"/>
+  <text class="sec-hdr" x="520" y="340">③ 新建文件权限公式：实际权限 = mode &amp; ~umask</text>
+  <text class="small" x="520" y="361">课堂 csapp.h 定义 DEF_MODE = 0666，DEF_UMASK = 0022（屏蔽组/他人的写权限）</text>
+
+  <!-- Bit table -->
+  <rect fill="#F1F5F9" stroke="#CBD5E1" x="520" y="374" width="438" height="122" rx="6"/>
+  <text class="code-sm" x="530" y="395" font-weight="700">表达式               八进制  User     Group    Other</text>
+  <line x1="520" y1="403" x2="958" y2="403" stroke="#CBD5E1" stroke-width="1"/>
+  <text class="code-sm" x="530" y="422">DEF_MODE (请求)       0666   110(rw-) 110(rw-) 110(rw-)</text>
+  <text class="code-sm" x="530" y="443">DEF_UMASK (掩码)      0022   000(---) 010(-w-) 010(-w-)</text>
+  <text class="code-sm" x="530" y="464">~DEF_UMASK (取反)     0755   111(rwx) 101(r-x) 101(r-x)</text>
+  <line x1="520" y1="471" x2="958" y2="471" stroke="#94A3B8" stroke-width="1.2"/>
+  <text class="code-sm" x="530" y="489" fill="#0F766E" font-weight="700">mode &amp; ~umask (落盘)  0644   110(rw-) 100(r--) 100(r--)</text>
+
+  <text class="small" x="520" y="519">注：umask 中为 1 的位代表“强制剥夺该权限”，故先按位取反 ~umask 再与 mode 按位与。</text>
+
+</svg>

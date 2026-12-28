@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="518" viewBox="0 0 1000 518">
+
+  <style>
+    .bg { fill: #F8FAFC; }
+    .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 11.5px; fill: #1E293B; }
+    .badge-blue { fill: #DBEAFE; stroke: #3B82F6; stroke-width: 1.2; }
+    .badge-teal { fill: #CCFBF1; stroke: #14B8A6; stroke-width: 1.2; }
+    .badge-amber { fill: #FEF3C7; stroke: #F59E0B; stroke-width: 1.2; }
+    .badge-red { fill: #FFE4E6; stroke: #F43F5E; stroke-width: 1.2; }
+    .badge-purple { fill: #F3E8FF; stroke: #A855F7; stroke-width: 1.2; }
+    .badge-gray { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="518" rx="12"/>
+
+  <text class="title" x="28" y="34">系统调用上下文切换开销与两类典型“不足值（Short Counts）”产生机理（据课堂例子重绘）</text>
+  <text class="subtitle" x="28" y="55">左：单字节 Read/Write 为何慢得惊人；右：为什么 nbytes &lt; n 绝不等于出错，以及如何识别唯一真正的 EOF</text>
+
+  <!-- Left Card: Syscall Cost -->
+  <rect class="card" x="24" y="68" width="445" height="432" rx="10"/>
+  <text class="sec-hdr" x="42" y="95">① 为什么 cpstdin.c 逐字节读写性能极差？</text>
+
+  <rect class="badge-blue" x="42" y="110" width="409" height="72" rx="7"/>
+  <text class="lbl-b" x="56" y="132">用户态（User Mode）应用程序循环</text>
+  <text class="code-sm" x="56" y="152">while (Read(0, &amp;c, 1) != 0) Write(1, &amp;c, 1);</text>
+  <text class="small" x="56" y="171">每处理 1 字节触发 2 次 syscall 指令（1 次 read + 1 次 write）</text>
+
+  <line x1="175" y1="182" x2="175" y2="232" stroke="#E11D48" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="315" y1="232" x2="315" y2="182" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text class="small" x="72" y="211" fill="#BE123C" font-weight="700">陷入内核 Trap</text>
+  <text class="small" x="328" y="211" fill="#0F766E" font-weight="700">恢复现场返回</text>
+
+  <rect class="badge-red" x="42" y="234" width="409" height="82" rx="7"/>
+  <text class="lbl-b" x="56" y="256">内核态（Kernel Mode）上下文切换开销</text>
+  <text class="lbl" x="56" y="277">保存寄存器/切页表与内核栈 → 校验 fd 与权限 → 拷贝 1 B</text>
+  <text class="code-b" x="56" y="299" fill="#BE123C">单次系统调用耗时 ≈ 20,000 ~ 40,000 时钟周期（约 10 μs）</text>
+
+  <rect class="badge-teal" x="42" y="332" width="409" height="150" rx="7"/>
+  <text class="lbl-b" x="56" y="355">拷贝 1 MB（1,048,576 B）文件的量级对比：</text>
+  <text class="lbl" x="56" y="380">• 逐字节无缓冲（1 B/次）：</text>
+  <text class="code-sm" x="66" y="399" fill="#BE123C">210万次调用 × 3万周期 ≈ 6.3×10^10 周期 (数十秒!)</text>
+  <text class="lbl" x="56" y="425">• 用户态 8 KB 缓冲（8192 B/次，如 RIO / stdio）：</text>
+  <text class="code-sm" x="66" y="444" fill="#0F766E">128次 read + 128次 write = 256次 (降 8192 倍!)</text>
+  <text class="small" x="56" y="469">核心：一次系统调用搬大块入用户内存，后续零陷入消费。</text>
+
+  <!-- Right Card: Two Short Count Cases -->
+  <rect class="card" x="485" y="68" width="491" height="432" rx="10"/>
+  <text class="sec-hdr" x="503" y="95">② 课堂两大“不足值（0 &lt; nbytes &lt; n）”现场推演</text>
+
+  <!-- Case A: EOF -->
+  <rect fill="#F8FAFC" stroke="#94A3B8" x="503" y="110" width="455" height="166" rx="7"/>
+  <text class="lbl-b" x="517" y="132" fill="#1D4ED8">场景 A：课堂学生提问 —— 磁盘文件仅剩 100 B，却调用 read(fd, buf, 200)</text>
+  <rect fill="#E2E8F0" stroke="#64748B" x="517" y="144" width="210" height="26" rx="3"/>
+  <text class="small" x="622" y="161" text-anchor="middle">前面已读部分</text>
+  <rect fill="#BAE6FD" stroke="#0284C7" x="727" y="144" width="130" height="26" rx="3"/>
+  <text class="code-sm" x="792" y="161" text-anchor="middle">剩余 100 B</text>
+  <line x1="857" y1="138" x2="857" y2="178" stroke="#E11D48" stroke-width="2.2"/>
+  <text class="code-sm" x="865" y="161" fill="#BE123C">EOF 边界</text>
+
+  <text class="lbl" x="517" y="196">• 第 1 次 <tspan class="code-b">read(fd, buf, 200)</tspan> → 搬走最后 100 B，返回 <tspan class="code-b" fill="#D97706">100</tspan>（不足值 &lt; 200）</text>
+  <text class="lbl" x="517" y="220">• 第 2 次 <tspan class="code-b">read(fd, buf, 200)</tspan> → 起点已在文件尾，返回 <tspan class="code-b" fill="#BE123C">0</tspan>（唯一真 EOF 标志!）</text>
+  <text class="small" x="517" y="246">警示：第 1 次拿到 100 绝不能直接断定已读完或报错；只有下一次 read 返回 0</text>
+  <text class="small" x="517" y="263">才是内核发出的“已抵达文件末尾 / 对端已优雅关闭 TCP 连接”的唯一权威信号！</text>
+
+  <!-- Case B: Network MTU -->
+  <rect fill="#F8FAFC" stroke="#94A3B8" x="503" y="290" width="455" height="192" rx="7"/>
+  <text class="lbl-b" x="517" y="312" fill="#B45309">场景 B：网络 Socket 通信 —— 发送 5000 B 报文经以太网 MTU(1500 B) 分片</text>
+
+  <rect class="badge-teal" x="517" y="325" width="102" height="32" rx="4"/>
+  <text class="code-sm" x="568" y="345" text-anchor="middle">片1: 1460B</text>
+  <rect class="badge-gray" x="628" y="325" width="102" height="32" rx="4"/>
+  <text class="code-sm" x="679" y="345" text-anchor="middle">片2: 1460B</text>
+  <rect class="badge-gray" x="739" y="325" width="102" height="32" rx="4"/>
+  <text class="code-sm" x="790" y="345" text-anchor="middle">片3: 1460B</text>
+  <rect class="badge-gray" x="850" y="325" width="94" height="32" rx="4"/>
+  <text class="code-sm" x="897" y="345" text-anchor="middle">片4: 620B</text>
+
+  <text class="small" x="568" y="373" text-anchor="middle" fill="#0F766E" font-weight="700">已达内核缓冲</text>
+  <text class="small" x="785" y="373" text-anchor="middle" fill="#64748B">仍在互联网路由器排队传输中...</text>
+
+  <text class="lbl" x="517" y="400">• 接收端调用 <tspan class="code-b">read(sockfd, buf, 5000)</tspan>：内核只要有 ≥1 字节可读就立即唤醒</text>
+  <text class="lbl" x="517" y="422">  进程并返回当前已到达的 <tspan class="code-b" fill="#D97706">1460</tspan>（short read）！</text>
+  <text class="lbl" x="517" y="446">• 发送端调用 <tspan class="code-b">write(sockfd, buf, 5000)</tspan>：若内核发送缓冲仅剩 2000 B 空位，</text>
+  <text class="lbl" x="517" y="468">  也可能只写入 2000 B 就返回 <tspan class="code-b" fill="#D97706">2000</tspan>（short write），必须循环补发剩余字节！</text>
+
+</svg>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="564" viewBox="0 0 1020 564">
+
+  <style>
+    .bg { fill: #F8FAFC; }
+    .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 11.5px; fill: #1E293B; }
+    .badge-blue { fill: #DBEAFE; stroke: #3B82F6; stroke-width: 1.2; }
+    .badge-teal { fill: #CCFBF1; stroke: #14B8A6; stroke-width: 1.2; }
+    .badge-amber { fill: #FEF3C7; stroke: #F59E0B; stroke-width: 1.2; }
+    .badge-red { fill: #FFE4E6; stroke: #F43F5E; stroke-width: 1.2; }
+    .badge-purple { fill: #F3E8FF; stroke: #A855F7; stroke-width: 1.2; }
+    .badge-gray { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1020" height="564" rx="12"/>
+
+  <text class="title" x="28" y="34">课堂夺命谜题三：ffiles3.c 双表项覆写与 O_APPEND 原子追加的 11 字节演化图（补充示意）</text>
+  <text class="subtitle" x="28" y="55">为什么最终落盘内容是 11 字节 "pqrswxyznef"？追踪表项 E1（无 O_APPEND）与表项 E2（带 O_APPEND）各自的 file pos 与文件总长 st_size</text>
+
+  <rect class="card" x="24" y="68" width="972" height="480" rx="10"/>
+
+  <!-- Column headers -->
+  <text class="lbl-b" x="42" y="96">执行语句（ffiles3.c）</text>
+  <text class="lbl-b" x="425" y="96">磁盘文件字节数组 [索引 0 .. 10] 实时内容</text>
+  <text class="lbl-b" x="805" y="96">内核两表项与 v-node 状态</text>
+  <line x1="36" y1="106" x2="980" y2="106" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Step 1 -->
+  <rect class="badge-blue" x="38" y="120" width="335" height="82" rx="6"/>
+  <text class="code-sm" x="48" y="142">fd1 = Open(fn, O_CREAT|O_TRUNC|O_RDWR,</text>
+  <text class="code-sm" x="48" y="160">           S_IRUSR|S_IWUSR); // → E1</text>
+  <text class="code-b" x="48" y="183" fill="#1D4ED8">Write(fd1, "pqrs", 4);</text>
+
+  <!-- Array Step 1 -->
+  <g transform="translate(390, 134)">
+    <text class="code-sm" x="18" y="-4" text-anchor="middle">0</text><text class="code-sm" x="52" y="-4" text-anchor="middle">1</text><text class="code-sm" x="86" y="-4" text-anchor="middle">2</text><text class="code-sm" x="120" y="-4" text-anchor="middle">3</text><text class="code-sm" x="154" y="-4" text-anchor="middle">4</text><text class="code-sm" x="188" y="-4" text-anchor="middle">5</text><text class="code-sm" x="222" y="-4" text-anchor="middle">6</text><text class="code-sm" x="256" y="-4" text-anchor="middle">7</text><text class="code-sm" x="290" y="-4" text-anchor="middle">8</text><text class="code-sm" x="324" y="-4" text-anchor="middle">9</text><text class="code-sm" x="358" y="-4" text-anchor="middle">10</text>
+    <rect fill="#DBEAFE" stroke="#2563EB" x="1" y="2" width="34" height="34"/><text class="code-b" x="18" y="24" text-anchor="middle">p</text>
+    <rect fill="#DBEAFE" stroke="#2563EB" x="35" y="2" width="34" height="34"/><text class="code-b" x="52" y="24" text-anchor="middle">q</text>
+    <rect fill="#DBEAFE" stroke="#2563EB" x="69" y="2" width="34" height="34"/><text class="code-b" x="86" y="24" text-anchor="middle">r</text>
+    <rect fill="#DBEAFE" stroke="#2563EB" x="103" y="2" width="34" height="34"/><text class="code-b" x="120" y="24" text-anchor="middle">s</text>
+    <rect fill="#F8FAFC" stroke="#CBD5E1" x="137" y="2" width="238" height="34"/><text class="small" x="256" y="24" text-anchor="middle" fill="#94A3B8">(尚未写入)</text>
+    <text class="code-b" x="137" y="54" fill="#1D4ED8">↑ E1.pos = 4</text>
+  </g>
+  <rect class="badge-gray" x="785" y="120" width="195" height="82" rx="6"/>
+  <text class="code-sm" x="797" y="143">E1: pos = 4, refcnt = 1</text>
+  <text class="code-sm" x="797" y="163">    (无 O_APPEND)</text>
+  <text class="code-b" x="797" y="185">v-node st_size = 4</text>
+
+  <!-- Step 2 -->
+  <rect class="badge-amber" x="38" y="218" width="335" height="82" rx="6"/>
+  <text class="code-sm" x="48" y="240">fd3 = Open(fn, O_APPEND|O_WRONLY, 0);</text>
+  <text class="small" x="48" y="258">新建独立表项 E2（带 O_APPEND 标志!）</text>
+  <text class="code-b" x="48" y="282" fill="#B45309">Write(fd3, "jklmn", 5); // 追加 5 字节</text>
+
+  <g transform="translate(390, 230)">
+    <rect fill="#E2E8F0" stroke="#94A3B8" x="1" y="2" width="34" height="34"/><text class="code-sm" x="18" y="24" text-anchor="middle">p</text>
+    <rect fill="#E2E8F0" stroke="#94A3B8" x="35" y="2" width="34" height="34"/><text class="code-sm" x="52" y="24" text-anchor="middle">q</text>
+    <rect fill="#E2E8F0" stroke="#94A3B8" x="69" y="2" width="34" height="34"/><text class="code-sm" x="86" y="24" text-anchor="middle">r</text>
+    <rect fill="#E2E8F0" stroke="#94A3B8" x="103" y="2" width="34" height="34"/><text class="code-sm" x="120" y="24" text-anchor="middle">s</text>
+    <rect fill="#FEF3C7" stroke="#D97706" x="137" y="2" width="34" height="34"/><text class="code-b" x="154" y="24" text-anchor="middle">j</text>
+    <rect fill="#FEF3C7" stroke="#D97706" x="171" y="2" width="34" height="34"/><text class="code-b" x="188" y="24" text-anchor="middle">k</text>
+    <rect fill="#FEF3C7" stroke="#D97706" x="205" y="2" width="34" height="34"/><text class="code-b" x="222" y="24" text-anchor="middle">l</text>
+    <rect fill="#FEF3C7" stroke="#D97706" x="239" y="2" width="34" height="34"/><text class="code-b" x="256" y="24" text-anchor="middle">m</text>
+    <rect fill="#FEF3C7" stroke="#D97706" x="273" y="2" width="34" height="34"/><text class="code-b" x="290" y="24" text-anchor="middle">n</text>
+    <rect fill="#F8FAFC" stroke="#CBD5E1" x="307" y="2" width="68" height="34"/>
+    <text class="code-b" x="137" y="54" fill="#1D4ED8">↑ E1.pos 仍停在 4!</text>
+    <text class="code-b" x="292" y="54" fill="#B45309">↑ E2.pos = 9</text>
+  </g>
+  <rect class="badge-gray" x="785" y="218" width="195" height="82" rx="6"/>
+  <text class="code-b" x="797" y="240" fill="#1D4ED8">E1: pos = 4 (未动!)</text>
+  <text class="code-sm" x="797" y="261">E2: pos = 9 (O_APPEND)</text>
+  <text class="code-b" x="797" y="283">v-node st_size = 9</text>
+
+  <!-- Step 3 -->
+  <rect class="badge-red" x="38" y="318" width="335" height="86" rx="6"/>
+  <text class="code-sm" x="48" y="340">fd2 = dup(fd1); // fd2 共指 E1(ref=2, pos=4)</text>
+  <text class="code-b" x="48" y="363" fill="#BE123C">Write(fd2, "wxyz", 4); // 从 pos=4 覆写 4B!</text>
+  <text class="small" x="48" y="386">只覆写 [4..7] 的 "jklm"，索引 [8] 的 'n' 幸存！</text>
+
+  <g transform="translate(390, 332)">
+    <rect fill="#E2E8F0" stroke="#94A3B8" x="1" y="2" width="34" height="34"/><text class="code-sm" x="18" y="24" text-anchor="middle">p</text>
+    <rect fill="#E2E8F0" stroke="#94A3B8" x="35" y="2" width="34" height="34"/><text class="code-sm" x="52" y="24" text-anchor="middle">q</text>
+    <rect fill="#E2E8F0" stroke="#94A3B8" x="69" y="2" width="34" height="34"/><text class="code-sm" x="86" y="24" text-anchor="middle">r</text>
+    <rect fill="#E2E8F0" stroke="#94A3B8" x="103" y="2" width="34" height="34"/><text class="code-sm" x="120" y="24" text-anchor="middle">s</text>
+    <rect fill="#FFE4E6" stroke="#E11D48" stroke-width="2" x="137" y="2" width="34" height="34"/><text class="code-b" x="154" y="24" text-anchor="middle" fill="#BE123C">w</text>
+    <rect fill="#FFE4E6" stroke="#E11D48" stroke-width="2" x="171" y="2" width="34" height="34"/><text class="code-b" x="188" y="24" text-anchor="middle" fill="#BE123C">x</text>
+    <rect fill="#FFE4E6" stroke="#E11D48" stroke-width="2" x="205" y="2" width="34" height="34"/><text class="code-b" x="222" y="24" text-anchor="middle" fill="#BE123C">y</text>
+    <rect fill="#FFE4E6" stroke="#E11D48" stroke-width="2" x="239" y="2" width="34" height="34"/><text class="code-b" x="256" y="24" text-anchor="middle" fill="#BE123C">z</text>
+    <rect fill="#FEF3C7" stroke="#D97706" stroke-width="2" x="273" y="2" width="34" height="34"/><text class="code-b" x="290" y="24" text-anchor="middle" fill="#92400E">n</text>
+    <rect fill="#F8FAFC" stroke="#CBD5E1" x="307" y="2" width="68" height="34"/>
+    <text class="code-sm" x="155" y="54" fill="#BE123C" font-weight="700">↑ E1.pos=8 (st_size 仍为 9!)</text>
+  </g>
+  <rect class="badge-gray" x="785" y="318" width="195" height="86" rx="6"/>
+  <text class="code-sm" x="795" y="340">E1: pos=8, refcnt=2</text>
+  <text class="code-sm" x="795" y="361">E2: pos=9 (O_APPEND)</text>
+  <text class="code-sm" x="795" y="384" fill="#0F766E" font-weight="700">st_size = 9 (未缩短!)</text>
+
+  <!-- Step 4 -->
+  <rect class="badge-teal" x="38" y="422" width="335" height="106" rx="6"/>
+  <text class="code-b" x="48" y="446" fill="#0F766E">Write(fd3, "ef", 2);</text>
+  <text class="small" x="48" y="468">fd3 所属表项 E2 含 O_APPEND：内核在写前</text>
+  <text class="small" x="48" y="487">强制对齐当前文件末尾 st_size = 9 写入 [9..10]！</text>
+  <text class="code-b" x="48" y="512" fill="#0F766E">实测终态：pqrswxyznef（11 字节）</text>
+
+  <g transform="translate(390, 444)">
+    <rect fill="#E2E8F0" stroke="#64748B" x="1" y="2" width="34" height="34"/><text class="code-b" x="18" y="24" text-anchor="middle">p</text>
+    <rect fill="#E2E8F0" stroke="#64748B" x="35" y="2" width="34" height="34"/><text class="code-b" x="52" y="24" text-anchor="middle">q</text>
+    <rect fill="#E2E8F0" stroke="#64748B" x="69" y="2" width="34" height="34"/><text class="code-b" x="86" y="24" text-anchor="middle">r</text>
+    <rect fill="#E2E8F0" stroke="#64748B" x="103" y="2" width="34" height="34"/><text class="code-b" x="120" y="24" text-anchor="middle">s</text>
+    <rect fill="#FFE4E6" stroke="#E11D48" x="137" y="2" width="34" height="34"/><text class="code-b" x="154" y="24" text-anchor="middle">w</text>
+    <rect fill="#FFE4E6" stroke="#E11D48" x="171" y="2" width="34" height="34"/><text class="code-b" x="188" y="24" text-anchor="middle">x</text>
+    <rect fill="#FFE4E6" stroke="#E11D48" x="205" y="2" width="34" height="34"/><text class="code-b" x="222" y="24" text-anchor="middle">y</text>
+    <rect fill="#FFE4E6" stroke="#E11D48" x="239" y="2" width="34" height="34"/><text class="code-b" x="256" y="24" text-anchor="middle">z</text>
+    <rect fill="#FEF3C7" stroke="#D97706" x="273" y="2" width="34" height="34"/><text class="code-b" x="290" y="24" text-anchor="middle">n</text>
+    <rect fill="#CCFBF1" stroke="#0D9488" stroke-width="2" x="307" y="2" width="34" height="34"/><text class="code-b" x="324" y="24" text-anchor="middle" fill="#0F766E">e</text>
+    <rect fill="#CCFBF1" stroke="#0D9488" stroke-width="2" x="341" y="2" width="34" height="34"/><text class="code-b" x="358" y="24" text-anchor="middle" fill="#0F766E">f</text>
+    <text class="code-sm" x="235" y="56" fill="#0F766E" font-weight="700">↑ E2.pos = 11 (EOF)</text>
+  </g>
+  <rect class="badge-teal" x="785" y="422" width="195" height="106" rx="6"/>
+  <text class="code-sm" x="795" y="446">E1: pos=8, refcnt=2</text>
+  <text class="code-sm" x="795" y="468" fill="#0F766E" font-weight="700">E2: pos=11, refcnt=1</text>
+  <text class="code-b" x="795" y="492">v-node st_size = 11</text>
+  <text class="small" x="795" y="514">与官方 ffiles3.out 完全一致</text>
+
+</svg>

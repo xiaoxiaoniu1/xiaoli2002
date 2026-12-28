@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="504" viewBox="0 0 1000 504">
+
+  <style>
+    .bg { fill: #F8FAFC; }
+    .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 11.5px; fill: #1E293B; }
+    .badge-blue { fill: #DBEAFE; stroke: #3B82F6; stroke-width: 1.2; }
+    .badge-teal { fill: #CCFBF1; stroke: #14B8A6; stroke-width: 1.2; }
+    .badge-amber { fill: #FEF3C7; stroke: #F59E0B; stroke-width: 1.2; }
+    .badge-red { fill: #FFE4E6; stroke: #F43F5E; stroke-width: 1.2; }
+    .badge-purple { fill: #F3E8FF; stroke: #A855F7; stroke-width: 1.2; }
+    .badge-gray { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="504" rx="12"/>
+
+  <text class="title" x="28" y="34">无缓冲健壮读 rio_readn(fd, usrbuf, n) 指针推进与 EINTR 自愈循环（据课堂例子重绘）</text>
+  <text class="subtitle" x="28" y="55">循环不变量：(bufp - (char *)usrbuf) + nleft == n；除非遇到真 EOF 或硬错误，否则绝不返回不足值</text>
+
+  <!-- Top Card: Memory progression -->
+  <rect class="card" x="24" y="68" width="952" height="176" rx="10"/>
+  <text class="sec-hdr" x="42" y="93">① 目标内存缓冲区 usrbuf（假设请求读取 n = 5000 字节）在四轮 while 循环中的推进轨迹</text>
+
+  <!-- Progress Bar -->
+  <rect fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" x="42" y="114" width="250" height="44" rx="4"/>
+  <text class="code-b" x="167" y="134" text-anchor="middle" fill="#166534">第1轮 read() = 1460</text>
+  <text class="small" x="167" y="151" text-anchor="middle">bufp += 1460, nleft = 3540</text>
+
+  <rect fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" x="292" y="114" width="170" height="44" rx="0"/>
+  <text class="code-b" x="377" y="134" text-anchor="middle" fill="#92400E">第2轮 信号打断 -1</text>
+  <text class="small" x="377" y="151" text-anchor="middle">EINTR → nread=0 原地重试</text>
+
+  <rect fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" x="462" y="114" width="250" height="44" rx="0"/>
+  <text class="code-b" x="587" y="134" text-anchor="middle" fill="#1E40AF">第3轮 read() = 1460</text>
+  <text class="small" x="587" y="151" text-anchor="middle">bufp += 1460, nleft = 2080</text>
+
+  <rect fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" x="712" y="114" width="244" height="44" rx="4"/>
+  <text class="code-b" x="834" y="134" text-anchor="middle" fill="#115E59">第4轮 read() = 2080</text>
+  <text class="small" x="834" y="151" text-anchor="middle">nleft = 0 → 循环完美结束!</text>
+
+  <!-- Pointers under bar -->
+  <text class="code-sm" x="42" y="180">↑ 初始: bufp = usrbuf, nleft = 5000</text>
+  <text class="code-sm" x="292" y="180">↑ 第1、2轮后 bufp (偏移 +1460)</text>
+  <text class="code-sm" x="712" y="180">↑ 第3轮后 bufp (+2920)</text>
+  <text class="code-b" x="42" y="206" fill="#0F766E">✔ 最终返回值：return (n - nleft) = 5000 - 0 = 5000；（若第4轮对端提前关闭使 read 返回 0，则 break 返回已读 2920）</text>
+  <text class="small" x="42" y="228">注：第 2 轮并未消耗缓冲区空间（黄色块仅为时序示意），因为 nread 被置 0 后 bufp 与 nleft 纹丝不动。</text>
+
+  <!-- Bottom Card: Control flow -->
+  <rect class="card" x="24" y="258" width="952" height="230" rx="10"/>
+  <text class="sec-hdr" x="42" y="284">② rio_readn 核心控制流四分支拆解（csapp.c）</text>
+
+  <rect class="badge-blue" x="42" y="315" width="185" height="64" rx="8"/>
+  <text class="code-b" x="134" y="343" text-anchor="middle">while (nleft &gt; 0)</text>
+  <text class="small" x="134" y="364" text-anchor="middle">nleft == 0 则跳出返 n-nleft</text>
+
+  <line x1="227" y1="347" x2="270" y2="347" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+  <rect class="badge-gray" x="272" y="315" width="225" height="64" rx="8"/>
+  <text class="code-b" x="384" y="342" text-anchor="middle">nread = read(fd, bufp, nleft)</text>
+  <text class="small" x="384" y="364" text-anchor="middle">请求当前剩余所需的 nleft 字节</text>
+
+  <!-- 4 Branches -->
+  <line x1="497" y1="326" x2="548" y2="306" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="497" y1="340" x2="548" y2="356" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="497" y1="355" x2="548" y2="408" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="497" y1="370" x2="548" y2="456" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <rect class="badge-teal" x="550" y="284" width="412" height="38" rx="6"/>
+  <text class="code-sm" x="560" y="308"><tspan font-weight="700">分支1 (nread &gt; 0)</tspan>: nleft -= nread; bufp += nread;</text>
+
+  <rect class="badge-blue" x="550" y="334" width="412" height="38" rx="6"/>
+  <text class="code-sm" x="560" y="358"><tspan font-weight="700">分支2 (nread == 0)</tspan>: 遇 EOF → break, 返 n - nleft</text>
+
+  <rect class="badge-amber" x="550" y="385" width="412" height="40" rx="6"/>
+  <text class="code-sm" x="560" y="410"><tspan font-weight="700">分支3 (&lt;0 &amp;&amp; EINTR)</tspan>: 信号打断 → nread = 0 原地重调</text>
+
+  <rect class="badge-red" x="550" y="436" width="412" height="38" rx="6"/>
+  <text class="code-sm" x="560" y="460"><tspan font-weight="700">分支4 (&lt;0 &amp;&amp; !EINTR)</tspan>: 真 I/O 错误 → return -1</text>
+
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 580" width="1180" height="580">
+<title>Linux 进程层次结构与简易 Shell 后台僵尸泄漏</title>
+<defs>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1180" height="580" fill="#F8FAFC" rx="12"/>
+<rect x="8" y="8" width="1164" height="564" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="10"/>
+<text x="590" y="42" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0F172A" text-anchor="middle">Linux 进程树与简易 Shell (shellex.c) 的后台僵尸泄漏机制（据课堂第 4–7 页重绘）</text>
+<rect x="28" y="64" width="490" height="490" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" rx="10"/>
+<text x="273" y="94" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E293B" text-anchor="middle">① Linux 全局进程层次结构（可用 pstree 查看）</text>
+<ellipse cx="273" cy="142" rx="72" ry="24" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="273" y="147" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">[0] 内核进程</text>
+<line x1="273" y1="166" x2="273" y2="196" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+<ellipse cx="273" cy="222" rx="82" ry="25" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+<text x="273" y="227" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#065F46" text-anchor="middle">init [1]</text>
+<line x1="215" y1="240" x2="115" y2="288" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<line x1="273" y1="247" x2="273" y2="288" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<line x1="331" y1="240" x2="430" y2="288" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<ellipse cx="112" cy="318" rx="72" ry="28" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="112" y="314" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#5B21B6" text-anchor="middle">Daemon</text>
+<text x="112" y="332" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="normal" fill="#5B21B6" text-anchor="middle">如 httpd</text>
+<ellipse cx="273" cy="318" rx="72" ry="26" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="273" y="323" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#92400E" text-anchor="middle">Login shell</text>
+<ellipse cx="432" cy="318" rx="68" ry="26" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="432" y="323" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#92400E" text-anchor="middle">Login shell</text>
+<line x1="235" y1="340" x2="165" y2="388" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<line x1="285" y1="343" x2="305" y2="388" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<line x1="432" y1="344" x2="432" y2="388" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<ellipse cx="155" cy="414" rx="58" ry="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="155" y="419" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1E40AF" text-anchor="middle">Child</text>
+<ellipse cx="308" cy="414" rx="58" ry="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="308" y="419" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1E40AF" text-anchor="middle">Child</text>
+<ellipse cx="432" cy="414" rx="58" ry="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="432" y="419" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1E40AF" text-anchor="middle">Child</text>
+<line x1="282" y1="436" x2="230" y2="476" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<line x1="334" y1="436" x2="378" y2="476" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<ellipse cx="225" cy="500" rx="66" ry="23" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="225" y="505" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0369A1" text-anchor="middle">Grandchild</text>
+<ellipse cx="382" cy="500" rx="66" ry="23" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="382" y="505" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0369A1" text-anchor="middle">Grandchild</text>
+<text x="273" y="542" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle">所有用户进程均由 init[1] 递归 fork 派生；Shell 本质是普通用户态程序</text>
+<rect x="538" y="64" width="614" height="490" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" rx="10"/>
+<text x="845" y="94" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E293B" text-anchor="middle">② shellex.c 的 Read-Eval 循环与前后台回收分歧</text>
+<rect x="600" y="114" width="490" height="48" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" rx="8"/>
+<text x="845" y="135" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="13.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1. Fgets 读入命令行 -&gt; bg = parseline(buf, argv)</text>
+<text x="845" y="153" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="middle">若末尾含 &#x27;&amp;&#x27; 则 bg = 1（后台作业），否则 bg = 0（前台作业）</text>
+<line x1="845" y1="162" x2="845" y2="188" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="600" y="190" width="490" height="50" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" rx="8"/>
+<text x="845" y="211" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="13.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">2. 非内置命令：pid = Fork() 派生子进程</text>
+<text x="845" y="230" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="middle">子进程 (pid==0) 调 execve(argv[0], argv, environ) 运行目标程序</text>
+<path d="M 740 240 L 740 262 L 690 262 L 690 282" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+<path d="M 950 240 L 950 262 L 1000 262 L 1000 282" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<rect x="556" y="286" width="272" height="210" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" rx="8"/>
+<text x="692" y="312" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#065F46" text-anchor="middle">前台分支 (!bg, bg == 0)</text>
+<rect x="572" y="326" width="240" height="36" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" rx="6"/>
+<text x="692" y="349" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="13" font-weight="bold" fill="#065F46" text-anchor="middle">waitpid(pid, &amp;status, 0)</text>
+<text x="692" y="384" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="middle">• 父进程 Shell 阻塞等待</text>
+<text x="692" y="408" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="middle">• 子进程退出后立即被回收</text>
+<text x="692" y="432" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="middle">• 内核释放退出状态与页表</text>
+<rect x="578" y="452" width="228" height="30" fill="#D1FAE5" stroke="#059669" stroke-width="1.2" rx="6"/>
+<text x="692" y="472" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="middle">✓ 无僵尸进程残留，再印提示符 &gt;</text>
+<rect x="852" y="286" width="282" height="210" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" rx="8"/>
+<text x="993" y="312" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#991B1B" text-anchor="middle">后台分支 (bg == 1, 带 &amp;)</text>
+<rect x="868" y="326" width="250" height="36" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.4" rx="6"/>
+<text x="993" y="349" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#991B1B" text-anchor="middle">printf(&quot;%d %s&quot;, pid, ...)</text>
+<text x="993" y="384" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="middle">• 不调 waitpid，直接回主循环</text>
+<text x="993" y="408" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">• 后台子进程终止后变 Zombie</text>
+<text x="993" y="432" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="middle">• Shell 常驻不退，init 无法接管</text>
+<rect x="868" y="452" width="250" height="30" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2" rx="6"/>
+<text x="993" y="472" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#991B1B" text-anchor="middle">✗ 内核内存泄漏！需 SIGCHLD 异步通知</text>
+<text x="845" y="534" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">核心矛盾：Shell 既不能在主循环里阻塞等后台进程，又必须在后台进程结束的随机时刻及时调 waitpid 回收</text>
+</svg>

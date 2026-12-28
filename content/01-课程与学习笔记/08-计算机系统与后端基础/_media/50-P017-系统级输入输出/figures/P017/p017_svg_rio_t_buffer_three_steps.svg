@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="582" viewBox="0 0 1000 582">
+
+  <style>
+    .bg { fill: #F8FAFC; }
+    .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 11.5px; fill: #1E293B; }
+    .badge-blue { fill: #DBEAFE; stroke: #3B82F6; stroke-width: 1.2; }
+    .badge-teal { fill: #CCFBF1; stroke: #14B8A6; stroke-width: 1.2; }
+    .badge-amber { fill: #FEF3C7; stroke: #F59E0B; stroke-width: 1.2; }
+    .badge-red { fill: #FFE4E6; stroke: #F43F5E; stroke-width: 1.2; }
+    .badge-purple { fill: #F3E8FF; stroke: #A855F7; stroke-width: 1.2; }
+    .badge-gray { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="582" rx="12"/>
+
+  <text class="title" x="28" y="34">带缓冲 RIO (rio_t) 内部 8192 字节缓冲区指针推进三步图（据课堂第 22–23 页重绘）</text>
+  <text class="subtitle" x="28" y="55">以读取两行 HTTP 请求头 "GET / HTTP/1.1\r\nHost: cmu.edu\r\n\r\n"（共 33 字节）为例，区分内核文件位置与用户已消费位置</text>
+
+  <!-- Step 1 -->
+  <rect class="card" x="24" y="70" width="952" height="142" rx="10"/>
+  <text class="sec-hdr" x="42" y="95">阶段 ① 初始化：rio_readinitb(&amp;rio, fd) —— 绑定描述符，缓冲区置空</text>
+  <text class="code-sm" x="42" y="118">rio_fd = fd   |   rio_cnt = 0 (未读字节数)   |   rio_bufptr = &amp;rio_buf[0]   |   内核 Open File Table 中 file pos = 0</text>
+  <rect fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" x="42" y="132" width="896" height="38" rx="5"/>
+  <text class="lbl" x="490" y="156" text-anchor="middle" fill="#64748B">rio_buf[8192] （全部为空闲未填充空间，rio_cnt == 0）</text>
+  <text class="code-b" x="42" y="192" fill="#2563EB">↑ rio_buf 起始地址 &amp; rio_bufptr 当前指向</text>
+
+  <!-- Step 2 -->
+  <rect class="card" x="24" y="224" width="952" height="170" rx="10"/>
+  <text class="sec-hdr" x="42" y="249">阶段 ② 第 1 次调 rio_readlineb(&amp;rio, buf, MAXLINE) —— 触发唯一 1 次内核 read(fd, rio_buf, 8192) 预读填充！</text>
+  <text class="small" x="42" y="270">因入口处 rio_cnt &lt;= 0，内部 rio_read() 陷入内核一次性搬入全部 33 B（内核 file pos 瞬间推至 33！），随后在用户态扫描到第 1 个 '\n'（16 B）返回：</text>
+
+  <rect fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" x="42" y="284" width="250" height="44" rx="4"/>
+  <text class="code-sm" x="167" y="304" text-anchor="middle" fill="#166534">已读(already read): 16 B</text>
+  <text class="code-sm" x="167" y="321" text-anchor="middle">"GET / HTTP/1.1\r\n"</text>
+
+  <rect fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5" x="292" y="284" width="270" height="44" rx="0"/>
+  <text class="code-sm" x="427" y="304" text-anchor="middle" fill="#9F1239">缓冲未读(unread): rio_cnt = 17 B</text>
+  <text class="code-sm" x="427" y="321" text-anchor="middle">"Host: cmu.edu\r\n\r\n"</text>
+
+  <rect fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" x="562" y="284" width="376" height="44" rx="4"/>
+  <text class="small" x="750" y="310" text-anchor="middle" fill="#64748B">空闲槽位 [33 .. 8191]（共 8159 B 未使用）</text>
+
+  <text class="code-sm" x="42" y="350">↑ rio_buf[0]</text>
+  <text class="code-b" x="292" y="350" fill="#BE123C">↑ rio_bufptr (&amp;rio_buf[16])</text>
+  <text class="code-b" x="520" y="350" fill="#1D4ED8">↑ 内核 Current File Position = 33</text>
+  <text class="small" x="42" y="376" fill="#B45309" font-weight="700">关键洞察：此时应用程序逻辑上才读到第 16 字节，但底层内核 fd 的 file pos 早在预读时就跑到了第 33 字节！故严禁再混用裸 read / rio_readn！</text>
+
+  <!-- Step 3 -->
+  <rect class="card" x="24" y="406" width="952" height="162" rx="10"/>
+  <text class="sec-hdr" x="42" y="431">阶段 ③ 第 2 次调 rio_readlineb(&amp;rio, buf, MAXLINE) —— 零系统调用（0 Syscall），纯内存 memcpy 消费第 2 行！</text>
+  <text class="small" x="42" y="452">因 rio_cnt = 17 &gt; 0，rio_read() 直接跳过内核 read 循环，在用户态取走 "Host: cmu.edu\r\n"（15 B），更新指针与剩余计数：</text>
+
+  <rect fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" x="42" y="466" width="465" height="44" rx="4"/>
+  <text class="code-sm" x="274" y="486" text-anchor="middle" fill="#166534">已读(already read): 16 + 15 = 31 B</text>
+  <text class="code-sm" x="274" y="503" text-anchor="middle">"GET / HTTP/1.1\r\nHost: cmu.edu\r\n"</text>
+
+  <rect fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5" x="507" y="466" width="75" height="44" rx="0"/>
+  <text class="code-sm" x="544" y="486" text-anchor="middle" fill="#9F1239">cnt=2</text>
+  <text class="code-sm" x="544" y="503" text-anchor="middle">"\r\n"</text>
+
+  <rect fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" x="582" y="466" width="356" height="44" rx="4"/>
+  <text class="small" x="760" y="492" text-anchor="middle" fill="#64748B">空闲槽位 [33 .. 8191]</text>
+
+  <text class="code-b" x="475" y="532" fill="#BE123C">↑ rio_bufptr (&amp;rio_buf[31]), rio_cnt = 2</text>
+  <text class="small" x="42" y="553">线程安全（Thread-Safe）根源：所有缓冲状态全部封装在调用者栈上传入的 rio_t 结构体 rp 中，无任何全局/静态共享变量！</text>
+
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 630" width="1180" height="630">
+<title>内核 pending 与 blocked 位向量状态机及信号不排队机制</title>
+<defs>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1180" height="630" fill="#F8FAFC" rx="12"/>
+<rect x="8" y="8" width="1164" height="614" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="10"/>
+<text x="590" y="40" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#0F172A" text-anchor="middle">内核信号状态机：pending 与 blocked 位向量、信号不排队本质与 pnb 检查（据课堂第 13–14、21 页重绘）</text>
+<rect x="32" y="60" width="1116" height="170" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" rx="10"/>
+<text x="56" y="86" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E293B" text-anchor="start">目标进程 P 的内核上下文（Process Context）：每种信号类型 k (1~30) 仅占 1 个比特位！</text>
+<text x="64" y="148" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E40AF" text-anchor="start">pending 位向量：</text>
+<text x="64" y="192" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#92400E" text-anchor="start">blocked 位向量：</text>
+<text x="258" y="108" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">bit 1</text>
+<text x="258" y="124" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">SIGHUP</text>
+<rect x="216" y="130" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="258" y="150" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<rect x="216" y="172" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="258" y="192" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<text x="368" y="108" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">bit 2</text>
+<text x="368" y="124" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">SIGINT</text>
+<rect x="326" y="130" width="84" height="30" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" rx="5"/>
+<text x="368" y="150" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#1D4ED8" text-anchor="middle">1</text>
+<rect x="326" y="172" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="368" y="192" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<text x="478" y="108" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">...</text>
+<text x="478" y="124" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">...</text>
+<rect x="436" y="130" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="478" y="150" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<rect x="436" y="172" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="478" y="192" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<text x="588" y="108" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">bit 9</text>
+<text x="588" y="124" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">SIGKILL</text>
+<rect x="546" y="130" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="588" y="150" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<rect x="546" y="172" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="588" y="192" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0*</text>
+<text x="698" y="108" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">bit 11</text>
+<text x="698" y="124" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">SIGSEGV</text>
+<rect x="656" y="130" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="698" y="150" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<rect x="656" y="172" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="698" y="192" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<text x="808" y="108" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">bit 14</text>
+<text x="808" y="124" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">SIGALRM</text>
+<rect x="766" y="130" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="808" y="150" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<rect x="766" y="172" width="84" height="30" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" rx="5"/>
+<text x="808" y="192" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#B45309" text-anchor="middle">1</text>
+<text x="918" y="108" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">bit 17</text>
+<text x="918" y="124" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">SIGCHLD</text>
+<rect x="876" y="130" width="84" height="30" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" rx="5"/>
+<text x="918" y="150" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#1D4ED8" text-anchor="middle">1</text>
+<rect x="876" y="172" width="84" height="30" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" rx="5"/>
+<text x="918" y="192" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#B45309" text-anchor="middle">1</text>
+<text x="1028" y="108" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">...</text>
+<text x="1028" y="124" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">bit 30</text>
+<rect x="986" y="130" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="1028" y="150" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<rect x="986" y="172" width="84" height="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="5"/>
+<text x="1028" y="192" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="15" font-weight="bold" fill="#64748B" text-anchor="middle">0</text>
+<text x="56" y="220" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">* 注：blocked 又称信号掩码 (Signal Mask)，由 sigprocmask 修改；SIGKILL(9) 与 SIGSTOP 无法被阻塞或捕获（内核强制保持其掩码位为 0）。</text>
+<rect x="32" y="248" width="550" height="354" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6" rx="10"/>
+<text x="307" y="276" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#991B1B" text-anchor="middle">① 为什么同类型待处理信号绝对不会排队？（以 SIGCHLD bit 17 为例）</text>
+<rect x="52" y="294" width="510" height="82" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" rx="8"/>
+<text x="70" y="318" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">时刻 t1：子进程 #1 终止 -&gt; 内核投递第 1 个 SIGCHLD</text>
+<text x="70" y="342" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start">操作：pending[17] = 1（若此时父进程未调度或 blocked[17]==1，暂不接收）</text>
+<text x="70" y="363" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1D4ED8" text-anchor="True">当前状态：pending[17] == 1（代表“有待处理的 SIGCHLD”）</text>
+<line x1="307" y1="376" x2="307" y2="398" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<rect x="52" y="400" width="510" height="92" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" rx="8"/>
+<text x="70" y="424" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="start">时刻 t2：父进程接收前，子进程 #2、#3 又相继终止！</text>
+<text x="70" y="447" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#7F1D1D" text-anchor="start">操作：内核再次执行两次 pending[17] = 1（对已经是 1 的单比特重复写 1）</text>
+<text x="70" y="470" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B91C1C" text-anchor="start">结果：没有任何计数器或队列！第 2、3 个 SIGCHLD 信号直接被静默丢弃！</text>
+<rect x="52" y="508" width="510" height="76" fill="#FFFFFF" stroke="#F87171" stroke-width="1.4" rx="8"/>
+<text x="70" y="532" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="start">铁律结论：任一时刻同一种信号至多只有 1 个 pending 实例</text>
+<text x="70" y="555" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1E293B" text-anchor="start">收到 1 次 SIGCHLD 仅代表“至少有 1 个子进程状态改变”，绝不等于“恰好 1 个”！</text>
+<text x="70" y="574" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="start">-&gt; 处理器内必须用 while (waitpid(-1, ...) &gt; 0) 循环抽干所有僵尸子进程。</text>
+<rect x="602" y="248" width="546" height="354" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6" rx="10"/>
+<text x="875" y="276" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1E3A8A" text-anchor="middle">② 内核从异常返回用户态前夕的接收判定流水线</text>
+<rect x="624" y="294" width="502" height="68" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" rx="8"/>
+<text x="875" y="319" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="13.5" font-weight="bold" fill="#1E40AF" text-anchor="middle">步骤 1：计算待处理且未阻塞位向量  pnb = pending &amp; ~blocked</text>
+<text x="875" y="344" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">上例中：bit 2 (SIGINT) = 1 &amp; ~0 = 1；bit 17 (SIGCHLD) = 1 &amp; ~1 = 0（被阻塞拦下）</text>
+<line x1="875" y1="362" x2="875" y2="386" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="624" y="388" width="236" height="94" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" rx="8"/>
+<text x="742" y="414" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="14" font-weight="bold" fill="#065F46" text-anchor="middle">分支 A：pnb == 0</text>
+<text x="742" y="438" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1E293B" text-anchor="middle">无任何需立即接收的信号</text>
+<text x="742" y="462" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="middle">-&gt; 直接把控制流交回进程</text>
+<text x="742" y="477" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="normal" fill="#065F46" text-anchor="middle">原本的下一条指令 I_next</text>
+<rect x="880" y="388" width="246" height="94" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" rx="8"/>
+<text x="1003" y="414" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="14" font-weight="bold" fill="#92400E" text-anchor="middle">分支 B：pnb != 0</text>
+<text x="1003" y="437" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="middle">1. 取 pnb 最小非零位 k (如 k=2)</text>
+<text x="1003" y="456" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#B91C1C" text-anchor="middle">2. 清零 pending[k] = 0</text>
+<text x="1003" y="475" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="middle">3. 强制进程接收信号 k 并触发动作</text>
+<line x1="1003" y1="482" x2="1003" y2="506" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+<rect x="624" y="508" width="502" height="76" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" rx="8"/>
+<text x="875" y="532" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">步骤 3：循环直至 pnb 中所有非零位 k 全部处理完毕</text>
+<text x="875" y="554" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="middle">若进程未被信号终止或挂起，信号处理器返回后再恢复执行主程序 I_next；</text>
+<text x="875" y="573" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E40AF" text-anchor="middle">被阻塞的 bit 17 仍保留 pending[17]==1，直到将来解除阻塞时才会被接收。</text>
+</svg>

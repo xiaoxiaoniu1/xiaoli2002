@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560">
+<title>Unix 进程组拓扑与键盘 Ctrl+C / Ctrl+Z 广播范围</title>
+<defs>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1180" height="560" fill="#F8FAFC" rx="12"/>
+<rect x="8" y="8" width="1164" height="544" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="10"/>
+<text x="590" y="40" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Unix 进程组（Process Group）与键盘 Ctrl+C / Ctrl+Z 的精准广播隔离（据课堂第 15、17 页重绘）</text>
+<rect x="36" y="74" width="310" height="126" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" rx="10"/>
+<text x="191" y="100" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#991B1B" text-anchor="middle">终端键盘输入 (TTY 驱动拦截)</text>
+<text x="54" y="126" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#7F1D1D" text-anchor="start">• 按 Ctrl+C -&gt; 发送 SIGINT (2, 默认终止)</text>
+<text x="54" y="150" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#7F1D1D" text-anchor="start">• 按 Ctrl+Z -&gt; 发送 SIGTSTP (20, 默认挂起)</text>
+<text x="54" y="178" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B91C1C" text-anchor="start">内核仅查当前终端的【前台进程组 PGID=20】！</text>
+<path d="M 191 200 L 191 248" fill="none" stroke="#DC2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+<text x="202" y="230" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#DC2626" text-anchor="start">向组 20 内所有进程广播</text>
+<ellipse cx="650" cy="118" rx="92" ry="36" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2.2"/>
+<text x="650" y="113" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#5B21B6" text-anchor="middle">Shell 主进程</text>
+<text x="650" y="133" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#4C1D95" text-anchor="middle">pid=10  pgid=10</text>
+<text x="760" y="112" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#6D28D9" text-anchor="start">独立进程组 pgid=10</text>
+<text x="760" y="132" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="start">✓ 按 Ctrl+C 不会误杀 Shell 自身！</text>
+<rect x="46" y="254" width="410" height="272" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2" rx="12"/>
+<text x="251" y="280" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#991B1B" text-anchor="middle">前台进程组 (Foreground Process Group 20)</text>
+<line x1="585" y1="144" x2="251" y2="298" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+<text x="445" y="224" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#334155" text-anchor="start">fork + setpgid(20, 20)</text>
+<ellipse cx="251" cy="336" rx="95" ry="34" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="251" y="332" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">Foreground job</text>
+<text x="251" y="351" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#7F1D1D" text-anchor="middle">pid=20  pgid=20</text>
+<line x1="205" y1="366" x2="145" y2="422" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+<line x1="297" y1="366" x2="355" y2="422" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+<ellipse cx="140" cy="456" rx="78" ry="32" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+<text x="140" y="452" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">Child 子进程 1</text>
+<text x="140" y="470" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#7F1D1D" text-anchor="middle">pid=21  pgid=20</text>
+<ellipse cx="358" cy="456" rx="78" ry="32" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+<text x="358" y="452" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">Child 子进程 2</text>
+<text x="358" y="470" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#7F1D1D" text-anchor="middle">pid=22  pgid=20</text>
+<text x="251" y="512" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#991B1B" text-anchor="middle">子进程默认继承父进程 pgid=20 -&gt; 3 个进程同时收到 SIGINT/SIGTSTP</text>
+<rect x="490" y="254" width="310" height="180" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.8" rx="12"/>
+<text x="645" y="280" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#334155" text-anchor="middle">后台进程组 #1 (pgid=32)</text>
+<line x1="650" y1="154" x2="645" y2="304" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<ellipse cx="645" cy="344" rx="96" ry="34" fill="#FFFFFF" stroke="#475569" stroke-width="1.8"/>
+<text x="645" y="340" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1E293B" text-anchor="middle">Background job #1</text>
+<text x="645" y="359" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#475569" text-anchor="middle">pid=32  pgid=32</text>
+<text x="645" y="412" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="middle">不受键盘 Ctrl+C / Ctrl+Z 影响</text>
+<rect x="830" y="254" width="310" height="180" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.8" rx="12"/>
+<text x="985" y="280" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#334155" text-anchor="middle">后台进程组 #2 (pgid=40)</text>
+<line x1="715" y1="144" x2="985" y2="304" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+<ellipse cx="985" cy="344" rx="96" ry="34" fill="#FFFFFF" stroke="#475569" stroke-width="1.8"/>
+<text x="985" y="340" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1E293B" text-anchor="middle">Background job #2</text>
+<text x="985" y="359" font-family="Menlo, Monaco, Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#475569" text-anchor="middle">pid=40  pgid=40</text>
+<text x="985" y="412" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#059669" text-anchor="middle">不受键盘 Ctrl+C / Ctrl+Z 影响</text>
+<rect x="490" y="448" width="650" height="78" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" rx="8"/>
+<text x="510" y="474" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">• getpgrp()：返回当前进程所属进程组 ID；setpgid(pid, pgid)：修改进程组（Shell 派生作业后必调！）</text>
+<text x="510" y="502" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1E293B" text-anchor="start">• /bin/kill -9 21 仅杀单个进程 21；而 /bin/kill -9 -20（加负号）会向进程组 20 的全部成员广播 SIGKILL！</text>
+</svg>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="580" viewBox="0 0 1020 580">
+
+  <style>
+    .bg { fill: #F8FAFC; }
+    .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'Menlo', 'Monaco', monospace; font-size: 11.5px; fill: #1E293B; }
+    .badge-blue { fill: #DBEAFE; stroke: #3B82F6; stroke-width: 1.2; }
+    .badge-teal { fill: #CCFBF1; stroke: #14B8A6; stroke-width: 1.2; }
+    .badge-amber { fill: #FEF3C7; stroke: #F59E0B; stroke-width: 1.2; }
+    .badge-red { fill: #FFE4E6; stroke: #F43F5E; stroke-width: 1.2; }
+    .badge-purple { fill: #F3E8FF; stroke: #A855F7; stroke-width: 1.2; }
+    .badge-gray { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.2; }
+  </style>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1020" height="580" rx="12"/>
+
+  <text class="title" x="28" y="34">Unix I/O、标准 I/O 与 RIO 三层架构选型边界及网络 Socket 致命陷阱（据课堂第 42–46 页重绘）</text>
+  <text class="subtitle" x="28" y="55">上：三层调用栈汇聚关系与工程选型准则；下：为什么严禁在网络 Socket 上使用标准 I/O (FILE*) 或在同一 fd 上混用两套缓冲区</text>
+
+  <!-- Top Left: Architecture Stack -->
+  <rect class="card" x="24" y="68" width="520" height="250" rx="10"/>
+  <text class="sec-hdr" x="40" y="93">① C / 系统程序三层 I/O 架构栈</text>
+
+  <rect fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5" x="42" y="106" width="484" height="44" rx="6"/>
+  <text class="lbl-b" x="284" y="133" text-anchor="middle">C 应用程序（Application Code）</text>
+
+  <rect class="badge-teal" x="42" y="158" width="188" height="74" rx="6"/>
+  <text class="lbl-b" x="136" y="178" text-anchor="middle">标准 I/O (libc stdio)</text>
+  <text class="code-sm" x="136" y="196" text-anchor="middle">fopen/fclose/fread/fwrite</text>
+  <text class="code-sm" x="136" y="213" text-anchor="middle">fgets/printf/scanf/fflush</text>
+
+  <rect class="badge-gray" x="238" y="158" width="92" height="74" rx="6"/>
+  <text class="small" x="284" y="190" text-anchor="middle" font-weight="700">直接调用</text>
+  <text class="small" x="284" y="208" text-anchor="middle">系统层接口</text>
+
+  <rect class="badge-purple" x="338" y="158" width="188" height="74" rx="6"/>
+  <text class="lbl-b" x="432" y="178" text-anchor="middle">RIO 包 (csapp.c)</text>
+  <text class="code-sm" x="432" y="196" text-anchor="middle">rio_readn / rio_writen</text>
+  <text class="code-sm" x="432" y="213" text-anchor="middle">rio_readlineb / rio_readnb</text>
+
+  <rect class="badge-blue" x="42" y="242" width="484" height="60" rx="6"/>
+  <text class="lbl-b" x="284" y="264" text-anchor="middle">Unix I/O 内核系统调用层（所有高层 I/O 的唯一底座）</text>
+  <text class="code-b" x="284" y="286" text-anchor="middle" fill="#1D4ED8">open  |  read  |  write  |  lseek  |  stat / fstat  |  dup2  |  close</text>
+
+  <!-- Top Right: Selection Guide -->
+  <rect class="card" x="558" y="68" width="438" height="250" rx="10"/>
+  <text class="sec-hdr" x="574" y="93">② 三套接口何时选谁？（课堂黄金准则）</text>
+
+  <rect class="badge-teal" x="574" y="108" width="406" height="58" rx="6"/>
+  <text class="lbl-b" x="586" y="128" fill="#0F766E">✔ 磁盘普通文件 &amp; 终端交互 → 首选 Standard I/O</text>
+  <text class="small" x="586" y="148">跨平台可移植、格式化输入输出极方便，行缓冲/全缓冲自动合并系统调用。</text>
+
+  <rect class="badge-blue" x="574" y="176" width="406" height="60" rx="6"/>
+  <text class="lbl-b" x="586" y="196" fill="#1D4ED8">✔ 信号处理函数 (Signal Handler) &amp; 查元数据 → 必选 Unix I/O</text>
+  <text class="small" x="586" y="216">stdio 内部持锁且非异步信号安全（重入易死锁）；且 stdio 无 stat 接口。</text>
+
+  <rect class="badge-purple" x="574" y="246" width="406" height="58" rx="6"/>
+  <text class="lbl-b" x="586" y="266" fill="#6B21A8">✔ 网络 Socket &amp; 管道 → 必选 RIO (或 Go ReadFull/bufio)</text>
+  <text class="small" x="586" y="286">自动处理不足值与 EINTR；写端不缓冲直发，读端独立只读 rio_t 线程安全。</text>
+
+  <!-- Bottom Card: Two Deadly Traps -->
+  <rect class="card" x="24" y="332" width="972" height="232" rx="10"/>
+  <text class="sec-hdr" x="42" y="358" fill="#BE123C">③ 两大系统级禁忌：为什么网络 Socket 严禁用 FILE*？为什么二进制数据严禁用文本行/字符串函数？</text>
+
+  <rect class="badge-red" x="42" y="372" width="460" height="176" rx="7"/>
+  <text class="lbl-b" x="56" y="395" fill="#9F1239">禁忌 A：在网络 Socket 上使用 fdopen + FILE* 标准流</text>
+  <text class="small" x="56" y="418">1. <tspan font-weight="700">双向流切换冲突</tspan>：C 标准规定同一 FILE* 从写切读或从读切写之间，必须调</text>
+  <text class="small" x="56" y="436">   fseek / fsetpos / rewind（底层调 lseek 重置文件偏移）；但 Socket 不支持</text>
+  <text class="small" x="56" y="454">   lseek（直接报错 ESPIPE），违反流约束会导致读写共享缓冲区数据损毁！</text>
+  <text class="small" x="56" y="476">2. <tspan font-weight="700">双 FILE* 并发 close 灾难</tspan>：若对同一 sockfd 调两次 fdopen 分设读流/写流，</text>
+  <text class="small" x="56" y="494">   两端 fclose() 会对同一 sockfd 执行两次 close()——在多线程服务器中第 2 次</text>
+  <text class="small" x="56" y="512">   close 极可能误关另一线程刚 accept() 复用到该编号的新客户端连接！</text>
+  <text class="small" x="56" y="534">3. <tspan font-weight="700">混用缓冲错位</tspan>：同一 fd 混用 fgets/rio_readlineb 与 rio_readn 会丢字节。</text>
+
+  <rect class="badge-amber" x="518" y="372" width="460" height="176" rx="7"/>
+  <text class="lbl-b" x="532" y="395" fill="#92400E">禁忌 B：对二进制数据（JPEG/ELF/视频）用文本行或 C 字符串函数</text>
+  <text class="small" x="532" y="418">• <tspan font-weight="700">二进制流中天然密集出现 0x0a 与 0x00 字节</tspan>：</text>
+  <text class="code-sm" x="544" y="440">JPEG 像素流: [FF D8 FF E0 <tspan fill="#BE123C" font-weight="700">00</tspan> 10 4A 46 ... 3B <tspan fill="#BE123C" font-weight="700">0A</tspan> 9F 2C ...]</text>
+  <text class="small" x="532" y="465">1. 若用 <tspan class="code-b">fgets / scanf / rio_readlineb</tspan> 读图片或二进制包：一撞上字节值</text>
+  <text class="small" x="532" y="483">   <tspan class="code-b">0x0a ('\n')</tspan> 就误判为“行尾”提前截断，跨 Windows/Unix 甚至篡改为 0d 0a！</text>
+  <text class="small" x="532" y="505">2. 若用 <tspan class="code-b">strlen / strcpy / strcat</tspan> 算长度或拷贝网络包：一撞上字节值</text>
+  <text class="small" x="532" y="523">   <tspan class="code-b">0x00 ('\0')</tspan> 就误判为“字符串结束”，第五字节即腰斩整张 JPEG 图片！</text>
+  <text class="small" x="532" y="541" fill="#0F766E" font-weight="700">正解：二进制流显式传长度 n，一律用 rio_readn / rio_readnb / rio_writen！</text>
+
+</svg>
