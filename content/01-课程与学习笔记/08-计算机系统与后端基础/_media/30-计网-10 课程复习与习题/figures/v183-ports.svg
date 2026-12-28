@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="491" viewBox="0 0 1120 491" role="img" aria-labelledby="title description"><title id="title">四帧经过后，哪些口真的转发过副本</title><desc id="description">四帧经过后，哪些口真的转发过副本</desc>
+<rect x="1" y="1" width="1118" height="489" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">四帧经过后，哪些口真的转发过副本</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">转发矩阵</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="321" y="122.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<text x="413" y="122.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<text x="505" y="122.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<text x="597" y="122.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">D</text>
+<text x="689" y="122.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">E</text>
+<text x="781" y="122.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">F</text>
+<text x="44" y="175.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 发给 E</text>
+<rect x="281" y="143" width="79" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="320.5" y="174.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出</text>
+<rect x="373" y="143" width="79" height="49" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="412.5" y="174.745" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入</text>
+<rect x="465" y="143" width="79" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="504.5" y="174.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出</text>
+<rect x="557" y="143" width="79" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="596.5" y="174.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出</text>
+<rect x="649" y="143" width="79" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="688.5" y="174.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出</text>
+<rect x="741" y="143" width="79" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="780.5" y="174.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出</text>
+<text x="959" y="174.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">5 个出端口</text>
+<text x="44" y="242.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">E 回给 B</text>
+<rect x="281" y="210" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="320.5" y="241.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="373" y="210" width="79" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="412.5" y="241.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出</text>
+<rect x="465" y="210" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="504.5" y="241.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="557" y="210" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="596.5" y="241.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="649" y="210" width="79" height="49" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="688.5" y="241.745" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入</text>
+<rect x="741" y="210" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="780.5" y="241.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<text x="959" y="241.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 个出端口</text>
+<text x="44" y="309.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A 发给 B</text>
+<rect x="281" y="277" width="79" height="49" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="320.5" y="308.745" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入</text>
+<rect x="373" y="277" width="79" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="412.5" y="308.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出</text>
+<rect x="465" y="277" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="504.5" y="308.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="557" y="277" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="596.5" y="308.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="649" y="277" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="688.5" y="308.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="741" y="277" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="780.5" y="308.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<text x="959" y="308.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 个出端口</text>
+<text x="44" y="376.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 回给 A</text>
+<rect x="281" y="344" width="79" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="320.5" y="375.745" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出</text>
+<rect x="373" y="344" width="79" height="49" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="412.5" y="375.745" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入</text>
+<rect x="465" y="344" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="504.5" y="375.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="557" y="344" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="596.5" y="375.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="649" y="344" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="688.5" y="375.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<rect x="741" y="344" width="79" height="49" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="780.5" y="375.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">—</text>
+<text x="959" y="375.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 个出端口</text>
+<rect x="28" y="416" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="452.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只数绿色，合计 5 + 1 + 1 + 1 = 8 次发送。只看蓝色，曾作为源出现的主机只有 B、E 和 A。</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="486" viewBox="0 0 1120 486" role="img" aria-labelledby="title description"><title id="title">从 A 到 D，第二轮为什么才改走 B</title><desc id="description">从 A 到 D，第二轮为什么才改走 B</desc>
+<rect x="1" y="1" width="1118" height="484" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从 A 到 D，第二轮为什么才改走 B</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同步更新</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="33" y="107" width="516" height="292" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="291" y="146.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第一轮　只能经 C 得到 8</text>
+<polyline points="107.9,272.7 207.1,206.3" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="144.5" y="227.09" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<polyline points="112.0,286.4 326.4,290.4" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="333.0,290.6 321.1,284.0 320.9,296.7" fill="#007466"/>
+<text x="222.5" y="320.09" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6</text>
+<polyline points="246.2,207.4 337.8,276.6" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="308" y="235.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<polyline points="381.0,291.0 463.4,291.0" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="470.0,291.0 458.0,284.6 458.0,297.4" fill="#007466"/>
+<text x="425.5" y="274.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<circle cx="88" cy="286" r="23" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="88" y="293.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="227" cy="193" r="23" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="227" y="200.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<circle cx="357" cy="291" r="23" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="357" y="298.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<circle cx="494" cy="291" r="23" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="494" y="298.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">D</text>
+<text x="291" y="370.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C 已报告 2，A 用 6 + 2</text>
+<rect x="567" y="107" width="516" height="292" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="825" y="146.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第二轮　经 B 得到 5</text>
+<polyline points="641.9,272.7 735.6,210.0" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="741.1,206.3 727.5,207.7 734.6,218.3" fill="#007466"/>
+<text x="678.5" y="227.09" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<polyline points="646.0,286.4 867.0,290.6" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="756.5" y="320.09" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6</text>
+<polyline points="780.2,207.4 866.6,272.6" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="871.8,276.6 866.1,264.3 858.4,274.4" fill="#007466"/>
+<text x="842" y="235.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<polyline points="915.0,291.0 997.4,291.0" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="1004.0,291.0 992.0,284.6 992.0,297.4" fill="#007466"/>
+<text x="959.5" y="274.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<circle cx="622" cy="286" r="23" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="622" y="293.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="761" cy="193" r="23" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="761" y="200.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<circle cx="891" cy="291" r="23" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="891" y="298.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<circle cx="1028" cy="291" r="23" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="1028" y="298.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">D</text>
+<text x="825" y="370.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 刚报告 3，A 用 2 + 3</text>
+<rect x="28" y="411" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="447.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每轮开始只读上一轮末的邻居通告。B 在第一轮算出 3，A 要等到第二轮才用得上。</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="499" viewBox="0 0 1120 499" role="img" aria-labelledby="title description"><title id="title">最新观测只占一成，初始值为什么还占七成</title><desc id="description">最新观测只占一成，初始值为什么还占七成</desc>
+<rect x="1" y="1" width="1118" height="497" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">最新观测只占一成，初始值为什么还占七成</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">平滑权重</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="113" y="175.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">100</text>
+<rect x="192" y="142" width="746" height="51" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="565.5" y="175.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R4</text>
+<text x="1018" y="175.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">100</text>
+<text x="113" y="241.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">120</text>
+<rect x="192" y="208" width="671.3" height="51" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="528.15" y="241.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R4</text>
+<rect x="864.3" y="208" width="73.7" height="51" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="901.65" y="241.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R3</text>
+<text x="1018" y="241.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">102</text>
+<text x="113" y="307.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">80</text>
+<rect x="192" y="274" width="604.07" height="51" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="494.535" y="307.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R4</text>
+<rect x="797.07" y="274" width="66.23" height="51" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="830.685" y="307.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R3</text>
+<rect x="864.3" y="274" width="73.7" height="51" rx="3" fill="#75439A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="901.65" y="307.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2</text>
+<text x="1018" y="307.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">99.8</text>
+<text x="113" y="373.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">140</text>
+<rect x="192" y="340" width="543.563" height="51" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="464.281" y="373.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R4</text>
+<rect x="736.563" y="340" width="59.507" height="51" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="766.817" y="373.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R3</text>
+<rect x="797.07" y="340" width="66.23" height="51" rx="3" fill="#75439A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="830.685" y="373.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2</text>
+<rect x="864.3" y="340" width="73.7" height="51" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="901.65" y="373.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1</text>
+<text x="1018" y="373.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">103.82</text>
+<text x="113" y="118.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">样本 ms</text>
+<text x="1017" y="118.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">均值 ms</text>
+<text x="558" y="118.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从最早 R4 到最新 R1，每来一笔旧部分就乘 0.9</text>
+<rect x="28" y="424" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="460.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从上往下看蓝色部分。它从整条开始，经三次更新剩下 0.9³ = 0.729。最右橙色新样本只占 0.1。</text>
+</svg>

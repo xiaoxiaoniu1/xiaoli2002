@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="507" viewBox="0 0 1120 507" role="img" aria-labelledby="title description"><title id="title">沿着行列差异找到出错的格子</title><desc id="description">沿着行列差异找到出错的格子</desc>
+<rect x="1" y="1" width="1118" height="505" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿着行列差异找到出错的格子</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">二维偶校验</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="33" y="104" width="342" height="332" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="204" y="143.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">单个数据位</text>
+<rect x="89" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="137" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="159.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="185" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="207.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="233" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="255.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="306" cy="183" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="306" y="190.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="111" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="111" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="89" y="207" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="235.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="137" y="207" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="159.5" y="235.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="185" y="207" width="45" height="42" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="207.5" y="235.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="233" y="207" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="255.5" y="235.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<circle cx="306" cy="228" r="16" fill="#B23547" stroke="none" stroke-width="2"/>
+<text x="306" y="235.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<circle cx="159" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="159" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="89" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="137" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="159.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="185" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="207.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="233" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="255.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<circle cx="306" cy="273" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="306" y="280.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="207" cy="364" r="16" fill="#B23547" stroke="none" stroke-width="2"/>
+<text x="207" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="89" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="137" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="159.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="185" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="207.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="233" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="255.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="306" cy="318" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="306" y="325.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="255" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="255" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<text x="203" y="414.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">一行一列，交点唯一</text>
+<rect x="388" y="104" width="342" height="332" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="559" y="143.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一行有两位</text>
+<rect x="444" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="466.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="492" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="514.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="540" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="562.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="588" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="610.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="661" cy="183" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="661" y="190.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="466" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="466" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="444" y="207" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="466.5" y="235.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="492" y="207" width="45" height="42" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="514.5" y="235.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="540" y="207" width="45" height="42" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="562.5" y="235.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="588" y="207" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="610.5" y="235.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<circle cx="661" cy="228" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="661" y="235.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="514" cy="364" r="16" fill="#B23547" stroke="none" stroke-width="2"/>
+<text x="514" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="444" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="466.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="492" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="514.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="540" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="562.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="588" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="610.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<circle cx="661" cy="273" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="661" y="280.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="562" cy="364" r="16" fill="#B23547" stroke="none" stroke-width="2"/>
+<text x="562" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="444" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="466.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="492" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="514.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="540" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="562.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="588" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="610.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="661" cy="318" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="661" y="325.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="610" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="610" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<text x="558" y="414.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只报两列，行不确定</text>
+<rect x="743" y="104" width="342" height="332" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="914" y="143.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">矩形四个角</text>
+<rect x="799" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="821.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="847" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="869.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="895" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="917.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="943" y="162" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="965.5" y="190.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="1016" cy="183" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="1016" y="190.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="821" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="821" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="799" y="207" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="821.5" y="235.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="847" y="207" width="45" height="42" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="869.5" y="235.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="895" y="207" width="45" height="42" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="917.5" y="235.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="943" y="207" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="965.5" y="235.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<circle cx="1016" cy="228" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="1016" y="235.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="869" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="869" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="799" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="821.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="847" y="252" width="45" height="42" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="869.5" y="280.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="895" y="252" width="45" height="42" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="917.5" y="280.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="943" y="252" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="965.5" y="280.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<circle cx="1016" cy="273" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="1016" y="280.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="917" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="917" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="799" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="821.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="847" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="869.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="895" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="917.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="943" y="297" width="45" height="42" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="965.5" y="325.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="1016" cy="318" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="1016" y="325.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<circle cx="965" cy="364" r="16" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="965" y="371.245" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<text x="913" y="414.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">各行各列又变成偶数</text>
+<rect x="28" y="432" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="467.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">橙格显示翻转后的数据。圆圈里的 1 表示重算结果与原校验位不同，0 只说明这条校验没有发现变化。</text>
+</svg>
