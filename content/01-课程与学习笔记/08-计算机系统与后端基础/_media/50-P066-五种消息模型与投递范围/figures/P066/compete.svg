@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="294" viewBox="0 0 1000 294" role="img"><title>同一条队列加一个工作进程，任务总数仍为三</title><rect width="1000" height="294" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">同一条队列加一个工作进程，任务总数仍为三</text>
+<text x="110" y="105.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">基本队列</text>
+<polyline points="219,72 395,72" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="219,126 395,126" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="224" y="78" width="53" height="42" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="250.5" y="105.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">1</text>
+<rect x="280" y="78" width="53" height="42" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="306.5" y="105.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">2</text>
+<rect x="336" y="78" width="53" height="42" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="362.5" y="105.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">3</text>
+<polyline points="394,99 475,99" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="464.1946347717679,93.78041359066523 475,99 464.1946347717679,104.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<circle cx="485" cy="99" r="5" fill="#205CA3"/>
+<text x="110" y="219.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">工作队列</text>
+<polyline points="219,186 395,186" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="219,240 395,240" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="224" y="192" width="53" height="42" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="250.5" y="219.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">1</text>
+<rect x="280" y="192" width="53" height="42" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="306.5" y="219.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">2</text>
+<rect x="336" y="192" width="53" height="42" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="362.5" y="219.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">3</text>
+<polyline points="394,213 475,213" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="464.1946347717679,207.78041359066523 475,213 464.1946347717679,218.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<circle cx="485" cy="213" r="5" fill="#205CA3"/>
+<rect x="707" y="74" width="226" height="51" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="820.0" y="106.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">甲  ·  1、2、3</text>
+<polyline points="485,99 698,99" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="687.1946347717678,93.78041359066523 698,99 687.1946347717678,104.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<polyline points="485,213 566,213 566,172 697,172" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="686.1946347717678,166.78041359066523 697,172 686.1946347717678,177.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="707" y="148" width="226" height="48" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="820.0" y="179.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">甲  ·  1、3</text>
+<polyline points="485,213 566,213 566,253 697,253" stroke="#674F9B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="686.1946347717678,247.78041359066523 697,253 686.1946347717678,258.21958640933474" stroke="#674F9B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#674F9B" stroke-dasharray="none"/>
+<rect x="707" y="229" width="226" height="48" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="820.0" y="260.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">乙  ·  2</text>
+</svg>

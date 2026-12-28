@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="327" viewBox="0 0 920 327" role="img" aria-labelledby="t d"><title id="t">第一轮发布，为什么“你好”又回到了生产者？</title>
+<desc id="d">默认交换机按 xxx 找不到目标，把你好和 312 退回发布进程</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="325" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">第一轮发布，为什么“你好”又回到了生产者？</text>
+<rect x="26" y="78" width="246" height="219" rx="10" fill="#f1f5f9" stroke="#c4d2de" stroke-width="1.5"/>
+<text x="149" y="110.5" text-anchor="middle" font-size="19" font-weight="600" fill="#152c46">发布进程</text>
+<rect x="46" y="124" width="206" height="51" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="149.0" y="156.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">正文“你好”</text>
+<rect x="46" y="220" width="206" height="51" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="149.0" y="251.6" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">Return 监听器</text>
+<polyline points="252,150 433,150" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="433,150 422.4,155.5 422.4,144.5"/>
+<text x="343" y="135.1" text-anchor="middle" font-size="18" font-weight="450" fill="#2452ad">key = xxx</text>
+<rect x="433" y="114" width="192" height="72" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="529.0" y="143.5" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">默认交换机</text>
+<text x="529.0" y="169.5" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">名称 &quot;&quot;</text>
+<polyline points="625,150 710,150" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="710,150 699.4,155.5 699.4,144.5"/>
+<rect x="710" y="114" width="184" height="72" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="802.0" y="143.6" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">没有名为 xxx</text>
+<text x="802.0" y="168.6" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">的队列</text>
+<polyline points="802,186 802,245 252,245" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#ab361c" points="252,245 262.6,239.5 262.6,250.5"/>
+<text x="535" y="230.1" text-anchor="middle" font-size="18" font-weight="450" fill="#ab361c">mandatory = true，退回正文和 312 NO_ROUTE</text>
+<text x="580" y="287.1" text-anchor="middle" font-size="18" font-weight="450" fill="#455f77">没有发生消费投递，也就没有消费 ACK。</text>
+</g></svg>

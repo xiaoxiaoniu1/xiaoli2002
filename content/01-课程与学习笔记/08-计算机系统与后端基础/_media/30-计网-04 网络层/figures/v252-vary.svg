@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-labelledby="title description"><title id="title">只改第二字节，什么时候结果才会改变</title><desc id="description">只改第二字节，什么时候结果才会改变</desc>
+<rect x="1" y="1" width="1118" height="428" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只改第二字节，什么时候结果才会改变</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">映射复算</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="42" y="152.935" font-size="23" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">226.0.9.26</text>
+<rect x="245" y="117" width="43.75" height="55" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="267.375" y="152.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="289.75" y="117" width="312.25" height="55" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="446.375" y="152.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0000000</text>
+<polyline points="616.0,145.0 698.4,145.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="705.0,145.0 693.0,138.6 693.0,151.4" fill="#007466"/>
+<rect x="722" y="117" width="352" height="55" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="898" y="152.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">01-00-5E-00-09-1A</text>
+<text x="42" y="237.935" font-size="23" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">226.128.9.26</text>
+<rect x="245" y="202" width="43.75" height="55" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="267.375" y="237.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="289.75" y="202" width="312.25" height="55" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="446.375" y="237.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0000000</text>
+<polyline points="616.0,230.0 698.4,230.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="705.0,230.0 693.0,223.6 693.0,236.4" fill="#007466"/>
+<rect x="722" y="202" width="352" height="55" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="898" y="237.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">01-00-5E-00-09-1A</text>
+<text x="42" y="322.935" font-size="23" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">226.129.9.26</text>
+<rect x="245" y="287" width="43.75" height="55" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="267.375" y="322.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="289.75" y="287" width="312.25" height="55" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="446.375" y="322.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0000001</text>
+<polyline points="616.0,315.0 698.4,315.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="705.0,315.0 693.0,308.6 693.0,321.4" fill="#2259A3"/>
+<rect x="722" y="287" width="352" height="55" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="898" y="322.78" font-size="24" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">01-00-5E-01-09-1A</text>
+<rect x="28" y="355" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="391.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第二字节与 01111111 按位与，128 变成 0，129 变成 1。绿色两行相同，蓝色这一行已不同。</text>
+</svg>

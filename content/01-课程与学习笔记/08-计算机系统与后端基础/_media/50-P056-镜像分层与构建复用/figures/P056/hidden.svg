@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="306" viewBox="0 0 1000 306" role="img"><title>目录里查不到文件，底层仍可能含有它</title><rect width="1000" height="306" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">目录里查不到文件，底层仍可能含有它</text>
+<polyline points="54,209 482,209 496,199 68,199 54,209" stroke="#205CA3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="white" stroke-dasharray="none"/>
+<polyline points="482,209 496,199 496,251 482,261" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="54" y="209" width="428" height="52" rx="1" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.5"/>
+<text x="268.0" y="241.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#205CA3" font-weight="600">下层 COPY   /tmp/pkg   80 MiB</text>
+<polyline points="54,116 482,116 496,106 68,106 54,116" stroke="#A55511" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="white" stroke-dasharray="none"/>
+<polyline points="482,116 496,106 496,158 482,168" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<rect x="54" y="116" width="428" height="52" rx="1" fill="#FFF0D9" stroke="#A55511" stroke-width="1.5"/>
+<text x="268.0" y="148.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#A55511" font-weight="600">上层 RUN   安装后删除 /tmp/pkg</text>
+<text x="739" y="93.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">容器读合并目录</text>
+<polyline points="736,103 736,133" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="741.2195864093347,122.19463477176788 736,133 730.7804135906653,122.19463477176788" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="600" y="140" width="270" height="59" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="735.0" y="176.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">遇到删除标记</text>
+<polyline points="736,203 736,228" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="741.2195864093347,217.19463477176788 736,228 730.7804135906653,217.19463477176788" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<circle cx="736" cy="242" r="14" fill="#B53735"/>
+<polyline points="731,237 741,247" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="731,247 741,237" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="842" y="247.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#B53735" font-weight="600">找不到包</text>
+<polyline points="510,141 592,166" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="583.186482888272,157.85617312798965 592,166 580.1421511716327,167.84158115856667" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+</svg>

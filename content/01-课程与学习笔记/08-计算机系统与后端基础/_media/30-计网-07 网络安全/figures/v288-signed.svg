@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="532" viewBox="0 0 1120 532" role="img" aria-labelledby="title description"><title id="title">签名者回答的是对方的问题</title><desc id="description">签名者回答的是对方的问题</desc>
+<rect x="1" y="1" width="1118" height="530" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">签名者回答的是对方的问题</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">公钥方式</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="16" y="101" width="232" height="53" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="132" y="135.435" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<polyline points="132.0,158.0 132.0,419.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="872" y="101" width="232" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="988" y="135.435" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<polyline points="988.0,158.0 988.0,419.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="132.0,211.0 980.3,211.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="988.0,211.0 974.0,203.6 974.0,218.4" fill="#2259A3"/>
+<circle cx="132" cy="211" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="560" y="194.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">给出身份和本次问题 R_A</text>
+<polyline points="988.0,294.0 139.7,294.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.0,294.0 146.0,301.4 146.0,286.6" fill="#007466"/>
+<circle cx="988" cy="294" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="560" y="277.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 签署 R_A，并给出新问题 R_B</text>
+<polyline points="132.0,377.0 980.3,377.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="988.0,377.0 974.0,369.6 974.0,384.4" fill="#2259A3"/>
+<circle cx="132" cy="377" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="560" y="360.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A 核实 B 的回答，再签署 R_B 回给 B</text>
+<rect x="28" y="457" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="493.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">课堂只标出与本次问答有关的值。验证对方的回答时，需要预先核实过归属的对方公钥。</text>
+</svg>

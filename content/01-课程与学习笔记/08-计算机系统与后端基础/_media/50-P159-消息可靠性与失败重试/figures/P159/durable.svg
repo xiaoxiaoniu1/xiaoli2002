@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="293" viewBox="0 0 1000 293" role="img"><title>第二次重启，两个 D 保护了哪两个对象</title><rect width="1000" height="293" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">第二次重启，两个 D 保护了哪两个对象</text>
+<text x="204" y="93.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">声明后</text>
+<rect x="49" y="113" width="307" height="57" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="202.5" y="148.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">simple.direct     D</text>
+<rect x="49" y="203" width="307" height="57" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="202.5" y="238.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">simple.queue     D</text>
+<text x="789" y="93.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">重启后</text>
+<rect x="634" y="113" width="307" height="57" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="787.5" y="148.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">simple.direct     D</text>
+<rect x="634" y="203" width="307" height="57" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="787.5" y="238.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">simple.queue     D</text>
+<polyline points="363,141 625,141" stroke="#674F9B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="614.1946347717678,135.78041359066523 625,141 614.1946347717678,146.21958640933477" stroke="#674F9B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#674F9B" stroke-dasharray="none"/>
+<text x="494.0" y="131.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#674F9B" font-weight="600">交换机定义</text>
+<polyline points="363,231 625,231" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="614.1946347717678,225.78041359066523 625,231 614.1946347717678,236.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="494.0" y="221.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">队列定义</text>
+</svg>

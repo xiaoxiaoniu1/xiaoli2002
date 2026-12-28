@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="485" viewBox="0 0 1120 485" role="img" aria-labelledby="title description"><title id="title">同样的 24 字节，如何划分数据块</title><desc id="description">同样的 24 字节，如何划分数据块</desc>
+<rect x="1" y="1" width="1118" height="483" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同样的 24 字节，如何划分数据块</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">数据宽度</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="43" y="153.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">64 位分组</text>
+<rect x="232" y="118" width="273.333" height="57" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="369.167" y="154.435" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 1–8 字节</text>
+<rect x="506.333" y="118" width="273.333" height="57" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="643.5" y="154.435" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 9–16 字节</text>
+<rect x="780.667" y="118" width="273.333" height="57" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="917.833" y="154.435" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 17–24 字节</text>
+<text x="43" y="235.59" font-size="22" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AES-128</text>
+<rect x="232" y="200" width="547.667" height="57" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="506.333" y="236.435" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 1–16 字节　完整一块</text>
+<rect x="780.667" y="200" width="273.333" height="57" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="917.833" y="236.435" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">还余 8 字节</text>
+<text x="43" y="317.59" font-size="22" font-weight="600" fill="#75439A" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AES-256</text>
+<rect x="232" y="282" width="547.667" height="57" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="506.333" y="318.435" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 1–16 字节　完整一块</text>
+<rect x="780.667" y="282" width="273.333" height="57" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="917.833" y="318.435" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">还余 8 字节</text>
+<text x="547" y="381.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下两行只有密钥规格改变。这里只分原始数据，尚未选模式或处理尾部。</text>
+<rect x="28" y="410" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="446.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先把位数除以 8，再划边界。AES 的分组宽度是 16 字节，型号尾数指密钥位数。</text>
+</svg>

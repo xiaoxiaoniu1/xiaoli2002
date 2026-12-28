@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" role="img" aria-labelledby="t d"><title id="t">告警积压怎样从 120 条降到 0 条？</title>
+<desc id="d">前两秒每秒净增 60 条，后六秒每秒净减 20 条，至第八秒末清空</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="398" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">告警积压怎样从 120 条降到 0 条？</text>
+<rect x="84" y="111" width="190" height="205" rx="0" fill="#fff3ea" stroke="none" stroke-width="1.5"/>
+<rect x="274" y="111" width="570" height="205" rx="0" fill="#e3f6ef" stroke="none" stroke-width="1.5"/>
+<text x="179" y="91.1" text-anchor="middle" font-size="18" font-weight="450" fill="#ab361c">每秒净增 60 条</text>
+<text x="559" y="91.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">每秒净减 20 条</text>
+<polyline points="84,316.0 844,316.0" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="58" y="321.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">0</text>
+<polyline points="84,271.0 844,271.0" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="58" y="276.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">30</text>
+<polyline points="84,226.0 844,226.0" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="58" y="231.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">60</text>
+<polyline points="84,181.0 844,181.0" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="58" y="186.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">90</text>
+<polyline points="84,136.0 844,136.0" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="58" y="141.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">120</text>
+<text x="47" y="112.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">条</text>
+<circle cx="84" cy="316.0" r="6" fill="#ab361c" stroke="none" stroke-width="2"/>
+<text x="84" y="303.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ab361c">0</text>
+<text x="84" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">0</text>
+<polyline points="84,316.0 179,226.0" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="179" cy="226.0" r="6" fill="#ab361c" stroke="none" stroke-width="2"/>
+<text x="179" y="213.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ab361c">60</text>
+<text x="179" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">1</text>
+<polyline points="179,226.0 274,136.0" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="274" cy="136.0" r="6" fill="#ab361c" stroke="none" stroke-width="2"/>
+<text x="274" y="123.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ab361c">120</text>
+<text x="274" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">2</text>
+<polyline points="274,136.0 369,166.0" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="369" cy="166.0" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="369" y="153.1" text-anchor="middle" font-size="18" font-weight="650" fill="#006f63">100</text>
+<text x="369" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">3</text>
+<polyline points="369,166.0 464,196.0" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="464" cy="196.0" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="464" y="183.1" text-anchor="middle" font-size="18" font-weight="650" fill="#006f63">80</text>
+<text x="464" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">4</text>
+<polyline points="464,196.0 559,226.0" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="559" cy="226.0" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="559" y="213.1" text-anchor="middle" font-size="18" font-weight="650" fill="#006f63">60</text>
+<text x="559" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">5</text>
+<polyline points="559,226.0 654,256.0" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="654" cy="256.0" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="654" y="243.1" text-anchor="middle" font-size="18" font-weight="650" fill="#006f63">40</text>
+<text x="654" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">6</text>
+<polyline points="654,256.0 749,286.0" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="749" cy="286.0" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="749" y="273.1" text-anchor="middle" font-size="18" font-weight="650" fill="#006f63">20</text>
+<text x="749" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">7</text>
+<polyline points="749,286.0 844,316.0" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="844" cy="316.0" r="6" fill="#006f63" stroke="none" stroke-width="2"/>
+<text x="844" y="303.1" text-anchor="middle" font-size="18" font-weight="650" fill="#006f63">0</text>
+<text x="844" y="348.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">8</text>
+<text x="460" y="380.1" text-anchor="middle" font-size="18" font-weight="450" fill="#455f77">经过时间（秒） · 每个圆点表示该秒末尚未完成的条数</text>
+</g></svg>

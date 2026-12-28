@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="342" viewBox="0 0 960 342"><rect width="960" height="342" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="342" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">接管道时，各进程里未刷出的行数</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="37" y="105.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="500">第一轮输出</text>
+<rect x="186.5" y="74.5" width="365.0" height="48" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="369.0" y="105.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">1</text>
+<rect x="556.5" y="74.5" width="365.0" height="48" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="739.0" y="105.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">1</text>
+<text x="37" y="170.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="500">第二次分叉</text>
+<rect x="186.5" y="139.5" width="180.0" height="48" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="276.5" y="170.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">1</text>
+<rect x="371.5" y="139.5" width="180.0" height="48" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="461.5" y="170.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">1</text>
+<rect x="556.5" y="139.5" width="180.0" height="48" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="646.5" y="170.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">1</text>
+<rect x="741.5" y="139.5" width="180.0" height="48" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="831.5" y="170.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">1</text>
+<text x="37" y="235.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="500">第二轮输出</text>
+<rect x="186.5" y="204.5" width="180.0" height="48" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="276.5" y="235.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">2</text>
+<rect x="371.5" y="204.5" width="180.0" height="48" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="461.5" y="235.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">2</text>
+<rect x="556.5" y="204.5" width="180.0" height="48" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="646.5" y="235.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">2</text>
+<rect x="741.5" y="204.5" width="180.0" height="48" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="831.5" y="235.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">2</text>
+<text x="37" y="300.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="500">退出刷新</text>
+<rect x="186.5" y="269.5" width="735.0" height="48" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="554.0" y="300.85" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">累计 8 行</text>
+</svg>

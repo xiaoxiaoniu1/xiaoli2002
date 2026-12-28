@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="455" viewBox="0 0 1120 455" role="img" aria-labelledby="title description"><title id="title">对外公布一个 /48，内部还能分出多少 /64</title><desc id="description">对外公布一个 /48，内部还能分出多少 /64</desc>
+<rect x="1" y="1" width="1118" height="453" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">对外公布一个 /48，内部还能分出多少 /64</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IPv6 · 层次</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="40" y="127" width="389" height="59" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="235" y="164.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">机构前缀 48 位</text>
+<rect x="430" y="127" width="129" height="59" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="495" y="164.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16 位</text>
+<rect x="560" y="127" width="519" height="59" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="820" y="164.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接口标识 64 位</text>
+<polyline points="495.0,190.0 495.0,221.0 204.0,221.0 204.0,248.4" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="204.0,255.0 210.4,243.0 197.6,243.0" fill="#A84B10"/>
+<rect x="43" y="262" width="322" height="83" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="204" y="295.875" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">子网号 0000</text>
+<text x="204" y="326.65" font-size="20" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2001:db8:42:0000::/64</text>
+<polyline points="495.0,190.0 495.0,221.0 560.0,221.0 560.0,248.4" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="560.0,255.0 566.4,243.0 553.6,243.0" fill="#A84B10"/>
+<rect x="399" y="262" width="322" height="83" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="560" y="295.875" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">子网号 0001</text>
+<text x="560" y="326.65" font-size="20" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2001:db8:42:0001::/64</text>
+<polyline points="495.0,190.0 495.0,221.0 916.0,221.0 916.0,248.4" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="916.0,255.0 922.4,243.0 909.6,243.0" fill="#A84B10"/>
+<rect x="755" y="262" width="322" height="83" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="916" y="295.875" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">子网号 ffff</text>
+<text x="916" y="326.65" font-size="20" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2001:db8:42:ffff::/64</text>
+<text x="739" y="310.625" font-size="25" font-weight="500" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">…</text>
+<rect x="28" y="380" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="416.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">以文档示例 2001:db8:42::/48 为例。16 位取 0000 至 ffff，共 65 536 种。</text>
+</svg>

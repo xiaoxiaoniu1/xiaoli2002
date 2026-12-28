@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="600" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">从自回归生成到世界模型（JEPA / LeWorldModel）与目标驱动三层智能体蓝图</text>
+  <text x="600" y="61" text-anchor="middle" font-size="13" fill="#475569">为什么像素/词元级重建难以直接通向物理世界多步规划，以及表征防坍缩与事前硬安全约束机制</text>
+
+  <!-- Left Panel: Generative / VLA -->
+  <rect x="28" y="82" width="355" height="452" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="28" y="82" width="355" height="40" rx="10" fill="#fee2e2"/>
+  <text x="205" y="107" text-anchor="middle" font-size="14.5" font-weight="700" fill="#991b1b">A. 生成式自回归 / 像素重建 / 朴素 VLA</text>
+
+  <rect x="48" y="140" width="145" height="46" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="120" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">历史观测 O_t + 指令</text>
+  <text x="120" y="177" text-anchor="middle" font-size="11" fill="#475569">(图像帧 / 离散词元)</text>
+
+  <line x1="193" y1="163" x2="218" y2="163" stroke="#334155" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+  <rect x="222" y="140" width="142" height="46" rx="6" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="293" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">直接预测 O_{t+1} / a_t</text>
+  <text x="293" y="177" text-anchor="middle" font-size="11" fill="#b91c1c">像素重建或逐词元采样</text>
+
+  <rect x="46" y="206" width="318" height="308" rx="8" fill="#fffafa" stroke="#fecaca"/>
+  <text x="60" y="230" font-size="12.5" font-weight="700" fill="#991b1b">物理世界落地的四大结构性瓶颈：</text>
+  <text x="60" y="254" font-size="11.5" fill="#334155">1. 水瓶推倒悖论（不可约不确定性）：</text>
+  <text x="60" y="272" font-size="11.5" fill="#475569">   像素空间条件熵 H(O_{t+1}|O_t) 极高，算力浪费</text>
+  <text x="60" y="289" font-size="11.5" fill="#475569">   在预测水花折射、纹理等与决策无关的混沌细节。</text>
+  <text x="60" y="314" font-size="11.5" fill="#334155">2. 缺乏反事实行动后果模拟器：</text>
+  <text x="60" y="332" font-size="11.5" fill="#475569">   CoT 搜索停留在离散语言空间（“哪段话更顺”），</text>
+  <text x="60" y="349" font-size="11.5" fill="#475569">   而非连续高维物理状态空间的多步滚动推演。</text>
+  <text x="60" y="374" font-size="11.5" fill="#334155">3. 具身 VLA 分布外脆弱性：</text>
+  <text x="60" y="392" font-size="11.5" fill="#475569">   依赖昂贵模仿轨迹，视角/光照扰动下成功率骤降，</text>
+  <text x="60" y="409" font-size="11.5" fill="#475569">   物理动作错误（如碰撞、损坏硬件）不可撤回。</text>
+  <text x="60" y="434" font-size="11.5" fill="#334155">4. 事后 RLHF 软约束易被越狱：</text>
+  <text x="60" y="452" font-size="11.5" fill="#475569">   仅压低危险输出采样概率，训练-测试间隙恒存在，</text>
+  <text x="60" y="469" font-size="11.5" fill="#475569">   无架构级硬约束阻止危险动作执行。</text>
+
+  <!-- Center Panel: JEPA / LeWorldModel -->
+  <rect x="405" y="82" width="390" height="452" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="405" y="82" width="390" height="40" rx="10" fill="#dbeafe"/>
+  <text x="600" y="107" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">B. 动作条件联合嵌入预测架构 (JEPA / LeWM)</text>
+
+  <!-- O_t and O_{t+1} encoders -->
+  <rect x="428" y="140" width="110" height="38" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="483" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">当前观测 O_t</text>
+
+  <rect x="662" y="140" width="110" height="38" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="717" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">未来观测 O_{t+1}</text>
+
+  <line x1="483" y1="178" x2="483" y2="202" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <line x1="717" y1="178" x2="717" y2="202" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+  <rect x="418" y="205" width="130" height="40" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="483" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Enc(O_t) → Z_t</text>
+
+  <rect x="646" y="205" width="138" height="40" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="717" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Enc(O_{t+1}) → Z_{t+1}</text>
+
+  <!-- Action conditioned predictor -->
+  <rect x="448" y="274" width="142" height="50" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="519" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">潜空间预测器 Pred</text>
+  <text x="519" y="314" text-anchor="middle" font-size="11" fill="#b45309">注入候选动作 a_t (AdaLN)</text>
+
+  <line x1="483" y1="245" x2="500" y2="272" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <line x1="590" y1="299" x2="656" y2="299" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+  <rect x="660" y="276" width="114" height="46" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="717" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">预测状态 Ẑ_{t+1}</text>
+  <text x="717" y="313" text-anchor="middle" font-size="10.5" fill="#047857">||Ẑ_{t+1} - Z_{t+1}||²</text>
+
+  <line x1="717" y1="245" x2="717" y2="273" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr2)"/>
+
+  <rect x="423" y="344" width="354" height="170" rx="8" fill="#f8fafc" stroke="#bfdbfe"/>
+  <text x="436" y="367" font-size="12.5" font-weight="700" fill="#1e3a8a">抛弃像素解码器后的核心难题：防止表征坍缩</text>
+  <text x="436" y="389" font-size="11.5" fill="#334155">• 坍缩陷阱：若 Enc(·)≡c 恒输出常向量，预测误差恒为 0！</text>
+  <text x="436" y="411" font-size="11.5" fill="#334155">• VICReg 三项显式约束：不变性 + 维内标准差阈值 + 去协方差</text>
+  <text x="436" y="433" font-size="11.5" fill="#334155">• SIGReg (LeJEPA / LeWorldModel)：利用 Cramér-Wold</text>
+  <text x="436" y="451" font-size="11.5" fill="#334155">  随机一维投影 + Epps-Pulley 检验，强制 Z ~ N(0, I)，</text>
+  <text x="436" y="469" font-size="11.5" font-weight="600" fill="#1d4ed8">  仅需 L = ||Ẑ_{t+1}-Z_{t+1}||² + λ·SIGReg(Z) 单超参端到端收敛</text>
+  <text x="436" y="492" font-size="11.5" fill="#065f46">• 隐空间 token 压缩 ~200×，规划搜索速度较 DINO-WM 提速 ~50×</text>
+
+  <!-- Right Panel: Three-Layer System 1 + System 2 -->
+  <rect x="817" y="82" width="355" height="452" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+  <rect x="817" y="82" width="355" height="40" rx="10" fill="#dcfce7"/>
+  <text x="994" y="107" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14532d">C. 下一代智能体三层协同分工蓝图</text>
+
+  <rect x="840" y="142" width="310" height="86" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="995" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">第一层：多模态 LLM 层（语言皮层 / 系统一）</text>
+  <text x="995" y="186" text-anchor="middle" font-size="11.5" fill="#334155">自然语言/视觉交互接口、世界知识检索、</text>
+  <text x="995" y="204" text-anchor="middle" font-size="11.5" fill="#334155">指令意图解析，以及代码/数学等符号域推理</text>
+
+  <line x1="995" y1="228" x2="995" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+  <rect x="840" y="257" width="310" height="92" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="995" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">第二层：JEPA 世界模型层（前额叶 / 系统二）</text>
+  <text x="995" y="301" text-anchor="middle" font-size="11.5" fill="#334155">在抽象表征空间模拟物理因果动力学：</text>
+  <text x="995" y="319" text-anchor="middle" font-size="11.5" fill="#4c1d95">给定候选动作序列 a_{t:t+H} → 滚动预测未来状态轨迹</text>
+  <text x="995" y="337" text-anchor="middle" font-size="11" fill="#6d28d9">（行动前在“脑海”中预演多种走法，而非盲目试错）</text>
+
+  <line x1="995" y1="349" x2="995" y2="375" stroke="#334155" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+  <rect x="840" y="378" width="310" height="134" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="995" y="401" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">第三层：目标驱动决策层 (Objective-Driven)</text>
+  <text x="995" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">a* = argmin_{a_{1:H}} [ C_task(Ẑ) + C_safety(Ẑ) ]</text>
+  <text x="995" y="445" text-anchor="middle" font-size="11.5" fill="#334155">• 事前规划搜索直接剔除一切违反安全护栏的轨迹</text>
+  <text x="995" y="464" text-anchor="middle" font-size="11.5" fill="#334155">• 无可行安全解时主动停止或请求人类介入</text>
+  <text x="995" y="483" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14532d">• 将后验概率对齐升级为可调试、构造级内生安全</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="285" viewBox="0 0 920 285" role="img" aria-labelledby="t d"><title id="t">消息还在等待，两个 TTL 哪一个先到？</title>
+<desc id="d">消息 TTL 为 60000 毫秒而队列消息 TTL 为 25000 毫秒，较短的 25 秒先到</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="283" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">消息还在等待，两个 TTL 哪一个先到？</text>
+<text x="188" y="122.1" text-anchor="end" font-size="18" font-weight="550" fill="#2452ad">单条消息</text>
+<rect x="215" y="104" width="600" height="24" rx="5" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<circle cx="815" cy="116" r="5" fill="#2452ad" stroke="none" stroke-width="2"/>
+<text x="825" y="92.8" text-anchor="middle" font-size="17" font-weight="450" fill="#2452ad">60000 ms</text>
+<text x="188" y="195.1" text-anchor="end" font-size="18" font-weight="550" fill="#915500">队列的消息 TTL</text>
+<rect x="215" y="177" width="250" height="24" rx="5" fill="#fff5d8" stroke="#915500" stroke-width="1.5"/>
+<circle cx="465" cy="189" r="5" fill="#915500" stroke="none" stroke-width="2"/>
+<text x="475" y="165.8" text-anchor="middle" font-size="17" font-weight="450" fill="#915500">25000 ms</text>
+<polyline points="465,79 465,140" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<polyline points="465,173 465,233" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="616" y="198.1" text-anchor="middle" font-size="18" font-weight="450" fill="#ab361c">等待 25 秒，先达到此限</text>
+<polyline points="215,233 858,233" stroke="#455f77" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#455f77" points="858,233 847.4,238.5 847.4,227.5"/>
+<text x="215" y="259.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">0</text>
+<text x="465" y="259.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">25</text>
+<text x="815" y="259.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">60</text>
+<text x="187" y="238.8" text-anchor="end" font-size="17" font-weight="450" fill="#455f77">入队后（秒）</text>
+</g></svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="1080" height="460" rx="14" fill="#F8FAFC"/>
+  <text x="540" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">CS336 Assignment 4 (Section 1–2) 预训练网页原子清洗流水线与 Adapter 契约全图</text>
+  <text x="540" y="58" text-anchor="middle" font-size="13" fill="#475569">按单文档算力开销从轻到重排布：字节解码与 DOM 剥离 → 语种门控 → 正则 PII 脱敏 → 安全分类 → Gopher 规则 → 有监督质量打分</text>
+
+  <!-- Row 1 boxes -->
+  <g transform="translate(30,85)">
+    <rect width="225" height="135" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="112" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">① Common Crawl 源归档</text>
+    <text x="15" y="50" font-size="12" fill="#1E293B">• WARC: response (原始 HTML bytes)</text>
+    <text x="15" y="70" font-size="12" fill="#1E293B">• WAT: metadata (JSON 外链/标题)</text>
+    <text x="15" y="90" font-size="12" fill="#1E293B">• WET: conversion (官方粗抽文本)</text>
+    <text x="15" y="116" font-size="11" font-weight="600" fill="#2563EB">FastWARC ArchiveIterator 流式读取</text>
+  </g>
+
+  <text x="268" y="157" text-anchor="middle" font-size="20" font-weight="700" fill="#64748B">→</text>
+
+  <g transform="translate(282,85)">
+    <rect width="245" height="135" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="122" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">② Resiliparse 正文提取 (3 pts)</text>
+    <text x="14" y="50" font-size="12" fill="#1E293B">• 快路径: html_bytes.decode("utf-8")</text>
+    <text x="14" y="70" font-size="12" fill="#1E293B">• 兜底: detect_encoding + replace</text>
+    <text x="14" y="90" font-size="12" fill="#1E293B">• DOM 剥离: extract_plain_text(str)</text>
+    <text x="14" y="116" font-size="11" font-weight="600" fill="#047857">run_extract_text_from_html_bytes → str</text>
+  </g>
+
+  <text x="540" y="157" text-anchor="middle" font-size="20" font-weight="700" fill="#64748B">→</text>
+
+  <g transform="translate(554,85)">
+    <rect width="238" height="135" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="119" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">③ fastText 语种识别 (6 pts)</text>
+    <text x="14" y="50" font-size="12" fill="#1E293B">• 模型: lid.176.bin (懒加载单例)</text>
+    <text x="14" y="70" font-size="12" fill="#1E293B">• 必做: 抹平 \r\n 防 ValueError</text>
+    <text x="14" y="90" font-size="12" fill="#1E293B">• 规范化: 剥离 __label__ 及 zh-*→zh</text>
+    <text x="14" y="116" font-size="11" font-weight="600" fill="#B45309">run_identify_language → (lang, score)</text>
+  </g>
+
+  <text x="805" y="157" text-anchor="middle" font-size="20" font-weight="700" fill="#64748B">→</text>
+
+  <g transform="translate(818,85)">
+    <rect width="232" height="135" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+    <text x="116" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#BE185D">④ 正则 PII 隐私脱敏 (3 pts)</text>
+    <text x="14" y="50" font-size="12" fill="#1E293B">• |||EMAIL_ADDRESS||| (re.subn)</text>
+    <text x="14" y="70" font-size="12" fill="#1E293B">• |||PHONE_NUMBER||| (兼容美式区号)</text>
+    <text x="14" y="90" font-size="12" fill="#1E293B">• |||IP_ADDRESS||| (严格 0-255 边界)</text>
+    <text x="14" y="116" font-size="11" font-weight="600" fill="#BE185D">run_mask_{emails,phone_numbers,ips}</text>
+  </g>
+
+  <!-- Connector arrow Row 1 -> Row 2 -->
+  <path d="M 934 222 L 934 252 L 155 252 L 155 278" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4"/>
+  <polygon points="155,284 150,275 160,275" fill="#64748B"/>
+
+  <!-- Row 2 boxes -->
+  <g transform="translate(30,286)">
+    <rect width="310" height="142" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <text x="155" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C">⑤ Dolma Jigsaw 有害内容双分类器 (6 pts)</text>
+    <text x="15" y="50" font-size="12" fill="#1E293B">• NSFW: jigsaw_fasttext_bigrams_nsfw_final.bin</text>
+    <text x="15" y="70" font-size="12" fill="#1E293B">  → 返回 ("nsfw" | "non-nsfw", float)</text>
+    <text x="15" y="92" font-size="12" fill="#1E293B">• Hate/Toxic: jigsaw_fasttext_bigrams_hatespeech</text>
+    <text x="15" y="110" font-size="12" fill="#1E293B">  → 返回 ("toxic" | "non-toxic", float)</text>
+    <text x="15" y="131" font-size="11" font-weight="600" fill="#B91C1C">run_classify_nsfw / run_classify_toxic_speech</text>
+  </g>
+
+  <text x="356" y="358" text-anchor="middle" font-size="20" font-weight="700" fill="#64748B">→</text>
+
+  <g transform="translate(372,286)">
+    <rect width="315" height="142" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="157" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#3730A3">⑥ DeepMind Gopher 启发式质量过滤 (3 pts)</text>
+    <text x="15" y="50" font-size="12" fill="#1E293B">• 词数 word_tokenize ∈ [50, 100,000]（非字符数！）</text>
+    <text x="15" y="70" font-size="12" fill="#1E293B">• 平均词长 mean(len(w)) ∈ [3.0, 10.0]</text>
+    <text x="15" y="90" font-size="12" fill="#1E293B">• 省略号结尾行占比 ellipsis_lines / lines ≤ 0.30</text>
+    <text x="15" y="110" font-size="12" fill="#1E293B">• 含字母词占比 alpha_words / words ≥ 0.80</text>
+    <text x="15" y="131" font-size="11" font-weight="600" fill="#3730A3">run_gopher_quality_filter(text) → bool</text>
+  </g>
+
+  <text x="703" y="358" text-anchor="middle" font-size="20" font-weight="700" fill="#64748B">→</text>
+
+  <g transform="translate(718,286)">
+    <rect width="332" height="142" rx="10" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/>
+    <text x="166" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#5B21B6">⑦ Wikipedia vs CC 质量分类器 (15 pts)</text>
+    <text x="15" y="50" font-size="12" fill="#1E293B">• 正例 (__label__wiki): Wiki 外链抓取 + LID/Gopher 提纯</text>
+    <text x="15" y="70" font-size="12" fill="#1E293B">• 负例 (__label__cc): Common Crawl 随机网页采样</text>
+    <text x="15" y="90" font-size="12" fill="#1E293B">• 训练: fastText (wordNgrams=2, dim=64~100, shuffle)</text>
+    <text x="15" y="110" font-size="12" fill="#1E293B">• 输出契约对齐单测: ("wiki" | "cc", float) → 进入 A4-02 去重</text>
+    <text x="15" y="131" font-size="11" font-weight="600" fill="#5B21B6">run_classify_quality(text) → ("wiki" | "cc", score)</text>
+  </g>
+</svg>

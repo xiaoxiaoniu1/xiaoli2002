@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="494" viewBox="0 0 960 494"><rect width="960" height="494" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="494" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">各扫一程，回程是否接单</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="90" y="132" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">SCAN</text>
+<text x="870" y="132" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">236 道</text>
+<circle cx="352" cy="90" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="376" y="89" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">53</text>
+<path d="M352 90 L197.9484948928705 112.28417998405018" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="193,113 203.47627415605407,105.30274855502346 205.2280679960949,117.41297553617511" fill="#087D78"/>
+<circle cx="193" cy="113" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="175" y="112" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">0</text>
+<path d="M193 113 L737.0043820745982 135.7907118173329" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="742,136 730.2836348681126,141.632653734812 730.79581633974,129.4071046946609" fill="#087D78"/>
+<circle cx="742" cy="136" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="766" y="135" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">183</text>
+<text x="90" y="233" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">LOOK</text>
+<text x="870" y="233" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">208 道</text>
+<circle cx="352" cy="191" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="376" y="190" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">53</text>
+<path d="M352 191 L239.9061024292773 213.03555251390276" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="235,214 245.07479570843032,205.78425344637543 247.4350442730729,217.7907352752094" fill="#087D78"/>
+<circle cx="235" cy="214" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="217" y="213" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">14</text>
+<path d="M235 214 L737.0051370059485 236.7734085821239" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="742,237 730.2641940188871,242.59203522643372 730.8187209127947,230.36833369551636" fill="#087D78"/>
+<circle cx="742" cy="237" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="766" y="236" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">183</text>
+<text x="90" y="334" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">C-SCAN</text>
+<text x="870" y="334" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">386 道</text>
+<circle cx="352" cy="292" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="376" y="291" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">53</text>
+<path d="M352 292 L197.9484948928705 314.2841799840502" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="193,315 203.47627415605407,307.30274855502347 205.2280679960949,319.4129755361751" fill="#087D78"/>
+<circle cx="193" cy="315" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="175" y="314" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">0</text>
+<path d="M193 315 L790 338" stroke="#A15D08" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<circle cx="790" cy="338" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="814" y="337" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">199</text>
+<path d="M790 338 L392.99183645210235 360.7143974169195" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="388,361 399.10212832864573,354.23666158067766 399.80107056914215,366.452956392832" fill="#087D78"/>
+<circle cx="388" cy="361" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="370" y="360" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">65</text>
+<text x="90" y="435" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">C-LOOK</text>
+<text x="870" y="435" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">326 道</text>
+<circle cx="352" cy="393" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="376" y="392" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">53</text>
+<path d="M352 393 L239.9061024292773 415.03555251390276" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="235,416 245.07479570843032,407.78425344637543 247.4350442730729,419.79073527520944" fill="#087D78"/>
+<circle cx="235" cy="416" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="217" y="415" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">14</text>
+<path d="M235 416 L742 439" stroke="#A15D08" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<circle cx="742" cy="439" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="766" y="438" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">183</text>
+<path d="M742 439 L392.98947997346994 461.6758247474864" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="388,462 399.0495238407642,455.1510568047046 399.84286322467824,467.3615847136424" fill="#087D78"/>
+<circle cx="388" cy="462" r="5" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="370" y="461" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">65</text>
+</svg>

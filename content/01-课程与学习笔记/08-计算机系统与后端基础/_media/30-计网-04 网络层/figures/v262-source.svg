@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="472" viewBox="0 0 1120 472" role="img" aria-labelledby="title description"><title id="title">相同的目的地址，在 S2 依据源主机分流</title><desc id="description">相同的目的地址，在 S2 依据源主机分流</desc>
+<rect x="1" y="1" width="1118" height="470" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">相同的目的地址，在 S2 依据源主机分流</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">SDN · 分流</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="39" y="188.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">来自 H4　10.0.2.4</text>
+<polyline points="235.0,181.0 286.4,181.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="293.0,181.0 281.0,174.6 281.0,187.4" fill="#2259A3"/>
+<circle cx="356" cy="181" r="34" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="356" y="188.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">S2</text>
+<circle cx="790" cy="181" r="34" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="790" y="188.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">S3</text>
+<circle cx="1010" cy="181" r="34" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="1010" y="188.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H5</text>
+<polyline points="392.0,181.0 747.4,181.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="754.0,181.0 742.0,174.6 742.0,187.4" fill="#2259A3"/>
+<text x="573" y="168.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">S2 出 4　直接送 S3</text>
+<polyline points="826.0,181.0 967.4,181.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="974.0,181.0 962.0,174.6 962.0,187.4" fill="#2259A3"/>
+<text x="900" y="168.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出 3</text>
+<text x="39" y="326.59" font-size="22" font-weight="650" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">来自 H3　10.0.2.3</text>
+<polyline points="235.0,319.0 286.4,319.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="293.0,319.0 281.0,312.6 281.0,325.4" fill="#007466"/>
+<circle cx="356" cy="319" r="34" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="356" y="326.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">S2</text>
+<circle cx="790" cy="319" r="34" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="790" y="326.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">S3</text>
+<circle cx="1010" cy="319" r="34" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="1010" y="326.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H5</text>
+<circle cx="574" cy="319" r="34" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="574" y="326.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">S1</text>
+<polyline points="392.0,319.0 531.4,319.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="538.0,319.0 526.0,312.6 526.0,325.4" fill="#007466"/>
+<text x="465" y="306.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出 1</text>
+<polyline points="610.0,319.0 747.4,319.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="754.0,319.0 742.0,312.6 742.0,325.4" fill="#007466"/>
+<text x="682" y="306.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出 3</text>
+<polyline points="826.0,319.0 967.4,319.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="974.0,319.0 962.0,312.6 962.0,325.4" fill="#007466"/>
+<text x="900" y="306.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出 3</text>
+<text x="564" y="253.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到 H5 的目的地址相同，差别在源地址。</text>
+<rect x="28" y="397" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="433.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两个 S2 画的是同一台设备的两次查表。先看 S2 的出口，再看两条路径在哪里合流。</text>
+</svg>

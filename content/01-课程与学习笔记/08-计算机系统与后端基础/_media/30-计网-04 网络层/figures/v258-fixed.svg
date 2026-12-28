@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580" role="img" aria-labelledby="title description"><title id="title">把 IPv6 基本首部放进十行，每行 32 位</title><desc id="description">把 IPv6 基本首部放进十行，每行 32 位</desc>
+<rect x="1" y="1" width="1118" height="578" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把 IPv6 基本首部放进十行，每行 32 位</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">40 字节</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="142" y="122.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<polyline points="142.0,129.0 142.0,137.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="258" y="122.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4</text>
+<polyline points="258.0,129.0 258.0,137.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="490" y="122.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">12</text>
+<polyline points="490.0,129.0 490.0,137.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="606" y="122.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16</text>
+<polyline points="606.0,129.0 606.0,137.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="838" y="122.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">24</text>
+<polyline points="838.0,129.0 838.0,137.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="1070" y="122.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">32</text>
+<polyline points="1070.0,129.0 1070.0,137.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="142" y="143" width="115" height="34" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="200" y="167.245" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">版本</text>
+<rect x="258" y="143" width="231" height="34" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="374" y="167.245" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">通信量类</text>
+<rect x="490" y="143" width="579" height="34" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="780" y="167.245" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">流标号</text>
+<rect x="142" y="177" width="463" height="34" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="374" y="201.245" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">有效载荷长度</text>
+<rect x="606" y="177" width="231" height="34" rx="3" fill="#75439A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="722" y="201.245" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下一个首部</text>
+<rect x="838" y="177" width="231" height="34" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="954" y="201.245" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">跳数限制</text>
+<rect x="142" y="211" width="927" height="135" rx="4" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<polyline points="143.0,245.0 1067.0,245.0" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="143.0,279.0 1067.0,279.0" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="143.0,313.0 1067.0,313.0" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="420" y="247" width="372" height="65" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="606" y="288.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">源地址　128 位</text>
+<rect x="142" y="347" width="927" height="135" rx="4" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<polyline points="143.0,381.0 1067.0,381.0" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="143.0,415.0 1067.0,415.0" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="143.0,449.0 1067.0,449.0" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="420" y="383" width="372" height="65" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="606" y="424.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">目的地址　128 位</text>
+<text x="100" y="165.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0 B</text>
+<text x="100" y="199.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4 B</text>
+<text x="100" y="233.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">8 B</text>
+<text x="100" y="267.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">12 B</text>
+<text x="100" y="301.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16 B</text>
+<text x="100" y="335.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">20 B</text>
+<text x="100" y="369.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">24 B</text>
+<text x="100" y="403.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">28 B</text>
+<text x="100" y="437.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">32 B</text>
+<text x="100" y="471.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">36 B</text>
+<rect x="28" y="505" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="541.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">左侧是每行开始的字节偏移。最后一行占偏移 36–39，紧随其后的第一个字节偏移为 40。</text>
+</svg>

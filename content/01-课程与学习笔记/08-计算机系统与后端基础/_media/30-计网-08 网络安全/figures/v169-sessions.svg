@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="449" viewBox="0 0 1120 449" role="img" aria-labelledby="title description"><title id="title">网关两端分别是谁的客户端</title><desc id="description">网关两端分别是谁的客户端</desc>
+<rect x="1" y="1" width="1118" height="447" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">网关两端分别是谁的客户端</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">连接划分</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="42" y="117" width="323" height="62" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="203.5" y="156.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">工作站 C</text>
+<rect x="397" y="117" width="323" height="62" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="558.5" y="156.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">应用网关 G</text>
+<rect x="752" y="117" width="323" height="62" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="913.5" y="156.625" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">目标服务 S</text>
+<polyline points="204.0,246.0 551.4,246.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="558.0,246.0 546.0,239.6 546.0,252.4" fill="#2259A3"/>
+<polyline points="558.0,265.0 210.6,265.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="204.0,265.0 216.0,271.4 216.0,258.6" fill="#2259A3"/>
+<text x="381" y="229.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第一条连接　G 是服务端</text>
+<polyline points="558.0,329.0 906.4,329.0" stroke="#75439A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="913.0,329.0 901.0,322.6 901.0,335.4" fill="#75439A"/>
+<polyline points="913.0,348.0 564.6,348.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="558.0,348.0 570.0,354.4 570.0,341.6" fill="#75439A"/>
+<text x="735.5" y="312.59" font-size="22" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">授权后另建　G 是客户端</text>
+<polyline points="558.0,184.0 558.0,348.0" stroke="#455E73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<text x="267" y="339.245" font-size="21" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已建立不保证右侧也成功</text>
+<rect x="28" y="374" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="409.866" font-size="22.8" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C 在第一条连接上得到回应，只能确认它与 G 之间发生了交换。第二条连接的建立和应用处理要另查。</text>
+</svg>

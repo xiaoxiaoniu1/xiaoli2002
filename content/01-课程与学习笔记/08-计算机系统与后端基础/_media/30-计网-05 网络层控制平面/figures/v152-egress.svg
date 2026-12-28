@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="488" viewBox="0 0 1120 488" role="img" aria-labelledby="title description"><title id="title">内网出接口换了，域间通告可以保持不变</title><desc id="description">内网出接口换了，域间通告可以保持不变</desc>
+<rect x="1" y="1" width="1118" height="486" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">内网出接口换了，域间通告可以保持不变</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到前缀 X</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="40" y="180.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">故障前</text>
+<circle cx="428" cy="173" r="34" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="428" y="180.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1a</text>
+<circle cx="629" cy="173" r="34" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="629" y="180.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1d</text>
+<polyline points="465.0,173.0 585.4,173.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="592.0,173.0 580.0,166.6 580.0,179.4" fill="#2259A3"/>
+<text x="528.5" y="156.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2 口</text>
+<circle cx="830" cy="173" r="34" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="830" y="180.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1c</text>
+<polyline points="666.0,173.0 786.4,173.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="793.0,173.0 781.0,166.6 781.0,179.4" fill="#2259A3"/>
+<text x="729.5" y="156.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 口</text>
+<circle cx="1031" cy="173" r="34" fill="#FFFFFF" stroke="#75439A" stroke-width="3"/>
+<text x="1031" y="180.935" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3a</text>
+<polyline points="867.0,173.0 987.4,173.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="994.0,173.0 982.0,166.6 982.0,179.4" fill="#2259A3"/>
+<text x="40" y="339.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收敛后</text>
+<circle cx="227" cy="332" r="34" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="227" y="339.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1d</text>
+<circle cx="428" cy="332" r="34" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="428" y="339.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1a</text>
+<polyline points="264.0,332.0 384.4,332.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="391.0,332.0 379.0,325.6 379.0,338.4" fill="#007466"/>
+<text x="327.5" y="315.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2 口</text>
+<circle cx="629" cy="332" r="34" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="629" y="339.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1b</text>
+<polyline points="465.0,332.0 585.4,332.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="592.0,332.0 580.0,325.6 580.0,338.4" fill="#007466"/>
+<text x="528.5" y="315.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 口</text>
+<circle cx="830" cy="332" r="34" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="830" y="339.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1c</text>
+<polyline points="666.0,332.0 786.4,332.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="793.0,332.0 781.0,325.6 781.0,338.4" fill="#007466"/>
+<circle cx="1031" cy="332" r="34" fill="#FFFFFF" stroke="#75439A" stroke-width="3"/>
+<text x="1031" y="339.935" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3a</text>
+<polyline points="867.0,332.0 987.4,332.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="994.0,332.0 982.0,325.6 982.0,338.4" fill="#007466"/>
+<polyline points="930.0,112.0 930.0,364.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 5"/>
+<text x="932" y="388.9" font-size="20" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">跨 AS</text>
+<rect x="28" y="413" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="449.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两排都在 1c 交给 3a。下排从 1d 出发，经过 1a 的新出口。端口标在发送一侧，属于本机。</text>
+</svg>

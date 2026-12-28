@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="446" viewBox="0 0 760 446" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>长文中找线索和选答案，规模的收益不同</title>
+<rect x="0" y="0" width="760" height="446" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">长文中找线索和选答案，规模的收益不同</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 3</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="28" y="84" width="344" height="64" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="200" y="110.1" text-anchor="middle" font-weight="650" font-size="21" fill="#00756C">多线索检索</text>
+<text x="200" y="137.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">十种长度的平均召回率</text>
+<rect x="65" y="192" width="54" height="138" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="65" y="193.656" width="54" height="136.344" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="92" y="179.8" text-anchor="middle" font-weight="650" font-size="21" fill="#00756C">98.8%</text>
+<text x="92" y="363.1" text-anchor="middle" font-weight="600" font-size="21" fill="#143340">8B</text>
+<rect x="173" y="192" width="54" height="138" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="173" y="195.45000000000002" width="54" height="134.54999999999998" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="200" y="181.6" text-anchor="middle" font-weight="650" font-size="21" fill="#00756C">97.5%</text>
+<text x="200" y="363.1" text-anchor="middle" font-weight="600" font-size="21" fill="#143340">70B</text>
+<rect x="281" y="192" width="54" height="138" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="281" y="194.622" width="54" height="135.378" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="308" y="180.8" text-anchor="middle" font-weight="650" font-size="21" fill="#00756C">98.1%</text>
+<text x="308" y="363.1" text-anchor="middle" font-weight="600" font-size="21" fill="#143340">405B</text>
+<path d="M46 330 L354 330" stroke="#496472" fill="none" stroke-width="1.7" stroke-dasharray="none"/>
+<rect x="388" y="84" width="344" height="64" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="560" y="110.1" text-anchor="middle" font-weight="650" font-size="21" fill="#2463A5">InfiniteBench 英文选择题</text>
+<text x="560" y="137.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">选项正确率</text>
+<rect x="425" y="192" width="54" height="138" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="425" y="240.16200000000003" width="54" height="89.83799999999998" rx="3" fill="#2463A5" stroke="none" stroke-width="1.5"/>
+<text x="452" y="226.3" text-anchor="middle" font-weight="650" font-size="21" fill="#2463A5">65.1%</text>
+<text x="452" y="363.1" text-anchor="middle" font-weight="600" font-size="21" fill="#143340">8B</text>
+<rect x="533" y="192" width="54" height="138" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="533" y="222.084" width="54" height="107.916" rx="3" fill="#2463A5" stroke="none" stroke-width="1.5"/>
+<text x="560" y="208.2" text-anchor="middle" font-weight="650" font-size="21" fill="#2463A5">78.2%</text>
+<text x="560" y="363.1" text-anchor="middle" font-weight="600" font-size="21" fill="#143340">70B</text>
+<rect x="641" y="192" width="54" height="138" rx="3" fill="#E6EDF0" stroke="none" stroke-width="1.5"/>
+<rect x="641" y="214.90800000000002" width="54" height="115.092" rx="3" fill="#2463A5" stroke="none" stroke-width="1.5"/>
+<text x="668" y="201.0" text-anchor="middle" font-weight="650" font-size="21" fill="#2463A5">83.4%</text>
+<text x="668" y="363.1" text-anchor="middle" font-weight="600" font-size="21" fill="#143340">405B</text>
+<path d="M406 330 L714 330" stroke="#496472" fill="none" stroke-width="1.7" stroke-dasharray="none"/>
+<path d="M28 392 L732 392" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="425.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 Llama 3.1 表 21 重绘 · PDF 第 39 页 · 各栏为独立任务的点估计</text>
+</svg>

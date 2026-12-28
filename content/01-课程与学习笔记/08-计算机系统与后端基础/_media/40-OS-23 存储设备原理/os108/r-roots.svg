@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="328" viewBox="0 0 960 328"><rect width="960" height="328" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="328" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">只追加新叶、父节点和根，保留原树</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M150 115 L130.87231524800643 162.3637908144603" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="129,167 127.62222151818239,154.07321670116497 138.96820585978028,158.65524883911797" fill="#245BAD"/>
+<path d="M150 115 L708.0211915172315 166.5401455753038" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="713,167 701.0155971328736,172.03726988739078 702.1409779975445,159.8528578333583" fill="#245BAD"/>
+<path d="M129 211 L73.75104404760185 259.6939950766899" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="70,263 74.55982257630116,250.82592845130873 82.65045839362257,260.0056883209619" fill="#245BAD"/>
+<path d="M129 211 L265.3088527030008 261.26993149330525" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="270,263 257.1212420760652,264.7713255874305 261.35516021937804,253.29089369883224" fill="#245BAD"/>
+<path d="M713 211 L649.9499334350754 259.9343800205385" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="646,263 651.3102294269971,251.13402075542632 658.8125820802696,260.80051359714275" fill="#5D6C81"/>
+<path d="M713 211 L806.5832548965253 260.65642096550323" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="811,263 798.000030426473,263.02812627548144 803.7353650424416,252.21922642230993" fill="#5D6C81"/>
+<path d="M486 115 L411.176446506544 164.2509466032875" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="407,167 413.217224750083,155.58307762980954 419.9448583716633,165.8039056318258" fill="#087D78"/>
+<path d="M486 115 L708.1262410348187 165.8835442018087" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="713,167 700.4531522279628,170.4024419150556 703.1854038364265,158.47511277810852" fill="#087D78"/>
+<path d="M407 211 L456.43095620030886 259.49829664935965" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="460,263 447.52760014373746,259.33404285001825 456.0971598411741,250.59968392763088" fill="#087D78"/>
+<path d="M407 211 L274.67459735976763 261.22570027220496" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="270,263 278.5527506116513,253.2096753386367 282.8949138150832,264.6496053169093" fill="#087D78"/>
+<rect x="107.0" y="74.0" width="86" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="150" y="101.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">R</text>
+<rect x="86.0" y="170.0" width="86" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="129" y="197.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">L</text>
+<rect x="27.0" y="266.0" width="86" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="70" y="293.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">A</text>
+<rect x="227.0" y="266.0" width="86" height="40" fill="#5D6C81" stroke="none" stroke-width="2" rx="7"/>
+<text x="270" y="293.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">B</text>
+<rect x="670.0" y="170.0" width="86" height="40" fill="#5D6C81" stroke="none" stroke-width="2" rx="7"/>
+<text x="713" y="197.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">Q</text>
+<rect x="603.0" y="266.0" width="86" height="40" fill="#5D6C81" stroke="none" stroke-width="2" rx="7"/>
+<text x="646" y="293.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">C</text>
+<rect x="768.0" y="266.0" width="86" height="40" fill="#5D6C81" stroke="none" stroke-width="2" rx="7"/>
+<text x="811" y="293.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">D</text>
+<rect x="417.0" y="266.0" width="86" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="460" y="293.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">a</text>
+<rect x="364.0" y="170.0" width="86" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="407" y="197.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">L′</text>
+<rect x="443.0" y="74.0" width="86" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="486" y="101.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">R′</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="313" viewBox="0 0 1000 313" role="img"><title>构建时，点号框定能取到的源文件</title><rect width="1000" height="313" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">构建时，点号框定能取到的源文件</text>
+<rect x="33" y="80" width="465" height="203" rx="9" fill="#FFFFFF" stroke="#205CA3" stroke-width="2"/>
+<text x="265" y="112.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">docker-demo/     ←  末尾的 .</text>
+<polyline points="75,124 75,140" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="75,140 123,140" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="143" y="147" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="22" fill="#152D47" font-weight="500">Dockerfile</text>
+<polyline points="75,124 75,191" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="75,191 123,191" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="143" y="198" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="22" fill="#152D47" font-weight="500">jdk8.tar.gz</text>
+<polyline points="75,124 75,242" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="75,242 123,242" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="143" y="249" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="22" fill="#152D47" font-weight="500">docker-demo.jar</text>
+<polyline points="504,132 703,132" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="692.1946347717678,126.78041359066523 703,132 692.1946347717678,137.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="603.5" y="122.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">构建成功</text>
+<polyline points="714,107 933,107 947,97 728,97 714,107" stroke="#087568" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="white" stroke-dasharray="none"/>
+<polyline points="933,107 947,97 947,153 933,163" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="714" y="107" width="219" height="56" rx="1" fill="#DCF4ED" stroke="#087568" stroke-width="1.5"/>
+<text x="823.5" y="141.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#087568" font-weight="600">javaweb:1.0</text>
+<text x="819" y="199.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#087568" font-weight="500">列表显示 719 MB</text>
+<circle cx="540" cy="246" r="14" fill="#B53735"/>
+<polyline points="535,241 545,251" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="535,251 545,241" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="557,246 602,246" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="779" y="253.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="500">目录外的包不在上下文里</text>
+</svg>

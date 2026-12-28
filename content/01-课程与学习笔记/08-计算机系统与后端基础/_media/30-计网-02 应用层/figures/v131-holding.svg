@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="510" viewBox="0 0 1120 510" role="img" aria-labelledby="title description"><title id="title">发信人下线后，信留在哪台机器</title><desc id="description">发信人下线后，信留在哪台机器</desc>
+<rect x="1" y="1" width="1118" height="508" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发信人下线后，信留在哪台机器</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">异步投递</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="60" y="133.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Alice</text>
+<text x="383" y="133.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发件服务器</text>
+<text x="730" y="133.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收件服务器</text>
+<text x="1055" y="133.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Bob</text>
+<polyline points="60.0,202.0 367.4,202.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="374.0,202.0 362.0,195.6 362.0,208.4" fill="#2259A3"/>
+<text x="221.5" y="186.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">提交成功</text>
+<circle cx="383" cy="202" r="8" fill="#2259A3" stroke="none" stroke-width="2"/>
+<polyline points="383.0,213.0 383.0,293.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="399" y="248.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出站排队</text>
+<polyline points="383.0,301.0 714.4,301.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="721.0,301.0 709.0,294.6 709.0,307.4" fill="#007466"/>
+<text x="556.5" y="285.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">SMTP 交接成功</text>
+<circle cx="730" cy="301" r="8" fill="#007466" stroke="none" stroke-width="2"/>
+<polyline points="730.0,312.0 730.0,392.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="746" y="347.245" font-size="21" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">邮箱保存</text>
+<polyline points="730.0,400.0 1039.4,400.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="1046.0,400.0 1034.0,393.6 1034.0,406.4" fill="#75439A"/>
+<text x="892.5" y="384.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">稍后取信</text>
+<circle cx="1055" cy="400" r="8" fill="#75439A" stroke="none" stroke-width="2"/>
+<text x="43" y="362.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Alice 可离线</text>
+<rect x="28" y="435" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="470.418" font-size="21.5" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿虚线向下读等待。接力成功后，发件端可以清除出站项，收件邮箱仍能保管这封信。末箭头表示信的流向。</text>
+</svg>

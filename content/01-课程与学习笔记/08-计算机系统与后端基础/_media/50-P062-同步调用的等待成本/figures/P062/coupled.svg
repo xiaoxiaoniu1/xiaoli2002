@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="275" viewBox="0 0 1000 275" role="img"><title>新增三个需求，支付端多出三条直接依赖</title><rect width="1000" height="275" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">新增三个需求，支付端多出三条直接依赖</text>
+<rect x="31" y="117" width="166" height="97" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="114.0" y="172.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">支付服务</text>
+<polyline points="200,165 305,165 434,165 434,122" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="428.78041359066526,132.80536522823212 434,122 439.21958640933474,132.80536522823212" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="381" y="64" width="106" height="54" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="434.0" y="98.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">订单</text>
+<polyline points="200,165 305,165 553,165 553,122" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="547.7804135906653,132.80536522823212 553,122 558.2195864093347,132.80536522823212" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="500" y="64" width="106" height="54" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="553.0" y="98.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">仓储</text>
+<polyline points="200,165 305,165 672,165 672,188" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="677.2195864093347,177.19463477176788 672,188 666.7804135906653,177.19463477176788" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<rect x="619" y="196" width="106" height="54" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="672.0" y="230.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">短信</text>
+<polyline points="200,165 305,165 791,165 791,188" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="796.2195864093347,177.19463477176788 791,188 785.7804135906653,177.19463477176788" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<rect x="738" y="196" width="106" height="54" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="791.0" y="230.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">核销券</text>
+<polyline points="200,165 305,165 910,165 910,188" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="915.2195864093347,177.19463477176788 910,188 904.7804135906653,177.19463477176788" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<rect x="857" y="196" width="106" height="54" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="910.0" y="230.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">积分</text>
+<text x="315" y="97.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#205CA3" font-weight="600">原有</text>
+<text x="530" y="229.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#A55511" font-weight="600">新增接口</text>
+</svg>

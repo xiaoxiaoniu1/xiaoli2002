@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="414" viewBox="0 0 760 414" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>三种注意力分别允许读取哪些位置？</title>
+<rect x="0" y="0" width="760" height="414" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">三种注意力分别允许读取哪些位置？</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 5</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="143" y="110.1" text-anchor="middle" font-weight="500" font-size="21" fill="#00756C">编码器自注意力</text>
+<text x="161" y="153.1" text-anchor="middle" font-weight="500" font-size="18" fill="#496472">原句</text>
+<text x="116.0" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">I</text>
+<text x="89.0" y="223.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">I</text>
+<rect x="96.0" y="202" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="116.0" cy="218" r="5" fill="#00756C"/>
+<text x="89.0" y="260.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">love</text>
+<rect x="96.0" y="239" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="116.0" cy="255" r="5" fill="#00756C"/>
+<text x="89.0" y="297.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">you</text>
+<rect x="96.0" y="276" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="116.0" cy="292" r="5" fill="#00756C"/>
+<text x="161.0" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">love</text>
+<rect x="141.0" y="202" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="161.0" cy="218" r="5" fill="#00756C"/>
+<rect x="141.0" y="239" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="161.0" cy="255" r="5" fill="#00756C"/>
+<rect x="141.0" y="276" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="161.0" cy="292" r="5" fill="#00756C"/>
+<text x="206.0" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">you</text>
+<rect x="186.0" y="202" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="206.0" cy="218" r="5" fill="#00756C"/>
+<rect x="186.0" y="239" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="206.0" cy="255" r="5" fill="#00756C"/>
+<rect x="186.0" y="276" width="40" height="32" rx="4" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<circle cx="206.0" cy="292" r="5" fill="#00756C"/>
+<text x="384" y="110.1" text-anchor="middle" font-weight="500" font-size="21" fill="#2463A5">掩码自注意力</text>
+<text x="402" y="153.1" text-anchor="middle" font-weight="500" font-size="18" fill="#496472">译文输入</text>
+<text x="334.5" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">起始</text>
+<text x="307.5" y="223.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">起始</text>
+<rect x="314.5" y="202" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="334.5" cy="218" r="5" fill="#2463A5"/>
+<text x="307.5" y="260.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">Ich</text>
+<rect x="314.5" y="239" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="334.5" cy="255" r="5" fill="#2463A5"/>
+<text x="307.5" y="297.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">liebe</text>
+<rect x="314.5" y="276" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="334.5" cy="292" r="5" fill="#2463A5"/>
+<text x="307.5" y="334.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">dich</text>
+<rect x="314.5" y="313" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="334.5" cy="329" r="5" fill="#2463A5"/>
+<text x="379.5" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">Ich</text>
+<rect x="359.5" y="202" width="40" height="32" rx="4" fill="#e1e6e8" stroke="none" stroke-width="1.5"/>
+<text x="379.5" y="224.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">×</text>
+<rect x="359.5" y="239" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="379.5" cy="255" r="5" fill="#2463A5"/>
+<rect x="359.5" y="276" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="379.5" cy="292" r="5" fill="#2463A5"/>
+<rect x="359.5" y="313" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="379.5" cy="329" r="5" fill="#2463A5"/>
+<text x="424.5" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">liebe</text>
+<rect x="404.5" y="202" width="40" height="32" rx="4" fill="#e1e6e8" stroke="none" stroke-width="1.5"/>
+<text x="424.5" y="224.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">×</text>
+<rect x="404.5" y="239" width="40" height="32" rx="4" fill="#e1e6e8" stroke="none" stroke-width="1.5"/>
+<text x="424.5" y="261.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">×</text>
+<rect x="404.5" y="276" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="424.5" cy="292" r="5" fill="#2463A5"/>
+<rect x="404.5" y="313" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="424.5" cy="329" r="5" fill="#2463A5"/>
+<text x="469.5" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">dich</text>
+<rect x="449.5" y="202" width="40" height="32" rx="4" fill="#e1e6e8" stroke="none" stroke-width="1.5"/>
+<text x="469.5" y="224.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">×</text>
+<rect x="449.5" y="239" width="40" height="32" rx="4" fill="#e1e6e8" stroke="none" stroke-width="1.5"/>
+<text x="469.5" y="261.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">×</text>
+<rect x="449.5" y="276" width="40" height="32" rx="4" fill="#e1e6e8" stroke="none" stroke-width="1.5"/>
+<text x="469.5" y="298.8" text-anchor="middle" font-weight="500" font-size="20" fill="#496472">×</text>
+<rect x="449.5" y="313" width="40" height="32" rx="4" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<circle cx="469.5" cy="329" r="5" fill="#2463A5"/>
+<text x="624" y="110.1" text-anchor="middle" font-weight="500" font-size="21" fill="#6550A7">交叉注意力</text>
+<text x="642" y="153.1" text-anchor="middle" font-weight="500" font-size="18" fill="#496472">原句</text>
+<text x="597.0" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">I</text>
+<text x="570.0" y="223.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">起始</text>
+<rect x="577.0" y="202" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="597.0" cy="218" r="5" fill="#6550A7"/>
+<text x="570.0" y="260.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">Ich</text>
+<rect x="577.0" y="239" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="597.0" cy="255" r="5" fill="#6550A7"/>
+<text x="570.0" y="297.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">liebe</text>
+<rect x="577.0" y="276" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="597.0" cy="292" r="5" fill="#6550A7"/>
+<text x="570.0" y="334.4" text-anchor="end" font-weight="500" font-size="16" fill="#143340">dich</text>
+<rect x="577.0" y="313" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="597.0" cy="329" r="5" fill="#6550A7"/>
+<text x="642.0" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">love</text>
+<rect x="622.0" y="202" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="642.0" cy="218" r="5" fill="#6550A7"/>
+<rect x="622.0" y="239" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="642.0" cy="255" r="5" fill="#6550A7"/>
+<rect x="622.0" y="276" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="642.0" cy="292" r="5" fill="#6550A7"/>
+<rect x="622.0" y="313" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="642.0" cy="329" r="5" fill="#6550A7"/>
+<text x="687.0" y="191.4" text-anchor="middle" font-weight="500" font-size="16" fill="#143340">you</text>
+<rect x="667.0" y="202" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="687.0" cy="218" r="5" fill="#6550A7"/>
+<rect x="667.0" y="239" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="687.0" cy="255" r="5" fill="#6550A7"/>
+<rect x="667.0" y="276" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="687.0" cy="292" r="5" fill="#6550A7"/>
+<rect x="667.0" y="313" width="40" height="32" rx="4" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<circle cx="687.0" cy="329" r="5" fill="#6550A7"/>
+<path d="M28 360 L732 360" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="393.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">每格表示一个查询与一个键 · 着色表示允许读取，灰色表示被掩码挡住</text>
+</svg>

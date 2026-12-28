@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="337" viewBox="0 0 920 337" role="img" aria-labelledby="t d"><title id="t">两轮结果按正文编号对齐，谁收到了哪一条？</title>
+<desc id="d">首轮奇偶分开，第二轮 A 得 0、5、6、9，B 得其余六条</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="335" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">两轮结果按正文编号对齐，谁收到了哪一条？</text>
+<text x="77" y="124.5" text-anchor="middle" font-size="19" font-weight="600" fill="#152c46">第一轮</text>
+<text x="835" y="106.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">A 收 5 条</text>
+<text x="835" y="142.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">B 收 5 条</text>
+<polyline points="143,96 750,96" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="none"/>
+<polyline points="143,140 750,140" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="77" y="241.5" text-anchor="middle" font-size="19" font-weight="600" fill="#152c46">第二轮</text>
+<text x="835" y="223.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">A 收 4 条</text>
+<text x="835" y="259.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">B 收 6 条</text>
+<polyline points="143,213 750,213" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="none"/>
+<polyline points="143,257 750,257" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="none"/>
+<polyline points="167,96 167,213" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="167" cy="96" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="167" y="102.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">0</text>
+<circle cx="167" cy="213" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="167" y="219.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">0</text>
+<polyline points="229,140 229,257" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="229" cy="140" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="229" y="146.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">1</text>
+<circle cx="229" cy="257" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="229" y="263.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">1</text>
+<polyline points="291,96 291,257" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="291" cy="96" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="291" y="102.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">2</text>
+<circle cx="291" cy="257" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="291" y="263.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">2</text>
+<polyline points="353,140 353,257" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="353" cy="140" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="353" y="146.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">3</text>
+<circle cx="353" cy="257" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="353" y="263.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">3</text>
+<polyline points="415,96 415,257" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="415" cy="96" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="415" y="102.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">4</text>
+<circle cx="415" cy="257" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="415" y="263.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">4</text>
+<polyline points="477,140 477,213" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="477" cy="140" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="477" y="146.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">5</text>
+<circle cx="477" cy="213" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="477" y="219.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">5</text>
+<polyline points="539,96 539,213" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="539" cy="96" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="539" y="102.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">6</text>
+<circle cx="539" cy="213" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="539" y="219.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">6</text>
+<polyline points="601,140 601,257" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="601" cy="140" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="601" y="146.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">7</text>
+<circle cx="601" cy="257" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="601" y="263.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">7</text>
+<polyline points="663,96 663,257" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="663" cy="96" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="663" y="102.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">8</text>
+<circle cx="663" cy="257" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="663" y="263.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">8</text>
+<polyline points="725,140 725,213" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="725" cy="140" r="18" fill="#fff5d8" stroke="#915500" stroke-width="2"/>
+<text x="725" y="146.1" text-anchor="middle" font-size="18" font-weight="600" fill="#915500">9</text>
+<circle cx="725" cy="213" r="18" fill="#e1f6ee" stroke="#006f63" stroke-width="2"/>
+<text x="725" y="219.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">9</text>
+<text x="125" y="102.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">A</text>
+<text x="125" y="219.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">A</text>
+<text x="125" y="146.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">B</text>
+<text x="125" y="263.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">B</text>
+<text x="460" y="312.1" text-anchor="middle" font-size="18" font-weight="450" fill="#455f77">同一列是两次独立发布的同号消息。横轴是编号，无法由此读出 ACK 时刻。</text>
+</g></svg>

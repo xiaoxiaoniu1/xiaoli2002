@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="509" viewBox="0 0 1120 509" role="img" aria-labelledby="title description"><title id="title">1% 的误报率，为什么能带来超过一半的告警</title><desc id="description">1% 的误报率，为什么能带来超过一半的告警</desc>
+<rect x="1" y="1" width="1118" height="507" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1% 的误报率，为什么能带来超过一半的告警</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">合成示例</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="37" y="156.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入侵 100</text>
+<rect x="253" y="123" width="799" height="49" rx="8" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="123" width="719.1" height="49" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="256" y="201.245" font-size="21" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">报出 90</text>
+<text x="1052" y="201.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">漏掉 10</text>
+<text x="37" y="263.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">正常 9 900</text>
+<rect x="253" y="230" width="799" height="49" rx="8" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="230" width="7.99" height="49" rx="3" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<text x="256" y="308.245" font-size="21" font-weight="600" fill="#A84B10" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">误报 99</text>
+<text x="1052" y="308.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">未报 9 801</text>
+<text x="38" y="380.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">告警 189</text>
+<rect x="253" y="345" width="379.476" height="59" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="443.238" y="382.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">90 条真告警</text>
+<rect x="633.476" y="345" width="417.524" height="59" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="842.738" y="382.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">99 条误报</text>
+<rect x="28" y="434" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="470.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">前两行的分母各不一样，最后一行才改用全部告警作分母。管理员看到的真告警比例约为 47.6%。</text>
+</svg>

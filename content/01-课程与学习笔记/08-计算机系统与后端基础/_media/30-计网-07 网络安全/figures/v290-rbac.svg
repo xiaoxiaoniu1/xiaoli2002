@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="444" viewBox="0 0 1120 444" role="img" aria-labelledby="title description"><title id="title">撤掉一个角色以后，还要沿另一个角色查一次</title><desc id="description">撤掉一个角色以后，还要沿另一个角色查一次</desc>
+<rect x="1" y="1" width="1118" height="442" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">撤掉一个角色以后，还要沿另一个角色查一次</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">角色授权</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="24" y="131" width="216" height="68" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="132" y="172.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">旧助教甲</text>
+<rect x="24" y="275" width="216" height="68" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="132" y="316.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">新助教乙</text>
+<rect x="449" y="131" width="216" height="68" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="557" y="172.935" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">课程助教</text>
+<rect x="449" y="275" width="216" height="68" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="557" y="316.935" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">复核人员</text>
+<rect x="855" y="131" width="216" height="68" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="963" y="172.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">批改作业</text>
+<rect x="855" y="275" width="216" height="68" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="963" y="316.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">查看作业</text>
+<polyline points="248.0,165.0 441.0,165.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 7"/>
+<polyline points="329.0,152.0 355.0,178.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="355.0,152.0 329.0,178.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="247.0,165.0 436.7,305.1" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="442.0,309.0 436.1,296.8 428.6,307.0" fill="#75439A"/>
+<polyline points="247.0,309.0 436.7,168.9" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="442.0,165.0 428.6,167.0 436.1,177.2" fill="#75439A"/>
+<polyline points="672.0,165.0 841.4,165.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="848.0,165.0 836.0,158.6 836.0,171.4" fill="#007466"/>
+<polyline points="672.0,165.0 842.9,304.8" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="848.0,309.0 842.7,296.5 834.7,306.3" fill="#007466"/>
+<polyline points="672.0,309.0 841.4,309.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="848.0,309.0 836.0,302.6 836.0,315.4" fill="#007466"/>
+<rect x="28" y="369" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="405.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">划去甲到课程助教的关系。甲仍经复核人员获得查看权限，但已失去批改权限，乙取得助教角色。</text>
+</svg>

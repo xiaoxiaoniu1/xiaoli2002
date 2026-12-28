@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="343" viewBox="0 0 1000 343" role="img"><title>检查消息迟到又重复，订单会被取消吗</title><rect width="1000" height="343" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">检查消息迟到又重复，订单会被取消吗</text>
+<text x="113" y="97.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#486076" font-weight="600">第 14 分钟</text>
+<text x="364" y="97.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#486076" font-weight="600">第 15 分钟</text>
+<text x="609" y="97.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#486076" font-weight="600">第 16 分钟</text>
+<text x="873" y="97.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#486076" font-weight="600">重复投递</text>
+<rect x="21" y="126" width="184" height="58" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="113.0" y="161.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">已付</text>
+<rect x="272" y="126" width="184" height="58" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="364.0" y="161.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">到检查时刻</text>
+<polyline points="209,155 266,155" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="255.19463477176788,149.78041359066523 266,155 255.19463477176788,160.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="517" y="126" width="184" height="58" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="609.0" y="161.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">跳过 · 已付</text>
+<polyline points="460,155 511,155" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="500.1946347717679,149.78041359066523 511,155 500.1946347717679,160.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="781" y="126" width="184" height="58" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="873.0" y="161.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">仍跳过</text>
+<polyline points="705,155 775,155" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="764.1946347717678,149.78041359066523 775,155 764.1946347717678,160.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="21" y="229" width="184" height="58" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="113.0" y="264.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="600">待付</text>
+<rect x="272" y="229" width="184" height="58" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="364.0" y="264.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="600">到检查时刻</text>
+<polyline points="209,258 266,258" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="255.19463477176788,252.78041359066523 266,258 255.19463477176788,263.21958640933474" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<rect x="517" y="229" width="184" height="58" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="609.0" y="264.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="600">取消成功</text>
+<polyline points="460,258 511,258" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="500.1946347717679,252.78041359066523 511,258 500.1946347717679,263.21958640933474" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<rect x="781" y="229" width="184" height="58" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="873.0" y="264.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="600">跳过 · 已取消</text>
+<polyline points="705,258 775,258" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="764.1946347717678,252.78041359066523 775,258 764.1946347717678,263.21958640933474" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<text x="32" y="323" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="18" fill="#486076" font-weight="500">按事件先后排列。重复投递与第一次检查之间的时间没有设定。</text>
+</svg>

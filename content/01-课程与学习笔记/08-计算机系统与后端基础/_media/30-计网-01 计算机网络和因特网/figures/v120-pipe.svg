@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="523" viewBox="0 0 1120 523" role="img" aria-labelledby="title description"><title id="title">把原来的大包拆成三份，三条链路如何重叠工作</title><desc id="description">把原来的大包拆成三份，三条链路如何重叠工作</desc>
+<rect x="1" y="1" width="1118" height="521" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把原来的大包拆成三份，三条链路如何重叠工作</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">三跳流水</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="300" y="130.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 1 轮</text>
+<text x="471" y="130.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 轮</text>
+<text x="642" y="130.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 3 轮</text>
+<text x="813" y="130.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 4 轮</text>
+<text x="984" y="130.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 5 轮</text>
+<text x="40" y="196.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A → R1</text>
+<rect x="217" y="159" width="165" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="299.5" y="196.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 1</text>
+<rect x="388" y="159" width="165" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="470.5" y="196.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 2</text>
+<rect x="559" y="159" width="165" height="60" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="641.5" y="196.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 3</text>
+<rect x="730" y="159" width="165" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="812.5" y="196.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">空闲</text>
+<rect x="901" y="159" width="165" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="983.5" y="196.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">空闲</text>
+<text x="40" y="274.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1 → R2</text>
+<rect x="217" y="237" width="165" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="299.5" y="274.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">空闲</text>
+<rect x="388" y="237" width="165" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="470.5" y="274.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 1</text>
+<rect x="559" y="237" width="165" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="641.5" y="274.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 2</text>
+<rect x="730" y="237" width="165" height="60" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="812.5" y="274.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 3</text>
+<rect x="901" y="237" width="165" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="983.5" y="274.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">空闲</text>
+<text x="40" y="352.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2 → B</text>
+<rect x="217" y="315" width="165" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="299.5" y="352.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">空闲</text>
+<rect x="388" y="315" width="165" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="470.5" y="352.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">空闲</text>
+<rect x="559" y="315" width="165" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="641.5" y="352.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 1</text>
+<rect x="730" y="315" width="165" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="812.5" y="352.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 2</text>
+<rect x="901" y="315" width="165" height="60" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="983.5" y="352.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">包 3</text>
+<rect x="555" y="143" width="174" height="241" rx="10" fill="none" stroke="#75439A" stroke-width="3"/>
+<text x="558" y="418.59" font-size="22" font-weight="550" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿一种颜色走，单包仍要三跳。沿紫框向下看，三条链路在同一轮运送三个不同的包。</text>
+<rect x="28" y="448" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="484.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每轮 5/3 秒，五轮收完共 25/3 秒。若三份数据仍各占 5 秒，就已经把原始数据量放大了三倍。</text>
+</svg>

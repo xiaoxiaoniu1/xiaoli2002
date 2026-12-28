@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="344" viewBox="0 0 1000 344" role="img"><title>同一条等待队列，第二轮为何少等五秒</title><rect width="1000" height="344" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">同一条等待队列，第二轮为何少等五秒</text>
+<text x="124" y="150.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">只设队列 TTL</text>
+<polyline points="237,144 776,144" stroke="#C4D3E0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="237,144 776,144" stroke="#205CA3" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="776" cy="144" r="10" fill="#205CA3"/>
+<text x="891" y="151.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="700">10.010 秒</text>
+<text x="124" y="265.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">另设 5000 ms</text>
+<polyline points="237,259 776,259" stroke="#C4D3E0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="237,259 507,259" stroke="#087568" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="507" cy="259" r="10" fill="#087568"/>
+<text x="891" y="266.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="700">5.005 秒</text>
+<polyline points="237,96 237,293" stroke="#71869C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="237" y="85.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#486076" font-weight="500">0</text>
+<polyline points="507,96 507,293" stroke="#71869C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="507" y="85.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#486076" font-weight="500">5 s</text>
+<polyline points="776,96 776,293" stroke="#71869C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="776" y="85.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#486076" font-weight="500">10 s</text>
+<text x="643" y="238.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">不再多等 5 秒</text>
+<text x="32" y="321" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="18" fill="#486076" font-weight="500">同一参考起点，按配置的较短期限推演。接收日志还包括路由和调度耗时。</text>
+</svg>

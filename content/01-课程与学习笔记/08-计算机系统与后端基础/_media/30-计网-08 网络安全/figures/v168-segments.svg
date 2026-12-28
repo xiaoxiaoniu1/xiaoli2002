@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="486" viewBox="0 0 1120 486" role="img" aria-labelledby="title description"><title id="title">一条安全记录被 TCP 拆开以后</title><desc id="description">一条安全记录被 TCP 拆开以后</desc>
+<rect x="1" y="1" width="1118" height="484" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">一条安全记录被 TCP 拆开以后</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">字节边界</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="90" y="133.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">10001</text>
+<text x="482" y="133.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">11001</text>
+<text x="874" y="133.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">12001</text>
+<text x="1031" y="133.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">12401</text>
+<rect x="90" y="157" width="391.083" height="62" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="286.042" y="195.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首段 1,000 B</text>
+<rect x="482.083" y="157" width="391.083" height="62" rx="3" fill="#FDE6E8" stroke="#FFFFFF" stroke-width="1"/>
+<text x="678.125" y="195.935" font-size="23" font-weight="600" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">缺少 1,000 B</text>
+<rect x="874.167" y="157" width="155.833" height="62" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="952.583" y="195.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">尾段 400 B</text>
+<text x="560" y="254.935" font-size="23" font-weight="600" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">累计 ACK 11001，尾段暂存，记录尚不完整</text>
+<rect x="90" y="284" width="391.083" height="62" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="286.042" y="322.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首段 1,000 B</text>
+<rect x="482.083" y="284" width="391.083" height="62" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="678.125" y="322.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">补齐 1,000 B</text>
+<rect x="874.167" y="284" width="155.833" height="62" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="952.583" y="322.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">尾段 400 B</text>
+<text x="560" y="381.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">累计 ACK 12401，记录可以送去校验</text>
+<rect x="28" y="411" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="446.349" font-size="21.3" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">末尾刻度标的是下一字节。TCP 连续收到 2,400 B 后，安全库还须验证这条记录，业务系统才可能继续处理。</text>
+</svg>

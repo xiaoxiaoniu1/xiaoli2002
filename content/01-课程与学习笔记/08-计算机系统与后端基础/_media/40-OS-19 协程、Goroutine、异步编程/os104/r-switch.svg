@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="337" viewBox="0 0 960 337"><rect width="960" height="337" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="337" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">两份上下文交替恢复</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="265.5" y="91" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="700">调度者</text>
+<path d="M265.5 105 L265.5 321" stroke="#A1B5C5" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<text x="700.5" y="91" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="700">协程甲</text>
+<path d="M700.5 105 L700.5 321" stroke="#A1B5C5" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<path d="M265.5 147 L695.5 147.0" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="700.5,147 689.0296728380684,153.11813654622506 689.0296728380684,140.88186345377494" fill="#245BAD"/>
+<circle cx="265.5" cy="147" r="4" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="483.0" y="138" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">保存调度点，恢复甲</text>
+<path d="M700.5 200 L270.5 200.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="265.5,200 276.97032716193155,193.88186345377494 276.97032716193155,206.11813654622506" fill="#087D78"/>
+<circle cx="700.5" cy="200" r="4" fill="#087D78" stroke="none" stroke-width="2"/>
+<text x="483.0" y="191" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">产出 A1，保留暂停点</text>
+<path d="M265.5 253 L695.5 253.0" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="700.5,253 689.0296728380684,259.11813654622506 689.0296728380684,246.88186345377494" fill="#245BAD"/>
+<circle cx="265.5" cy="253" r="4" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="483.0" y="244" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">恢复到 yield 之后</text>
+<path d="M700.5 306 L270.5 306.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="265.5,306 276.97032716193155,299.88186345377494 276.97032716193155,312.11813654622506" fill="#087D78"/>
+<circle cx="700.5" cy="306" r="4" fill="#087D78" stroke="none" stroke-width="2"/>
+<text x="483.0" y="297" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">产出 A2</text>
+</svg>

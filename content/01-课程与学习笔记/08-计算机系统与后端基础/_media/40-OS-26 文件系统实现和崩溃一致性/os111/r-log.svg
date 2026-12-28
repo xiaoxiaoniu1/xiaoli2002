@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="231" viewBox="0 0 960 231"><rect width="960" height="231" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="231" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">保存当前值还是保存变化历史</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="127" y="106" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">固定位置</text>
+<rect x="266.0" y="80.0" width="172" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="352" y="107.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">k = 7</text>
+<text x="127" y="191" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">追加记录</text>
+<rect x="266.0" y="161.0" width="172" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="352" y="188.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">写入 3</text>
+<path d="M443 181 L483.0 181.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="488,181 476.52967283806845,187.11813654622506 476.52967283806845,174.88186345377494" fill="#087D78"/>
+<rect x="494.0" y="161.0" width="172" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="580" y="188.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">更新为 4</text>
+<path d="M671 181 L711.0 181.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="716,181 704.5296728380684,187.11813654622506 704.5296728380684,174.88186345377494" fill="#087D78"/>
+<rect x="722.0" y="161.0" width="172" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="808" y="188.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">更新为 7</text>
+</svg>

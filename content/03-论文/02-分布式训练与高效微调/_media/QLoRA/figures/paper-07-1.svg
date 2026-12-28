@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>底座压缩保存，学习发生在另一条分支</title>
+<rect x="0" y="0" width="760" height="440" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">底座压缩保存，学习发生在另一条分支</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 1</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="235" y="87" width="290" height="45" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="117.0" text-anchor="middle" font-weight="630" font-size="22" fill="#143340">同一层输入 x</text>
+<path d="M380 134 L197 157" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M197 157 L205.8556092908176 150.4748039042198" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M197 157 L207.19489631840867 161.13087025418344" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M197 302 L380 330" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 330 L369.69806871656976 333.85619136344155" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 330 L371.322428339158 323.23984097295397" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 134 L563 157" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M563 157 L552.8051036815914 161.13087025418344" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M563 157 L554.1443907091824 150.4748039042198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M563 302 L380 330" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 330 L388.677571660842 323.23984097295397" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 330 L390.30193128343024 333.85619136344155" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="42" y="165" width="310" height="54" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="197.0" y="199.1" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">冻结底座 · NF4 编码</text>
+<rect x="408" y="165" width="310" height="54" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="563.0" y="199.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">可训练适配器 A、B</text>
+<path d="M197 221 L197 243" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M197 243 L191.63005028428802 233.39981041589672" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M197 243 L202.36994971571198 233.39981041589672" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M563 221 L563 243" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M563 243 L557.630050284288 233.39981041589672" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M563 243 L568.369949715712 233.39981041589672" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="42" y="247" width="310" height="54" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="197.0" y="280.8" text-anchor="middle" font-weight="630" font-size="20" fill="#2463A5">按块解码，用 BF16 计算</text>
+<rect x="408" y="247" width="310" height="54" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="563.0" y="281.1" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">算出修正量 B(Ax)</text>
+<rect x="199" y="335" width="362" height="41" rx="8" fill="#E7EEF1" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="362.6" text-anchor="middle" font-weight="630" font-size="21" fill="#143340">相加后送到下一层</text>
+<path d="M28 386 L732 386" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="419.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">QLoRA 计算示意 · 依据原文第 3 节 · BF16 为计算精度</text>
+</svg>

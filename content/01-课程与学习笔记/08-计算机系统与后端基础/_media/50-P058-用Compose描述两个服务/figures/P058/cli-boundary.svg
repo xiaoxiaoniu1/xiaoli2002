@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="303" viewBox="0 0 1000 303" role="img"><title>命令本体和补全脚本各有自己的成功条件</title><rect width="1000" height="303" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">命令本体和补全脚本各有自己的成功条件</text>
+<text x="119" y="125.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">命令本体</text>
+<rect x="232" y="88" width="168" height="60" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="316.0" y="125.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">无执行位</text>
+<polyline points="408,118 647,118" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="636.1946347717678,112.78041359066523 647,118 636.1946347717678,123.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="527.5" y="108.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">赋执行权限</text>
+<rect x="656" y="88" width="201" height="60" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="756.5" y="125.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">具备执行条件</text>
+<polyline points="864,118 931,118" stroke="#71869C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<circle cx="943" cy="118" r="14" fill="#B53735"/>
+<polyline points="938,113 948,123" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="938,123 948,113" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="119" y="232.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">Bash 补全</text>
+<rect x="232" y="195" width="168" height="60" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="316.0" y="232.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">传输停住</text>
+<polyline points="408,225 647,225" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="636.1946347717678,219.78041359066523 647,225 636.1946347717678,230.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="527.5" y="215.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">中止后重试</text>
+<rect x="656" y="195" width="201" height="60" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="756.5" y="232.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">传输完成</text>
+<polyline points="864,225 931,225" stroke="#71869C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<circle cx="943" cy="225" r="14" fill="#B53735"/>
+<polyline points="938,220 948,230" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="938,230 948,220" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="894" y="177.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#486076" font-weight="500">到此为止</text>
+</svg>

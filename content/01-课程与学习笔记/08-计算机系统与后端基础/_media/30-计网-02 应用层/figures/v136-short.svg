@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="543" viewBox="0 0 1120 543" role="img" aria-labelledby="title description"><title id="title">短缓冲、空数据报和没有数据分别会怎样</title><desc id="description">短缓冲、空数据报和没有数据分别会怎样</desc>
+<rect x="1" y="1" width="1118" height="541" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">短缓冲、空数据报和没有数据分别会怎样</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">UDP 边界</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="38" y="161.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 1 份</text>
+<rect x="228" y="127" width="80" height="56" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="268" y="163.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">n</text>
+<rect x="312" y="127" width="80" height="56" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="352" y="163.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">e</text>
+<rect x="396" y="127" width="80" height="56" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="436" y="163.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">t</text>
+<rect x="480" y="127" width="80" height="56" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="520" y="163.625" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">7</text>
+<polyline points="489.0,177.0 553.0,133.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="564" y="127" width="80" height="56" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="604" y="163.625" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00</text>
+<polyline points="573.0,177.0 637.0,133.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="701" y="161.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取到 3 B，尾部被截掉</text>
+<text x="38" y="249.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 份</text>
+<rect x="228" y="215" width="80" height="56" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="268" y="251.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">x</text>
+<rect x="312" y="215" width="80" height="56" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="352" y="251.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00</text>
+<text x="701" y="249.59" font-size="22" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取到 2 B，这是新报文</text>
+<text x="38" y="337.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 3 份</text>
+<rect x="228" y="303" width="252" height="56" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="354" y="339.625" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">载荷长度 0</text>
+<text x="701" y="337.59" font-size="22" font-weight="600" fill="#75439A" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收到空数据报，返回 0</text>
+<text x="38" y="425.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">没有新报文</text>
+<polyline points="228.0,418.0 480.0,418.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<text x="701" y="425.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">阻塞模式继续等待</text>
+<rect x="28" y="468" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="503.901" font-size="22.9" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">普通接收每次最多读 3 B。下一次不会补回第一份的 7 和 NUL。单个 00 是一个字节，和空载荷不同。</text>
+</svg>

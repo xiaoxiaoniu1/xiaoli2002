@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="466" viewBox="0 0 1120 466" role="img" aria-labelledby="title description"><title id="title">增加一字节长度，接收方怎样识别两条消息</title><desc id="description">增加一字节长度，接收方怎样识别两条消息</desc>
+<rect x="1" y="1" width="1118" height="464" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">增加一字节长度，接收方怎样识别两条消息</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">字节解析</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="47" y="134.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">消息格式</text>
+<rect x="214" y="104" width="119" height="54" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="274" y="139.625" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">03</text>
+<rect x="334" y="104" width="119" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="394" y="139.625" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">41</text>
+<rect x="454" y="104" width="119" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="514" y="139.625" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">42</text>
+<rect x="574" y="104" width="119" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="634" y="139.625" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">43</text>
+<rect x="694" y="104" width="119" height="54" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="754" y="139.625" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">02</text>
+<rect x="814" y="104" width="119" height="54" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="874" y="139.625" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">44</text>
+<rect x="934" y="104" width="119" height="54" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="994" y="139.625" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">45</text>
+<text x="47" y="223.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">读完第 1 次</text>
+<rect x="214" y="192" width="63.8571" height="48" rx="3" fill="#FFEDD7" stroke="#FFFFFF" stroke-width="1"/>
+<text x="246.429" y="223.59" font-size="22" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">03</text>
+<rect x="278.857" y="192" width="63.8571" height="48" rx="3" fill="#FFEDD7" stroke="#FFFFFF" stroke-width="1"/>
+<text x="311.286" y="223.59" font-size="22" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">41</text>
+<rect x="343.714" y="192" width="63.8571" height="48" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="376.143" y="223.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">·</text>
+<rect x="408.571" y="192" width="63.8571" height="48" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="441" y="223.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">·</text>
+<rect x="473.429" y="192" width="63.8571" height="48" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="505.857" y="223.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">·</text>
+<rect x="538.286" y="192" width="63.8571" height="48" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="570.714" y="223.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">·</text>
+<rect x="603.143" y="192" width="63.8571" height="48" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="635.571" y="223.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">·</text>
+<text x="709" y="223.935" font-size="23" font-weight="650" fill="#A84B10" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">还差 B、C</text>
+<text x="47" y="292.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">读完第 2 次</text>
+<rect x="214" y="261" width="63.8571" height="48" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="246.429" y="292.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">03</text>
+<rect x="278.857" y="261" width="63.8571" height="48" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="311.286" y="292.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">41</text>
+<rect x="343.714" y="261" width="63.8571" height="48" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="376.143" y="292.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">42</text>
+<rect x="408.571" y="261" width="63.8571" height="48" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="441" y="292.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">43</text>
+<rect x="473.429" y="261" width="63.8571" height="48" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="505.857" y="292.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">02</text>
+<rect x="538.286" y="261" width="63.8571" height="48" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="570.714" y="292.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">44</text>
+<rect x="603.143" y="261" width="63.8571" height="48" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="635.571" y="292.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">·</text>
+<text x="709" y="292.935" font-size="23" font-weight="650" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">交出 ABC，保留 02 和 D</text>
+<text x="47" y="361.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">读完第 3 次</text>
+<rect x="214" y="330" width="63.8571" height="48" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="246.429" y="361.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">03</text>
+<rect x="278.857" y="330" width="63.8571" height="48" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="311.286" y="361.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">41</text>
+<rect x="343.714" y="330" width="63.8571" height="48" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="376.143" y="361.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">42</text>
+<rect x="408.571" y="330" width="63.8571" height="48" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="441" y="361.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">43</text>
+<rect x="473.429" y="330" width="63.8571" height="48" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="505.857" y="361.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">02</text>
+<rect x="538.286" y="330" width="63.8571" height="48" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="570.714" y="361.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">44</text>
+<rect x="603.143" y="330" width="63.8571" height="48" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="635.571" y="361.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">45</text>
+<text x="709" y="361.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">交出 DE</text>
+<rect x="28" y="391" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="427.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">橙色 03、02 都只计算随后的正文长度。下方三行按累计可见的字节填写，圆点表示尚未到达。</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="362" viewBox="0 0 920 362" role="img" aria-labelledby="t d"><title id="t">一条 Delivery 经过两种通道，ACK 从哪儿返回？</title>
+<desc id="d">RabbitMQ 经 AMQP 通道向 Go 通道交付，业务处理后经原 AMQP 通道确认</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="360" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">一条 Delivery 经过两种通道，ACK 从哪儿返回？</text>
+<rect x="284" y="70" width="609" height="228" rx="10" fill="#f1f5f9" stroke="#c4d2de" stroke-width="1.5"/>
+<text x="589" y="103.8" text-anchor="middle" font-size="20" font-weight="600" fill="#152c46">Go 消费进程</text>
+<rect x="24" y="135" width="175" height="77" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="111.5" y="167.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">RabbitMQ</text>
+<text x="111.5" y="193.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">jiandan</text>
+<rect x="309" y="135" width="137" height="77" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="377.5" y="167.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">AMQP</text>
+<text x="377.5" y="193.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">通道 ch</text>
+<rect x="526" y="135" width="141" height="77" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="596.5" y="167.0" text-anchor="middle" font-size="19" font-weight="550" fill="#006f63">Go 通道</text>
+<text x="596.5" y="193.0" text-anchor="middle" font-size="19" font-weight="550" fill="#006f63">msgs</text>
+<rect x="752" y="135" width="116" height="77" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="810.0" y="167.0" text-anchor="middle" font-size="19" font-weight="550" fill="#006f63">range</text>
+<text x="810.0" y="193.0" text-anchor="middle" font-size="19" font-weight="550" fill="#006f63">处理 d</text>
+<polyline points="199,174 309,174" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="309,174 298.4,179.5 298.4,168.5"/>
+<text x="254.0" y="159.8" text-anchor="middle" font-size="17" font-weight="450" fill="#2452ad">网络投递</text>
+<polyline points="446,174 526,174" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="526,174 515.4,179.5 515.4,168.5"/>
+<text x="486.0" y="159.8" text-anchor="middle" font-size="17" font-weight="450" fill="#006f63">交付</text>
+<polyline points="667,174 752,174" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="752,174 741.4,179.5 741.4,168.5"/>
+<text x="709.5" y="159.8" text-anchor="middle" font-size="17" font-weight="450" fill="#006f63">读出</text>
+<polyline points="810,212 810,257 378,257 378,212" stroke="#915500" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#915500" points="378,212 383.5,222.6 372.5,222.6"/>
+<text x="590" y="243.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">处理成功，调用 d.Ack(false)</text>
+<polyline points="309,195 255,195 255,262 112,262 112,212" stroke="#915500" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#915500" points="112,212 117.5,222.6 106.5,222.6"/>
+<text x="190" y="291.1" text-anchor="middle" font-size="18" font-weight="450" fill="#915500">网络确认</text>
+<text x="460" y="335.1" text-anchor="middle" font-size="18" font-weight="450" fill="#455f77">只打印正文时，Broker 仍在等待确认。Go 通道本身不会给队列回 ACK。</text>
+</g></svg>

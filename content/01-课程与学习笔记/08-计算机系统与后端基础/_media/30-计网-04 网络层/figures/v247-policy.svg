@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="446" viewBox="0 0 1120 446" role="img" aria-labelledby="title description"><title id="title">两条物理通路都在，哪一条愿意中转</title><desc id="description">两条物理通路都在，哪一条愿意中转</desc>
+<rect x="1" y="1" width="1118" height="444" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两条物理通路都在，哪一条愿意中转</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">BGP · 策略</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="99" cy="228" r="39" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="99" y="235.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AS4</text>
+<circle cx="327" cy="228" r="39" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="327" y="235.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AS1</text>
+<circle cx="682" cy="148" r="39" fill="#FFFFFF" stroke="#B23547" stroke-width="3"/>
+<text x="682" y="155.935" font-size="23" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AS3</text>
+<circle cx="682" cy="306" r="39" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="682" y="313.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AS2</text>
+<circle cx="1008" cy="228" r="39" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="1008" y="235.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AS5</text>
+<polyline points="139.0,228.0 280.4,228.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="287.0,228.0 275.0,221.6 275.0,234.4" fill="#007466"/>
+<polyline points="366.1,236.6 636.5,296.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="642.9,297.4 632.6,288.6 629.8,301.1" fill="#007466"/>
+<polyline points="720.9,296.7 962.7,238.8" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="969.1,237.3 955.9,233.9 958.9,246.3" fill="#007466"/>
+<polyline points="366.0,219.2 643.0,156.8" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 8"/>
+<polyline points="720.8,157.5 969.2,218.5" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 8"/>
+<polyline points="828.0,173.0 854.0,199.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="854.0,173.0 828.0,199.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="478" y="138.59" font-size="22" font-weight="500" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">不提供该中转</text>
+<text x="471" y="328.59" font-size="22" font-weight="500" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">允许有偿中转</text>
+<rect x="28" y="371" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="407.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先排除策略不允许的通路，再按本地偏好比较其余候选。图中仅列出讨论的两条路径。</text>
+</svg>

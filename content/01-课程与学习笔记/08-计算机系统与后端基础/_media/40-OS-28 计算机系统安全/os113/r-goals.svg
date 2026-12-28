@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="278" viewBox="0 0 960 278"><rect width="960" height="278" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="278" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">同一条成绩，读和改分别授权</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="39.0" y="89.0" width="206" height="40" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="142" y="116.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">学生甲</text>
+<path d="M250 109 L342.0 109.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="347,109 335.52967283806845,115.11813654622506 335.52967283806845,102.88186345377494" fill="#087D78"/>
+<rect x="352.0" y="89.0" width="280" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="492" y="116.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">读本人已发布成绩</text>
+<path d="M642 109 L692 109" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M693 94 L693 124" stroke="#BA3F32" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<rect x="710.0" y="87.0" width="216" height="44" fill="white" stroke="#BA3F32" stroke-width="2" rx="7"/>
+<text x="818" y="116.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#BA3F32" text-anchor="middle" font-weight="500">改分被拒</text>
+<rect x="39.0" y="197.0" width="206" height="40" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="142" y="224.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">任课教师</text>
+<path d="M250 217 L342.0 217.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="347,217 335.52967283806845,223.11813654622506 335.52967283806845,210.88186345377494" fill="#087D78"/>
+<rect x="352.0" y="197.0" width="280" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="492" y="224.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">按授权录入本课成绩</text>
+<path d="M642 217 L692 217" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M693 202 L693 232" stroke="#BA3F32" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<rect x="710.0" y="195.0" width="216" height="44" fill="white" stroke="#BA3F32" stroke-width="2" rx="7"/>
+<text x="818" y="224.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#BA3F32" text-anchor="middle" font-weight="500">改其他课被拒</text>
+</svg>

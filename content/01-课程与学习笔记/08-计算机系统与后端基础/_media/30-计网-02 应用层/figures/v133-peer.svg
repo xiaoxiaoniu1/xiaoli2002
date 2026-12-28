@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="502" viewBox="0 0 1120 502" role="img" aria-labelledby="title description"><title id="title">什么时候能边收边转，恰好达到下界</title><desc id="description">什么时候能边收边转，恰好达到下界</desc>
+<rect x="1" y="1" width="1118" height="500" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">什么时候能边收边转，恰好达到下界</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两人分发</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="35" y="111" width="342" height="306" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="206" y="150.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">边收边转　0 到 2 秒</text>
+<polyline points="186.4,219.7 122.9,293.3" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="118.6,298.3 131.3,293.4 121.6,285.0" fill="#2259A3"/>
+<text x="128.5" y="250.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">甲</text>
+<polyline points="225.6,219.7 289.1,293.3" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="293.4,298.3 290.4,285.0 280.7,293.4" fill="#007466"/>
+<text x="283.5" y="250.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">乙</text>
+<polyline points="134.0,303.0 272.4,303.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="279.0,303.0 267.0,296.6 267.0,309.4" fill="#2259A3"/>
+<polyline points="279.0,337.0 140.6,337.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="134.0,337.0 146.0,343.4 146.0,330.6" fill="#007466"/>
+<text x="206" y="288.555" font-size="19" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">甲</text>
+<text x="206" y="362.555" font-size="19" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">乙</text>
+<circle cx="206" cy="197" r="29" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="206" y="204.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">源</text>
+<circle cx="99" cy="321" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="99" y="328.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="313" cy="321" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="313" y="328.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<text x="206" y="400.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每人同时收两路，各 1 Mbit/s</text>
+<rect x="387" y="111" width="342" height="306" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="558" y="150.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">等半份到齐　0 到 2 秒</text>
+<polyline points="538.4,219.7 474.9,293.3" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="470.6,298.3 483.3,293.4 473.6,285.0" fill="#2259A3"/>
+<text x="480.5" y="250.59" font-size="22" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">甲</text>
+<polyline points="577.6,219.7 641.1,293.3" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="645.4,298.3 642.4,285.0 632.7,293.4" fill="#007466"/>
+<text x="635.5" y="250.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">乙</text>
+<circle cx="558" cy="197" r="29" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="558" y="204.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">源</text>
+<circle cx="451" cy="321" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="451" y="328.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="665" cy="321" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="665" y="328.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<text x="558" y="400.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每人只收到源发的 2 Mbit</text>
+<rect x="739" y="111" width="342" height="306" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="910" y="150.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">等半份到齐　2 到 4 秒</text>
+<polyline points="838.0,303.0 976.4,303.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="983.0,303.0 971.0,296.6 971.0,309.4" fill="#2259A3"/>
+<polyline points="983.0,337.0 844.6,337.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="838.0,337.0 850.0,343.4 850.0,330.6" fill="#007466"/>
+<text x="910" y="288.555" font-size="19" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">甲</text>
+<text x="910" y="362.555" font-size="19" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">乙</text>
+<circle cx="910" cy="197" r="29" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="910" y="204.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">源</text>
+<circle cx="803" cy="321" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="803" y="328.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="1017" cy="321" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="1017" y="328.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<text x="910" y="400.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">双方再把手中的半份互换</text>
+<rect x="28" y="427" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="463.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每根实线每秒送 1 Mbit。左图假设分块无限细且不计传播时间，右两图先收再转，用时相加。</text>
+</svg>

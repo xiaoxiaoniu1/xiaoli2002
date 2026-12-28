@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="317" viewBox="0 0 960 317"><rect width="960" height="317" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="317" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">共享 inode 不必共享偏移</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="57.0" y="80.0" width="120" height="40" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="117" y="107.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">fd 3</text>
+<path d="M181 100 L317.18981400593293 138.63540822863345" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="322,140 309.29536683024685,142.7554121328775 312.6348703450771,130.98366224310092" fill="#087D78"/>
+<rect x="57.0" y="160.0" width="120" height="40" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="117" y="187.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">fd 5</text>
+<path d="M181 180 L317.18981400593293 141.36459177136655" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="322,140 312.6348703450771,149.01633775689908 309.29536683024685,137.2445878671225" fill="#087D78"/>
+<rect x="57.0" y="240.0" width="120" height="40" fill="#18344A" stroke="none" stroke-width="2" rx="7"/>
+<text x="117" y="267.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">fd 4</text>
+<path d="M181 260 L317.0 260.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="322,260 310.52967283806845,266.11813654622506 310.52967283806845,253.88186345377494" fill="#087D78"/>
+<rect x="328.0" y="118.0" width="268" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="462" y="147.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">打开甲 · 位置 20</text>
+<path d="M603 140 L715.3741569081262 186.10221821871846" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="720,188 707.0658356527257,189.30667235284858 711.7101908818531,177.98605648185045" fill="#087D78"/>
+<rect x="328.0" y="238.0" width="268" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="462" y="267.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">打开乙 · 位置 0</text>
+<path d="M603 260 L715.7417084164773 190.62048712832168" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="720,188 713.4377000909584,199.22213080942262 707.0247008634796,188.80100706476946" fill="#087D78"/>
+<rect x="727.5" y="168.0" width="197" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="826" y="195.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">同一 inode</text>
+</svg>

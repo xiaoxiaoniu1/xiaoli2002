@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490" role="img" aria-labelledby="title description"><title id="title">回环实验中，两个相同的端口分别出现在哪里</title><desc id="description">回环实验中，两个相同的端口分别出现在哪里</desc>
+<rect x="1" y="1" width="1118" height="488" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">回环实验中，两个相同的端口分别出现在哪里</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本地实测</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="38" y="109" width="502" height="286" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="289" y="148.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP　两条已建立连接</text>
+<rect x="56" y="224" width="179" height="79" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="145.5" y="255.375" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本地端口</text>
+<text x="145.5" y="287.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">63080</text>
+<rect x="354" y="165" width="167" height="70" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="437.5" y="207.245" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">客户端 63081</text>
+<polyline points="349.0,200.0 245.8,257.8" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="240.0,261.0 253.6,260.7 247.4,249.6" fill="#2259A3"/>
+<text x="282" y="197.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">fd 6</text>
+<rect x="354" y="298" width="167" height="70" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="437.5" y="340.245" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">客户端 63082</text>
+<polyline points="349.0,333.0 245.5,264.6" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="240.0,261.0 246.5,272.9 253.5,262.3" fill="#2259A3"/>
+<text x="282" y="348.9" font-size="20" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">fd 7</text>
+<rect x="574" y="109" width="502" height="286" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="825" y="148.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">UDP　同一发送端</text>
+<rect x="592" y="224" width="179" height="79" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="681.5" y="255.375" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本地端口</text>
+<text x="681.5" y="287.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">56320</text>
+<rect x="890" y="165" width="167" height="70" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="973.5" y="207.245" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接收者 49789</text>
+<polyline points="776.0,261.0 879.2,203.2" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="885.0,200.0 871.4,200.3 877.6,211.4" fill="#007466"/>
+<text x="818" y="197.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Q</text>
+<rect x="890" y="298" width="167" height="70" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="973.5" y="340.245" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接收者 58184</text>
+<polyline points="776.0,261.0 879.5,329.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="885.0,333.0 878.5,321.1 871.5,331.7" fill="#007466"/>
+<text x="818" y="348.9" font-size="20" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Q</text>
+<rect x="28" y="415" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="450.797" font-size="22.6" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">所有地址都是 127.0.0.1。左边的 6、7 是服务器进程的描述符，右边两次收到的来源端口同为 56320。</text>
+</svg>

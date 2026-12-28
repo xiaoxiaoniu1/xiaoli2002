@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="314" viewBox="0 0 960 314"><rect width="960" height="314" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="314" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">先换轨，再等角度对齐</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<circle cx="227" cy="176" r="96" fill="white" stroke="#5D6C81" stroke-width="2"/>
+<circle cx="227" cy="176" r="66" fill="white" stroke="#5D6C81" stroke-width="2"/>
+<circle cx="227" cy="176" r="36" fill="white" stroke="#5D6C81" stroke-width="2"/>
+<circle cx="227" cy="176" r="8" fill="#18344A" stroke="none" stroke-width="2"/>
+<circle cx="710" cy="176" r="96" fill="white" stroke="#5D6C81" stroke-width="2"/>
+<circle cx="710" cy="176" r="66" fill="white" stroke="#5D6C81" stroke-width="2"/>
+<circle cx="710" cy="176" r="36" fill="white" stroke="#5D6C81" stroke-width="2"/>
+<circle cx="710" cy="176" r="8" fill="#18344A" stroke="none" stroke-width="2"/>
+<path d="M330 176 L298.0 176.0" stroke="#BA3F32" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<polygon points="293,176 304.47032716193155,169.88186345377494 304.47032716193155,182.11813654622506" fill="#BA3F32"/>
+<circle cx="293" cy="176" r="7" fill="#245BAD" stroke="none" stroke-width="2"/>
+<circle cx="644" cy="176" r="8" fill="#A15D08" stroke="none" stroke-width="2"/>
+<path d="M644.0 176.0 L644.6717848358585 166.60722067396318" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M644.6717848358585 166.60722067396318 L646.6734637414431 157.40565124846566" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M646.6734637414431 157.40565124846566 L649.9642883066018 148.5826091418755" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M649.9642883066018 148.5826091418755 L654.477266833142 140.31770604793059" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M654.477266833142 140.31770604793056 L660.120528092619 132.7791915596112" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M660.120528092619 132.7791915596112 L666.7791915596111 126.12052809261897" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M666.7791915596111 126.12052809261897 L674.3177060479305 120.47726683314204" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M674.3177060479305 120.47726683314204 L682.5826091418755 115.96428830660179" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M682.5826091418755 115.96428830660179 L691.4056512484657 112.67346374144317" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M691.4056512484657 112.67346374144317 L700.6072206739632 110.67178483585845" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M700.6072206739632 110.67178483585845 L710.0 110.0" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M710.0 110.0 L719.3927793260368 110.67178483585843" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M719.3927793260368 110.67178483585843 L728.5943487515343 112.67346374144316" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M728.5943487515343 112.67346374144316 L737.4173908581245 115.96428830660177" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M737.4173908581245 115.96428830660177 L745.6822939520694 120.47726683314202" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M745.6822939520694 120.47726683314202 L753.2208084403887 126.12052809261893" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M753.2208084403889 126.12052809261897 L759.879471907381 132.7791915596112" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M759.879471907381 132.77919155961115 L765.522733166858 140.31770604793053" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M765.522733166858 140.31770604793056 L770.0357116933982 148.58260914187548" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M770.0357116933982 148.58260914187545 L773.3265362585569 157.40565124846557" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M773.3265362585569 157.40565124846563 L775.3282151641415 166.60722067396318" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M775.3282151641415 166.60722067396318 L776.0 175.99999999999997" stroke="#087D78" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M773 153 L775.3533040796611 171.0419979440689" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="776,176 768.4496905289552,165.4173336586921 780.5831839588157,163.83470408088422" fill="#087D78"/>
+<circle cx="776" cy="176" r="7" fill="#245BAD" stroke="none" stroke-width="2"/>
+<text x="228" y="301" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#BA3F32" text-anchor="middle" font-weight="500">径向换轨，用时另计</text>
+<text x="715" y="301" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">恰好半圈时等待 4.17 ms</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="407" viewBox="0 0 1120 407" role="img" aria-labelledby="title description"><title id="title">收到第一个确认后，2000 B 里面还有多少空位</title><desc id="description">收到第一个确认后，2000 B 里面还有多少空位</desc>
+<rect x="1" y="1" width="1118" height="405" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收到第一个确认后，2000 B 里面还有多少空位</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2010 · 39</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="161" y="131.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0–999</text>
+<text x="423" y="131.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1000–1999</text>
+<text x="685" y="131.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2000–2999</text>
+<text x="947" y="131.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3000–3999</text>
+<rect x="34" y="153" width="262" height="72" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="165.5" y="196.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已确认</text>
+<rect x="297" y="153" width="262" height="72" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="428.5" y="196.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已发未确认</text>
+<rect x="560" y="153" width="262" height="72" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="691.5" y="196.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可再发</text>
+<rect x="823" y="153" width="262" height="72" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="954.5" y="196.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">窗口之外</text>
+<polyline points="298.0,234.0 298.0,258.0 821.0,258.0 821.0,234.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="558" y="301.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">实际窗口 min(4000, 2000) = 2000 B</text>
+<rect x="28" y="332" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="368.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">橙色已占用 1000 B，绿色剩下 1000 B。一次已经发送了两个段，不等于现在还占着两个段。</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="499" viewBox="0 0 1120 499" role="img" aria-labelledby="title description"><title id="title">网址换成 HTTPS，请求交给谁处理</title><desc id="description">网址换成 HTTPS，请求交给谁处理</desc>
+<rect x="1" y="1" width="1118" height="497" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">网址换成 HTTPS，请求交给谁处理</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP 模型</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="289" y="129.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">HTTP · 常用端口 80</text>
+<rect x="66" y="155" width="445" height="44" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="288.5" y="184.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">HTTP 请求</text>
+<polyline points="288.0,202.0 288.0,295.4" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="288.0,302.0 294.4,290.0 281.6,290.0" fill="#455E73"/>
+<rect x="66" y="305" width="445" height="44" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="288.5" y="334.59" font-size="22" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP</text>
+<polyline points="288.0,352.0 288.0,370.4" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="288.0,377.0 294.4,365.0 281.6,365.0" fill="#455E73"/>
+<rect x="66" y="380" width="445" height="44" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="288.5" y="409.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP</text>
+<text x="830" y="129.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">HTTPS · 默认端口 443</text>
+<rect x="607" y="155" width="445" height="44" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="829.5" y="184.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">HTTP 请求</text>
+<polyline points="829.0,202.0 829.0,220.4" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="829.0,227.0 835.4,215.0 822.6,215.0" fill="#455E73"/>
+<rect x="607" y="230" width="445" height="44" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="829.5" y="259.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TLS 记录</text>
+<polyline points="829.0,277.0 829.0,295.4" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="829.0,302.0 835.4,290.0 822.6,290.0" fill="#455E73"/>
+<rect x="607" y="305" width="445" height="44" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="829.5" y="334.59" font-size="22" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP</text>
+<polyline points="829.0,352.0 829.0,370.4" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="829.0,377.0 835.4,365.0 822.6,365.0" fill="#455E73"/>
+<rect x="607" y="380" width="445" height="44" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="829.5" y="409.59" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP</text>
+<rect x="28" y="424" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="460.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">图中只比较课件的 TCP 场景。增加的一层负责保护交给它的内容，TCP 仍然负责可靠传输。</text>
+</svg>

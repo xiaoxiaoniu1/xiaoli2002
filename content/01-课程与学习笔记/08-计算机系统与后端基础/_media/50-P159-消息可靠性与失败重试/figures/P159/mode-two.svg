@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="305" viewBox="0 0 1000 305" role="img"><title>第三次验证，在持久队列里找回一条消息</title><rect width="1000" height="305" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">第三次验证，在持久队列里找回一条消息</text>
+<rect x="32" y="97" width="203" height="67" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="133.5" y="137.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">默认交换机</text>
+<polyline points="243,131 467,131" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="456.1946347717679,125.78041359066523 467,131 456.1946347717679,136.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="355.0" y="121.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">simple.queue</text>
+<polyline points="477,104 665,104" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="477,158 665,158" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="482" y="110" width="57" height="42" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="510.5" y="137.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">M</text>
+<text x="564" y="84.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#087568" font-weight="600">持久队列</text>
+<polyline points="670,132 751,132" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="740.1946347717678,126.78041359066523 751,132 740.1946347717678,137.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="710.5" y="122.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">查看</text>
+<rect x="755" y="96" width="215" height="69" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="862.5" y="124.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">delivery_mode</text>
+<text x="862.5" y="151.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">2</text>
+<polyline points="860,171 860,239 576,239 576,166" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="570.7804135906653,176.80536522823212 576,166 581.2195864093347,176.80536522823212" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="735" y="222.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#087568" font-weight="500">重新入队</text>
+<polyline points="477,159 430,159 430,241 265,241" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="275.8053652282321,246.21958640933477 265,241 275.8053652282321,235.78041359066523" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="345" y="222.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="500">重启</text>
+<rect x="33" y="214" width="225" height="52" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="145.5" y="247.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">Ready = 1</text>
+</svg>

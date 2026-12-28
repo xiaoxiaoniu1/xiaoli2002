@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="474" viewBox="0 0 760 474" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>把两条训练曲线放到同一条预算线上</title>
+<rect x="0" y="0" width="760" height="474" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">把两条训练曲线放到同一条预算线上</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 3</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="43" y="107.8" text-anchor="start" font-weight="500" font-size="20" fill="#496472">测试损失 ↓ 越低越好</text>
+<text x="513" y="108.1" text-anchor="middle" font-weight="640" font-size="21" fill="#143340">预算 1.2 × 10¹⁸ FLOPs</text>
+<path d="M65 368 L65 133" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M65 133 L70.36994971571198 142.60018958410328" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M65 133 L59.63005028428802 142.60018958410328" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M65 368 L728 368" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M728 368 L718.3998104158967 373.369949715712" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M728 368 L718.3998104158967 362.630050284288" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M513 123 L513 368" stroke="#496472" fill="none" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M 86 196 C 155 211 210 220 307 223 S 453 225 513 225 L 694 225" stroke-linejoin="round" fill="none" stroke="#2463A5" stroke-width="4"/>
+<path d="M 86 139 C 159 173 246 201 317 226 S 455 271 513 286 Q 600 310 695 319" stroke-linejoin="round" fill="none" stroke="#00756C" stroke-width="4"/>
+<circle cx="513" cy="225" r="10" fill="#FAFCFD"/>
+<circle cx="513" cy="225" r="7" fill="#2463A5"/>
+<circle cx="513" cy="286" r="10" fill="#FAFCFD"/>
+<circle cx="513" cy="286" r="7" fill="#00756C"/>
+<text x="602" y="205.1" text-anchor="middle" font-weight="650" font-size="21" fill="#2463A5">A · 1 亿参数</text>
+<text x="604" y="345.1" text-anchor="middle" font-weight="650" font-size="21" fill="#00756C">B · 2 亿参数</text>
+<text x="722" y="400.8" text-anchor="end" font-weight="500" font-size="20" fill="#496472">累计计算量 →</text>
+<path d="M28 420 L732 420" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="453.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据原文图 2（PDF 第 4 页）绘制的教学示意，曲线与交点均非实测。</text>
+</svg>

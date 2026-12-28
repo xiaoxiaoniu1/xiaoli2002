@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="233" viewBox="0 0 960 233"><rect width="960" height="233" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="233" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">两个 1 在父视图里互不相同</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="117.5" y="77.0" width="261" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="248" y="104.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">A 内 PID 1</text>
+<path d="M248 121 L248.0 154.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="248,159 241.88186345377494,147.52967283806842 254.11813654622506,147.52967283806842" fill="#087D78"/>
+<rect x="115.0" y="166.0" width="266" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="248" y="195.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">宿主 PID 4210</text>
+<rect x="572.5" y="77.0" width="261" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="703" y="104.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">B 内 PID 1</text>
+<path d="M703 121 L703.0 154.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="703,159 696.8818634537749,147.52967283806842 709.1181365462251,147.52967283806842" fill="#087D78"/>
+<rect x="570.0" y="166.0" width="266" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="703" y="195.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">宿主 PID 6357</text>
+</svg>

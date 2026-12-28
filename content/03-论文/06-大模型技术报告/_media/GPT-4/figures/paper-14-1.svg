@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="445" viewBox="0 0 760 445" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>GPT-4 的训练与三类独立检验</title>
+<rect x="0" y="0" width="760" height="445" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">GPT-4 的训练与三类独立检验</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 1</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="134" y="107.8" text-anchor="middle" font-weight="620" font-size="20" fill="#00756C">预测阶段</text>
+<rect x="28" y="128" width="212" height="79" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="134.0" y="161.6" text-anchor="middle" font-weight="630" font-size="21" fill="#00756C">小模型实验</text>
+<text x="134.0" y="188.6" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">改变训练计算量</text>
+<path d="M245 168 L269 168" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M269 168 L259.39981041589675 173.36994971571198" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M269 168 L259.39981041589675 162.63005028428802" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M134 215 L134 245" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M134 245 L128.63005028428802 235.39981041589672" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M134 245 L139.36994971571198 235.39981041589672" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="28" y="255" width="212" height="74" rx="8" fill="#FFFFFF" stroke="#D9E4E9" stroke-width="1.5"/>
+<text x="134" y="283.8" text-anchor="middle" font-weight="630" font-size="20" fill="#143340">预测能否兑现</text>
+<text x="134" y="312.1" text-anchor="middle" font-weight="500" font-size="18" fill="#496472">代码损失 · 程序通过率</text>
+<text x="380" y="107.8" text-anchor="middle" font-weight="620" font-size="20" fill="#2463A5">预训练</text>
+<rect x="274" y="128" width="212" height="79" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="161.6" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">GPT-4 基础模型</text>
+<text x="380.0" y="188.6" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">预测下一个词元</text>
+<path d="M491 168 L515 168" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M515 168 L505.39981041589675 173.36994971571198" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M515 168 L505.39981041589675 162.63005028428802" stroke="#496472" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 215 L380 245" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 245 L374.630050284288 235.39981041589672" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 245 L385.369949715712 235.39981041589672" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="274" y="255" width="212" height="74" rx="8" fill="#FFFFFF" stroke="#D9E4E9" stroke-width="1.5"/>
+<text x="380" y="283.8" text-anchor="middle" font-weight="630" font-size="20" fill="#143340">能力从何时出现</text>
+<text x="380" y="312.1" text-anchor="middle" font-weight="500" font-size="18" fill="#496472">对照两阶段的考试成绩</text>
+<text x="626" y="107.8" text-anchor="middle" font-weight="620" font-size="20" fill="#6550A7">后训练</text>
+<rect x="520" y="128" width="212" height="79" rx="8" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<text x="626.0" y="161.6" text-anchor="middle" font-weight="630" font-size="21" fill="#6550A7">人类反馈强化学习</text>
+<text x="626.0" y="188.6" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">偏好与安全奖励</text>
+<path d="M626 215 L626 245" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M626 245 L620.630050284288 235.39981041589672" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M626 245 L631.369949715712 235.39981041589672" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="520" y="255" width="212" height="74" rx="8" fill="#FFFFFF" stroke="#D9E4E9" stroke-width="1.5"/>
+<text x="626" y="283.8" text-anchor="middle" font-weight="630" font-size="20" fill="#143340">最后如何回答</text>
+<text x="626" y="312.1" text-anchor="middle" font-weight="500" font-size="18" fill="#496472">图文作答 · 可靠性评估</text>
+<text x="380" y="366.8" text-anchor="middle" font-weight="500" font-size="20" fill="#143340">训练规模 → 任务得分 → 行为可靠性，三者各有测量方法</text>
+<path d="M28 391 L732 391" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="424.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 GPT-4 技术报告第 2–6 节及附录 B 绘制 · PDF 第 2–14、28 页</text>
+</svg>

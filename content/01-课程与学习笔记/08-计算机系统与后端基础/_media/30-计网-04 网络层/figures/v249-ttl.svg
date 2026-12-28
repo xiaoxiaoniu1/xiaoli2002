@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="551" viewBox="0 0 1120 551" role="img" aria-labelledby="title description"><title id="title">谁终止了去程，谁就可能给 H1 回信</title><desc id="description">谁终止了去程，谁就可能给 H1 回信</desc>
+<rect x="1" y="1" width="1118" height="549" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">谁终止了去程，谁就可能给 H1 回信</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ICMP · TTL</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="157" y="100" width="126" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="220" y="132.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H1</text>
+<polyline points="220.0,152.0 220.0,459.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="413" y="100" width="126" height="49" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="476" y="132.78" font-size="24" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1</text>
+<polyline points="476.0,152.0 476.0,459.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="664" y="100" width="126" height="49" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="727" y="132.78" font-size="24" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2</text>
+<polyline points="727.0,152.0 727.0,459.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="919" y="100" width="126" height="49" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="982" y="132.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H2</text>
+<polyline points="982.0,152.0 982.0,459.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 5"/>
+<text x="47" y="193.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">初值 1</text>
+<polyline points="220.0,186.0 469.4,186.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="476.0,186.0 464.0,179.6 464.0,192.4" fill="#2259A3"/>
+<text x="348" y="176.245" font-size="21" font-weight="500" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TTL 1</text>
+<polyline points="467.0,177.0 485.0,195.0" stroke="#A84B10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="485.0,177.0 467.0,195.0" stroke="#A84B10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="476.0,238.0 226.6,238.0" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 5"/>
+<polygon points="220.0,238.0 232.0,244.4 232.0,231.6" fill="#A84B10"/>
+<text x="348" y="224.245" font-size="21" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1 时间超过</text>
+<text x="47" y="303.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">初值 2</text>
+<polyline points="220.0,296.0 469.4,296.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="476.0,296.0 464.0,289.6 464.0,302.4" fill="#2259A3"/>
+<text x="348" y="286.245" font-size="21" font-weight="500" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TTL 2</text>
+<polyline points="476.0,296.0 720.4,296.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="727.0,296.0 715.0,289.6 715.0,302.4" fill="#2259A3"/>
+<text x="601.5" y="286.245" font-size="21" font-weight="500" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TTL 1</text>
+<polyline points="718.0,287.0 736.0,305.0" stroke="#A84B10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="736.0,287.0 718.0,305.0" stroke="#A84B10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="727.0,348.0 226.6,348.0" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 5"/>
+<polygon points="220.0,348.0 232.0,354.4 232.0,341.6" fill="#A84B10"/>
+<text x="473.5" y="334.245" font-size="21" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2 时间超过</text>
+<text x="47" y="413.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">初值 3</text>
+<polyline points="220.0,406.0 469.4,406.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="476.0,406.0 464.0,399.6 464.0,412.4" fill="#2259A3"/>
+<text x="348" y="396.245" font-size="21" font-weight="500" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TTL 3</text>
+<polyline points="476.0,406.0 720.4,406.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="727.0,406.0 715.0,399.6 715.0,412.4" fill="#2259A3"/>
+<text x="601.5" y="396.245" font-size="21" font-weight="500" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TTL 2</text>
+<polyline points="727.0,406.0 975.4,406.0" stroke="#2259A3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="982.0,406.0 970.0,399.6 970.0,412.4" fill="#2259A3"/>
+<text x="854.5" y="396.245" font-size="21" font-weight="500" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TTL 1</text>
+<circle cx="982" cy="406" r="7" fill="#007466" stroke="none" stroke-width="2"/>
+<polyline points="982.0,458.0 226.6,458.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 5"/>
+<polygon points="220.0,458.0 232.0,464.4 232.0,451.6" fill="#007466"/>
+<text x="601" y="444.245" font-size="21" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">H2 回送回答</text>
+<rect x="28" y="476" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="512.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">三行是三份不同的数据报。虚线只标出响应者与收件人，回程不一定沿原路。</text>
+</svg>

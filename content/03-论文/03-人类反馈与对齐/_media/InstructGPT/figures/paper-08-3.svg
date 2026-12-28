@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="512" viewBox="0 0 760 512" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>一篇青蛙故事，四个模型各自计算什么</title>
+<rect x="0" y="0" width="760" height="512" rx="16" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="24" width="6" height="28" rx="3" fill="#00756C" stroke="none" stroke-width="1.5"/>
+<text x="49" y="46.8" text-anchor="start" font-weight="650" font-size="26" fill="#143340">一篇青蛙故事，四个模型各自计算什么</text>
+<text x="731" y="44.8" text-anchor="end" font-weight="550" font-size="20" fill="#496472">图 3</text>
+<path d="M28 68 L732 68" stroke="#D9E4E9" fill="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="28" y="87" width="202" height="65" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="129.0" y="114.0" text-anchor="middle" font-weight="630" font-size="22" fill="#00756C">策略模型</text>
+<text x="129.0" y="140.6" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">逐词采样，可更新</text>
+<path d="M232 120 L271 120" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M271 120 L261.39981041589675 125.36994971571198" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M271 120 L261.39981041589675 114.63005028428802" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="278" y="87" width="454" height="65" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="297" y="126.8" text-anchor="start" font-weight="630" font-size="20" fill="#00756C">一篇故事</text>
+<rect x="409" y="98" width="46" height="43" rx="5" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="432" y="126.5" text-anchor="middle" font-weight="500" font-size="22" fill="#143340">y₁</text>
+<rect x="470" y="98" width="46" height="43" rx="5" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="493" y="126.5" text-anchor="middle" font-weight="500" font-size="22" fill="#143340">y₂</text>
+<rect x="531" y="98" width="46" height="43" rx="5" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="554" y="126.5" text-anchor="middle" font-weight="500" font-size="22" fill="#143340">y₃</text>
+<rect x="592" y="98" width="46" height="43" rx="5" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="615" y="126.5" text-anchor="middle" font-weight="500" font-size="22" fill="#143340">…</text>
+<rect x="653" y="98" width="46" height="43" rx="5" fill="#FAFCFD" stroke="none" stroke-width="1.5"/>
+<text x="676" y="126.5" text-anchor="middle" font-weight="500" font-size="22" fill="#143340">yₜ</text>
+<path d="M505 152 L505 177" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M134 177 L626 177" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M134 177 L134 202" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M134 202 L128.63005028428802 192.39981041589672" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M134 202 L139.36994971571198 192.39981041589672" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="28" y="207" width="212" height="74" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="134.0" y="237.8" text-anchor="middle" font-weight="630" font-size="20" fill="#2463A5">奖励模型 · 固定</text>
+<text x="134.0" y="265.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">完整故事</text>
+<path d="M134 282 L134 309" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M134 309 L128.63005028428802 299.39981041589675" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M134 309 L139.36994971571198 299.39981041589675" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="134" y="339.1" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">偏好分数</text>
+<path d="M134 351 L134 372" stroke="#2463A5" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M380 177 L380 202" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 202 L374.630050284288 192.39981041589672" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 202 L385.369949715712 192.39981041589672" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="274" y="207" width="212" height="74" rx="8" fill="#E2EDFC" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="237.8" text-anchor="middle" font-weight="630" font-size="20" fill="#2463A5">参考模型 · 固定</text>
+<text x="380.0" y="265.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">同一串词元</text>
+<path d="M380 282 L380 309" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 309 L374.630050284288 299.39981041589675" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 309 L385.369949715712 299.39981041589675" stroke="#2463A5" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="380" y="339.1" text-anchor="middle" font-weight="630" font-size="21" fill="#2463A5">与策略的概率差异</text>
+<path d="M380 351 L380 372" stroke="#2463A5" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M626 177 L626 202" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M626 202 L620.630050284288 192.39981041589672" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M626 202 L631.369949715712 192.39981041589672" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="520" y="207" width="212" height="74" rx="8" fill="#EFEAFA" stroke="none" stroke-width="1.5"/>
+<text x="626.0" y="237.8" text-anchor="middle" font-weight="630" font-size="20" fill="#6550A7">价值模型 · 更新</text>
+<text x="626.0" y="265.1" text-anchor="middle" font-weight="500" font-size="18" fill="#143340">故事的每段前缀</text>
+<path d="M626 282 L626 309" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M626 309 L620.630050284288 299.39981041589675" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M626 309 L631.369949715712 299.39981041589675" stroke="#6550A7" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="626" y="339.1" text-anchor="middle" font-weight="630" font-size="21" fill="#6550A7">预期回报</text>
+<path d="M626 351 L626 372" stroke="#6550A7" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M134 372 L626 372" stroke="#496472" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M380 372 L380 394" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 394 L374.630050284288 384.39981041589675" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M380 394 L385.369949715712 384.39981041589675" stroke="#00756C" fill="none" stroke-width="2.4" stroke-dasharray="none"/>
+<rect x="115" y="399" width="530" height="44" rx="8" fill="#DCF3EB" stroke="none" stroke-width="1.5"/>
+<text x="380.0" y="427.8" text-anchor="middle" font-weight="630" font-size="20" fill="#00756C">PPO 比较实际回报和预期，再更新策略</text>
+<path d="M28 458 L732 458" stroke="#D9E4E9" fill="none" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="30" y="491.1" text-anchor="start" font-weight="500" font-size="18" fill="#496472">据 InstructGPT 式 2、§3.5、附录 C.4 绘制，省略预训练梯度</text>
+</svg>

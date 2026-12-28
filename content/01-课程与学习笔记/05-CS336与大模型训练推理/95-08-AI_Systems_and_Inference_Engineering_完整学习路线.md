@@ -73,10 +73,10 @@ flowchart TD
 
 | 课程 | 学习内容 | 学习要求 |
 |---|---|---|
-| [[01-课程与知识笔记/LLM/CS336/课程/00-CS336课程总目录与知识依赖地图\|Stanford CS336（本地 14 讲重写教材）]] | 从零实现大模型与系统加速 | 按需点查 `Lec01–04`、`Lec09–14` 与 [[01-课程与知识笔记/LLM/CS336/作业/00-CS336五大作业实战总目录与实验室集群运行指南\|A1–A5 作业参考书]] |
+| [[01-课程与知识笔记/02-大模型与Agent/CS336/课程/00-CS336课程总目录与知识依赖地图\|Stanford CS336（本地 14 讲重写教材）]] | 从零实现大模型与系统加速 | 按需点查 `Lec01–04`、`Lec09–14` 与 [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/00-CS336五大作业实战总目录与实验室集群运行指南\|A1–A5 作业参考书]] |
 | [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测\|飞书「大模型研习社」]] | LLM、Agent 与多模态主教材 | 按自测缺口选一节，在原书阅读 |
 | [DIY-LLM](https://datawhalechina.github.io/diy-llm/) | 大模型中文理论教材 | 核心章节已融合进本地 CS336 讲义，按需回查 |
-| [[01-课程与知识笔记/LLM/数学基础与Pytorch\|数学基础与 PyTorch]] | 张量、自动微分、模型实现 | 卡在基础时查阅 |
+| [[01-课程与知识笔记/02-大模型与Agent/数学基础与Pytorch\|数学基础与 PyTorch]] | 张量、自动微分、模型实现 | 卡在基础时查阅 |
 
 已读过的主题，先用一个新例子说明机制、适用条件和一种失败情况。说得清楚就跳过。
 
@@ -84,11 +84,11 @@ CS336 的作业分配如下：
 
 | 作业（本地均备好三层防剧透参考书） | 学习阶段 |
 |---|---|
-| [[01-课程与知识笔记/LLM/CS336/作业/Assignment 1-Basics/A1-01-Unicode与字节级BPE分词器实战\|Assignment 1：Basics（4 篇）]] | 需要自己实现 BPE 与 Transformer 时选做 |
-| [[01-课程与知识笔记/LLM/CS336/作业/Assignment 2-Systems/A2-02-手写FlashAttention-2_Triton融合算子实战\|Assignment 2：Systems（3 篇）]] | 高性能计算阶段（FlashAttention-2 Triton / FSDP） |
-| [[01-课程与知识笔记/LLM/CS336/作业/Assignment 3-Scaling/A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战\|Assignment 3：Scaling（1 篇）]] | 后续选学 |
-| [[01-课程与知识笔记/LLM/CS336/作业/Assignment 4-Data/A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战\|Assignment 4：Data（2 篇）]] | 配合 07 查数据清洗与 MinHash 去重，作业选做 |
-| [[01-课程与知识笔记/LLM/CS336/作业/Assignment 5-Alignment-RL/A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战\|Assignment 5：Alignment & RL（3 篇）]] | 配合 06 理解 vLLM 评测、GRPO / Dr.GRPO 与 GSPO，作业选做 |
+| [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 1-Basics/A1-01-Unicode与字节级BPE分词器实战\|Assignment 1：Basics（4 篇）]] | 需要自己实现 BPE 与 Transformer 时选做 |
+| [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 2-Systems/A2-02-手写FlashAttention-2_Triton融合算子实战\|Assignment 2：Systems（3 篇）]] | 高性能计算阶段（FlashAttention-2 Triton / FSDP） |
+| [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 3-Scaling/A3-01-Chinchilla_IsoFLOPs幂律拟合与实验室集群外推实战\|Assignment 3：Scaling（1 篇）]] | 后续选学 |
+| [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 4-Data/A4-01-CommonCrawl正文提取、多级分类过滤与PII脱敏实战\|Assignment 4：Data（2 篇）]] | 配合 07 查数据清洗与 MinHash 去重，作业选做 |
+| [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 5-Alignment-RL/A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战\|Assignment 5：Alignment & RL（3 篇）]] | 配合 06 理解 vLLM 评测、GRPO / Dr.GRPO 与 GSPO，作业选做 |
 
 CS336 本身既涉及大模型实现，也涉及 GPU 性能优化与多机训练，因此需要拆成不同阶段学习，而不是一次性完成。
 <!-- 原回复引用：turn746690view2 -->
@@ -102,7 +102,7 @@ CS336 本身既涉及大模型实现，也涉及 GPU 性能优化与多机训练
 | [CMU 11-768](https://www.cmu-agents.com/) | 按问题查规划、执行和验证案例 |
 | [Datawhale Agentic RL Lab](https://github.com/datawhalechina/agentic-rl-lab) | Agent 强化学习进阶选修 |
 
-测 `OmniDesk` 长短上下文折叠（或 `ModelScope 5.1` 事件增量归约）时可查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 大模型与上下文工程]]，需要补充时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]]。演练超时恢复时可查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]]，需要补充时再查 [[01-课程与知识笔记/LLM/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]，区分重新生成和重复写入。CS329A 作拓展。
+测 `OmniDesk` 长短上下文折叠（或 `ModelScope 5.1` 事件增量归约）时可查 [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/Stanford CS329Z/02-大模型与上下文工程/note|P02 大模型与上下文工程]]，需要补充时再查 [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/CMU 11-768/L03-长上下文与缓存/note|L03 长上下文与缓存]]。演练超时恢复时可查 [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]]，需要补充时再查 [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]，区分重新生成和重复写入。CS329A 作拓展。
 <!-- 原回复引用：turn746690view3、turn746690view4 -->
 
 需要建立的知识体系：
@@ -135,8 +135,8 @@ CS336 本身既涉及大模型实现，也涉及 GPU 性能优化与多机训练
 | 07 | Redis、缓存、限流 | Redis 官方文档 |
 | 08 | MQ、异步任务 | RabbitMQ、Celery |
 | 09 | RPC、Protobuf | gRPC Python |
-| 10 | Linux、Shell、Git | [[01-课程与知识笔记/CS/计算机基础/03-MIT-Missing-Semester-2026/课程目录\|MIT Missing Semester（本地 9 讲笔记）]] |
-| 11 | Docker、Docker Compose | [[01-课程与知识笔记/CS/Go与后端/08-Docker与消息队列/课程目录\|Docker 与 Compose（本地选讲）]] · [官方文档](https://docs.docker.com/get-started/) |
+| 10 | Linux、Shell、Git | [[01-课程与知识笔记/01-后端与计算机系统/06-Linux-Git与开发工具/01-MIT-Missing-Semester-2026/课程目录\|MIT Missing Semester（本地 9 讲笔记）]] |
+| 11 | Docker、Docker Compose | [[01-课程与知识笔记/01-后端与计算机系统/03-缓存与消息队列-Redis与MQ/04-Docker与消息队列/课程目录\|Docker 与 Compose（本地选讲）]] · [官方文档](https://docs.docker.com/get-started/) |
 | 12 | 测试、日志、异常处理 | pytest、Logging |
 
 Missing Semester 主要解决开发工具、命令行、调试、性能分析及代码交付问题。Docker 需要结合官方教程和实际项目继续学习，不必再找一门大型运维课程。
@@ -148,10 +148,10 @@ Missing Semester 主要解决开发工具、命令行、调试、性能分析及
 
 | 学科 | 推荐主线与本地点查课程 | 当前学习重点 |
 |---|---|---|
-| 数据结构与算法 | 灵茶山艾府、Hello 算法 · [[01-课程与知识笔记/算法与ACM/00-开始这里\|本地三阶段题库]] | 使用 Python 刷题、Hot 100 / NeetCode 150 + 在线 ACM |
-| 操作系统 | 小林《图解 OS》主线 + [[01-课程与知识笔记/CS/计算机基础/00-课程目录#一、操作系统 × 计算机网络 × CSAPP 六阶段联动点查表\|CSAPP 核心 9 讲]] / [[01-课程与知识笔记/CS/操作系统/哈工大and南大OS课程\|南大 × 哈工大 OS]] | 进程、线程与协程、锁与死锁、虚拟内存（降深度）、I/O 多路复用 `epoll` |
-| 计算机网络 | 小林《图解网络》主线 + [[01-课程与知识笔记/CS/计算机网络/湖科大and中科大计网课程\|中科大自顶向下 × 湖科大双课]] | HTTP/HTTPS、WS/SSE/RPC、TCP、UDP、DNS、IP/NAT（物理层跳过） |
-| 数据库 | 小林 MySQL 主线 + [[01-课程与知识笔记/CS/Go与后端/04-MySQL查询与事务/课程目录\|黑马 MySQL 56 讲]] + [[01-课程与知识笔记/CS/计算机基础/04-CMU-15-445-2024/课程目录\|CMU 15-445 索引事务专题]] | B+ 树索引、执行计划、事务隔离级别、MVCC、行锁与临键锁 |
+| 数据结构与算法 | 灵茶山艾府、Hello 算法 · [[01-课程与知识笔记/03-算法与ACM/00-开始这里\|本地三阶段题库]] | 使用 Python 刷题、Hot 100 / NeetCode 150 + 在线 ACM |
+| 操作系统 | 小林《图解 OS》主线 + [[01-课程与知识笔记/01-后端与计算机系统/04-操作系统与CSAPP/00-课程目录#小林图解主线 × CSAPP 核心 9 讲 × 南大/哈工大 OS 六阶段联动点查表\|CSAPP 核心 9 讲]] / [[01-课程与知识笔记/01-后端与计算机系统/04-操作系统与CSAPP/哈工大and南大OS课程\|南大 × 哈工大 OS]] | 进程、线程与协程、锁与死锁、虚拟内存（降深度）、I/O 多路复用 `epoll` |
+| 计算机网络 | 小林《图解网络》主线 + [[01-课程与知识笔记/01-后端与计算机系统/05-计算机网络/湖科大and中科大计网课程\|中科大自顶向下 × 湖科大双课]] | HTTP/HTTPS、WS/SSE/RPC、TCP、UDP、DNS、IP/NAT（物理层跳过） |
+| 数据库 | 小林 MySQL 主线 + [[01-课程与知识笔记/01-后端与计算机系统/02-数据库-MySQL与CMU15-445/02-MySQL查询与事务/课程目录\|黑马 MySQL 56 讲]] + [[01-课程与知识笔记/01-后端与计算机系统/02-数据库-MySQL与CMU15-445/03-CMU-15-445-2024/课程目录\|CMU 15-445 索引事务专题]] | B+ 树索引、执行计划、事务隔离级别、MVCC、行锁与临键锁 |
 | 分布式系统 | 基础概念（`MIT 6.5840` 留到实习后深入） | 超时、重试、幂等、Transactional Outbox、负载均衡 |
 | 软件安全 | 结合后端与 Agent | 鉴权、授权、只读边界、密钥管理、容器隔离 |
 
@@ -273,11 +273,11 @@ CS106L 并不是零基础编程课。遇到不熟悉的 C++ 基础时，可以�
 
 | 顺序 | 课程（本地讲义入口与官网） | 重点内容 |
 |---|---|---|
-| 1 | [[01-课程与知识笔记/CS/计算机基础/01-CMU-CSAPP/课程目录\|CMU CSAPP / 15-213（本地 26 讲全）]] · [官网](https://csapp.cs.cmu.edu/) | 数据表示、汇编、Cache、内存、并发、程序性能（第二轮系统通读全课） |
-| 2 | [[01-课程与知识笔记/CS/操作系统/哈工大and南大OS课程\|南大 jyy × 哈工大 OS（本地 62 讲）]] · [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) | 操作系统原理深化 |
+| 1 | [[01-课程与知识笔记/01-后端与计算机系统/04-操作系统与CSAPP/01-CMU-CSAPP/课程目录\|CMU CSAPP / 15-213（本地 26 讲全）]] · [官网](https://csapp.cs.cmu.edu/) | 数据表示、汇编、Cache、内存、并发、程序性能（第二轮系统通读全课） |
+| 2 | [[01-课程与知识笔记/01-后端与计算机系统/04-操作系统与CSAPP/哈工大and南大OS课程\|南大 jyy × 哈工大 OS（本地 62 讲）]] · [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) | 操作系统原理深化 |
 | 3 | [MIT 6.1810](https://pdos.csail.mit.edu/6.S081/) | 操作系统实现、xv6 |
 | 4 | [Stanford CS144](https://cs144.github.io/) | TCP/IP、网络编程、协议栈 |
-| 5 | [[01-课程与知识笔记/CS/计算机基础/04-CMU-15-445-2024/课程目录\|CMU 15-445（本地 26 讲全）]] · [官网](https://15445.courses.cs.cmu.edu/) | 数据库系统实现，选修 |
+| 5 | [[01-课程与知识笔记/01-后端与计算机系统/02-数据库-MySQL与CMU15-445/03-CMU-15-445-2024/课程目录\|CMU 15-445（本地 26 讲全）]] · [官网](https://15445.courses.cs.cmu.edu/) | 数据库系统实现，选修 |
 
 其中 CSAPP 尤其重要。
 
@@ -657,7 +657,7 @@ AI Compiler 主要研究计算图、IR、算子融合、代码生成和不同硬
 
 # 十二、完整课程学习 Checklist
 
-这份长期目录用于选课，勾选项保留作参考。当前进度分别看 [[01-课程与知识笔记/算法与ACM/00-开始这里|原题卡和复习]]、[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/00-原版学习地图与进度|原版地图]]、[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#按主题自测|飞书自测]] 和 [[00-学习路线与求职/04-项目与求职/01-项目与学习对照#按问题选一个项目|项目记录]]，无需重复打卡。
+这份长期目录用于选课，勾选项保留作参考。当前进度分别看 [[01-课程与知识笔记/03-算法与ACM/00-开始这里|原题卡和复习]]、[[02-项目实战笔记/PulseFeed/01-Murmur原版跟练/00-原版学习地图与进度|原版地图]]、[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#按主题自测|飞书自测]] 和 [[00-学习路线与求职/04-项目与求职/01-项目与学习对照#按问题选一个项目|项目记录]]，无需重复打卡。
 
 **AI Systems & Inference Engineering**（0 / 62）
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="223" viewBox="0 0 960 223"><rect width="960" height="223" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="223" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">发出顺序和完成顺序不同</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="82" y="115" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">A</text>
+<path d="M159 110 L838.0 110.0" stroke="#245BAD" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<polygon points="843,110 831.5296728380684,116.11813654622506 831.5296728380684,103.88186345377494" fill="#245BAD"/>
+<text x="159" y="93" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">0 ms</text>
+<text x="843" y="93" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">9 ms</text>
+<text x="82" y="180" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">B</text>
+<path d="M311 175 L534.0 175.0" stroke="#087D78" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<polygon points="539,175 527.5296728380684,181.11813654622506 527.5296728380684,168.88186345377494" fill="#087D78"/>
+<text x="311" y="158" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">2 ms</text>
+<text x="539" y="158" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">5 ms</text>
+</svg>

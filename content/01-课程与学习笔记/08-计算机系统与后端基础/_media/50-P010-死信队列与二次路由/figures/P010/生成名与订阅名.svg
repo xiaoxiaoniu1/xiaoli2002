@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="369" viewBox="0 0 920 369" role="img" aria-labelledby="t d"><title id="t">同样写了空字符串，为什么订阅 zzz 会报 404？</title>
+<desc id="d">声明空名称得到服务器生成的队列名，改为显式 zzz 后与订阅目标一致</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="367" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">同样写了空字符串，为什么订阅 zzz 会报 404？</text>
+<text x="86" y="130.5" text-anchor="middle" font-size="19" font-weight="600" fill="#ab361c">第一次</text>
+<rect x="161" y="96" width="152" height="56" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="237.0" y="130.1" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">声明 &quot;&quot;</text>
+<polyline points="313,124 411,124" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#ab361c" points="411,124 400.4,129.5 400.4,118.5"/>
+<rect x="411" y="96" width="209" height="56" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="515.5" y="130.1" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">q.Name 为生成名</text>
+<rect x="707" y="96" width="184" height="56" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="799.0" y="130.5" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">订阅 zzz</text>
+<polyline points="707,124 667,124" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="643,116 659,132" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="3" stroke-dasharray="none"/>
+<polyline points="643,132 659,116" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="3" stroke-dasharray="none"/>
+<text x="663" y="107.8" text-anchor="middle" font-size="17" font-weight="450" fill="#ab361c">查找</text>
+<text x="514" y="186.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">按返回名绑定到 ptExchange，绑定键为 &quot;&quot;</text>
+<text x="86" y="286.5" text-anchor="middle" font-size="19" font-weight="600" fill="#006f63">修复后</text>
+<rect x="161" y="252" width="152" height="56" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="237.0" y="286.1" text-anchor="middle" font-size="18" font-weight="550" fill="#006f63">声明 &quot;zzz&quot;</text>
+<polyline points="313,280 411,280" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="411,280 400.4,285.5 400.4,274.5"/>
+<rect x="411" y="252" width="209" height="56" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="515.5" y="286.1" text-anchor="middle" font-size="18" font-weight="550" fill="#006f63">q.Name = zzz</text>
+<rect x="707" y="252" width="184" height="56" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="799.0" y="286.5" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">订阅 zzz</text>
+<polyline points="707,280 620,280" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="620,280 630.6,274.5 630.6,285.5"/>
+<text x="663" y="263.8" text-anchor="middle" font-size="17" font-weight="450" fill="#006f63">查找</text>
+<text x="514" y="342.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">按返回名绑定到 ptExchange，绑定键为 &quot;&quot;</text>
+<text x="802" y="187.1" text-anchor="middle" font-size="18" font-weight="450" fill="#ab361c">zzz 不存在</text>
+<text x="802" y="343.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">这时能找到</text>
+<text x="515" y="82.8" text-anchor="middle" font-size="17" font-weight="450" fill="#455f77">服务器实际创建的队列</text>
+<polyline points="27,207 893,207" stroke="#c4d2de" fill="none" stroke-linejoin="round" stroke-width="2" stroke-dasharray="none"/>
+</g></svg>

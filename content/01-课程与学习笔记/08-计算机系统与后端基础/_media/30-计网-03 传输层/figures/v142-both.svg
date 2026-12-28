@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="653" viewBox="0 0 1120 653" role="img" aria-labelledby="title description"><title id="title">三份段，确认两个方向的起始号</title><desc id="description">三份段，确认两个方向的起始号</desc>
+<rect x="1" y="1" width="1118" height="651" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">三份段，确认两个方向的起始号</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP 建连</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="43" y="101" width="272" height="53" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="179" y="135.435" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A　主动打开</text>
+<polyline points="179.0,158.0 179.0,540.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="805" y="101" width="272" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="941" y="135.435" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B　监听</text>
+<polyline points="941.0,158.0 941.0,540.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="179.0,211.0 933.3,211.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="941.0,211.0 927.0,203.6 927.0,218.4" fill="#2259A3"/>
+<circle cx="179" cy="211" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="560" y="194.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">SYN　Seq 999</text>
+<polyline points="941.0,285.0 186.7,285.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="179.0,285.0 193.0,292.4 193.0,277.6" fill="#007466"/>
+<circle cx="941" cy="285" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="560" y="268.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">SYN + ACK　Seq 4999，确认号 1000</text>
+<polyline points="179.0,359.0 933.3,359.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="941.0,359.0 927.0,351.6 927.0,366.4" fill="#2259A3"/>
+<circle cx="179" cy="359" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="560" y="342.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ACK　Seq 1000，确认号 5000，带 60 B</text>
+<polyline points="179.0,433.0 933.3,433.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="941.0,433.0 927.0,425.6 927.0,440.4" fill="#2259A3"/>
+<circle cx="179" cy="433" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="560" y="416.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ACK　Seq 1060，确认号 5000，带 40 B</text>
+<polyline points="941.0,507.0 186.7,507.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="179.0,507.0 193.0,514.4 193.0,499.6" fill="#007466"/>
+<circle cx="941" cy="507" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="560" y="490.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ACK　Seq 5000，确认号 1100</text>
+<rect x="28" y="578" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="614.004" font-size="23.2" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">图中省略首批数据那份丢失的确认。B 没有发应用数据，SYN 已占一个序号，纯 ACK 不再多占一个。</text>
+</svg>

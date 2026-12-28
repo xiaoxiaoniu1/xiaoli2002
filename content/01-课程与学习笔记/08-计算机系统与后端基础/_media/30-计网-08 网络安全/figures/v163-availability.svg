@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="469" viewBox="0 0 1120 469" role="img" aria-labelledby="title description"><title id="title">100 次请求里，谁才属于有权访问的分母</title><desc id="description">100 次请求里，谁才属于有权访问的分母</desc>
+<rect x="1" y="1" width="1118" height="467" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">100 次请求里，谁才属于有权访问的分母</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">请求分组</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="46" y="126.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每格表示一次请求</text>
+<rect x="52" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="99" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="193" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="240" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="287" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="334" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="381" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="428" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="475" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="522" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="569" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="616" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="663" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="710" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="757" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="851" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="898" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="945" y="154" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="99" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="193" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="240" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="287" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="334" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="381" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="428" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="475" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="522" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="569" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="616" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="663" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="710" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="757" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="851" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="898" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="945" y="187" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="99" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="193" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="240" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="287" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="334" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="381" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="428" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="475" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="522" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="569" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="616" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="663" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="710" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="757" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="851" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="898" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="945" y="220" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="99" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="193" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="240" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="287" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="334" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="381" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="428" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="475" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="522" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="569" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="616" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="663" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="710" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="757" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="851" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="898" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="945" y="253" width="42" height="29" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="286" width="42" height="29" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="99" y="286" width="42" height="29" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="286" width="42" height="29" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="193" y="286" width="42" height="29" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="240" y="286" width="42" height="29" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<rect x="287" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="334" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="381" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="428" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="475" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="522" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="569" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="616" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="663" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="710" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="757" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="851" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="898" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="945" y="286" width="42" height="29" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<rect x="50" y="345" width="25" height="25" rx="4" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="88" y="365.59" font-size="22" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">80 次按时完成</text>
+<rect x="342" y="345" width="25" height="25" rx="4" fill="#A84B10" stroke="none" stroke-width="1.5"/>
+<text x="380" y="365.59" font-size="22" font-weight="600" fill="#A84B10" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">5 次有权但被拒</text>
+<rect x="690" y="345" width="25" height="25" rx="4" fill="#54697B" stroke="none" stroke-width="1.5"/>
+<text x="728" y="365.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">15 次无权且被拒</text>
+<rect x="28" y="394" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="430.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只数绿色和橙色。80 ÷ (80 + 5) 约为 94.12%。橙色五次的失败原因仍需另查。</text>
+</svg>

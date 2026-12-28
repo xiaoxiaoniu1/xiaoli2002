@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="452" viewBox="0 0 1120 452" role="img" aria-labelledby="title description"><title id="title">两份对等协议不自动拼成一份转接服务</title><desc id="description">两份对等协议不自动拼成一份转接服务</desc>
+<rect x="1" y="1" width="1118" height="450" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两份对等协议不自动拼成一份转接服务</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">互联关系</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="38" y="180.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只有对等关系</text>
+<circle cx="339" cy="173" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="339" y="180.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="659" cy="173" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="659" y="180.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<circle cx="983" cy="173" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="983" y="180.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<polyline points="375.0,173.0 621.0,173.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="499" y="152.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只交换约定流量</text>
+<polyline points="695.0,173.0 941.0,173.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="819" y="152.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只交换约定流量</text>
+<polyline points="649.0,211.0 669.0,231.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="669.0,211.0 649.0,231.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="38" y="322.59" font-size="22" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">另有双向转接</text>
+<circle cx="339" cy="315" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="339" y="322.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="659" cy="315" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="659" y="322.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<circle cx="983" cy="315" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="983" y="322.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<polyline points="375.0,315.0 621.0,315.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="499" y="294.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已同意这条路径</text>
+<polyline points="695.0,315.0 941.0,315.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="819" y="294.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已同意这条路径</text>
+<polyline points="339.0,360.0 976.4,360.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="983.0,360.0 971.0,353.6 971.0,366.4" fill="#007466"/>
+<rect x="28" y="377" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="413.211" font-size="23.8" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两行画的是政策关系。第一行 B 没有承诺替 A 送往 C。第二行另有约定，还要确认路由确实生效。</text>
+</svg>

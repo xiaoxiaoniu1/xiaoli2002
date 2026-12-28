@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="399" viewBox="0 0 1120 399" role="img" aria-labelledby="title description"><title id="title">同样有三个可能的接口，实际送到几个</title><desc id="description">同样有三个可能的接口，实际送到几个</desc>
+<rect x="1" y="1" width="1118" height="397" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同样有三个可能的接口，实际送到几个</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">交付方式</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="34" y="99" width="338" height="200" rx="13" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="203" y="138.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">单播　指定 B</text>
+<circle cx="100" cy="246" r="25" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="100" y="253.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="203" cy="246" r="25" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="203" y="253.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<polyline points="203.0,163.0 203.0,209.4" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="203.0,216.0 209.4,204.0 196.6,204.0" fill="#2259A3"/>
+<circle cx="306" cy="246" r="25" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="306" y="253.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<rect x="390" y="99" width="338" height="200" rx="13" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="559" y="138.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">多播　A、C 入组</text>
+<circle cx="456" cy="246" r="25" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="456" y="253.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<polyline points="559.0,163.0 461.9,213.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="456.0,216.0 469.6,216.2 463.8,204.9" fill="#007466"/>
+<circle cx="559" cy="246" r="25" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="559" y="253.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<circle cx="662" cy="246" r="25" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="662" y="253.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<polyline points="559.0,163.0 656.1,213.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="662.0,216.0 654.2,204.9 648.4,216.2" fill="#007466"/>
+<rect x="746" y="99" width="338" height="200" rx="13" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="915" y="138.935" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">任播　选中 C</text>
+<circle cx="812" cy="246" r="25" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="812" y="253.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="915" cy="246" r="25" fill="#FFFFFF" stroke="#54697B" stroke-width="3"/>
+<text x="915" y="253.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<circle cx="1018" cy="246" r="25" fill="#FFFFFF" stroke="#75439A" stroke-width="3"/>
+<text x="1018" y="253.935" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">C</text>
+<polyline points="915.0,163.0 1012.1,213.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="1018.0,216.0 1010.2,204.9 1004.4,216.2" fill="#75439A"/>
+<rect x="28" y="324" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="360.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">任播示意中，三个接口共享一个地址，按本次选路只交付到 C。多播的两个成员各收一份。</text>
+</svg>

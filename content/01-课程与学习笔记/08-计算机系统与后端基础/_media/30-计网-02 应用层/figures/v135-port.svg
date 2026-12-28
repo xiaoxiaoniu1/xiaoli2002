@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="title description"><title id="title">端口 80 写入地址结构时交换哪两格</title><desc id="description">端口 80 写入地址结构时交换哪两格</desc>
+<rect x="1" y="1" width="1118" height="468" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">端口 80 写入地址结构时交换哪两格</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">网络字节序</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="44" y="164.28" font-size="24" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">小端整数的内存</text>
+<rect x="316" y="129" width="137" height="56" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="384.5" y="165.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">50</text>
+<rect x="461" y="129" width="137" height="56" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="529.5" y="165.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00</text>
+<text x="656" y="163.935" font-size="23" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">地址从低到高</text>
+<text x="44" y="263.28" font-size="24" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">转换后的发送次序</text>
+<rect x="316" y="228" width="137" height="56" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="384.5" y="264.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00</text>
+<rect x="461" y="228" width="137" height="56" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="529.5" y="264.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">50</text>
+<text x="656" y="262.935" font-size="23" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0 × 256 + 80 = 80</text>
+<text x="44" y="362.28" font-size="24" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">若原样当作网络序</text>
+<rect x="316" y="327" width="137" height="56" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="384.5" y="363.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">50</text>
+<rect x="461" y="327" width="137" height="56" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="529.5" y="363.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00</text>
+<text x="656" y="361.935" font-size="23" font-weight="600" fill="#B23547" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">80 × 256 + 0 = 20480</text>
+<polyline points="384.0,188.0 519.6,223.3" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="526.0,225.0 516.0,215.8 512.8,228.1" fill="#2259A3"/>
+<polyline points="528.0,188.0 391.4,223.3" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="385.0,225.0 398.2,228.2 395.0,215.8" fill="#54697B"/>
+<rect x="28" y="395" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="431.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">格内为十六进制，各占 1 B。读线上数据时先到的字节权重为 256，两个字节里的位序都不翻转。</text>
+</svg>

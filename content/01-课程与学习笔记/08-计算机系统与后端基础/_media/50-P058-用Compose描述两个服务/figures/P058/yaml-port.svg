@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="284" viewBox="0 0 1000 284" role="img"><title>冒号后的空格让列表项分出键和值</title><rect width="1000" height="284" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">冒号后的空格让列表项分出键和值</text>
+<rect x="99" y="74" width="312" height="53" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="255.0" y="107.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">8090: 8090</text>
+<polyline points="255,132 145,190" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="156.9925551239034,189.57736351300653 145,190 152.12362927680138,180.34319380298547" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="47" y="195" width="196" height="57" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="145.0" y="230.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">键  8090</text>
+<polyline points="255,132 361,190" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="354.0263221352247,180.23435526765678 361,190 349.0154000150409,189.39224741833758" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="263" y="195" width="196" height="57" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="361.0" y="230.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">值  8090</text>
+<rect x="591" y="74" width="312" height="53" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="747.0" y="107.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">&quot;8090:8090&quot;</text>
+<polyline points="747,133 747,188" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="752.2195864093347,177.19463477176788 747,188 741.7804135906653,177.19463477176788" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="566" y="195" width="362" height="57" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="747.0" y="230.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">字符串  8090:8090</text>
+</svg>

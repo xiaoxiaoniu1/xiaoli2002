@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="494" viewBox="0 0 1120 494" role="img" aria-labelledby="title description"><title id="title">同一个前缀从 2 口改走 3 口，回头查哪一步</title><desc id="description">同一个前缀从 2 口改走 3 口，回头查哪一步</desc>
+<rect x="1" y="1" width="1118" height="492" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一个前缀从 2 口改走 3 口，回头查哪一步</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">控制平面</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="38" y="123" width="242" height="97" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="159" y="180.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">拓扑或代价变化</text>
+<polyline points="285.0,171.0 381.4,171.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="388.0,171.0 376.0,164.6 376.0,177.4" fill="#2259A3"/>
+<rect x="396" y="123" width="307" height="97" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="549.5" y="163.375" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">路由器本地计算</text>
+<text x="549.5" y="195.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">链路状态或邻居距离</text>
+<polyline points="710.0,171.0 757.0,171.0 757.0,258.0 809.4,258.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="816.0,258.0 804.0,251.6 804.0,264.4" fill="#2259A3"/>
+<rect x="38" y="296" width="242" height="97" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="159" y="353.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">应用的策略变化</text>
+<polyline points="285.0,344.0 381.4,344.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="388.0,344.0 376.0,337.6 376.0,350.4" fill="#75439A"/>
+<rect x="396" y="296" width="307" height="97" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="549.5" y="336.375" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">SDN 控制器</text>
+<text x="549.5" y="368.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">据策略与拓扑算规则</text>
+<polyline points="710.0,344.0 757.0,344.0 757.0,258.0 809.4,258.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="816.0,258.0 804.0,251.6 804.0,264.4" fill="#75439A"/>
+<rect x="823" y="194" width="256" height="128" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="951" y="249.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本机表项</text>
+<text x="951" y="282.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">前缀 X → 3 口</text>
+<text x="559" y="264.9" font-size="20" font-weight="650" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">计算结果需要安装</text>
+<rect x="28" y="419" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="455.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只看最右边的结果，无法判断由哪一方算表。沿箭头反向查变更、计算和安装三个环节。</text>
+</svg>

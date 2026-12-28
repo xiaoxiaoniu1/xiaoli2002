@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="326" viewBox="0 0 1000 326" role="img"><title>再次启动 mn 时，哪一个 html 还在</title><rect width="1000" height="326" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">再次启动 mn 时，哪一个 html 还在</text>
+<path d="M28 126v97a100.0 11 0 0 0 200 0v-97" fill="#DCF4ED" stroke="#087568" stroke-width="2"/><ellipse cx="128.0" cy="126" rx="100.0" ry="11" fill="#fff" stroke="#087568" stroke-width="2"/>
+<text x="128.0" y="175.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">原 html</text>
+<text x="128.0" y="202.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">已改标题</text>
+<polyline points="233,169 285,169 285,106 369,106" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="358.1946347717679,100.78041359066523 369,106 358.1946347717679,111.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<polyline points="285,169 285,243 369,243" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="358.1946347717679,237.78041359066523 369,243 358.1946347717679,248.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="374" y="74" width="247" height="64" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="497.5" y="113.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">原卷仍在 · 非空</text>
+<polyline points="624,106 766,106" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="755.1946347717678,100.78041359066523 766,106 755.1946347717678,111.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="695.0" y="96.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">复用</text>
+<rect x="771" y="75" width="196" height="63" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="869.0" y="113.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">中文标题</text>
+<circle cx="392" cy="243" r="14" fill="#B53735"/>
+<polyline points="387,238 397,248" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="387,248 397,238" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="395" y="208.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="500">已删除</text>
+<polyline points="414,243 505,243" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="494.1946347717679,237.78041359066523 505,243 494.1946347717679,248.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="459.5" y="233.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">自动建</text>
+<path d="M511 209v68a79.0 11 0 0 0 158 0v-68" fill="#E0EDFC" stroke="#205CA3" stroke-width="2"/><ellipse cx="590.0" cy="209" rx="79.0" ry="11" fill="#fff" stroke="#205CA3" stroke-width="2"/>
+<text x="590.0" y="257.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">新 html</text>
+<polyline points="672,243 763,243" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="752.1946347717678,237.78041359066523 763,243 752.1946347717678,248.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="717.5" y="233.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">填充</text>
+<rect x="771" y="210" width="196" height="66" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="869.0" y="250.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">欢迎页</text>
+</svg>

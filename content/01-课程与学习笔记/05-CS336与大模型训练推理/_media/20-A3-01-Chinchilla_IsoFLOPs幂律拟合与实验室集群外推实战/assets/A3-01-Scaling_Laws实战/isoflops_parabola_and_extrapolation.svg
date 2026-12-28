@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 495" width="1160" height="495" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+<text x="580.0" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">isoflops_curves.json 实测剖析：九组等算力抛物线剖面与三种幂律外推方法偏差对比</text>
+<rect x="70" y="62" width="455" height="368" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="297.5" y="52" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">(a) 固定预算 C_i 下的 9 条 U 型损失剖面（圆点=离散采样，菱形=抛物线顶点）</text>
+<line x1="130.7" y1="62" x2="130.7" y2="430" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="130.7" y="448" text-anchor="middle" font-size="11" fill="#475569">10^8 (0.1B)</text>
+<line x1="252.0" y1="62" x2="252.0" y2="430" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="252.0" y="448" text-anchor="middle" font-size="11" fill="#475569">10^9 (1B)</text>
+<line x1="373.3" y1="62" x2="373.3" y2="430" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="373.3" y="448" text-anchor="middle" font-size="11" fill="#475569">10^10 (10B)</text>
+<line x1="494.7" y1="62" x2="494.7" y2="430" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="494.7" y="448" text-anchor="middle" font-size="11" fill="#475569">10^11 (100B)</text>
+<line x1="70" y1="386.2" x2="525" y2="386.2" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="62" y="390.2" text-anchor="end" font-size="11" fill="#475569">4.0</text>
+<line x1="70" y1="298.6" x2="525" y2="298.6" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="62" y="302.6" text-anchor="end" font-size="11" fill="#475569">5.0</text>
+<line x1="70" y1="211.0" x2="525" y2="211.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="62" y="215.0" text-anchor="end" font-size="11" fill="#475569">6.0</text>
+<line x1="70" y1="123.3" x2="525" y2="123.3" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="62" y="127.3" text-anchor="end" font-size="11" fill="#475569">7.0</text>
+<text x="297.5" y="470" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">模型参数量 N（对数坐标）</text>
+<text x="20" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 20 246.0)">最终训练损失 Final Loss L</text>
+<polyline points="94.1,106.4 118.1,145.2 142.0,175.3 165.9,197.4 189.8,212.0 213.8,219.4 237.7,219.7 261.6,212.9" fill="none" stroke="#2563eb" stroke-width="1.8" opacity="0.88"/>
+<circle cx="94.1" cy="106.4" r="2.6" fill="#2563eb" stroke="none" stroke-width="0.0"/>
+<circle cx="118.1" cy="145.2" r="2.6" fill="#2563eb" stroke="none" stroke-width="0.0"/>
+<circle cx="142.0" cy="175.3" r="2.6" fill="#2563eb" stroke="none" stroke-width="0.0"/>
+<circle cx="165.9" cy="197.4" r="2.6" fill="#2563eb" stroke="none" stroke-width="0.0"/>
+<circle cx="189.8" cy="212.0" r="2.6" fill="#2563eb" stroke="none" stroke-width="0.0"/>
+<circle cx="213.8" cy="219.4" r="2.6" fill="#2563eb" stroke="none" stroke-width="0.0"/>
+<circle cx="237.7" cy="219.7" r="4.3" fill="#2563eb" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="261.6" cy="212.9" r="2.6" fill="#2563eb" stroke="none" stroke-width="0.0"/>
+<polygon points="226.7,215.5 231.7,220.5 226.7,225.5 221.7,220.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="265.6" y="215.9" font-size="9.5" fill="#2563eb" font-weight="600">6e18</text>
+<polyline points="121.1,160.6 145.0,191.6 168.9,215.1 192.8,231.5 216.8,241.2 240.7,244.4 264.6,241.2 288.5,231.3" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.88"/>
+<circle cx="121.1" cy="160.6" r="2.6" fill="#0284c7" stroke="none" stroke-width="0.0"/>
+<circle cx="145.0" cy="191.6" r="2.6" fill="#0284c7" stroke="none" stroke-width="0.0"/>
+<circle cx="168.9" cy="215.1" r="2.6" fill="#0284c7" stroke="none" stroke-width="0.0"/>
+<circle cx="192.8" cy="231.5" r="2.6" fill="#0284c7" stroke="none" stroke-width="0.0"/>
+<circle cx="216.8" cy="241.2" r="2.6" fill="#0284c7" stroke="none" stroke-width="0.0"/>
+<circle cx="240.7" cy="244.4" r="4.3" fill="#0284c7" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="264.6" cy="241.2" r="2.6" fill="#0284c7" stroke="none" stroke-width="0.0"/>
+<circle cx="288.5" cy="231.3" r="2.6" fill="#0284c7" stroke="none" stroke-width="0.0"/>
+<polygon points="240.5,239.4 245.5,244.4 240.5,249.4 235.5,244.4" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<polyline points="179.0,249.5 202.9,267.8 226.8,280.4 250.7,287.5 274.6,289.2 298.6,285.5 322.5,276.4 346.4,261.4" fill="none" stroke="#0d9488" stroke-width="1.8" opacity="0.88"/>
+<circle cx="179.0" cy="249.5" r="2.6" fill="#0d9488" stroke="none" stroke-width="0.0"/>
+<circle cx="202.9" cy="267.8" r="2.6" fill="#0d9488" stroke="none" stroke-width="0.0"/>
+<circle cx="226.8" cy="280.4" r="2.6" fill="#0d9488" stroke="none" stroke-width="0.0"/>
+<circle cx="250.7" cy="287.5" r="2.6" fill="#0d9488" stroke="none" stroke-width="0.0"/>
+<circle cx="274.6" cy="289.2" r="4.3" fill="#0d9488" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="298.6" cy="285.5" r="2.6" fill="#0d9488" stroke="none" stroke-width="0.0"/>
+<circle cx="322.5" cy="276.4" r="2.6" fill="#0d9488" stroke="none" stroke-width="0.0"/>
+<circle cx="346.4" cy="261.4" r="2.6" fill="#0d9488" stroke="none" stroke-width="0.0"/>
+<polygon points="270.2,284.3 275.2,289.3 270.2,294.3 265.2,289.3" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+<text x="350.4" y="264.4" font-size="9.5" fill="#0d9488" font-weight="600">3e19</text>
+<polyline points="215.5,290.7 239.4,303.2 263.3,310.7 287.2,313.4 311.2,311.4 335.1,304.6 359.0,292.7 382.9,275.4" fill="none" stroke="#16a34a" stroke-width="1.8" opacity="0.88"/>
+<circle cx="215.5" cy="290.7" r="2.6" fill="#16a34a" stroke="none" stroke-width="0.0"/>
+<circle cx="239.4" cy="303.2" r="2.6" fill="#16a34a" stroke="none" stroke-width="0.0"/>
+<circle cx="263.3" cy="310.7" r="2.6" fill="#16a34a" stroke="none" stroke-width="0.0"/>
+<circle cx="287.2" cy="313.4" r="4.3" fill="#16a34a" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="311.2" cy="311.4" r="2.6" fill="#16a34a" stroke="none" stroke-width="0.0"/>
+<circle cx="335.1" cy="304.6" r="2.6" fill="#16a34a" stroke="none" stroke-width="0.0"/>
+<circle cx="359.0" cy="292.7" r="2.6" fill="#16a34a" stroke="none" stroke-width="0.0"/>
+<circle cx="382.9" cy="275.4" r="2.6" fill="#16a34a" stroke="none" stroke-width="0.0"/>
+<polygon points="289.1,308.4 294.1,313.4 289.1,318.4 284.1,313.4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+<polyline points="242.4,315.5 266.3,324.4 290.2,328.8 314.2,329.0 338.1,324.8 362.0,316.0 385.9,302.5 409.9,283.8" fill="none" stroke="#65a30d" stroke-width="1.8" opacity="0.88"/>
+<circle cx="242.4" cy="315.5" r="2.6" fill="#65a30d" stroke="none" stroke-width="0.0"/>
+<circle cx="266.3" cy="324.4" r="2.6" fill="#65a30d" stroke="none" stroke-width="0.0"/>
+<circle cx="290.2" cy="328.8" r="2.6" fill="#65a30d" stroke="none" stroke-width="0.0"/>
+<circle cx="314.2" cy="329.0" r="4.3" fill="#65a30d" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="338.1" cy="324.8" r="2.6" fill="#65a30d" stroke="none" stroke-width="0.0"/>
+<circle cx="362.0" cy="316.0" r="2.6" fill="#65a30d" stroke="none" stroke-width="0.0"/>
+<circle cx="385.9" cy="302.5" r="2.6" fill="#65a30d" stroke="none" stroke-width="0.0"/>
+<circle cx="409.9" cy="283.8" r="2.6" fill="#65a30d" stroke="none" stroke-width="0.0"/>
+<polygon points="302.9,324.5 307.9,329.5 302.9,334.5 297.9,329.5" fill="#ffffff" stroke="#65a30d" stroke-width="1.8"/>
+<text x="413.9" y="286.8" font-size="9.5" fill="#65a30d" font-weight="600">1e20</text>
+<polyline points="179.0,280.5 206.7,307.7 234.5,328.6 262.3,343.8 290.0,353.7 317.8,358.7 345.6,358.9 373.3,354.2" fill="none" stroke="#ca8a04" stroke-width="1.8" opacity="0.88"/>
+<circle cx="179.0" cy="280.5" r="2.6" fill="#ca8a04" stroke="none" stroke-width="0.0"/>
+<circle cx="206.7" cy="307.7" r="2.6" fill="#ca8a04" stroke="none" stroke-width="0.0"/>
+<circle cx="234.5" cy="328.6" r="2.6" fill="#ca8a04" stroke="none" stroke-width="0.0"/>
+<circle cx="262.3" cy="343.8" r="2.6" fill="#ca8a04" stroke="none" stroke-width="0.0"/>
+<circle cx="290.0" cy="353.7" r="2.6" fill="#ca8a04" stroke="none" stroke-width="0.0"/>
+<circle cx="317.8" cy="358.7" r="2.6" fill="#ca8a04" stroke="none" stroke-width="0.0"/>
+<circle cx="345.6" cy="358.9" r="4.3" fill="#ca8a04" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="373.3" cy="354.2" r="2.6" fill="#ca8a04" stroke="none" stroke-width="0.0"/>
+<polygon points="332.7,354.4 337.7,359.4 332.7,364.4 327.7,359.4" fill="#ffffff" stroke="#ca8a04" stroke-width="1.8"/>
+<polyline points="215.5,321.8 243.2,342.2 271.0,357.4 298.8,367.9 326.6,373.9 354.3,375.6 382.1,373.0 409.9,366.0" fill="none" stroke="#ea580c" stroke-width="1.8" opacity="0.88"/>
+<circle cx="215.5" cy="321.8" r="2.6" fill="#ea580c" stroke="none" stroke-width="0.0"/>
+<circle cx="243.2" cy="342.2" r="2.6" fill="#ea580c" stroke="none" stroke-width="0.0"/>
+<circle cx="271.0" cy="357.4" r="2.6" fill="#ea580c" stroke="none" stroke-width="0.0"/>
+<circle cx="298.8" cy="367.9" r="2.6" fill="#ea580c" stroke="none" stroke-width="0.0"/>
+<circle cx="326.6" cy="373.9" r="2.6" fill="#ea580c" stroke="none" stroke-width="0.0"/>
+<circle cx="354.3" cy="375.6" r="4.3" fill="#ea580c" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="382.1" cy="373.0" r="2.6" fill="#ea580c" stroke="none" stroke-width="0.0"/>
+<circle cx="409.9" cy="366.0" r="2.6" fill="#ea580c" stroke="none" stroke-width="0.0"/>
+<polygon points="351.4,370.6 356.4,375.6 351.4,380.6 346.4,375.6" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+<text x="413.9" y="369.0" font-size="9.5" fill="#ea580c" font-weight="600">6e20</text>
+<polyline points="242.4,346.5 270.2,362.9 297.9,374.7 325.7,382.3 353.5,385.9 381.2,385.7 409.0,381.4 436.8,373.1" fill="none" stroke="#dc2626" stroke-width="1.8" opacity="0.88"/>
+<circle cx="242.4" cy="346.5" r="2.6" fill="#dc2626" stroke="none" stroke-width="0.0"/>
+<circle cx="270.2" cy="362.9" r="2.6" fill="#dc2626" stroke="none" stroke-width="0.0"/>
+<circle cx="297.9" cy="374.7" r="2.6" fill="#dc2626" stroke="none" stroke-width="0.0"/>
+<circle cx="325.7" cy="382.3" r="2.6" fill="#dc2626" stroke="none" stroke-width="0.0"/>
+<circle cx="353.5" cy="385.9" r="4.3" fill="#dc2626" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="381.2" cy="385.7" r="2.6" fill="#dc2626" stroke="none" stroke-width="0.0"/>
+<circle cx="409.0" cy="381.4" r="2.6" fill="#dc2626" stroke="none" stroke-width="0.0"/>
+<circle cx="436.8" cy="373.1" r="2.6" fill="#dc2626" stroke="none" stroke-width="0.0"/>
+<polygon points="365.3,381.3 370.3,386.3 365.3,391.3 360.3,386.3" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+<polyline points="300.3,387.2 328.1,396.9 355.8,403.1 383.6,406.1 411.4,405.8 439.1,402.3 466.9,395.3 494.7,384.7" fill="none" stroke="#9333ea" stroke-width="1.8" opacity="0.88"/>
+<circle cx="300.3" cy="387.2" r="2.6" fill="#9333ea" stroke="none" stroke-width="0.0"/>
+<circle cx="328.1" cy="396.9" r="2.6" fill="#9333ea" stroke="none" stroke-width="0.0"/>
+<circle cx="355.8" cy="403.1" r="2.6" fill="#9333ea" stroke="none" stroke-width="0.0"/>
+<circle cx="383.6" cy="406.1" r="4.3" fill="#9333ea" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="411.4" cy="405.8" r="2.6" fill="#9333ea" stroke="none" stroke-width="0.0"/>
+<circle cx="439.1" cy="402.3" r="2.6" fill="#9333ea" stroke="none" stroke-width="0.0"/>
+<circle cx="466.9" cy="395.3" r="2.6" fill="#9333ea" stroke="none" stroke-width="0.0"/>
+<circle cx="494.7" cy="384.7" r="2.6" fill="#9333ea" stroke="none" stroke-width="0.0"/>
+<polygon points="395.1,401.4 400.1,406.4 395.1,411.4 390.1,406.4" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="498.7" y="387.7" font-size="9.5" fill="#9333ea" font-weight="600">3e21</text>
+<polyline points="226.7,220.5 240.5,244.4 270.2,289.3 289.1,313.4 302.9,329.5 332.7,359.4 351.4,375.6 365.3,386.3 395.1,406.4" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="82" y="80" font-size="10.5" fill="#7c2d12" font-weight="600">← 左侧：容量瓶颈（欠拟合）</text>
+<text x="513" y="80" text-anchor="end" font-size="10.5" fill="#991b1b" font-weight="600">右侧：步数不足（欠训练） →</text>
+<rect x="650" y="62" width="475" height="368" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="887.5" y="52" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">(b) 最优参数量外推对比：原空间 NLS 异方差偏移 vs 双对数回归</text>
+<line x1="690.9" y1="62" x2="690.9" y2="430" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="690.9" y="448" text-anchor="middle" font-size="11" fill="#475569">10^19</text>
+<line x1="772.8" y1="62" x2="772.8" y2="430" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="772.8" y="448" text-anchor="middle" font-size="11" fill="#475569">10^20</text>
+<line x1="854.7" y1="62" x2="854.7" y2="430" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="854.7" y="448" text-anchor="middle" font-size="11" fill="#475569">10^21</text>
+<line x1="936.6" y1="62" x2="936.6" y2="430" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="936.6" y="448" text-anchor="middle" font-size="11" fill="#475569">10^22</text>
+<line x1="1018.5" y1="62" x2="1018.5" y2="430" stroke="#fca5a5" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="1018.5" y="448" text-anchor="middle" font-size="11" fill="#475569">10^23</text>
+<line x1="1100.4" y1="62" x2="1100.4" y2="430" stroke="#fca5a5" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="1100.4" y="448" text-anchor="middle" font-size="11" fill="#475569">10^24</text>
+<line x1="650" y1="372.5" x2="1125" y2="372.5" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="642" y="376.5" text-anchor="end" font-size="11" fill="#475569">10^9 (1B)</text>
+<line x1="650" y1="257.5" x2="1125" y2="257.5" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="642" y="261.5" text-anchor="end" font-size="11" fill="#475569">10^10 (10B)</text>
+<line x1="650" y1="142.5" x2="1125" y2="142.5" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="642" y="146.5" text-anchor="end" font-size="11" fill="#475569">10^11 (100B)</text>
+<text x="887.5" y="470" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">训练算力预算 C（FLOPs，对数坐标，外推至 10^23 与 10^24）</text>
+<text x="568" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 568 246.0)">计算最优模型规模 N_opt</text>
+<line x1="662.3" y1="379.1" x2="1112.7" y2="123.7" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,4"/>
+<line x1="662.3" y1="394.7" x2="1112.7" y2="98.3" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="662.3" y1="404.1" x2="1112.7" y2="78.8" stroke="#059669" stroke-width="2.4"/>
+<circle cx="672.8" cy="386.1" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="672.8,391.7 677.6,396.5 672.8,401.3 668.0,396.5" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="690.9" cy="383.2" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="690.9,378.6 695.7,383.4 690.9,388.2 686.1,383.4" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="730.0" cy="351.0" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="730.0,350.4 734.8,355.2 730.0,360.0 725.2,355.2" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="754.7" cy="339.1" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="754.7,332.6 759.5,337.4 754.7,342.2 749.9,337.4" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="772.8" cy="313.6" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="772.8,319.5 777.6,324.3 772.8,329.1 768.0,324.3" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="811.9" cy="283.8" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="811.9,291.2 816.7,296.0 811.9,300.8 807.1,296.0" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="836.6" cy="275.5" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="836.6,273.5 841.4,278.3 836.6,283.1 831.8,278.3" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="854.7" cy="276.3" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="854.7,260.3 859.5,265.1 854.7,269.9 849.9,265.1" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="893.8" cy="247.8" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="893.8,232.1 898.6,236.9 893.8,241.7 889.0,236.9" fill="#10b981" stroke="#064e3b" stroke-width="1.1"/>
+<circle cx="854.7" cy="276.3" r="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="2,2"/>
+<text x="864.7" y="291.3" font-size="10" fill="#b91c1c" font-weight="600">网格量化台阶回落点 (1e21)</text>
+<rect x="662" y="74" width="292" height="82" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1"/>
+<line x1="672" y1="92" x2="696" y2="92" stroke="#059669" stroke-width="2.4"/>
+<text x="704" y="96" font-size="10.5" fill="#065f46" font-weight="600">抛物线顶点插值 + log10 回归 (消除网格量化误差)</text>
+<line x1="672" y1="116" x2="696" y2="116" stroke="#2563eb" stroke-width="2.2"/>
+<text x="704" y="120" font-size="10.5" fill="#1e40af" font-weight="600">官方基线：离散最低点 argmin + log10 回归</text>
+<line x1="672" y1="140" x2="696" y2="140" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,4"/>
+<text x="704" y="144" font-size="10.5" fill="#991b1b" font-weight="600">反面陷阱：原空间直接 curve_fit (被高算力点绑架)</text>
+</svg>

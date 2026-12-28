@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="321" viewBox="0 0 1000 321" role="img"><title>一次投递内连续尝试，还是回滚后重新识别</title><rect width="1000" height="321" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">一次投递内连续尝试，还是回滚后重新识别</text>
+<rect x="207" y="82" width="748" height="87" rx="9" fill="#FFFFFF" stroke="#C4D3E0" stroke-width="2"/>
+<text x="109" y="130.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="600">一次投递</text>
+<rect x="231" y="98" width="202" height="54" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="332.0" y="132.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">尝试 1 失败</text>
+<polyline points="438,125 474,125" stroke="#486076" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="463.1946347717679,119.78041359066523 474,125 463.1946347717679,130.21958640933477" stroke="#486076" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#486076" stroke-dasharray="none"/>
+<rect x="478" y="98" width="202" height="54" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="579.0" y="132.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">尝试 2 失败</text>
+<polyline points="685,125 721,125" stroke="#486076" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="710.1946347717678,119.78041359066523 721,125 710.1946347717678,130.21958640933477" stroke="#486076" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#486076" stroke-dasharray="none"/>
+<rect x="725" y="98" width="202" height="54" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="826.0" y="132.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">尝试 3 成功</text>
+<text x="109" y="254.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="600">跨投递</text>
+<rect x="207" y="219" width="215" height="59" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="314.5" y="255.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">K · 外层回滚</text>
+<polyline points="429,248 700,248" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="689.1946347717678,242.78041359066523 700,248 689.1946347717678,253.21958640933477" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<text x="564.5" y="238.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="600">重新投递，按 K 识别</text>
+<rect x="709" y="219" width="240" height="59" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="829.0" y="255.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">K · 继续计次</text>
+</svg>

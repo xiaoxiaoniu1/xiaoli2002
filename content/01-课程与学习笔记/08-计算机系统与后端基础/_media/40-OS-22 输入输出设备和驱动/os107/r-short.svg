@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="242" viewBox="0 0 960 242"><rect width="960" height="242" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="242" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">短读后，剩余的消息去了哪里</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="82" y="92" width="166.8421052631579" height="43" fill="#087D78" stroke="none" stroke-width="2" rx="3"/>
+<text x="166.42105263157896" y="120.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">This</text>
+<rect x="250.8421052631579" y="92" width="631.1578947368421" height="43" fill="#5D6C81" stroke="none" stroke-width="2" rx="3"/>
+<text x="567.421052631579" y="120.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">其余 15 字节</text>
+<path d="M251 139 L251.0 188.0" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="251,193 244.88186345377494,181.52967283806842 257.11813654622506,181.52967283806842" fill="#BA3F32"/>
+<text x="258" y="222" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#BA3F32" text-anchor="middle" font-weight="500">偏移 4，已非 0</text>
+<text x="664" y="196" font-size="22" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#BA3F32" text-anchor="middle" font-weight="500">下一次调用直接返回 0</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="428" viewBox="0 0 1120 428" role="img" aria-labelledby="title description"><title id="title">从公开测试输入走到可核对的标签</title><desc id="description">从公开测试输入走到可核对的标签</desc>
+<rect x="1" y="1" width="1118" height="426" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从公开测试输入走到可核对的标签</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">RFC 4231</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="38" y="111" width="315" height="81" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="195.5" y="143.09" font-size="22" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">密钥 · 20 字节</text>
+<text x="195.5" y="175.09" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0B 重复 20 次</text>
+<rect x="38" y="245" width="315" height="81" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="195.5" y="277.09" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">消息 · 8 字节</text>
+<text x="195.5" y="309.09" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Hi There</text>
+<polyline points="360.0,150.0 472.8,192.7" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="479.0,195.0 470.0,184.8 465.5,196.7" fill="#75439A"/>
+<polyline points="360.0,283.0 473.0,233.6" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="479.0,231.0 465.5,230.0 470.6,241.6" fill="#2259A3"/>
+<rect x="486" y="169" width="250" height="86" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="611" y="219.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">HMAC-SHA-256</text>
+<polyline points="744.0,212.0 795.4,212.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="802.0,212.0 790.0,205.6 790.0,218.4" fill="#007466"/>
+<rect x="810" y="154" width="270" height="116" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="945" y="203.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">32 字节标签</text>
+<text x="945" y="235.59" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">64 个十六进制字符</text>
+<rect x="28" y="353" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="388.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">消息中的空格也占一个字节，消息末尾没有换行。用完整测试向量核对结果，不能只看首尾几个字符。</text>
+</svg>

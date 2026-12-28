@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="312" viewBox="0 0 1000 312" role="img"><title>能看管理页，为什么 Java 端仍可能接不上</title><rect width="1000" height="312" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">能看管理页，为什么 Java 端仍可能接不上</text>
+<rect x="30" y="94" width="166" height="66" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="113.0" y="134.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">Java 客户端</text>
+<rect x="30" y="216" width="166" height="57" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="113.0" y="251.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">浏览器</text>
+<rect x="313" y="75" width="660" height="106" rx="9" fill="#FFFFFF" stroke="#205CA3" stroke-width="2"/>
+<text x="392" y="137.16" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="24" fill="#205CA3" font-weight="700">5672</text>
+<polyline points="202,130 339,130" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="328.1946347717679,124.78041359066523 339,130 328.1946347717679,135.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="270.5" y="120.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">AMQP</text>
+<rect x="478" y="99" width="453" height="60" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="704.5" y="136.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">Connection  内的逻辑通道  Channel</text>
+<polyline points="200,243 332,243" stroke="#674F9B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="321.1946347717679,237.78041359066523 332,243 321.1946347717679,248.21958640933477" stroke="#674F9B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#674F9B" stroke-dasharray="none"/>
+<text x="266.0" y="233.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#674F9B" font-weight="600">HTTP</text>
+<rect x="336" y="215" width="249" height="57" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="460.5" y="250.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">15672   管理界面</text>
+<polyline points="825,163 825,208" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="830.2195864093347,197.19463477176788 825,208 819.7804135906653,197.19463477176788" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="645" y="213" width="312" height="60" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="801.0" y="249.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#087568" font-weight="600">在 / 中声明 simple.queue</text>
+</svg>

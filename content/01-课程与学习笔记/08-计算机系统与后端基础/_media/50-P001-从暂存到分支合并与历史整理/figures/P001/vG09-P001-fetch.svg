@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="489" viewBox="0 0 1120 489" role="img" aria-labelledby="title description"><title id="title">取回合并提交后，为什么没有 feature2 这个名字</title><desc id="description">取回合并提交后，为什么没有 feature2 这个名字</desc>
+<rect x="1" y="1" width="1118" height="487" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取回合并提交后，为什么没有 feature2 这个名字</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取回后的引用</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="366.7,184.9 180.6,249.9" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="174.3,252.1 187.7,254.2 183.6,242.1" fill="#007466"/>
+<polyline points="366.8,342.7 180.4,274.6" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="174.2,272.3 183.3,282.4 187.6,270.4" fill="#007466"/>
+<polyline points="661.2,253.5 430.1,185.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="423.8,183.5 433.5,193.0 437.1,180.8" fill="#007466"/>
+<polyline points="661.3,270.8 430.0,342.2" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="423.7,344.2 437.0,346.7 433.3,334.5" fill="#007466"/>
+<circle cx="146" cy="262" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="146" y="269.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">O</text>
+<circle cx="395" cy="175" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="395" y="182.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">F1</text>
+<circle cx="395" cy="353" r="29" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="395" y="360.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">F2</text>
+<circle cx="690" cy="262" r="29" fill="#FFFFFF" stroke="#75439A" stroke-width="3"/>
+<text x="690" y="269.935" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">M</text>
+<rect x="35" y="132" width="208" height="66" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="139" y="173.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本地 master</text>
+<polyline points="142.0,201.0 144.2,220.4" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="145.0,227.0 149.9,214.4 137.3,215.8" fill="#2259A3"/>
+<rect x="498" y="107" width="280" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="638" y="141.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">origin/feature1</text>
+<polyline points="494.0,136.0 434.0,163.3" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="428.0,166.0 441.6,166.8 436.3,155.2" fill="#007466"/>
+<rect x="808" y="181" width="275" height="66" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="945.5" y="222.625" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">origin/master</text>
+<polyline points="804.0,216.0 732.1,246.4" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="726.0,249.0 739.5,250.2 734.6,238.5" fill="#75439A"/>
+<text x="762" y="346.245" font-size="21" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿第二条父边能找到 F2</text>
+<text x="762" y="387.59" font-size="22" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">没有 origin/feature2 这条引用</text>
+<text x="144" y="328.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0dd28b2</text>
+<text x="889" y="281.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">362fb4e</text>
+<rect x="28" y="414" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="450.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">箭头从引用指向提交、从提交指向父提交。圆圈是提交对象，方框才是分支名或远程跟踪名。</text>
+</svg>

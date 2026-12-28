@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="475" viewBox="0 0 1120 475" role="img" aria-labelledby="title description"><title id="title">把分公司网关换成出差主机，谁来解封装</title><desc id="description">把分公司网关换成出差主机，谁来解封装</desc>
+<rect x="1" y="1" width="1118" height="473" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把分公司网关换成出差主机，谁来解封装</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">隧道端点</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="30" y="174.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">站点之间</text>
+<circle cx="233" cy="167" r="31" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="233" y="174.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="483" cy="167" r="31" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="483" y="174.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1</text>
+<polyline points="267.0,167.0 442.4,167.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="449.0,167.0 437.0,160.6 437.0,173.4" fill="#54697B"/>
+<text x="358" y="143.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A → B</text>
+<circle cx="741" cy="167" r="31" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="741" y="174.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R2</text>
+<polyline points="517.0,167.0 700.4,167.0" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="707.0,167.0 695.0,160.6 695.0,173.4" fill="#007466"/>
+<text x="612" y="143.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1 → R2</text>
+<circle cx="998" cy="167" r="31" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="998" y="174.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<polyline points="775.0,167.0 957.4,167.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="964.0,167.0 952.0,160.6 952.0,173.4" fill="#54697B"/>
+<text x="869.5" y="143.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A → B</text>
+<text x="30" y="320.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">移动办公</text>
+<circle cx="233" cy="313" r="31" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="233" y="320.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<circle cx="483" cy="313" r="31" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="483" y="320.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1</text>
+<polyline points="267.0,313.0 442.4,313.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="449.0,313.0 437.0,306.6 437.0,319.4" fill="#54697B"/>
+<text x="358" y="289.59" font-size="22" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A → B</text>
+<circle cx="998" cy="313" r="31" fill="#FFFFFF" stroke="#007466" stroke-width="3"/>
+<text x="998" y="320.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<polyline points="517.0,313.0 957.4,313.0" stroke="#007466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="964.0,313.0 952.0,306.6 952.0,319.4" fill="#007466"/>
+<text x="740.5" y="289.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1 → B</text>
+<text x="737" y="369.245" font-size="21" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">绿色段的右端负责验证并解封装</text>
+<rect x="28" y="400" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="436.245" font-size="23.9" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">内层目的都是 B。上排的外层目的为 R2，下排的外层目的为 B，后一种情形没有 R2 转交这一步。</text>
+</svg>

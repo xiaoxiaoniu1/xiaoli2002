@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img"><title>先看到 312，约五秒后又收到原消息</title><rect width="1000" height="310" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">先看到 312，约五秒后又收到原消息</text>
+<polyline points="61,149 944,149" stroke="#71869C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="933.1946347717678,143.78041359066523 944,149 933.1946347717678,154.21958640933477" stroke="#71869C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#71869C" stroke-dasharray="none"/>
+<circle cx="152" cy="149" r="10" fill="#205CA3"/>
+<text x="152" y="119.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="700">17:31:46.462</text>
+<text x="152" y="192.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#205CA3" font-weight="600">记录发送</text>
+<circle cx="461" cy="149" r="10" fill="#B53735"/>
+<text x="461" y="119.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="700">17:31:46.463</text>
+<text x="461" y="192.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#B53735" font-weight="600">312 NO_ROUTE</text>
+<circle cx="845" cy="149" r="10" fill="#087568"/>
+<text x="845" y="119.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="700">17:31:51.416</text>
+<text x="845" y="192.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#087568" font-weight="600">消费端收到</text>
+<polyline points="152,212 152,239 844,239 844,212" stroke="#152D47" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="496" y="274.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="600">发送与接收两条日志相隔 4954 ms  ·  非等比例时间轴</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img"><title>三个同名的 html，三段互不相连的寿命</title><rect width="1000" height="280" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">三个同名的 html，三段互不相连的寿命</text>
+<path d="M38 111v90a82.0 11 0 0 0 164 0v-90" fill="#DCF4ED" stroke="#087568" stroke-width="2"/><ellipse cx="120.0" cy="111" rx="82.0" ry="11" fill="#fff" stroke="#087568" stroke-width="2"/>
+<text x="120.0" y="170.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">html  1</text>
+<path d="M415 111v90a82.0 11 0 0 0 164 0v-90" fill="#DCF4ED" stroke="#087568" stroke-width="2"/><ellipse cx="497.0" cy="111" rx="82.0" ry="11" fill="#fff" stroke="#087568" stroke-width="2"/>
+<text x="497.0" y="170.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">html  2</text>
+<path d="M792 111v90a82.0 11 0 0 0 164 0v-90" fill="#DCF4ED" stroke="#087568" stroke-width="2"/><ellipse cx="874.0" cy="111" rx="82.0" ry="11" fill="#fff" stroke="#087568" stroke-width="2"/>
+<text x="874.0" y="170.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">html  3</text>
+<polyline points="206,154 278,154" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="267.1946347717679,148.78041359066523 278,154 267.1946347717679,159.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<circle cx="294" cy="154" r="14" fill="#B53735"/>
+<polyline points="289,149 299,159" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="289,159 299,149" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="290" y="109.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">旧版 prune</text>
+<polyline points="319,154 406,154" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="395.1946347717679,148.78041359066523 406,154 395.1946347717679,159.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="355" y="204.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#205CA3" font-weight="500">再创建</text>
+<polyline points="583,154 655,154" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="644.1946347717678,148.78041359066523 655,154 644.1946347717678,159.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<circle cx="671" cy="154" r="14" fill="#B53735"/>
+<polyline points="666,149 676,159" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="666,159 676,149" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="667" y="109.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">rm html</text>
+<polyline points="696,154 783,154" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="772.1946347717678,148.78041359066523 783,154 772.1946347717678,159.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="732" y="204.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#205CA3" font-weight="500">再创建</text>
+<text x="32" y="256" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="20" fill="#486076" font-weight="500">第一次删除回收 0 B，卷名仍从列表消失。回收量与对象是否存在是两个观测值。</text>
+</svg>

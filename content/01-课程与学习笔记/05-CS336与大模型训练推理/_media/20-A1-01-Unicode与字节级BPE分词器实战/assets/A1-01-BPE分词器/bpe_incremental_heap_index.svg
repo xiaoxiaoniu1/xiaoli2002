@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="430" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">字节级 BPE 训练加速：基于「倒排索引 + 懒删除优先队列」的局部增量更新机制</text>
+
+  <!-- Left Box: Word Table -->
+  <rect x="28" y="60" width="285" height="230" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="60" width="285" height="34" rx="10" fill="#e2e8f0"/>
+  <text x="170" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1. 预分词词表 words &amp; word_freqs</text>
+  <text x="44" y="116" font-size="13" fill="#475569">w_idx=0: [l, o, w]             × 5</text>
+  <text x="44" y="144" font-size="13" fill="#475569">w_idx=1: [l, o, w, e, r]       × 2</text>
+  <rect x="38" y="158" width="265" height="28" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="44" y="177" font-size="13" font-weight="600" fill="#b91c1c">w_idx=2: [w, i, d, e, s, t]   × 3  → [..., e, st]</text>
+  <rect x="38" y="194" width="265" height="28" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="44" y="213" font-size="13" font-weight="600" fill="#b91c1c">w_idx=3: [n, e, w, e, s, t]   × 6  → [..., e, st]</text>
+  <text x="44" y="252" font-size="12" fill="#64748b">• 未含 (s,t) 的 w_idx=0, 1 完全跳过扫描！</text>
+  <text x="44" y="272" font-size="12" fill="#64748b">• 仅重算受影响词内部的相邻二元对增减量</text>
+
+  <!-- Middle Box: Inverted Index & Pair Counts -->
+  <rect x="352" y="60" width="280" height="230" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="352" y="60" width="280" height="34" rx="10" fill="#dbeafe"/>
+  <text x="492" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">2. 权威频次表 &amp; 倒排索引</text>
+  <text x="368" y="116" font-size="12.5" font-weight="600" fill="#1e293b">pair_counts (O(1) 权威真值)：</text>
+  <text x="374" y="138" font-size="12.5" fill="#dc2626">(e, s): 9 → 9 - 3 - 6 = 0 (删除)</text>
+  <text x="374" y="158" font-size="12.5" fill="#16a34a">(e, st): 0 → 0 + 3 + 6 = 9 (新增)</text>
+  <text x="374" y="178" font-size="12.5" fill="#475569">(w, e): 8 (未受影响，保持 8)</text>
+  <line x1="366" y1="192" x2="618" y2="192" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="368" y="214" font-size="12.5" font-weight="600" fill="#1e293b">pair_to_words (倒排定位受影响词)：</text>
+  <text x="374" y="236" font-size="12.5" fill="#1d4ed8">(s, t)  ──▶ {w_idx=2, w_idx=3}</text>
+  <text x="374" y="256" font-size="12.5" fill="#16a34a">(e, st) ──▶ {w_idx=2, w_idx=3}</text>
+  <text x="374" y="276" font-size="12" fill="#64748b">精准定位 O(k) 个受影响词，告别全表遍历</text>
+
+  <!-- Right Box: Max-Heap with Lazy Deletion -->
+  <rect x="672" y="60" width="280" height="230" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="672" y="60" width="280" height="34" rx="10" fill="#ccfbf1"/>
+  <text x="812" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">3. 懒删除最大堆 (Priority Queue)</text>
+  <text x="688" y="114" font-size="12" fill="#334155">堆元素: (-freq, RevBytes(b1), RevBytes(b2), pair)</text>
+  <rect x="688" y="126" width="248" height="28" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="698" y="145" font-size="12.5" font-weight="600" fill="#065f46">Pop 堆顶: (-9, 's', 't') == pair_counts ✓</text>
+  <rect x="688" y="162" width="248" height="28" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="698" y="181" font-size="12.5" fill="#64748b" text-decoration="line-through">旧条目: (-9, 'e', 's') ≠ pair_counts[0] (丢弃)</text>
+  <rect x="688" y="198" width="248" height="28" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="698" y="217" font-size="12.5" font-weight="600" fill="#1e40af">Push 新条目: (-9, 'e', 'st') 入堆</text>
+  <text x="688" y="252" font-size="12" fill="#475569">• RevBytes 反转 &lt; 运算符实现字典序最大决胜</text>
+  <text x="688" y="272" font-size="12" fill="#475569">• 出堆时与 pair_counts 校验，O(log |P|) 免除堆内修改</text>
+
+  <!-- Arrows between boxes -->
+  <path d="M 672 140 L 636 140" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 352 232 L 316 200" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  <path d="M 313 172 L 348 152" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 632 160 L 668 210" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+
+  <!-- Bottom Complexity Comparison Banner -->
+  <rect x="28" y="312" width="924" height="96" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="48" y="340" font-size="13.5" font-weight="700" fill="#0f172a">复杂度量级跃迁（以 corpus.en / TinyStories 10,000 词表为例）：</text>
+  <text x="48" y="366" font-size="13" fill="#b91c1c">• 朴素全量重扫版：每轮遍历全部唯一预分词 |W| 并线性求 max(|P|)，总复杂度 O(M · |W| · L)  ──▶ corpus.en 耗时 ~3.0s（超时挂单测！）</text>
+  <text x="48" y="392" font-size="13" fill="#15803d">• 倒排索引 + 懒删除堆优化版：每轮仅访问含最优 pair 的极少数词，均摊总复杂度 O(N_unique_bytes · log |P|)  ──▶ corpus.en 仅需 ~0.08s！</text>
+</svg>

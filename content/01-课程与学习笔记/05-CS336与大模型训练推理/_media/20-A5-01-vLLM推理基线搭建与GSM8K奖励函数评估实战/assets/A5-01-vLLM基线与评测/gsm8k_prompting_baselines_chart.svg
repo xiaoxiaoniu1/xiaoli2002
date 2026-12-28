@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.5; rx: 10; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #475569; }
+      .axis { stroke: #cbd5e1; stroke-width: 1.2; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 4 3; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #334155; font-weight: 600; }
+      .val-w { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", monospace; font-size: 11px; fill: #ffffff; font-weight: 700; }
+      .val-d { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", monospace; font-size: 11px; fill: #1e293b; font-weight: 700; }
+      .val-g { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", monospace; font-size: 11px; fill: #047857; font-weight: 700; }
+      .val-r { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", monospace; font-size: 11px; fill: #b91c1c; font-weight: 700; }
+      .val-o { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", monospace; font-size: 11px; fill: #b45309; font-weight: 700; }
+      .leg { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="430" class="bg" rx="12"/>
+
+  <!-- Left Panel: Stacked Bar of 1,319 GSM8K Test Items -->
+  <rect x="18" y="18" width="535" height="394" class="panel"/>
+  <text x="38" y="46" class="title">三路提示词在 GSM8K 测试集（N = 1,319）的三分类堆叠分布</text>
+  <text x="38" y="65" class="subtitle">OLMo-2-0425-1B · temperature=1.0, top_p=1.0, max_tokens=512</text>
+
+  <!-- Legend Left -->
+  <rect x="38" y="78" width="12" height="12" rx="2" fill="#10b981"/>
+  <text x="55" y="88" class="leg">类别1 (fmt=1, ans=1 全对)</text>
+  <rect x="205" y="78" width="12" height="12" rx="2" fill="#3b82f6"/>
+  <text x="222" y="88" class="leg">类别2 (fmt=1, ans=0 算错)</text>
+  <rect x="372" y="78" width="12" height="12" rx="2" fill="#94a3b8"/>
+  <text x="389" y="88" class="leg">类别3 (fmt=0, ans=0 失格)</text>
+
+  <!-- Y-axis & Grid (scale: 1319 -> 240px height, y_bottom=355, y_top=115) -->
+  <line x1="72" y1="355" x2="525" y2="355" class="axis"/>
+  <line x1="72" y1="115" x2="72" y2="355" class="axis"/>
+  <line x1="72" y1="295" x2="525" y2="295" class="grid"/>
+  <line x1="72" y1="235" x2="525" y2="235" class="grid"/>
+  <line x1="72" y1="175" x2="525" y2="175" class="grid"/>
+  <line x1="72" y1="115" x2="525" y2="115" class="grid"/>
+  <text x="64" y="359" text-anchor="end" class="subtitle">0</text>
+  <text x="64" y="299" text-anchor="end" class="subtitle">330</text>
+  <text x="64" y="239" text-anchor="end" class="subtitle">660</text>
+  <text x="64" y="179" text-anchor="end" class="subtitle">990</text>
+  <text x="64" y="119" text-anchor="end" class="subtitle">1319</text>
+
+  <!-- Bar 1: question_only: (1,1)=3, (1,0)=216, (0,0)=1100 -->
+  <rect x="108" y="354" width="82" height="1.5" fill="#10b981"/>
+  <rect x="108" y="315" width="82" height="39" fill="#3b82f6"/>
+  <rect x="108" y="115" width="82" height="200" fill="#94a3b8"/>
+  <text x="149" y="339" text-anchor="middle" class="val-w">216 (16.4%)</text>
+  <text x="149" y="218" text-anchor="middle" class="val-d">1100 (83.4%)</text>
+  <text x="149" y="107" text-anchor="middle" class="val-g">全对: 3 (0.23%)</text>
+  <text x="149" y="376" text-anchor="middle" class="lbl">question_only</text>
+  <text x="149" y="393" text-anchor="middle" class="subtitle">(0-shot \boxed{})</text>
+
+  <!-- Bar 2: r1_zero: (1,1)=1, (1,0)=711, (0,0)=607 -->
+  <rect x="256" y="354" width="82" height="1.5" fill="#10b981"/>
+  <rect x="256" y="225" width="82" height="129" fill="#3b82f6"/>
+  <rect x="256" y="115" width="82" height="110" fill="#94a3b8"/>
+  <text x="297" y="294" text-anchor="middle" class="val-w">711 (53.9%)</text>
+  <text x="297" y="174" text-anchor="middle" class="val-d">607 (46.0%)</text>
+  <text x="297" y="107" text-anchor="middle" class="val-g">全对: 1 (0.08%)</text>
+  <text x="297" y="376" text-anchor="middle" class="lbl">r1_zero</text>
+  <text x="297" y="393" text-anchor="middle" class="subtitle">(0-shot 标签)</text>
+
+  <!-- Bar 3: r1_zero_three_shot: (1,1)=259, (1,0)=992, (0,0)=68 -->
+  <rect x="404" y="308" width="82" height="47" fill="#10b981"/>
+  <rect x="404" y="127" width="82" height="181" fill="#3b82f6"/>
+  <rect x="404" y="115" width="82" height="12" fill="#94a3b8"/>
+  <text x="445" y="336" text-anchor="middle" class="val-w">259 (19.6%)</text>
+  <text x="445" y="222" text-anchor="middle" class="val-w">992 (75.2%)</text>
+  <text x="445" y="107" text-anchor="middle" class="val-d">失格仅 68 (5.2%)</text>
+  <text x="445" y="376" text-anchor="middle" class="lbl">r1_zero_three_shot</text>
+  <text x="445" y="393" text-anchor="middle" class="subtitle">(3-shot CoT 示范)</text>
+
+  <!-- Right Panel: Truncation & Avg Generation Length -->
+  <rect x="568" y="18" width="394" height="394" class="panel"/>
+  <text x="588" y="46" class="title">截断频次（512 上限）与平均生成长度对比</text>
+  <text x="588" y="65" class="subtitle">&lt;/answer&gt; 停止符显著抑制 Base 模型无限词语接龙惯性</text>
+
+  <rect x="588" y="78" width="12" height="12" rx="2" fill="#ef4444"/>
+  <text x="605" y="88" class="leg">长度截断条数 (finish=length)</text>
+  <rect x="780" y="78" width="12" height="12" rx="2" fill="#f59e0b"/>
+  <text x="797" y="88" class="leg">平均 Token 数</text>
+
+  <!-- Y-axis Right (max 500 -> 240px height, 0.48px per unit) -->
+  <line x1="618" y1="355" x2="942" y2="355" class="axis"/>
+  <line x1="618" y1="115" x2="618" y2="355" class="axis"/>
+  <line x1="618" y1="259" x2="942" y2="259" class="grid"/>
+  <line x1="618" y1="163" x2="942" y2="163" class="grid"/>
+  <text x="610" y="359" text-anchor="end" class="subtitle">0</text>
+  <text x="610" y="263" text-anchor="end" class="subtitle">200</text>
+  <text x="610" y="167" text-anchor="end" class="subtitle">400</text>
+
+  <!-- Group 1: question_only: trunc=455, tok=261.2 -->
+  <rect x="640" y="137" width="32" height="218" rx="3" fill="#ef4444"/>
+  <text x="656" y="130" text-anchor="middle" class="val-r">455</text>
+  <rect x="676" y="230" width="32" height="125" rx="3" fill="#f59e0b"/>
+  <text x="692" y="223" text-anchor="middle" class="val-o">261.2</text>
+  <text x="674" y="376" text-anchor="middle" class="lbl">question_only</text>
+
+  <!-- Group 2: r1_zero: trunc=24, tok=109.3 -->
+  <rect x="748" y="343" width="32" height="12" rx="2" fill="#ef4444"/>
+  <text x="764" y="337" text-anchor="middle" class="val-r">24</text>
+  <rect x="784" y="302" width="32" height="53" rx="3" fill="#f59e0b"/>
+  <text x="800" y="295" text-anchor="middle" class="val-o">109.3</text>
+  <text x="782" y="376" text-anchor="middle" class="lbl">r1_zero</text>
+
+  <!-- Group 3: r1_zero_three_shot: trunc=6, tok=111.6 -->
+  <rect x="856" y="352" width="32" height="3" rx="1" fill="#ef4444"/>
+  <text x="872" y="345" text-anchor="middle" class="val-r">6</text>
+  <rect x="892" y="301" width="32" height="54" rx="3" fill="#f59e0b"/>
+  <text x="908" y="294" text-anchor="middle" class="val-o">111.6</text>
+  <text x="890" y="376" text-anchor="middle" class="lbl">3-shot</text>
+</svg>

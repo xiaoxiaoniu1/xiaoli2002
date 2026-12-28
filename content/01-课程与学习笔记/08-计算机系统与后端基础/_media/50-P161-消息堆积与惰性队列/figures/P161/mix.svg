@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="314" viewBox="0 0 1000 314" role="img"><title>分母各用自己的总条数，再看消息体放在哪里</title><rect width="1000" height="314" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">分母各用自己的总条数，再看消息体放在哪里</text>
+<text x="112" y="132.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">lazy</text>
+<rect x="218" y="104" width="741" height="44" rx="0" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="588.5" y="131.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="600">已换出  153,124   100%</text>
+<text x="112" y="220.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">normal</text>
+<rect x="218" y="192" width="741" height="44" rx="0" fill="#087568" stroke="none" stroke-width="2"/>
+<rect x="218" y="192" width="89.23317726480836" height="44" rx="0" fill="#205CA3" stroke="none" stroke-width="2"/>
+<text x="262.61658863240416" y="219.78" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#FFFFFF" font-weight="600">12.04%</text>
+<text x="633.1165886324042" y="219.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="600">已换出  210,029   87.96%</text>
+<text x="480" y="278.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#486076" font-weight="500">蓝色表示消息体在内存，绿色表示非持久消息已换出。</text>
+</svg>

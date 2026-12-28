@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="434" viewBox="0 0 1120 434" role="img" aria-labelledby="title description"><title id="title">同一份作业，三个不同的问题</title><desc id="description">同一份作业，三个不同的问题</desc>
+<rect x="1" y="1" width="1118" height="432" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一份作业，三个不同的问题</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">安全目标</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="30" y="103" width="159" height="69" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="109.5" y="145.78" font-size="24" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">保密性</text>
+<rect x="216" y="103" width="195" height="69" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="313.5" y="144.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只给有权者</text>
+<polyline points="417.0,137.0 461.4,137.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="468.0,137.0 456.0,130.6 456.0,143.4" fill="#2259A3"/>
+<rect x="475" y="103" width="188" height="69" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="569" y="145.09" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">谁能读</text>
+<text x="701" y="144.59" font-size="22" font-weight="550" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">交付成功也要查阅览范围</text>
+<rect x="30" y="192" width="159" height="69" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="109.5" y="234.78" font-size="24" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">完整性</text>
+<rect x="216" y="192" width="195" height="69" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="313.5" y="233.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已提交版本</text>
+<polyline points="417.0,226.0 461.4,226.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="468.0,226.0 456.0,219.6 456.0,232.4" fill="#007466"/>
+<rect x="475" y="192" width="188" height="69" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="569" y="234.09" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">内容一致吗</text>
+<text x="701" y="233.59" font-size="22" font-weight="550" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">要与可靠的原始记录核对</text>
+<rect x="30" y="281" width="159" height="69" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="109.5" y="323.78" font-size="24" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可用性</text>
+<rect x="216" y="281" width="195" height="69" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="313.5" y="322.745" font-size="21" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">合法访问</text>
+<polyline points="417.0,315.0 461.4,315.0" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="468.0,315.0 456.0,308.6 456.0,321.4" fill="#A84B10"/>
+<rect x="475" y="281" width="188" height="69" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="569" y="323.09" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">能取回吗</text>
+<text x="701" y="322.59" font-size="22" font-weight="550" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">超时还不能定位原因</text>
+<rect x="28" y="359" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="395.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">若网站只报告“打开超时”，第三行有了线索，前两行仍缺少各自的证据。</text>
+</svg>

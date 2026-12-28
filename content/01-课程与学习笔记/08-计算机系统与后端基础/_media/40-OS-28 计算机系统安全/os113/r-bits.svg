@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="302" viewBox="0 0 960 302"><rect width="960" height="302" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="302" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">按身份依次匹配，命中即停止</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="120.0" y="78.0" width="274" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="257" y="107.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">UID 7</text>
+<path d="M404 100 L600.0 100.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="605,100 593.5296728380684,106.11813654622506 593.5296728380684,93.88186345377494" fill="#087D78"/>
+<rect x="617.5" y="80.0" width="275" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="755" y="107.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">属主 2 · 只写</text>
+<path d="M257 124 L257.0 151.0" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="257,156 250.88186345377494,144.52967283806842 263.11813654622506,144.52967283806842" fill="#5D6C81"/>
+<text x="313" y="147" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#5D6C81" text-anchor="middle" font-weight="500">未命中</text>
+<rect x="120.0" y="158.0" width="274" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="257" y="187.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">其余且在组 8</text>
+<path d="M404 180 L600.0 180.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="605,180 593.5296728380684,186.11813654622506 593.5296728380684,173.88186345377494" fill="#087D78"/>
+<rect x="617.5" y="160.0" width="275" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="755" y="187.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">组 4 · 只读</text>
+<path d="M257 204 L257.0 231.0" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="257,236 250.88186345377494,224.52967283806842 263.11813654622506,224.52967283806842" fill="#5D6C81"/>
+<text x="313" y="227" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#5D6C81" text-anchor="middle" font-weight="500">未命中</text>
+<rect x="120.0" y="238.0" width="274" height="44" fill="white" stroke="#245BAD" stroke-width="2" rx="7"/>
+<text x="257" y="267.35" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#245BAD" text-anchor="middle" font-weight="500">其他</text>
+<path d="M404 260 L600.0 260.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="605,260 593.5296728380684,266.11813654622506 593.5296728380684,253.88186345377494" fill="#087D78"/>
+<rect x="617.5" y="240.0" width="275" height="40" fill="#BA3F32" stroke="none" stroke-width="2" rx="7"/>
+<text x="755" y="267.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">0 · 拒绝</text>
+</svg>

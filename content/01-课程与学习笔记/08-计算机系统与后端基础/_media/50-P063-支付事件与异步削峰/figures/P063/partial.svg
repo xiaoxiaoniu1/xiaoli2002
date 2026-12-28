@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="294" viewBox="0 0 1000 294" role="img"><title>仓储暂时离线，一笔支付会留下几种进度</title><rect width="1000" height="294" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">仓储暂时离线，一笔支付会留下几种进度</text>
+<rect x="25" y="125" width="225" height="78" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="137.5" y="157.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">Broker 收到</text>
+<text x="137.5" y="184.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">支付成功 1001</text>
+<polyline points="254,164 327,164 327,90 424,90" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="413.1946347717679,84.78041359066523 424,90 413.1946347717679,95.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="430" y="66" width="199" height="48" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="529.5" y="97.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">订单已更新</text>
+<polyline points="254,164 327,164 327,164 424,164" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="413.1946347717679,158.78041359066523 424,164 413.1946347717679,169.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="430" y="140" width="199" height="48" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="529.5" y="171.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">仓储待处理</text>
+<polyline points="254,164 327,164 327,238 424,238" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="413.1946347717679,232.78041359066523 424,238 413.1946347717679,243.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="430" y="214" width="199" height="48" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="529.5" y="245.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">短信已发送</text>
+<polyline points="635,164 788,164" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<polyline points="777.1946347717678,158.78041359066523 788,164 777.1946347717678,169.21958640933477" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<text x="711.5" y="154.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="600">恢复后</text>
+<rect x="794" y="132" width="177" height="64" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="882.5" y="171.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">可继续处理</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="552" viewBox="0 0 1120 552" role="img" aria-labelledby="title description"><title id="title">能匹配三个包的规则，为什么只计一次</title><desc id="description">能匹配三个包的规则，为什么只计一次</desc>
+<rect x="1" y="1" width="1118" height="550" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">能匹配三个包的规则，为什么只计一次</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同表优先级</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="142" y="130.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到达顺序</text>
+<text x="376" y="130.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">所有匹配行</text>
+<text x="681" y="130.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">原优先级</text>
+<text x="977" y="130.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 行升到 40</text>
+<rect x="42" y="163" width="190" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="137" y="201.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 · 900 B</text>
+<polyline points="239.0,193.0 277.4,193.0" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="284.0,193.0 272.0,186.6 272.0,199.4" fill="#455E73"/>
+<rect x="290" y="163" width="163" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="371.5" y="201.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1、2</text>
+<polyline points="460.0,193.0 537.4,193.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="544.0,193.0 532.0,186.6 532.0,199.4" fill="#B23547"/>
+<rect x="552" y="163" width="257" height="60" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="680.5" y="201.625" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 1 行丢弃</text>
+<rect x="866" y="163" width="213" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="972.5" y="201.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 行转发</text>
+<rect x="42" y="248" width="190" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="137" y="286.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2 · 400 B</text>
+<polyline points="239.0,278.0 277.4,278.0" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="284.0,278.0 272.0,271.6 272.0,284.4" fill="#455E73"/>
+<rect x="290" y="248" width="163" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="371.5" y="286.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2、3</text>
+<polyline points="460.0,278.0 537.4,278.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="544.0,278.0 532.0,271.6 532.0,284.4" fill="#75439A"/>
+<rect x="552" y="248" width="257" height="60" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="680.5" y="286.625" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 3 行上送</text>
+<rect x="866" y="248" width="213" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="972.5" y="286.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 行转发</text>
+<rect x="42" y="333" width="190" height="60" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="137" y="371.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3 · 700 B</text>
+<polyline points="239.0,363.0 277.4,363.0" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="284.0,363.0 272.0,356.6 272.0,369.4" fill="#455E73"/>
+<rect x="290" y="333" width="163" height="60" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="371.5" y="371.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">仅 2</text>
+<polyline points="460.0,363.0 537.4,363.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="544.0,363.0 532.0,356.6 532.0,369.4" fill="#007466"/>
+<rect x="552" y="333" width="257" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="680.5" y="371.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 行转发</text>
+<rect x="866" y="333" width="213" height="60" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="972.5" y="371.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 行转发</text>
+<text x="561" y="449.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">改动前第 1、2、3 行分别累计 900、700、400 B，改动后为 0、2000、0 B。</text>
+<rect x="28" y="477" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="513.107" font-size="23.5" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">前两列不受优先级影响。右侧两列是同一批包从零开始各跑一次，每个包只在这张表的胜出行计数。</text>
+</svg>

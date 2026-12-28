@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="519" viewBox="0 0 1120 519" role="img" aria-labelledby="title description"><title id="title">取过、标过、删掉，服务器经历了哪一步</title><desc id="description">取过、标过、删掉，服务器经历了哪一步</desc>
+<rect x="1" y="1" width="1118" height="517" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取过、标过、删掉，服务器经历了哪一步</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">POP3 更新</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="286" y="110" width="548" height="70" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="560" y="153.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">电脑取回两封，仅标记删除第 1 封</text>
+<polyline points="560.0,185.0 560.0,207.0 291.0,207.0 291.0,232.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="291.0,239.0 297.4,227.0 284.6,227.0" fill="#007466"/>
+<rect x="40" y="244" width="505" height="58" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="292.5" y="281.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">收到 QUIT，更新成功</text>
+<rect x="53" y="322" width="233" height="59" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="169.5" y="360.125" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已删除</text>
+<rect x="298" y="322" width="233" height="59" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="414.5" y="360.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">912 B</text>
+<text x="286" y="415.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">平板能取 912 B</text>
+<polyline points="560.0,185.0 560.0,207.0 823.0,207.0 823.0,232.4" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="823.0,239.0 829.4,227.0 816.6,227.0" fill="#A84B10"/>
+<rect x="572" y="244" width="505" height="58" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="824.5" y="281.625" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">连接中断，未收到 QUIT</text>
+<rect x="585" y="322" width="233" height="59" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="701.5" y="360.125" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">498 B</text>
+<rect x="830" y="322" width="233" height="59" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="946.5" y="360.125" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">912 B</text>
+<text x="818" y="415.59" font-size="22" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">平板能取 1410 B</text>
+<rect x="28" y="444" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="480.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两条分支里电脑都已获得副本。比较的是服务器仍保留什么，下一次会话的邮件序号可能重排。</text>
+</svg>

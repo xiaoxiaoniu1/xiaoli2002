@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="219" viewBox="0 0 960 219"><rect width="960" height="219" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="219" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">交给 setup 前的高低地址关系</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="88" y="110" width="337.85714285714283" height="43" fill="#18344A" stroke="none" stroke-width="2" rx="3"/>
+<text x="257.92857142857144" y="138.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">system 上限 512 KiB</text>
+<rect x="427.85714285714283" y="110" width="224.57142857142856" height="43" fill="#245BAD" stroke="none" stroke-width="2" rx="3"/>
+<text x="541.1428571428571" y="138.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">引导副本 512 B</text>
+<rect x="654.4285714285713" y="110" width="224.57142857142856" height="43" fill="#087D78" stroke="none" stroke-width="2" rx="3"/>
+<text x="767.7142857142856" y="138.5" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">setup 2 KiB</text>
+<text x="88" y="90" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">0x10000</text>
+<text x="428" y="90" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">0x90000</text>
+<text x="655" y="90" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">0x90200</text>
+<text x="881" y="90" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">0x90A00</text>
+<text x="767" y="191" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#087D78" text-anchor="middle" font-weight="500">入口 9020:0000</text>
+</svg>

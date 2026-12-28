@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="471" viewBox="0 0 1120 471" role="img" aria-labelledby="title description"><title id="title">组 IP 的低 23 位，落进 MAC 的哪几格</title><desc id="description">组 IP 的低 23 位，落进 MAC 的哪几格</desc>
+<rect x="1" y="1" width="1118" height="469" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">组 IP 的低 23 位，落进 MAC 的哪几格</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">硬件多播</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="129" y="129.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">固定 4 位</text>
+<text x="297" y="129.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">低 4 位</text>
+<text x="406" y="129.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">高 1</text>
+<text x="527" y="129.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">低 7 位</text>
+<text x="733" y="129.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 3 字节</text>
+<text x="965" y="129.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 4 字节</text>
+<rect x="39" y="150" width="179" height="54" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="129" y="184.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1110</text>
+<rect x="219" y="150" width="155" height="54" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="297" y="184.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0010</text>
+<rect x="375" y="150" width="61" height="54" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="406" y="184.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="437" y="150" width="179" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="527" y="184.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0000000</text>
+<rect x="617" y="150" width="231" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="733" y="184.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00001001</text>
+<rect x="849" y="150" width="231" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="965" y="184.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00011010</text>
+<rect x="39" y="213" width="179" height="54" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="129" y="247.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1110</text>
+<rect x="219" y="213" width="155" height="54" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="297" y="247.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0010</text>
+<rect x="375" y="213" width="61" height="54" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="406" y="247.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="437" y="213" width="179" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="527" y="247.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0000000</text>
+<rect x="617" y="213" width="231" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="733" y="247.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00001001</text>
+<rect x="849" y="213" width="231" height="54" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="965" y="247.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00011010</text>
+<rect x="375" y="314" width="61" height="57" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="406" y="350.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<rect x="437" y="314" width="179" height="57" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="527" y="350.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0000000</text>
+<polyline points="527.0,273.0 527.0,300.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="527.0,307.0 533.4,295.0 520.6,295.0" fill="#007466"/>
+<rect x="617" y="314" width="231" height="57" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="733" y="350.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00001001</text>
+<polyline points="733.0,273.0 733.0,300.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="733.0,307.0 739.4,295.0 726.6,295.0" fill="#007466"/>
+<rect x="849" y="314" width="231" height="57" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="965" y="350.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">00011010</text>
+<polyline points="965.0,273.0 965.0,300.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="965.0,307.0 971.4,295.0 958.6,295.0" fill="#007466"/>
+<rect x="39" y="314" width="335" height="57" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="207" y="350.435" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">01 – 00 – 5E</text>
+<rect x="28" y="396" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="432.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">橙色的 5 位没有带下来。蓝色固定的 0 与绿色 7 位一起，构成 MAC 的第四字节 00。</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 380" width="1050" height="380" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, sans-serif">
+  <rect width="1050" height="380" fill="#fafbfc" rx="12"/>
+  <text x="525" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">RoPE 二维复平面旋转几何直觉：绝对位置偏移下的相对夹角不变性</text>
+  <text x="525" y="56" text-anchor="middle" font-size="13" fill="#64748b">课堂算例还原：词组 "we know" 无论出现在句首 (pos 0, 1) 还是句中 (pos 2, 3)，旋转后两向量的相对夹角与内积严格不变</text>
+
+  <!-- Panel A: Position-independent -->
+  <g transform="translate(30, 76)">
+    <rect width="310" height="282" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="155" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">(a) 位置无关初始语义向量</text>
+    <line x1="65" y1="205" x2="255" y2="205" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="95" y1="230" x2="95" y2="70" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Vector we (angle 75 deg) -->
+    <line x1="95" y1="205" x2="126" y2="92" stroke="#2563eb" stroke-width="3"/>
+    <polygon points="128,84 120,95 131,98" fill="#2563eb"/>
+    <text x="138" y="88" font-size="13" font-weight="700" fill="#1d4ed8">q("we"), α</text>
+    <!-- Vector know (angle 30 deg) -->
+    <line x1="95" y1="205" x2="198" y2="145" stroke="#d97706" stroke-width="3"/>
+    <polygon points="205,141 193,142 199,151" fill="#d97706"/>
+    <text x="208" y="144" font-size="13" font-weight="700" fill="#b45309">k("know"), β</text>
+    <text x="155" y="246" text-anchor="middle" font-size="12" fill="#475569">初始语义夹角：Δφ_0 = α - β</text>
+    <text x="155" y="266" text-anchor="middle" font-size="11.5" fill="#64748b">尚未注入任何序列顺序信息</text>
+  </g>
+
+  <!-- Panel B: "we know that" (pos 0, 1) -->
+  <g transform="translate(370, 76)">
+    <rect width="310" height="282" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="155" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">(b) "we know that" (m=0, n=1)</text>
+    <line x1="65" y1="205" x2="255" y2="205" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="95" y1="230" x2="95" y2="70" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- we rotated by 0*theta (75 deg) -->
+    <line x1="95" y1="205" x2="126" y2="92" stroke="#2563eb" stroke-width="3"/>
+    <polygon points="128,84 120,95 131,98" fill="#2563eb"/>
+    <text x="122" y="76" font-size="12.5" font-weight="700" fill="#1d4ed8">R(0θ)q ("we", m=0)</text>
+    <!-- ghost know -->
+    <line x1="95" y1="205" x2="198" y2="145" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- know rotated by +1*theta (+20 deg -> 50 deg) -->
+    <line x1="95" y1="205" x2="171" y2="114" stroke="#d97706" stroke-width="3"/>
+    <polygon points="176,108 165,113 174,120" fill="#d97706"/>
+    <text x="180" y="114" font-size="12.5" font-weight="700" fill="#b45309">R(1θ)k ("know", n=1)</text>
+    <text x="155" y="246" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">旋转后夹角：(α + 0θ) - (β + 1θ) = Δφ_0 - θ</text>
+    <text x="155" y="266" text-anchor="middle" font-size="11.5" fill="#64748b">"we" 旋转 0θ，"know" 逆时针旋转 1θ</text>
+  </g>
+
+  <!-- Panel C: "of course we know" (pos 2, 3) -->
+  <g transform="translate(710, 76)">
+    <rect width="310" height="282" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="155" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7c3aed">(c) "of course we know" (m=2, n=3)</text>
+    <line x1="55" y1="205" x2="265" y2="205" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="165" y1="230" x2="165" y2="70" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- we rotated by +2*theta (75 + 40 = 115 deg) -->
+    <line x1="165" y1="205" x2="115" y2="98" stroke="#2563eb" stroke-width="3"/>
+    <polygon points="111,90 111,103 121,98" fill="#2563eb"/>
+    <text x="36" y="84" font-size="12.5" font-weight="700" fill="#1d4ed8">R(2θ)q ("we", m=2)</text>
+    <!-- know rotated by +3*theta (30 + 60 = 90 deg) -->
+    <line x1="165" y1="205" x2="165" y2="87" stroke="#d97706" stroke-width="3"/>
+    <polygon points="165,79 159,90 171,90" fill="#d97706"/>
+    <text x="173" y="86" font-size="12.5" font-weight="700" fill="#b45309">R(3θ)k ("know", n=3)</text>
+    <text x="155" y="246" text-anchor="middle" font-size="12" font-weight="600" fill="#7c3aed">旋转后夹角：(α + 2θ) - (β + 3θ) = Δφ_0 - θ</text>
+    <text x="155" y="266" text-anchor="middle" font-size="11.5" fill="#64748b">整体平移 +2 位置，两向量相对夹角与内积恒等！</text>
+  </g>
+</svg>

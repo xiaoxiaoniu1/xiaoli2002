@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="407" viewBox="0 0 1120 407" role="img" aria-labelledby="title description"><title id="title">问“直接封装”，只向下看一层</title><desc id="description">问“直接封装”，只向下看一层</desc>
+<rect x="1" y="1" width="1118" height="405" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">问“直接封装”，只向下看一层</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">路由报文</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="40" y="111" width="328" height="55" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="204" y="147.47" font-size="26" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">RIP</text>
+<rect x="40" y="188" width="328" height="56" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="204" y="223.59" font-size="22" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">UDP　端口 520</text>
+<rect x="40" y="260" width="328" height="55" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="204" y="295.09" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP</text>
+<polyline points="204.0,245.0 204.0,254.1" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="204.0,259.0 208.8,250.0 199.2,250.0" fill="#455E73"/>
+<polyline points="204.0,167.0 204.0,181.5" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="204.0,187.0 209.3,177.0 198.7,177.0" fill="#2259A3"/>
+<rect x="395" y="111" width="328" height="55" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="559" y="147.47" font-size="26" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">OSPF</text>
+<rect x="395" y="188" width="328" height="127" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="559" y="259.78" font-size="24" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP　协议号 89</text>
+<polyline points="559.0,167.0 559.0,181.5" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="559.0,187.0 564.3,177.0 553.7,177.0" fill="#A84B10"/>
+<rect x="750" y="111" width="328" height="55" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="914" y="147.47" font-size="26" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">BGP</text>
+<rect x="750" y="188" width="328" height="56" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="914" y="223.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP　端口 179</text>
+<rect x="750" y="260" width="328" height="55" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="914" y="295.09" font-size="22" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP</text>
+<polyline points="914.0,245.0 914.0,254.1" stroke="#455E73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="914.0,259.0 918.8,250.0 909.2,250.0" fill="#455E73"/>
+<polyline points="914.0,167.0 914.0,181.5" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="914.0,187.0 919.3,177.0 908.7,177.0" fill="#007466"/>
+<rect x="28" y="332" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="368.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">OSPF 没有 TCP 或 UDP 端口。协议号 89 在 IP 首部中，另两列的端口在运输层首部中。</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="446" viewBox="0 0 1120 446" role="img" aria-labelledby="title description"><title id="title">地址池为什么会先用完，端口怎样帮忙</title><desc id="description">地址池为什么会先用完，端口怎样帮忙</desc>
+<rect x="1" y="1" width="1118" height="444" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">地址池为什么会先用完，端口怎样帮忙</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">NAT 与 NAPT</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="30" y="105" width="520" height="250" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="290" y="144.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">一对一地址池　只剩一个公网地址</text>
+<circle cx="90" cy="205" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="90" y="212.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<polyline points="123.0,205.0 283.4,205.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="290.0,205.0 278.0,198.6 278.0,211.4" fill="#007466"/>
+<rect x="297" y="175" width="231" height="60" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="412.5" y="212.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">公网地址 P</text>
+<circle cx="90" cy="304" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="90" y="311.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<polyline points="124.0,304.0 277.0,304.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="265.0,291.0 291.0,317.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="291.0,291.0 265.0,317.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="411" y="311.59" font-size="22" font-weight="500" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">无空闲地址</text>
+<rect x="570" y="105" width="520" height="250" rx="13" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="830" y="144.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">端口复用　同一个公网地址</text>
+<circle cx="630" cy="205" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="630" y="212.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<polyline points="663.0,205.0 823.4,205.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="830.0,205.0 818.0,198.6 818.0,211.4" fill="#007466"/>
+<text x="745" y="189.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">端口 30000</text>
+<rect x="837" y="175" width="231" height="60" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="952.5" y="212.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">公网 P  :  50001</text>
+<circle cx="630" cy="304" r="29" fill="#FFFFFF" stroke="#2259A3" stroke-width="3"/>
+<text x="630" y="311.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B</text>
+<polyline points="663.0,304.0 823.4,304.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="830.0,304.0 818.0,297.6 818.0,310.4" fill="#007466"/>
+<text x="745" y="288.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">端口 30000</text>
+<rect x="837" y="274" width="231" height="60" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="952.5" y="311.59" font-size="22" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">公网 P  :  50002</text>
+<rect x="28" y="371" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="407.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">P 表示同一个公网 IPv4 地址。右侧还用运输层端口区分回包，假设两条连接使用同一协议。</text>
+</svg>

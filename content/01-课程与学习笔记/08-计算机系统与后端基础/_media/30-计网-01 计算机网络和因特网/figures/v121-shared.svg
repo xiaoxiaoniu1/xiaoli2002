@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400" role="img" aria-labelledby="title description"><title id="title">两户同时传文件，先分共享容量，再比较本地链路</title><desc id="description">两户同时传文件，先分共享容量，再比较本地链路</desc>
+<rect x="1" y="1" width="1118" height="398" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两户同时传文件，先分共享容量，再比较本地链路</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">自测复算</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="37" y="122" width="306" height="83" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="190" y="155.375" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下载平分出口</text>
+<text x="190" y="187.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">30 ÷ 2 = 15 Mbit/s</text>
+<rect x="407" y="122" width="306" height="83" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="560" y="155.375" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本户 Wi-Fi</text>
+<text x="560" y="187.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">54 Mbit/s</text>
+<polyline points="348.0,163.5 395.4,163.5" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="402.0,163.5 390.0,157.1 390.0,169.9" fill="#54697B"/>
+<rect x="777" y="122" width="306" height="83" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="930" y="155.375" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取较小值 15</text>
+<text x="930" y="187.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">120 Mbit ÷ 15 = 8 s</text>
+<polyline points="718.0,163.5 765.4,163.5" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="772.0,163.5 760.0,157.1 760.0,169.9" fill="#007466"/>
+<rect x="37" y="223" width="306" height="83" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="190" y="256.375" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">上传平分出口</text>
+<text x="190" y="288.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2 ÷ 2 = 1 Mbit/s</text>
+<rect x="407" y="223" width="306" height="83" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="560" y="256.375" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本户 Wi-Fi</text>
+<text x="560" y="288.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">54 Mbit/s</text>
+<polyline points="348.0,264.5 395.4,264.5" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="402.0,264.5 390.0,258.1 390.0,270.9" fill="#54697B"/>
+<rect x="777" y="223" width="306" height="83" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="930" y="256.375" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">取较小值 1</text>
+<text x="930" y="288.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">120 Mbit ÷ 1 = 120 s</text>
+<polyline points="718.0,264.5 765.4,264.5" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="772.0,264.5 760.0,258.1 760.0,270.9" fill="#007466"/>
+<rect x="28" y="325" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="361.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两次传的都是 15 MB。上传慢在共用出口，本户的 54 Mbit/s 在两行都没有成为限制。</text>
+</svg>

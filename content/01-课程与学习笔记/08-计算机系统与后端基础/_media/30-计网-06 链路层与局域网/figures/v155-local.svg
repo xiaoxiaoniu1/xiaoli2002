@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="495" viewBox="0 0 1120 495" role="img" aria-labelledby="title description"><title id="title">接入点没有等到确认，可能是哪一步失败</title><desc id="description">接入点没有等到确认，可能是哪一步失败</desc>
+<rect x="1" y="1" width="1118" height="493" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接入点没有等到确认，可能是哪一步失败</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">单跳重传</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="42" y="129.59" font-size="22" font-weight="600" fill="#A84B10" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首帧受损</text>
+<rect x="37" y="151" width="308.667" height="81" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="191.333" y="200.125" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">不交付</text>
+<rect x="405.667" y="151" width="308.667" height="81" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="560" y="200.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">超时后重发 k</text>
+<polyline points="350.7,191.5 394.1,191.5" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="400.7,191.5 388.7,185.1 388.7,197.9" fill="#75439A"/>
+<rect x="774.333" y="151" width="308.667" height="81" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="928.667" y="200.125" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首次交付，回 ACK</text>
+<polyline points="719.3,191.5 762.7,191.5" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="769.3,191.5 757.3,185.1 757.3,197.9" fill="#A84B10"/>
+<text x="42" y="285.59" font-size="22" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首帧正确，确认丢失</text>
+<rect x="37" y="307" width="308.667" height="81" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="191.333" y="356.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已交付一次</text>
+<rect x="405.667" y="307" width="308.667" height="81" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="560" y="356.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">超时后重发 k</text>
+<polyline points="350.7,347.5 394.1,347.5" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="400.7,347.5 388.7,341.1 388.7,353.9" fill="#75439A"/>
+<rect x="774.333" y="307" width="308.667" height="81" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="928.667" y="356.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">去重，再回 ACK</text>
+<polyline points="719.3,347.5 762.7,347.5" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="769.3,347.5 757.3,341.1 757.3,353.9" fill="#007466"/>
+<rect x="28" y="420" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="456.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">中间一列是发送方能观察到的共同结果。为避免同一数据交付两次，重试仍须能被接收端认出。</text>
+</svg>

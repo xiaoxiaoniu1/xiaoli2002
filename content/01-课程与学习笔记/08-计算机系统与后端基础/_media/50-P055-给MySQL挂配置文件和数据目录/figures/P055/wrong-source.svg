@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="289" viewBox="0 0 1000 289" role="img"><title>只差一个字母，检查结果就可能分叉</title><rect width="1000" height="289" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">只差一个字母，检查结果就可能分叉</text>
+<rect x="32" y="134" width="124" height="63" rx="10" fill="#E6EDF5" stroke="#152D47" stroke-width="1.6"/>
+<text x="94.0" y="172.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">/tmp</text>
+<polyline points="162,165 210,165 210,109 278,109" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="267.1946347717679,103.78041359066523 278,109 267.1946347717679,114.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="283" y="80" width="135" height="58" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="350.5" y="116.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">mysql</text>
+<polyline points="424,109 494,109" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="483.1946347717679,103.78041359066523 494,109 483.1946347717679,114.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="499" y="80" width="178" height="58" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="588.0" y="116.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">conf/hmy.cnf</text>
+<polyline points="684,109 744,109" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="733.1946347717678,103.78041359066523 744,109 733.1946347717678,114.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="856" y="116.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">普通文件</text>
+<polyline points="162,165 210,165 210,225 278,225" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="267.1946347717679,219.78041359066523 278,225 267.1946347717679,230.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="283" y="196" width="135" height="58" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="350.5" y="232.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">myql</text>
+<polyline points="424,225 494,225" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="483.1946347717679,219.78041359066523 494,225 483.1946347717679,230.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<rect x="499" y="196" width="178" height="58" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="588.0" y="232.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">conf/hmy.cnf</text>
+<polyline points="684,225 744,225" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="733.1946347717678,219.78041359066523 744,225 733.1946347717678,230.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<text x="856" y="232.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">缺失或误建成目录</text>
+</svg>

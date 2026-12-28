@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="451" viewBox="0 0 1120 451" role="img" aria-labelledby="title description"><title id="title">把闹钟设在同一时刻，两条路径的结果不同</title><desc id="description">把闹钟设在同一时刻，两条路径的结果不同</desc>
+<rect x="1" y="1" width="1118" height="449" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把闹钟设在同一时刻，两条路径的结果不同</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">RTT 与 RTO</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="207" y="126.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">发出</text>
+<polyline points="207.0,141.0 207.0,359.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="461" y="126.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">40 ms</text>
+<polyline points="461.0,141.0 461.0,359.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="587" y="126.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">60 ms</text>
+<polyline points="587.0,141.0 587.0,359.0" stroke="#B23547" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="843" y="126.245" font-size="21" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">100 ms</text>
+<polyline points="843.0,141.0 843.0,359.0" stroke="#54697B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<text x="39" y="179.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">路径较快</text>
+<polyline points="207.0,172.0 454.4,172.0" stroke="#007466" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="461.0,172.0 449.0,165.6 449.0,178.4" fill="#007466"/>
+<circle cx="461" cy="172" r="8" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="473" y="202.245" font-size="21" font-weight="600" fill="#007466" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ACK 到</text>
+<text x="39" y="267.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">排队变长</text>
+<polyline points="207.0,260.0 836.4,260.0" stroke="#A84B10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="843.0,260.0 831.0,253.6 831.0,266.4" fill="#A84B10"/>
+<circle cx="843" cy="260" r="8" fill="#A84B10" stroke="none" stroke-width="2"/>
+<text x="855" y="290.245" font-size="21" font-weight="600" fill="#A84B10" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ACK 到</text>
+<circle cx="587" cy="260" r="8" fill="#B23547" stroke="none" stroke-width="2"/>
+<text x="587" y="242.245" font-size="21" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">提前重传</text>
+<text x="39" y="355.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">确实丢失</text>
+<polyline points="207.0,348.0 580.4,348.0" stroke="#B23547" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="587.0,348.0 575.0,341.6 575.0,354.4" fill="#B23547"/>
+<polyline points="280.0,338.0 300.0,358.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="300.0,338.0 280.0,358.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="608" y="355.59" font-size="22" font-weight="600" fill="#B23547" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到时触发重传</text>
+<rect x="28" y="376" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="412.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">虚线中的红线是预先设置的 RTO。把它移到最右侧会减少误重传，也会推迟真正丢失后的补救。</text>
+</svg>

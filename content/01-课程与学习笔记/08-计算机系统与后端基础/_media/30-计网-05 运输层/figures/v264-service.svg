@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="396" viewBox="0 0 1120 396" role="img" aria-labelledby="title description"><title id="title">同一个 IP 网络，上层可以选择不同服务</title><desc id="description">同一个 IP 网络，上层可以选择不同服务</desc>
+<rect x="1" y="1" width="1118" height="394" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一个 IP 网络，上层可以选择不同服务</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">运输层</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="44" y="106" width="493" height="58" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="290.5" y="142.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下载、邮件等需要完整顺序</text>
+<polyline points="290.0,166.0 290.0,192.4" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="290.0,199.0 296.4,187.0 283.6,187.0" fill="#2259A3"/>
+<rect x="44" y="200" width="493" height="52" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="290.5" y="233.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP　连接、确认、重传</text>
+<polyline points="290.0,255.0 290.0,282.4" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="290.0,289.0 296.4,277.0 283.6,277.0" fill="#2259A3"/>
+<rect x="581" y="106" width="493" height="58" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="827.5" y="142.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">实时应用可自行管理迟到和缺失</text>
+<polyline points="827.0,166.0 827.0,192.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="827.0,199.0 833.4,187.0 820.6,187.0" fill="#007466"/>
+<rect x="581" y="200" width="493" height="52" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="827.5" y="233.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">UDP　独立数据报</text>
+<polyline points="827.0,255.0 827.0,282.4" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="827.0,289.0 833.4,277.0 820.6,277.0" fill="#007466"/>
+<rect x="44" y="290" width="1030" height="69" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="559" y="333.125" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP　尽力递送，可能丢失、延迟或乱序</text>
+</svg>

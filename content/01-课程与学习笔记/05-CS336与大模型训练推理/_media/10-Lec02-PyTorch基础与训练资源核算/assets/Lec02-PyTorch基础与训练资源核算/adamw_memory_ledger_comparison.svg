@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="980" height="420" fill="#fafbfc" rx="12"/>
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">AdamW 训练静态显存账本全景对比（每参数字节数 Bytes/Param，不含动态激活值）</text>
+  <text x="490" y="58" text-anchor="middle" font-size="13" fill="#475569">以单机 8 × H100（80 GB × 8 = 640 GB 总显存）为基准核算理论最大参数上界</text>
+
+  <!-- Row 1: 12 B/param (2026 Lecture Live Code) -->
+  <g transform="translate(40, 86)">
+    <text x="0" y="20" font-size="13" font-weight="700" fill="#0f172a">① 课堂简化混合精度</text>
+    <text x="0" y="38" font-size="11" fill="#64748b">无独立 FP32 主权重副本</text>
+    <rect x="190" y="4" width="84" height="40" fill="#3b82f6" rx="3"/><text x="232" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">BF16 权重 2B</text>
+    <rect x="278" y="4" width="84" height="40" fill="#10b981" rx="3"/><text x="320" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">BF16 梯度 2B</text>
+    <rect x="366" y="4" width="168" height="40" fill="#f59e0b" rx="3"/><text x="450" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 一阶矩 m (4B)</text>
+    <rect x="538" y="4" width="168" height="40" fill="#d97706" rx="3"/><text x="622" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 二阶矩 v (4B)</text>
+    <text x="722" y="22" font-size="14" font-weight="700" fill="#1e293b">= 12 B/param</text>
+    <text x="722" y="40" font-size="12" fill="#2563eb">8×H100 上界 ≈ 53.3B</text>
+  </g>
+
+  <!-- Row 2: 16 B/param (Pure FP32 Naive) -->
+  <g transform="translate(40, 158)">
+    <text x="0" y="20" font-size="13" font-weight="700" fill="#0f172a">② 纯 FP32 朴素实现</text>
+    <text x="0" y="38" font-size="11" fill="#64748b">PyTorch 默认全单精度</text>
+    <rect x="190" y="4" width="168" height="40" fill="#2563eb" rx="3"/><text x="274" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 权重 (4B)</text>
+    <rect x="362" y="4" width="168" height="40" fill="#059669" rx="3"/><text x="446" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 梯度 (4B)</text>
+    <rect x="534" y="4" width="168" height="40" fill="#f59e0b" rx="3"/><text x="618" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 m (4B)</text>
+    <rect x="706" y="4" width="168" height="40" fill="#d97706" rx="3"/><text x="790" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 v (4B)</text>
+    <text x="882" y="22" font-size="13" font-weight="700" fill="#1e293b">16 B</text>
+    <text x="882" y="40" font-size="12" fill="#059669">≈ 40B</text>
+  </g>
+
+  <!-- Row 3: 16 B/param (Mixed Precision + FP32 Master Weights) -->
+  <g transform="translate(40, 230)">
+    <text x="0" y="20" font-size="13" font-weight="700" fill="#0f172a">③ 标准混合精度</text>
+    <text x="0" y="38" font-size="11" fill="#64748b">含 FP32 主权重副本</text>
+    <rect x="190" y="4" width="84" height="40" fill="#3b82f6" rx="3"/><text x="232" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">BF16 权重 2B</text>
+    <rect x="278" y="4" width="84" height="40" fill="#10b981" rx="3"/><text x="320" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">BF16 梯度 2B</text>
+    <rect x="366" y="4" width="168" height="40" fill="#7c3aed" rx="3"/><text x="450" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 主权重 (4B)</text>
+    <rect x="538" y="4" width="168" height="40" fill="#f59e0b" rx="3"/><text x="622" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 m (4B)</text>
+    <rect x="710" y="4" width="164" height="40" fill="#d97706" rx="3"/><text x="792" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 v (4B)</text>
+    <text x="882" y="22" font-size="13" font-weight="700" fill="#1e293b">16 B</text>
+    <text x="882" y="40" font-size="12" fill="#7c3aed">≈ 40B</text>
+  </g>
+
+  <!-- Row 4: 18-20 B/param (Megatron-LM / Distributed FP32 Grad Accumulation Buffer) -->
+  <g transform="translate(40, 302)">
+    <text x="0" y="20" font-size="13" font-weight="700" fill="#0f172a">④ 工业分布式混合精度</text>
+    <text x="0" y="38" font-size="11" fill="#64748b">Megatron FP32 梯度累加</text>
+    <rect x="190" y="4" width="70" height="40" fill="#3b82f6" rx="3"/><text x="225" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">BF16W 2B</text>
+    <rect x="264" y="4" width="136" height="40" fill="#e11d48" rx="3"/><text x="332" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">FP32 累加梯度 4B(+2B)</text>
+    <rect x="404" y="4" width="150" height="40" fill="#7c3aed" rx="3"/><text x="479" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 主权重 4B</text>
+    <rect x="558" y="4" width="150" height="40" fill="#f59e0b" rx="3"/><text x="633" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 m (4B)</text>
+    <rect x="712" y="4" width="150" height="40" fill="#d97706" rx="3"/><text x="787" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">FP32 v (4B)</text>
+    <text x="870" y="22" font-size="13" font-weight="700" fill="#be123c">18–20 B</text>
+    <text x="870" y="40" font-size="11" fill="#be123c">32–35.6B</text>
+  </g>
+
+  <text x="40" y="392" font-size="12" fill="#475569">注：方案 ④ 中若反向传播直接累加至 FP32 梯度缓冲则为 2+4+4+8 = 18 B/param；若同时驻留 BF16 通信梯度与 FP32 梯度副本则达 20 B/param。</text>
+</svg>

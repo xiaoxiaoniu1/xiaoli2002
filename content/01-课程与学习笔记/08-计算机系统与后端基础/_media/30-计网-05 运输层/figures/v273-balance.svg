@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="488" viewBox="0 0 1120 488" role="img" aria-labelledby="title description"><title id="title">估计中心变小，为什么超时值仍能增大</title><desc id="description">估计中心变小，为什么超时值仍能增大</desc>
+<rect x="1" y="1" width="1118" height="486" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">估计中心变小，为什么超时值仍能增大</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第 2 个样本</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="42" y="132.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">预测误差的基准是更新前的 40 ms，不能提前换成 36 ms。</text>
+<text x="40" y="211.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">上一轮</text>
+<rect x="206" y="170" width="243.8" height="68" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="328.4" y="211.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">S = 40</text>
+<rect x="450.8" y="170" width="488.6" height="68" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="695.6" y="211.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4D = 80</text>
+<text x="954.4" y="212.28" font-size="24" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">120</text>
+<text x="40" y="332.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">样本 8 ms</text>
+<rect x="206" y="291" width="219.32" height="68" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="316.16" y="332.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">S = 36</text>
+<rect x="426.32" y="291" width="562.04" height="68" rx="3" fill="#A84B10" stroke="#FFFFFF" stroke-width="1"/>
+<text x="707.84" y="332.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4D = 92</text>
+<text x="1003.36" y="333.28" font-size="24" font-weight="650" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">128</text>
+<polyline points="940.4,242.0 940.4,387.0" stroke="#122C42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 5"/>
+<text x="587" y="399.935" font-size="23" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">中心减少 4 ms           余量增加 12 ms           合起来增加 8 ms</text>
+<rect x="28" y="413" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="449.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">快了一次也说明原先的预测不准。把 8 ms 代入误差项后，余量涨得比中心降得更多。</text>
+</svg>

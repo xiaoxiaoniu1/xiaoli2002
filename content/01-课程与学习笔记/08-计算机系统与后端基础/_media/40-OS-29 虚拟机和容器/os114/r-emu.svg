@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250"><rect width="960" height="250" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="250" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">宿主进程中的一次来宾状态转移</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="38.5" y="96.0" width="183" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="130" y="123.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">按 PC 取指</text>
+<rect x="270.5" y="96.0" width="183" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="362" y="123.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">译码</text>
+<path d="M226 116 L263.0 116.0" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="268,116 256.52967283806845,122.11813654622506 256.52967283806845,109.88186345377494" fill="#245BAD"/>
+<rect x="502.5" y="96.0" width="183" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="594" y="123.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">执行或异常</text>
+<path d="M458 116 L495.0 116.0" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="500,116 488.52967283806845,122.11813654622506 488.52967283806845,109.88186345377494" fill="#245BAD"/>
+<rect x="734.5" y="96.0" width="183" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="826" y="123.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">更新状态</text>
+<path d="M690 116 L727.0 116.0" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="732,116 720.5296728380684,122.11813654622506 720.5296728380684,109.88186345377494" fill="#245BAD"/>
+<path d="M826 139 L826 191" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M826 191 L130 191" stroke="#5D6C81" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M130 191 L130.0 145.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="130,140 136.11813654622506,151.47032716193158 123.88186345377494,151.47032716193158" fill="#087D78"/>
+<text x="473" y="228" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">来宾寄存器、PC、内存与设备状态</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="457" viewBox="0 0 1120 457" role="img" aria-labelledby="title description"><title id="title">尝试给新文件选择级别，两行没有同时允许的列</title><desc id="description">尝试给新文件选择级别，两行没有同时允许的列</desc>
+<rect x="1" y="1" width="1118" height="455" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">尝试给新文件选择级别，两行没有同时允许的列</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">保密模型</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="482" y="135.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">F₂ 取 1 级</text>
+<rect x="376" y="169" width="214" height="66" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="483" y="210.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">不允许</text>
+<rect x="376" y="253" width="214" height="66" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="483" y="294.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">允许</text>
+<text x="716" y="135.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">F₂ 取 2 级</text>
+<rect x="610" y="169" width="214" height="66" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="717" y="210.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">不允许</text>
+<rect x="610" y="253" width="214" height="66" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="717" y="294.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">不允许</text>
+<text x="950" y="135.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">F₂ 取 3 级</text>
+<rect x="844" y="169" width="214" height="66" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="951" y="210.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">允许</text>
+<rect x="844" y="253" width="214" height="66" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="951" y="294.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">不允许</text>
+<rect x="37" y="169" width="293" height="66" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="183.5" y="194.245" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A 能写 F₂ 吗</text>
+<text x="183.5" y="223.555" font-size="19" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3 ≤ 文件级别</text>
+<rect x="37" y="253" width="293" height="66" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="183.5" y="278.245" font-size="21" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 能读 F₂ 吗</text>
+<text x="183.5" y="307.555" font-size="19" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文件级别 ≤ 1</text>
+<text x="560" y="363.59" font-size="22" font-weight="550" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A 取 3 级，F₁ 取 2 级，B 取 1 级。等号也算允许。</text>
+<rect x="28" y="382" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="418.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从任意一列竖着读，最多一个绿色格。允许 A 写入的级别，没有一个同时允许 B 读取。</text>
+</svg>

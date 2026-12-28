@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="422" viewBox="0 0 1120 422" role="img" aria-labelledby="title description"><title id="title">同样标为 64 位，连到的是不同输入</title><desc id="description">同样标为 64 位，连到的是不同输入</desc>
+<rect x="1" y="1" width="1118" height="420" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同样标为 64 位，连到的是不同输入</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">历史接口</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="40" y="228" width="253" height="79" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="166.5" y="276.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">数据分组 64 位</text>
+<polyline points="300.0,267.0 440.4,267.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="447.0,267.0 435.0,260.6 435.0,273.4" fill="#2259A3"/>
+<rect x="454" y="225" width="200" height="87" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="554" y="277.125" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">DES</text>
+<polyline points="661.0,267.0 781.4,267.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="788.0,267.0 776.0,260.6 776.0,273.4" fill="#75439A"/>
+<rect x="795" y="228" width="279" height="79" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="934.5" y="276.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">密文分组 64 位</text>
+<rect x="311" y="109" width="486" height="69" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="554" y="152.125" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">密钥表示   56 位信息 + 8 位校验</text>
+<polyline points="554.0,181.0 554.0,212.4" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="554.0,219.0 560.4,207.0 547.6,207.0" fill="#A84B10"/>
+<rect x="28" y="347" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="383.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">横向量一组数据的宽度。竖向读密钥的表示长度，8 个校验位不会占掉明文分组里的任何字节。</text>
+</svg>

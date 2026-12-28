@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="759" viewBox="0 0 1120 759" role="img" aria-labelledby="title description"><title id="title">三个人取同一块，哪次省下了上游回传</title><desc id="description">三个人取同一块，哪次省下了上游回传</desc>
+<rect x="1" y="1" width="1118" height="757" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">三个人取同一块，哪次省下了上游回传</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">请求与数据</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="16" y="101" width="232" height="53" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="132" y="135.435" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">学生一侧</text>
+<polyline points="132.0,158.0 132.0,646.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="444" y="101" width="232" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="135.435" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">路由器 R</text>
+<polyline points="560.0,158.0 560.0,646.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="872" y="101" width="232" height="53" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="988" y="135.435" font-size="23" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">上游</text>
+<polyline points="988.0,158.0 988.0,646.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="132.0,211.0 552.3,211.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="560.0,211.0 546.0,203.6 546.0,218.4" fill="#2259A3"/>
+<circle cx="132" cy="211" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="346" y="194.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">甲先请求，R 建等待记录</text>
+<polyline points="560.0,279.0 980.3,279.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="988.0,279.0 974.0,271.6 974.0,286.4" fill="#75439A"/>
+<circle cx="560" cy="279" r="5" fill="#75439A" stroke="none" stroke-width="2"/>
+<text x="774" y="262.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">向上游问一次</text>
+<polyline points="132.0,347.0 552.3,347.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="560.0,347.0 546.0,339.6 546.0,354.4" fill="#2259A3"/>
+<circle cx="132" cy="347" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="346" y="330.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">乙也请求，加入等待集合</text>
+<text x="833.5" y="341.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此处合并，右侧没有新请求</text>
+<polyline points="988.0,415.0 567.7,415.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="560.0,415.0 574.0,422.4 574.0,407.6" fill="#75439A"/>
+<circle cx="988" cy="415" r="5" fill="#75439A" stroke="none" stroke-width="2"/>
+<text x="774" y="398.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">仅返回一份 4,000 B</text>
+<polyline points="560.0,483.0 139.7,483.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.0,483.0 146.0,490.4 146.0,475.6" fill="#007466"/>
+<circle cx="560" cy="483" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="346" y="466.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">给甲、乙各一份</text>
+<text x="833.5" y="477.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">结束等待，同时保留可用副本</text>
+<polyline points="132.0,551.0 552.3,551.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="560.0,551.0 546.0,543.6 546.0,558.4" fill="#2259A3"/>
+<circle cx="132" cy="551" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="346" y="534.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">丙随后请求</text>
+<polyline points="560.0,619.0 139.7,619.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.0,619.0 146.0,626.4 146.0,611.6" fill="#007466"/>
+<circle cx="560" cy="619" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="346" y="602.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">从缓存给丙一份</text>
+<text x="833.5" y="613.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">没有缓存时还需再问上游</text>
+<rect x="28" y="684" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="720.211" font-size="23.8" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">左侧把三个接口画在同一条时间线上。上行链路回传 4,000 B，下行三个接口合计收到 12,000 B。</text>
+</svg>

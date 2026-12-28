@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="484" viewBox="0 0 1120 484" role="img" aria-labelledby="title description"><title id="title">删掉一个名字，另外两个为何仍然可读</title><desc id="description">删掉一个名字，另外两个为何仍然可读</desc>
+<rect x="1" y="1" width="1118" height="482" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">删掉一个名字，另外两个为何仍然可读</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">目录项与文件</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="41" y="124.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一文件系统，已经改写为 15 字节并建立第三个名字</text>
+<rect x="57" y="154" width="260" height="55" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="187" y="190.125" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">file2.txt</text>
+<polyline points="320.0,181.0 527.0,240.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="410.0,198.0 436.0,224.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="436.0,198.0 410.0,224.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="57" y="236" width="260" height="55" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="187" y="272.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">hardlink.txt</text>
+<polyline points="320.0,263.0 529.4,266.9" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="536.0,267.0 524.1,260.4 523.9,273.1" fill="#007466"/>
+<rect x="57" y="318" width="260" height="55" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="187" y="354.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">hard2.txt</text>
+<polyline points="320.0,345.0 529.8,269.2" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="536.0,267.0 522.6,265.1 526.9,277.1" fill="#007466"/>
+<rect x="545" y="195" width="249" height="144" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="669.5" y="242.125" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">inode 259409</text>
+<text x="669.5" y="274.59" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">链接数 3 → 2</text>
+<text x="669.5" y="308.09" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">大小仍为 15 B</text>
+<polyline points="798.0,267.0 849.4,267.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="856.0,267.0 844.0,260.6 844.0,273.4" fill="#2259A3"/>
+<rect x="861" y="207" width="224" height="122" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="973" y="243.125" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文件内容</text>
+<text x="973" y="275.59" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Hello GeekHour</text>
+<text x="973" y="309.09" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">再加换行</text>
+<rect x="28" y="409" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="445.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">删除 file2.txt 只移除了左上角这条对应关系。下面两个名字仍然指向相同的文件对象。</text>
+</svg>

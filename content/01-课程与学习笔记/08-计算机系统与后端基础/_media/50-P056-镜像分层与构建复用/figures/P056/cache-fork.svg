@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="364" viewBox="0 0 1000 364" role="img"><title>同一组基础文件，从两份安装包处分叉</title><rect width="1000" height="364" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">同一组基础文件，从两份安装包处分叉</text>
+<polyline points="125,286 855,286 869,276 139,276 125,286" stroke="#152D47" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="white" stroke-dasharray="none"/>
+<polyline points="855,286 869,276 869,320 855,330" stroke="#152D47" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#152D47" stroke-dasharray="none"/>
+<rect x="125" y="286" width="730" height="44" rx="1" fill="#E6EDF5" stroke="#152D47" stroke-width="1.5"/>
+<text x="490.0" y="314.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">相同基础环境与工具  ·  缓存可用时复用</text>
+<polyline points="57,191 429,191 443,181 71,181 57,191" stroke="#205CA3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="white" stroke-dasharray="none"/>
+<polyline points="429,191 443,181 443,224 429,234" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="57" y="191" width="372" height="43" rx="1" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.5"/>
+<text x="243.0" y="219.3" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#205CA3" font-weight="600">COPY  5.7 的包</text>
+<polyline points="57,96 429,96 443,86 71,86 57,96" stroke="#205CA3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="white" stroke-dasharray="none"/>
+<polyline points="429,96 443,86 443,129 429,139" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<rect x="57" y="96" width="372" height="43" rx="1" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.5"/>
+<text x="243.0" y="124.3" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#205CA3" font-weight="600">RUN  用本分支的包安装</text>
+<polyline points="242,272 242,239" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="236.78041359066523,249.80536522823212 242,239 247.21958640933477,249.80536522823212" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<polyline points="242,177 242,143" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="236.78041359066523,153.80536522823212 242,143 247.21958640933477,153.80536522823212" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<polyline points="552,191 924,191 938,181 566,181 552,191" stroke="#087568" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="white" stroke-dasharray="none"/>
+<polyline points="924,191 938,181 938,224 924,234" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="552" y="191" width="372" height="43" rx="1" fill="#DCF4ED" stroke="#087568" stroke-width="1.5"/>
+<text x="738.0" y="219.3" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#087568" font-weight="600">COPY  假设的 5.8 的包</text>
+<polyline points="552,96 924,96 938,86 566,86 552,96" stroke="#087568" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="white" stroke-dasharray="none"/>
+<polyline points="924,96 938,86 938,129 924,139" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="552" y="96" width="372" height="43" rx="1" fill="#DCF4ED" stroke="#087568" stroke-width="1.5"/>
+<text x="738.0" y="124.3" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#087568" font-weight="600">RUN  用本分支的包安装</text>
+<polyline points="737,272 737,239" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="731.7804135906653,249.80536522823212 737,239 742.2195864093347,249.80536522823212" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<polyline points="737,177 737,143" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="731.7804135906653,153.80536522823212 737,143 742.2195864093347,153.80536522823212" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="493" y="221.88" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="32" fill="#B53735" font-weight="700">≠</text>
+</svg>

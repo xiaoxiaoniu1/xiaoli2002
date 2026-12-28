@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="289" viewBox="0 0 960 289"><rect width="960" height="289" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="289" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">占用一项，等对方释放另一项</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="135.0" y="84.0" width="152" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="211" y="111.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T₁</text>
+<path d="M211 209 L211.0 132.0" stroke="#245BAD" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="211,127 217.11813654622506,138.47032716193158 204.88186345377494,138.47032716193158" fill="#245BAD"/>
+<rect x="135.0" y="215.0" width="152" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="211" y="242.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">锁 x</text>
+<path d="M291 106 L665.2553331055525 230.4226173385214" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="670,232 657.1852951875453,234.18708494797315 661.045552190975,222.57567697733964" fill="#BA3F32"/>
+<rect x="675.0" y="84.0" width="152" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="751" y="111.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">T₂</text>
+<path d="M751 209 L751.0 132.0" stroke="#087D78" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="751,127 757.1181365462251,138.47032716193158 744.8818634537749,138.47032716193158" fill="#087D78"/>
+<rect x="675.0" y="215.0" width="152" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="751" y="242.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">锁 y</text>
+<path d="M671 106 L296.74466689444756 230.4226173385214" stroke="#BA3F32" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<polygon points="292,232 300.95444780902505,222.57567697733964 304.8147048124547,234.18708494797315" fill="#BA3F32"/>
+<text x="480" y="96" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#BA3F32" text-anchor="middle" font-weight="500">红线表示等待</text>
+</svg>

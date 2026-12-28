@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="492" viewBox="0 0 1120 492" role="img" aria-labelledby="title description"><title id="title">接入点移到 A 附近，为何条件变了</title><desc id="description">接入点移到 A 附近，为何条件变了</desc>
+<rect x="1" y="1" width="1118" height="490" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">接入点移到 A 附近，为何条件变了</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">覆盖边界</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="37" y="183.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AP 位于中点</text>
+<rect x="245" y="146" width="500" height="36" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<rect x="545" y="187" width="500" height="36" rx="5" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="510" y="170.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A 的可达段</text>
+<text x="863" y="213.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 的可达段</text>
+<polyline points="645.0,134.0 645.0,236.0" stroke="#A84B10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="645" y="123.245" font-size="21" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AP</text>
+<text x="37" y="313.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AP 向 A 移动</text>
+<rect x="245" y="276" width="500" height="36" rx="5" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<rect x="545" y="317" width="500" height="36" rx="5" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="510" y="300.245" font-size="21" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A 的可达段</text>
+<text x="863" y="343.245" font-size="21" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 的可达段</text>
+<polyline points="345.0,264.0 345.0,366.0" stroke="#A84B10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="345" y="253.245" font-size="21" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">AP</text>
+<text x="245" y="388.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A · 0 m</text>
+<text x="345" y="388.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">10</text>
+<text x="545" y="388.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">30</text>
+<text x="645" y="388.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">40</text>
+<text x="745" y="388.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">50</text>
+<text x="1045" y="388.245" font-size="21" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B · 80 m</text>
+<rect x="28" y="417" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="452.693" font-size="22.3" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只画 A 到 B 之间的线段。两者各自覆盖 50 m，公共区域为 30 到 50 m。下排 AP 到 B 的距离为 70 m。</text>
+</svg>

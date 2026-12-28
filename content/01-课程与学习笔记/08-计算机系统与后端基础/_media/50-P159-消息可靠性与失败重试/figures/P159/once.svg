@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img"><title>断线发生在扣减提交之后，重投怎么避免扣两次</title><rect width="1000" height="360" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">断线发生在扣减提交之后，重投怎么避免扣两次</text>
+<rect x="30" y="104" width="159" height="64" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="109.5" y="143.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">初始 8</text>
+<polyline points="196,136 305,136" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="294.1946347717679,130.78041359066523 305,136 294.1946347717679,141.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="250.5" y="126.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">处理</text>
+<rect x="315" y="73" width="383" height="131" rx="9" fill="#FFFFFF" stroke="#087568" stroke-width="2"/>
+<text x="499" y="104.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">同一事务提交</text>
+<rect x="331" y="124" width="153" height="54" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="407.5" y="158.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">库存 7</text>
+<rect x="497" y="124" width="187" height="54" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="590.5" y="157.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">1001 已处理</text>
+<polyline points="705,136 835,136" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="824.1946347717678,130.78041359066523 835,136 824.1946347717678,141.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<text x="770.0" y="126.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">确认前</text>
+<circle cx="850" cy="136" r="14" fill="#B53735"/>
+<polyline points="845,131 855,141" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="845,141 855,131" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="916" y="141.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">断线</text>
+<polyline points="851,156 851,271 633,271" stroke="#A55511" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="643.8053652282322,276.21958640933474 633,271 643.8053652282322,265.78041359066526" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#A55511" stroke-dasharray="none"/>
+<text x="744" y="253.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#A55511" font-weight="500">重投 1001</text>
+<rect x="404" y="238" width="223" height="68" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="515.5" y="279.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">查到成功标记</text>
+<polyline points="396,271 217,271" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="227.80536522823212,276.21958640933474 217,271 227.80536522823212,265.78041359066526" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="306.5" y="261.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">跳过扣减</text>
+<rect x="29" y="238" width="183" height="68" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="120.5" y="279.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">库存仍为 7</text>
+<text x="32" y="336" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="20" fill="#486076" font-weight="500">确认前先保证本次业务已经成功提交，重复投递沿同一个事件键核实。</text>
+</svg>

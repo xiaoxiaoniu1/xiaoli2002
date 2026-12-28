@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="318" viewBox="0 0 1000 318" role="img"><title>三次刷新，普通队列的内存条数都一样吗</title><rect width="1000" height="318" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">三次刷新，普通队列的内存条数都一样吗</text>
+<polyline points="168.0,100 168.0,261" stroke="#C4D3E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="168.0" y="85.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">0</text>
+<polyline points="558.0,100 558.0,261" stroke="#A55511" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="558.0" y="85.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">30,000</text>
+<polyline points="818.0,100 818.0,261" stroke="#C4D3E0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 7"/>
+<text x="818.0" y="85.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">50,000</text>
+<text x="94" y="131.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">14:28</text>
+<polyline points="168,125 351.06600000000003,125" stroke="#205CA3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="351.06600000000003" cy="125" r="8" fill="#205CA3"/>
+<text x="370.06600000000003" y="131" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#205CA3" font-weight="600">14,082</text>
+<text x="94" y="190.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">14:44</text>
+<polyline points="168,184 541.815,184" stroke="#205CA3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="541.815" cy="184" r="8" fill="#205CA3"/>
+<text x="576.815" y="190" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#205CA3" font-weight="600">28,755</text>
+<text x="94" y="249.8" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="20" fill="#152D47" font-weight="600">14:58</text>
+<polyline points="168,243 817.558,243" stroke="#205CA3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="817.558" cy="243" r="8" fill="#205CA3"/>
+<text x="836.558" y="249" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="19" fill="#205CA3" font-weight="600">49,966</text>
+<text x="32" y="296" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="18" fill="#486076" font-weight="500">左侧为原片时间，横轴是 In memory 的消息条数。虚线标出 30 000，便于比较。</text>
+</svg>

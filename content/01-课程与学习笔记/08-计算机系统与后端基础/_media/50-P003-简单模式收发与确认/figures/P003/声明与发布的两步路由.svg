@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="t d"><title id="t">发出 hello 之前，队列名已经成为一条路由规则</title>
+<desc id="d">先在连接中打开通道并声明 jiandan，再从默认交换机按同名键路由 hello</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="356" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">发出 hello 之前，队列名已经成为一条路由规则</text>
+<rect x="24" y="70" width="257" height="245" rx="10" fill="#f1f5f9" stroke="#c4d2de" stroke-width="1.5"/>
+<text x="152" y="101.5" text-anchor="middle" font-size="19" font-weight="600" fill="#152c46">Dial 建立的连接</text>
+<rect x="42" y="120" width="221" height="172" rx="10" fill="#ffffff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="153" y="150.1" text-anchor="middle" font-size="18" font-weight="450" fill="#2452ad">AMQP 通道 ch</text>
+<rect x="56" y="165" width="193" height="42" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="152.5" y="192.1" text-anchor="middle" font-size="18" font-weight="550" fill="#006f63">声明 jiandan</text>
+<rect x="56" y="235" width="193" height="42" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="152.5" y="262.1" text-anchor="middle" font-size="18" font-weight="550" fill="#2452ad">发布 hello</text>
+<polyline points="249,186 311,186 311,112 664,112" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="664,112 653.4,117.5 653.4,106.5"/>
+<text x="484" y="98.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">① 先声明，自动按队列名绑定</text>
+<rect x="664" y="76" width="228" height="73" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="778.0" y="106.1" text-anchor="middle" font-size="18" font-weight="550" fill="#006f63">队列 jiandan</text>
+<text x="778.0" y="131.1" text-anchor="middle" font-size="18" font-weight="550" fill="#006f63">等待消息</text>
+<polyline points="249,256 350,256" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="350,256 339.4,261.5 339.4,250.5"/>
+<text x="424" y="202.1" text-anchor="middle" font-size="18" font-weight="450" fill="#2452ad">② 指定空串</text>
+<rect x="350" y="224" width="150" height="64" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="425.0" y="249.6" text-anchor="middle" font-size="18" font-weight="550" fill="#2452ad">默认交换机</text>
+<text x="425.0" y="274.6" text-anchor="middle" font-size="18" font-weight="550" fill="#2452ad">&quot;&quot;</text>
+<polyline points="500,243 546,243 546,190 781,190 781,149" stroke="#006f63" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#006f63" points="781,149 786.5,159.6 775.5,159.6"/>
+<text x="659" y="176.1" text-anchor="middle" font-size="18" font-weight="450" fill="#006f63">键 jiandan 命中</text>
+<polyline points="500,272 601,272 601,287 683,287" stroke="#ab361c" fill="none" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polygon fill="#ab361c" points="683,287 672.4,292.5 672.4,281.5"/>
+<text x="606" y="260.1" text-anchor="middle" font-size="18" font-weight="450" fill="#ab361c">键 jiandna</text>
+<rect x="683" y="262" width="209" height="50" rx="10" fill="#fff0e9" stroke="#ab361c" stroke-width="1.5"/>
+<text x="787.5" y="293.1" text-anchor="middle" font-size="18" font-weight="550" fill="#ab361c">没有同名目标</text>
+<text x="460" y="340.1" text-anchor="middle" font-size="18" font-weight="450" fill="#455f77">实线跟随现场输入。虚线只改路由键，假设没有另一个拼错名字的队列。</text>
+</g></svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="467" viewBox="0 0 1120 467" role="img" aria-labelledby="title description"><title id="title">沿着根、Bob、B₁ 逐级检查</title><desc id="description">沿着根、Bob、B₁ 逐级检查</desc>
+<rect x="1" y="1" width="1118" height="465" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿着根、Bob、B₁ 逐级检查</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">证书路径</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="37" y="128" width="312" height="102" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="193" y="170.875" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">根 C</text>
+<text x="193" y="203.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本地已选定信任锚</text>
+<rect x="404" y="128" width="312" height="102" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="170.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">中间机构 Bob</text>
+<text x="560" y="203.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">有签发资格和相应用途</text>
+<polyline points="354.0,179.0 392.4,179.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="399.0,179.0 387.0,172.6 387.0,185.4" fill="#007466"/>
+<rect x="771" y="128" width="312" height="102" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="927" y="170.875" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">站点 B₁</text>
+<text x="927" y="203.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">核实服务名和用途</text>
+<polyline points="721.0,179.0 759.4,179.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="766.0,179.0 754.0,172.6 754.0,185.4" fill="#75439A"/>
+<polyline points="562.0,235.0 562.0,289.4" stroke="#B23547" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="562.0,296.0 568.4,284.0 555.6,284.0" fill="#B23547"/>
+<rect x="310" y="300" width="504" height="67" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="562" y="341.09" font-size="22" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">若 Bob 只是普通终端证书，此路径到此停止</text>
+<text x="185" y="276.245" font-size="21" font-weight="500" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">检查签发关系</text>
+<text x="920" y="276.245" font-size="21" font-weight="500" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">另验本次持钥证明</text>
+<rect x="28" y="392" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="428.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">绿色节点要同时满足路径和用途约束。仅有一张签名有效的证书，不会自动赋予继续签发的资格。</text>
+</svg>

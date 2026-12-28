@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="268" viewBox="0 0 1000 268" role="img"><title>第一次重启，系统交换机还在，队列消失了</title><rect width="1000" height="268" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">第一次重启，系统交换机还在，队列消失了</text>
+<text x="199" y="90.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="600">重启前</text>
+<rect x="44" y="111" width="313" height="51" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="200.5" y="143.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">系统交换机存在</text>
+<text x="781" y="90.46000000000001" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="600">同一代理重启后</text>
+<rect x="626" y="111" width="313" height="51" rx="10" fill="#F0E9FC" stroke="#674F9B" stroke-width="1.6"/>
+<text x="782.5" y="143.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#674F9B" font-weight="600">系统交换机存在</text>
+<rect x="44" y="186" width="313" height="52" rx="10" fill="#FFF0D9" stroke="#A55511" stroke-width="1.6"/>
+<text x="200.5" y="219.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#A55511" font-weight="600">simple.queue  ·  Transient</text>
+<polyline points="364,137 620,137" stroke="#674F9B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="609.1946347717678,131.78041359066523 620,137 609.1946347717678,142.21958640933477" stroke="#674F9B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#674F9B" stroke-dasharray="none"/>
+<text x="492.0" y="127.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#674F9B" font-weight="600">仍在</text>
+<polyline points="364,210 594,210" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="583.1946347717678,204.78041359066523 594,210 583.1946347717678,215.21958640933477" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<text x="479.0" y="200.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">未恢复</text>
+<circle cx="607" cy="210" r="14" fill="#B53735"/>
+<polyline points="602,205 612,215" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="602,215 612,205" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="627" y="186" width="313" height="52" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="783.5" y="219.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">Queues = 0</text>
+</svg>

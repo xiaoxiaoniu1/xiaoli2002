@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="277" viewBox="0 0 1000 277" role="img"><title>同一批发出的三条消息，等待时间并不相等</title><rect width="1000" height="277" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">同一批发出的三条消息，等待时间并不相等</text>
+<text x="100" y="128.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="500">消息 1</text>
+<rect x="180" y="113" width="576" height="18" rx="2" fill="#FFF0D9" stroke="#A55511" stroke-width="1"/>
+<rect x="756" y="113" width="144" height="18" rx="1" fill="#087568" stroke="none" stroke-width="2"/>
+<circle cx="180" cy="122" r="7" fill="#205CA3"/>
+<text x="100" y="177.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="500">消息 2</text>
+<rect x="468" y="162" width="288" height="18" rx="2" fill="#FFF0D9" stroke="#A55511" stroke-width="1"/>
+<rect x="756" y="162" width="144" height="18" rx="1" fill="#087568" stroke="none" stroke-width="2"/>
+<circle cx="468" cy="171" r="7" fill="#205CA3"/>
+<text x="100" y="226.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#152D47" font-weight="500">消息 3</text>
+<rect x="756" y="211" width="144" height="18" rx="1" fill="#087568" stroke="none" stroke-width="2"/>
+<circle cx="756" cy="220" r="7" fill="#205CA3"/>
+<text x="180" y="84.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">到达 0</text>
+<text x="468" y="84.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">到达 2</text>
+<text x="756" y="84.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">发出 4</text>
+<text x="900" y="84.12" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="18" fill="#486076" font-weight="500">收到 5</text>
+<text x="32" y="261" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="18" fill="#486076" font-weight="500">横轴单位为毫秒。蓝点表示到达，橙色表示凑批，绿色表示发送到接收。</text>
+</svg>

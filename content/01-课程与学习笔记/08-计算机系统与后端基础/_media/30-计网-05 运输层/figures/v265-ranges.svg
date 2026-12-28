@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="418" viewBox="0 0 1120 418" role="img" aria-labelledby="title description"><title id="title">同样的数字可以分别出现在 TCP 和 UDP 中</title><desc id="description">同样的数字可以分别出现在 TCP 和 UDP 中</desc>
+<rect x="1" y="1" width="1118" height="416" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同样的数字可以分别出现在 TCP 和 UDP 中</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16 位端口</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="45" y="190.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">TCP</text>
+<rect x="157" y="151" width="227.5" height="60" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="271.25" y="188.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0–1023</text>
+<rect x="385.5" y="151" width="379.833" height="60" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="575.917" y="188.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1024–49151</text>
+<rect x="766.333" y="151" width="303.667" height="60" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="918.667" y="188.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">49152–65535</text>
+<text x="45" y="282.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">UDP</text>
+<rect x="157" y="243" width="227.5" height="60" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="271.25" y="280.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0–1023</text>
+<rect x="385.5" y="243" width="379.833" height="60" rx="3" fill="#54697B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="575.917" y="280.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1024–49151</text>
+<rect x="766.333" y="243" width="303.667" height="60" rx="3" fill="#007466" stroke="#FFFFFF" stroke-width="1"/>
+<text x="918.667" y="280.935" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">49152–65535</text>
+<text x="270" y="126.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">熟知</text>
+<text x="575" y="126.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">登记</text>
+<text x="911" y="126.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">动态或私有</text>
+<polyline points="769.0,141.0 769.0,315.0" stroke="#A84B10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="770" y="338.245" font-size="21" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">49152</text>
+<rect x="28" y="343" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="379.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两行分别编号，各有 65 536 个数值。图中区段为便于阅读未按数量等比例绘制。</text>
+</svg>

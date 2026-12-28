@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="502" viewBox="0 0 1120 502" role="img" aria-labelledby="title description"><title id="title">哪台设备要为这次通信留下状态</title><desc id="description">哪台设备要为这次通信留下状态</desc>
+<rect x="1" y="1" width="1118" height="500" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">哪台设备要为这次通信留下状态</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">连接的位置</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="43" y="126.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">虚电路示例　在中间交换节点换标识</text>
+<rect x="37" y="152" width="312" height="92" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="193" y="189.875" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">到达入接口 1</text>
+<text x="193" y="222.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">携带标识 7</text>
+<rect x="404" y="152" width="312" height="92" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="560" y="189.875" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本节点查表</text>
+<text x="560" y="222.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">(1, 7) → (3, 12)</text>
+<polyline points="354.0,198.0 392.4,198.0" stroke="#75439A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="399.0,198.0 387.0,191.6 387.0,204.4" fill="#75439A"/>
+<rect x="771" y="152" width="312" height="92" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="927" y="189.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">经出接口 3</text>
+<text x="927" y="222.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">换成标识 12</text>
+<polyline points="721.0,198.0 759.4,198.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="766.0,198.0 754.0,191.6 754.0,204.4" fill="#007466"/>
+<text x="43" y="295.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">普通 IP 承载 TCP　中途按目的 IP 转发</text>
+<rect x="37" y="320" width="312" height="92" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="193" y="357.875" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">主机 A</text>
+<text x="193" y="390.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">保存 TCP 状态</text>
+<rect x="404" y="320" width="312" height="92" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="560" y="357.875" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP 路由器</text>
+<text x="560" y="390.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">查本机通用转发表</text>
+<polyline points="354.0,366.0 392.4,366.0" stroke="#54697B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="399.0,366.0 387.0,359.6 387.0,372.4" fill="#54697B"/>
+<rect x="771" y="320" width="312" height="92" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="927" y="357.875" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">主机 B</text>
+<text x="927" y="390.34" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">保存 TCP 状态</text>
+<polyline points="721.0,366.0 759.4,366.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="766.0,366.0 754.0,359.6 754.0,372.4" fill="#007466"/>
+<rect x="28" y="427" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="462.625" font-size="22.1" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">紫格若丢失了这条虚电路的映射，标识 7 本身指不出下一步。灰格无须为两端的每条 TCP 连接另建电路。</text>
+</svg>

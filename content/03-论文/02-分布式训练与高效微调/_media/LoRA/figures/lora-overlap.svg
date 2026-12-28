@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 475" width="900" height="475" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" fill="#18354a" font-size="21">
+<title>相似度等于 1，两个空间就一样大吗？</title>
+<rect width="900" height="475" rx="18" fill="#f7fafc"/>
+<path d="M34 35h6v26h-6z" fill="#00776b"/>
+<text x="54" y="58" font-size="27" font-weight="650">相似度等于 1，两个空间就一样大吗？</text>
+<path d="M34 85H866" stroke="#cfdae1"/>
+<path d="M450 110V385" stroke="#cfdae1"/>
+<g text-anchor="middle" font-size="21" font-weight="600">
+<text x="222" y="129">一条线完全落在一个平面内</text><text x="675" y="129">两个平面只共享一条线</text></g>
+<g transform="translate(223 249)">
+<path d="M-174 44L-95 -42L174 -42L95 44Z" fill="#d5eee9" stroke="#559d97" stroke-width="2"/>
+<path d="M-139 0H147" stroke="#a74716" stroke-width="5"/>
+<path d="M0 0L32 -34" stroke="#00776b" stroke-width="3"/><path d="M33 -36L30 -24L22 -31Z" fill="#00776b"/>
+<path d="M150 0L136 -7V7Z" fill="#a74716"/>
+<circle r="4" fill="#14374c"/><text x="112" y="-12" fill="#873412">e₁</text><text x="9" y="-50" fill="#006e63">e₂</text>
+</g>
+<g transform="translate(675 249)">
+<path d="M-174 44L-95 -42L174 -42L95 44Z" fill="#d5eee9" stroke="#559d97" stroke-width="2"/>
+<path d="M-122 -72H122V72H-122Z" fill="#abc5e0" fill-opacity=".53" stroke="#5e81ae" stroke-width="2"/>
+<path d="M0 0L32 -34" stroke="#00776b" stroke-width="3"/><path d="M33 -36L30 -24L22 -31Z" fill="#00776b"/>
+<path d="M0 0V-71" stroke="#245a9a" stroke-width="3"/><path d="M0 -74L-6 -62H6Z" fill="#245a9a"/>
+<path d="M-122 0H122" stroke="#a74716" stroke-width="5"/><path d="M124 0L110 -7V7Z" fill="#a74716"/>
+<circle r="4" fill="#14374c"/><text x="89" y="-12" fill="#873412">e₁</text><text x="41" y="-28" fill="#006e63">e₂</text><text x="-35" y="-49" fill="#204c82">e₃</text>
+</g>
+<g text-anchor="middle" font-weight="600" font-size="23"><text x="223" y="371">1 / min(1, 2) = 1</text><text x="675" y="371">1 / min(2, 2) = 0.5</text></g>
+<path d="M34 408H866" stroke="#cfdae1"/><text x="36" y="447" fill="#496073" font-size="19">两例都只共享 e₁。分母取较小的维度，左边的 1 表示完整包含，无法说明维度相同。</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="225" viewBox="0 0 960 225"><rect width="960" height="225" fill="#F8FAFC"/><rect x="0" y="0" width="9" height="225" fill="#087D78"/>
+<text x="34" y="37" font-size="25" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="start" font-weight="700">8191 开始的两个字节落在不同块</text>
+<path d="M34 56 L930 56" stroke="#C2CED9" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="86" y="100" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">8188</text>
+<rect x="35.0" y="126.0" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="86" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">4092</text>
+<text x="198" y="100" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">8189</text>
+<rect x="147.0" y="126.0" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="198" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">4093</text>
+<text x="310" y="100" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">8190</text>
+<rect x="259.0" y="126.0" width="102" height="40" fill="#245BAD" stroke="none" stroke-width="2" rx="7"/>
+<text x="310" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">4094</text>
+<text x="422" y="100" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">8191</text>
+<rect x="371.0" y="126.0" width="102" height="40" fill="#BA3F32" stroke="none" stroke-width="2" rx="7"/>
+<text x="422" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">4095</text>
+<text x="534" y="100" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">8192</text>
+<rect x="483.0" y="126.0" width="102" height="40" fill="#BA3F32" stroke="none" stroke-width="2" rx="7"/>
+<text x="534" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">0</text>
+<text x="646" y="100" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">8193</text>
+<rect x="595.0" y="126.0" width="102" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="646" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">1</text>
+<text x="758" y="100" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">8194</text>
+<rect x="707.0" y="126.0" width="102" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="758" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">2</text>
+<text x="870" y="100" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">8195</text>
+<rect x="819.0" y="126.0" width="102" height="40" fill="#087D78" stroke="none" stroke-width="2" rx="7"/>
+<text x="870" y="153.0" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="white" text-anchor="middle" font-weight="500">3</text>
+<path d="M478 68 L478 204" stroke="#18344A" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="245" y="202" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">块 1 内部偏移</text>
+<text x="705" y="202" font-size="21" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#18344A" text-anchor="middle" font-weight="500">块 2 内部偏移</text>
+</svg>

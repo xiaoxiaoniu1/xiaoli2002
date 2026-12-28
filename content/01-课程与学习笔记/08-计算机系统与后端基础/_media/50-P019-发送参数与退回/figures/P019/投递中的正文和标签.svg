@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="362" viewBox="0 0 920 362" role="img" aria-labelledby="t d"><title id="t">第二轮的 xxx 是正文，走的是键 x1</title>
+<desc id="d">实际输入 xxx 走 x1，收到的 Body 由三个 0x78 构成，类型标签为 xxxType</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="1" y="1" width="918" height="360" rx="16" fill="#fbfcfe" stroke="#d1dbe5" stroke-width="1.5"/>
+<rect x="24" y="22" width="6" height="25" rx="3" fill="#006f63" stroke="#006f63" stroke-width="1.5"/>
+<text x="44" y="43.2" text-anchor="start" font-size="24" font-weight="650" fill="#152c46">第二轮的 xxx 是正文，走的是键 x1</text>
+<rect x="26" y="79" width="209" height="69" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="130.5" y="107.1" text-anchor="middle" font-size="18" font-weight="550" fill="#006f63">命令行传入 xxx</text>
+<text x="130.5" y="132.1" text-anchor="middle" font-size="18" font-weight="550" fill="#006f63">正文 3 字节</text>
+<polyline points="235,113 342,113" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="342,113 331.4,118.5 331.4,107.5"/>
+<rect x="342" y="79" width="226" height="69" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="455.0" y="107.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">默认交换机</text>
+<text x="455.0" y="133.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">按 x1 找队列</text>
+<polyline points="568,113 690,113" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="690,113 679.4,118.5 679.4,107.5"/>
+<rect x="690" y="79" width="201" height="69" rx="10" fill="#eaf1ff" stroke="#2452ad" stroke-width="1.5"/>
+<text x="790.5" y="120.0" text-anchor="middle" font-size="19" font-weight="550" fill="#2452ad">队列 x1</text>
+<polyline points="790,148 790,196" stroke="#2452ad" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="none"/>
+<polygon fill="#2452ad" points="790,196 784.5,185.4 795.5,185.4"/>
+<rect x="26" y="196" width="865" height="137" rx="10" fill="#ffffff" stroke="#c4d2de" stroke-width="1.5"/>
+<text x="48" y="228.8" text-anchor="start" font-size="20" font-weight="650" fill="#152c46">Delivery</text>
+<text x="211" y="228.1" text-anchor="start" font-size="18" font-weight="450" fill="#2452ad">RoutingKey = x1</text>
+<text x="451" y="228.1" text-anchor="start" font-size="18" font-weight="450" fill="#006f63">MessageId = msg01</text>
+<text x="712" y="228.1" text-anchor="start" font-size="18" font-weight="450" fill="#455f77">自动确认</text>
+<text x="48" y="274.1" text-anchor="start" font-size="18" font-weight="450" fill="#006f63">Body</text>
+<rect x="121" y="247" width="80" height="36" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="161.0" y="270.8" text-anchor="middle" font-size="17" font-weight="550" fill="#006f63">0x78</text>
+<text x="161" y="310.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">x</text>
+<rect x="213" y="247" width="80" height="36" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="253.0" y="270.8" text-anchor="middle" font-size="17" font-weight="550" fill="#006f63">0x78</text>
+<text x="253" y="310.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">x</text>
+<rect x="305" y="247" width="80" height="36" rx="10" fill="#e1f6ee" stroke="#006f63" stroke-width="1.5"/>
+<text x="345.0" y="270.8" text-anchor="middle" font-size="17" font-weight="550" fill="#006f63">0x78</text>
+<text x="345" y="310.1" text-anchor="middle" font-size="18" font-weight="600" fill="#006f63">x</text>
+<text x="436" y="273.1" text-anchor="start" font-size="18" font-weight="450" fill="#455f77">ContentType = xxxType</text>
+<text x="436" y="310.1" text-anchor="start" font-size="18" font-weight="450" fill="#455f77">标签随消息传递，字节仍需应用解释。</text>
+</g></svg>

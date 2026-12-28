@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="349" viewBox="0 0 1000 349" role="img"><title>主机进入 Web 与 Web 找数据库走两条路径</title><rect width="1000" height="349" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">主机进入 Web 与 Web 找数据库走两条路径</text>
+<rect x="313" y="81" width="658" height="236" rx="9" fill="#FFFFFF" stroke="#C4D3E0" stroke-width="2"/>
+<text x="639" y="117.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#152D47" font-weight="600">同一个 Compose 项目网络</text>
+<rect x="25" y="147" width="199" height="75" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="124.5" y="178.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">主机入口</text>
+<text x="124.5" y="205.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">127.0.0.1:8090</text>
+<rect x="359" y="148" width="202" height="75" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="460.0" y="179.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">web</text>
+<text x="460.0" y="206.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">监听 8090</text>
+<polyline points="227,185 354,185" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="343.1946347717679,179.78041359066523 354,185 343.1946347717679,190.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="290.5" y="175.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">发布</text>
+<path d="M765 143v80a90.0 11 0 0 0 180 0v-80" fill="#DCF4ED" stroke="#087568" stroke-width="2"/><ellipse cx="855.0" cy="143" rx="90.0" ry="11" fill="#fff" stroke="#087568" stroke-width="2"/>
+<text x="855.0" y="197.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">mysql  /  3306</text>
+<polyline points="566,185 760,185" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="749.1946347717678,179.78041359066523 760,185 749.1946347717678,190.21958640933477" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="663.0" y="175.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">mysql:3306</text>
+<polyline points="461,227 461,279 711,279 711,211 583,211" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="593.8053652282322,216.21958640933477 583,211 593.8053652282322,205.78041359066523" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<circle cx="582" cy="211" r="14" fill="#B53735"/>
+<polyline points="577,206 587,216" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="577,216 587,206" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="582" y="265.46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">localhost:3306</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="291" viewBox="0 0 1000 291" role="img"><title>谁先启动都走到同一个队列</title><rect width="1000" height="291" rx="18" fill="#F8FAFD"/>
+<rect x="30" y="23" width="6" height="27" rx="3" fill="#087568" stroke="none" stroke-width="2"/>
+<text x="51" y="46" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="start" font-size="25" fill="#152D47" font-weight="700">谁先启动都走到同一个队列</text>
+<rect x="24" y="131" width="162" height="69" rx="10" fill="#E0EDFC" stroke="#205CA3" stroke-width="1.6"/>
+<text x="105.0" y="172.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#205CA3" font-weight="600">接收端先到</text>
+<polyline points="191,166 351,166" stroke="#205CA3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="340.1946347717679,160.78041359066523 351,166 340.1946347717679,171.21958640933477" stroke="#205CA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#205CA3" stroke-dasharray="none"/>
+<text x="271.0" y="156.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#205CA3" font-weight="600">三项 false</text>
+<path d="M357 113v100a122.5 11 0 0 0 245 0v-100" fill="#DCF4ED" stroke="#087568" stroke-width="2"/><ellipse cx="479.5" cy="113" rx="122.5" ry="11" fill="#fff" stroke="#087568" stroke-width="2"/>
+<text x="479.5" y="163.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">simple.queue</text>
+<text x="479.5" y="190.64" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">已创建</text>
+<rect x="788" y="68" width="181" height="56" rx="10" fill="#DCF4ED" stroke="#087568" stroke-width="1.6"/>
+<text x="878.5" y="103.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#087568" font-weight="600">发送端声明</text>
+<polyline points="782,96 625,96" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="635.8053652282322,101.21958640933477 625,96 635.8053652282322,90.78041359066523" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<text x="703.5" y="86.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#087568" font-weight="600">同属性复用</text>
+<polyline points="625,96 569,96 569,111" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="574.2195864093347,100.19463477176788 569,111 563.7804135906653,100.19463477176788" stroke="#087568" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#087568" stroke-dasharray="none"/>
+<rect x="788" y="207" width="181" height="56" rx="10" fill="#FDE7E4" stroke="#B53735" stroke-width="1.6"/>
+<text x="878.5" y="242.14" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="21" fill="#B53735" font-weight="600">发送端声明</text>
+<polyline points="782,235 625,235" stroke="#B53735" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="635.8053652282322,240.21958640933477 625,235 635.8053652282322,229.78041359066523" stroke="#B53735" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#B53735" stroke-dasharray="none"/>
+<text x="703.5" y="225.0" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="19" fill="#B53735" font-weight="600">属性冲突</text>
+<circle cx="609" cy="235" r="14" fill="#B53735"/>
+<polyline points="604,230 614,240" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="604,240 614,230" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+</svg>
