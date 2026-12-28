@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="492" viewBox="0 0 1120 492" role="img" aria-labelledby="title description"><title id="title">PPP 外面有时还套着一层以太网</title><desc id="description">PPP 外面有时还套着一层以太网</desc>
+<rect x="1" y="1" width="1118" height="490" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">PPP 外面有时还套着一层以太网</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">链路封装</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="43" y="121.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">R1 和 R2 之间的直接点到点链路</text>
+<rect x="40" y="141" width="188.091" height="55" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="134.545" y="176.435" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">PPP 帧头</text>
+<rect x="229.091" y="141" width="660.818" height="55" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="560" y="176.435" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP 分组</text>
+<rect x="890.909" y="141" width="188.091" height="55" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="985.455" y="176.435" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">检错与边界</text>
+<text x="42" y="232.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">这里只画该段链路。两端之间没有第三个候选接收者，无需用以太网目的 MAC 来选择。</text>
+<text x="43" y="278.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">家庭接入示例，PPPoE 会话阶段</text>
+<rect x="40" y="298" width="188.091" height="55" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="134.545" y="333.435" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">以太网头</text>
+<rect x="229.091" y="298" width="188.091" height="55" rx="3" fill="#FFEDD7" stroke="#FFFFFF" stroke-width="1"/>
+<text x="323.636" y="333.435" font-size="23" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">PPPoE</text>
+<rect x="418.182" y="298" width="188.091" height="55" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="512.727" y="333.435" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">PPP 协议</text>
+<rect x="607.273" y="298" width="377.182" height="55" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="796.364" y="333.435" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">IP 分组</text>
+<rect x="985.455" y="298" width="93.5455" height="55" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="1032.73" y="333.435" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">FCS</text>
+<text x="42" y="389.59" font-size="22" font-weight="500" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">外层 MAC 地址解决本段交付。PPPoE 会话标识配合两端地址区分会话，PPP 协议字段说明内层类型。</text>
+<rect x="28" y="417" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="453.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">绿色表示两例希望运送的内容。比较外框而非框的宽度，字段已经合并，未按字节比例绘制。</text>
+</svg>

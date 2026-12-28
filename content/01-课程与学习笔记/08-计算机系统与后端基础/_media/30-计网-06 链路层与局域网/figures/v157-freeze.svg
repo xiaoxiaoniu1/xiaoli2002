@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="508" viewBox="0 0 1120 508" role="img" aria-labelledby="title description"><title id="title">冻结的是剩余三个时隙</title><desc id="description">冻结的是剩余三个时隙</desc>
+<rect x="1" y="1" width="1118" height="506" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">冻结的是剩余三个时隙</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">无线退避</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="42" y="124.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">共同等完最初 DIFS 后开始计时，单位 μs</text>
+<text x="65" y="160.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<text x="114" y="160.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">9</text>
+<text x="552" y="160.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">89</text>
+<text x="607" y="160.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">99</text>
+<text x="717" y="160.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">119</text>
+<text x="871" y="160.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">147</text>
+<text x="1019" y="160.9" font-size="20" font-weight="600" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">174</text>
+<rect x="65" y="183" width="48.3448" height="64" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="114.345" y="183" width="437.621" height="64" rx="3" fill="#E1EFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="333.655" y="222.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第一站 DATA</text>
+<rect x="552.966" y="183" width="53.8276" height="64" rx="3" fill="#FFEDD7" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="607.793" y="183" width="108.655" height="64" rx="3" fill="#D9F3EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="662.621" y="222.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ACK</text>
+<rect x="717.448" y="183" width="152.517" height="64" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="794.207" y="222.935" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">DIFS</text>
+<rect x="870.966" y="183" width="147.034" height="64" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="944.983" y="222.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">余下 3 格</text>
+<rect x="65" y="265" width="48.3448" height="56" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="114.345" y="265" width="755.621" height="56" rx="3" fill="#EBF1F6" stroke="#FFFFFF" stroke-width="1"/>
+<text x="492.655" y="300.935" font-size="23" font-weight="600" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第二站冻结，计数停在 3</text>
+<rect x="870.966" y="265" width="48.3448" height="56" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="895.638" y="300.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<rect x="920.31" y="265" width="48.3448" height="56" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="944.983" y="300.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="969.655" y="265" width="48.3448" height="56" rx="3" fill="#F0E7FC" stroke="#FFFFFF" stroke-width="1"/>
+<text x="994.328" y="300.935" font-size="23" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0</text>
+<polyline points="262.0,326.0 262.0,375.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="280" y="365.59" font-size="22" font-weight="600" fill="#B23547" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">若彼此隐藏，第二站可能在 36 μs 就开始发</text>
+<text x="556" y="413.59" font-size="22" font-weight="600" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">89 到 99 是较短的 SIFS。ACK 在 119 结束，第二站还要等足 28 才能继续减。</text>
+<rect x="28" y="433" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="469.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">看得见第一站时，第二站从 147 再等 3 × 9，于 174 起发。先前已经减掉的第一格不用重来。</text>
+</svg>

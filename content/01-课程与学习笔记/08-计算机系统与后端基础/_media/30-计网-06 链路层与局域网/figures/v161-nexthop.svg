@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="479" viewBox="0 0 1120 479" role="img" aria-labelledby="title description"><title id="title">同一个网关，送往两台不同主机</title><desc id="description">同一个网关，送往两台不同主机</desc>
+<rect x="1" y="1" width="1118" height="477" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一个网关，送往两台不同主机</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">首跳地址</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="31" y="104" width="560" height="280" rx="13" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="311" y="143.935" font-size="23" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">校园 68.80.2.0/24</text>
+<rect x="55" y="187" width="192" height="117" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="151" y="237.375" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">笔记本</text>
+<text x="151" y="269.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">68.80.2.6</text>
+<rect x="405" y="187" width="161" height="117" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="485.5" y="237.375" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">网关 G</text>
+<text x="485.5" y="269.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">68.80.2.1</text>
+<polyline points="248.0,214.0 394.4,214.0" stroke="#A84B10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="401.0,214.0 389.0,207.6 389.0,220.4" fill="#A84B10"/>
+<text x="325" y="200.9" font-size="20" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">G 的 MAC</text>
+<polyline points="569.0,214.0 639.0,214.0 741.0,177.0 775.4,177.0" stroke="#A84B10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="782.0,177.0 770.0,170.6 770.0,183.4" fill="#A84B10"/>
+<rect x="789" y="121" width="284" height="111" rx="12" fill="#FFEDD7" stroke="none" stroke-width="1.5"/>
+<text x="931" y="168.375" font-size="25" font-weight="650" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">DNS · UDP 53</text>
+<text x="931" y="200.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">68.80.3.53</text>
+<polyline points="248.0,275.0 394.4,275.0" stroke="#75439A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="401.0,275.0 389.0,268.6 389.0,281.4" fill="#75439A"/>
+<text x="325" y="261.9" font-size="20" font-weight="600" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">G 的 MAC</text>
+<polyline points="569.0,275.0 639.0,275.0 741.0,313.0 775.4,313.0" stroke="#75439A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="782.0,313.0 770.0,306.6 770.0,319.4" fill="#75439A"/>
+<rect x="789" y="257" width="284" height="111" rx="12" fill="#F0E7FC" stroke="none" stroke-width="1.5"/>
+<text x="931" y="304.375" font-size="25" font-weight="650" fill="#75439A" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Web · TCP 80</text>
+<text x="931" y="336.84" font-size="22" font-weight="500" fill="#122C42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">64.233.169.105</text>
+<text x="312" y="356.59" font-size="22" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ARP 问 G，缓存未过期可复用</text>
+<rect x="28" y="404" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="440.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿每条线读两遍。第一跳交给 G，IP 目的地才是右边两台主机之一。图中省略 G 以外的中继。</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="481" viewBox="0 0 1120 481" role="img" aria-labelledby="title description"><title id="title">第二条上行能把完成时间减半吗</title><desc id="description">第二条上行能把完成时间减半吗</desc>
+<rect x="1" y="1" width="1118" height="479" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">第二条上行能把完成时间减半吗</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">分流试算</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="40" y="151.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">一用一备</text>
+<rect x="259" y="111" width="599" height="33" rx="3" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="259" y="111" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="334" y="134.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="409" y="111" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="484" y="134.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="559" y="111" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="634" y="134.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="709" y="111" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="784" y="134.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="259" y="147" width="599" height="33" rx="3" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="559" y="169.9" font-size="20" font-weight="500" fill="#455E73" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">备用链路没有转发</text>
+<text x="971" y="153.315" font-size="27" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1.6 ms</text>
+<text x="40" y="247.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两路、分配偏斜</text>
+<rect x="259" y="207" width="599" height="33" rx="3" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="259" y="207" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="334" y="230.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="409" y="207" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="484" y="230.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="559" y="207" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="634" y="230.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="259" y="243" width="599" height="33" rx="3" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="259" y="243" width="149" height="33" rx="3" fill="#75439A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="334" y="266.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<text x="971" y="249.315" font-size="27" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1.2 ms</text>
+<text x="40" y="343.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">两路、均匀分配</text>
+<rect x="259" y="303" width="599" height="33" rx="3" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="259" y="303" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="334" y="326.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="409" y="303" width="149" height="33" rx="3" fill="#2259A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="484" y="326.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="259" y="339" width="599" height="33" rx="3" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<rect x="259" y="339" width="149" height="33" rx="3" fill="#75439A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="334" y="362.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<rect x="409" y="339" width="149" height="33" rx="3" fill="#75439A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="484" y="362.745" font-size="21" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 MB</text>
+<text x="971" y="345.315" font-size="27" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0.8 ms</text>
+<rect x="28" y="406" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="442.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一行的两条链路并行工作，每个色块占用 0.4 ms。汇总需要等到更长的一条发完。</text>
+</svg>

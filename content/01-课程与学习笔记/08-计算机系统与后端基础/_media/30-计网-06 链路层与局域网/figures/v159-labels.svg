@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="433" viewBox="0 0 1120 433" role="img" aria-labelledby="title description"><title id="title">改一段标签，需要两端的表同时对上</title><desc id="description">改一段标签，需要两端的表同时对上</desc>
+<rect x="1" y="1" width="1118" height="431" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">改一段标签，需要两端的表同时对上</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">标签交换</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="79" y="146.935" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">旧表</text>
+<rect x="145" y="110" width="207" height="58" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="248.5" y="147.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入口发 0.50</text>
+<polyline points="353.0,139.0 420.4,139.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="427.0,139.0 415.0,132.6 415.0,145.4" fill="#007466"/>
+<rect x="432" y="110" width="322" height="58" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="593" y="147.625" font-size="25" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">中继收 0.50，换成 0.40</text>
+<polyline points="756.0,139.0 820.4,139.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="827.0,139.0 815.0,132.6 815.0,145.4" fill="#007466"/>
+<rect x="830" y="110" width="253" height="58" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="956.5" y="147.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出口弹出 0.40</text>
+<text x="79" y="226.935" font-size="23" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">失配</text>
+<rect x="145" y="190" width="207" height="58" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="248.5" y="227.625" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入口发 0.50</text>
+<polyline points="353.0,219.0 420.4,219.0" stroke="#B23547" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="427.0,219.0 415.0,212.6 415.0,225.4" fill="#B23547"/>
+<rect x="432" y="190" width="322" height="58" rx="12" fill="#FDE6E8" stroke="none" stroke-width="1.5"/>
+<text x="593" y="227.625" font-size="25" font-weight="650" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">中继收 0.60，换成 0.40</text>
+<polyline points="378.0,206.0 404.0,232.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="404.0,206.0 378.0,232.0" stroke="#B23547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="930" y="226.935" font-size="23" font-weight="600" fill="#B23547" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本包未到出口</text>
+<text x="79" y="306.935" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修复</text>
+<rect x="145" y="270" width="207" height="58" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="248.5" y="307.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">入口发 0.60</text>
+<polyline points="353.0,299.0 420.4,299.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="427.0,299.0 415.0,292.6 415.0,305.4" fill="#2259A3"/>
+<rect x="432" y="270" width="322" height="58" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="593" y="307.625" font-size="25" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">中继收 0.60，换成 0.40</text>
+<polyline points="756.0,299.0 820.4,299.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="827.0,299.0 815.0,292.6 815.0,305.4" fill="#2259A3"/>
+<rect x="830" y="270" width="253" height="58" rx="12" fill="#EBF1F6" stroke="none" stroke-width="1.5"/>
+<text x="956.5" y="307.625" font-size="25" font-weight="650" fill="#54697B" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">出口弹出 0.40</text>
+<rect x="28" y="358" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="394.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">沿每行由左向右检查。中继的入标签变了，上游的出标签就得跟着变。右侧这一跳保持原值。</text>
+</svg>
