@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 530" width="1040" height="530">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #475569; }
+      .sec-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+      .body { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1E293B; }
+      .small { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .code-sm { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .code-bold { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="522" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="36" text-anchor="middle" class="title">据课堂源码绘制：预线程化并发服务器（echoservert_pre）与 pthread_once 单次初始化机制</text>
+  <text x="520" y="58" text-anchor="middle" class="subtitle">Master 线程与预启动的 NTHREADS=4 个 Worker 共享同一进程描述符表，通过 sbuf(16) 传递整数 connfd，摊销全部建毁线程开销</text>
+
+  <!-- Upper half -->
+  <rect x="24" y="74" width="992" height="222" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="98" class="sec-title" fill="#1E3A8A">1. Master-sbuf-Worker 预线程化生产者-消费者流水线</text>
+
+  <rect x="42" y="116" width="124" height="56" rx="8" fill="#FFFBEB" stroke="#F59E0B"/>
+  <text x="104" y="140" text-anchor="middle" class="body" font-weight="700" fill="#B45309">并发客户端群</text>
+  <text x="104" y="159" text-anchor="middle" class="small" fill="#92400E">TCP 连接 + 数据行</text>
+
+  <rect x="42" y="188" width="124" height="88" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="104" y="210" text-anchor="middle" class="small" font-weight="700" fill="#334155">共享描述符表</text>
+  <text x="104" y="230" text-anchor="middle" class="code-sm">fd 3: listenfd</text>
+  <text x="104" y="248" text-anchor="middle" class="code-sm" fill="#2563EB">fd 4,5..: connfd</text>
+  <text x="104" y="265" text-anchor="middle" class="small" fill="#64748B">(全线程直接可见)</text>
+
+  <!-- Master Thread (widened so inner box has plenty of padding) -->
+  <rect x="202" y="114" width="234" height="164" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="319" y="138" text-anchor="middle" class="body" font-weight="700" fill="#1D4ED8">Master 主线程 (生产者)</text>
+  <text x="216" y="162" class="code-sm">listenfd = Open_listenfd(port);</text>
+  <text x="216" y="181" class="code-sm">sbuf_init(&amp;sbuf, 16);</text>
+  <text x="216" y="200" class="code-sm">预创建 4 个 Worker 线程;</text>
+  <rect x="214" y="212" width="210" height="52" rx="6" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="319" y="232" text-anchor="middle" class="code-sm" fill="#1E3A8A">while (1) &#123; connfd = Accept();</text>
+  <text x="319" y="252" text-anchor="middle" class="code-sm" font-weight="700" fill="#1D4ED8">sbuf_insert(&amp;sbuf, connfd); &#125;</text>
+
+  <!-- sbuf Queue -->
+  <rect x="474" y="136" width="190" height="120" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="569" y="160" text-anchor="middle" class="body" font-weight="700" fill="#047857">共享缓冲区 sbuf</text>
+  <text x="569" y="180" text-anchor="middle" class="code-sm" fill="#065F46">SBUFSIZE = 16 个槽位</text>
+  <rect x="492" y="192" width="154" height="28" rx="5" fill="#D1FAE5" stroke="#059669"/>
+  <text x="569" y="211" text-anchor="middle" class="code-bold" fill="#065F46">[ 4 | 5 | 6 | ... ]</text>
+  <text x="569" y="241" text-anchor="middle" class="small" fill="#047857">空则睡 P(items) · 满则睡 P(slots)</text>
+
+  <!-- Worker Pool -->
+  <rect x="702" y="110" width="294" height="172" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <text x="849" y="133" text-anchor="middle" class="body" font-weight="700" fill="#6D28D9">Worker 线程池 (4 个消费者)</text>
+  <text x="718" y="153" class="code-sm">Pthread_detach(pthread_self());</text>
+  <rect x="716" y="163" width="266" height="78" rx="6" fill="#FFFFFF" stroke="#A78BFA"/>
+  <text x="728" y="182" class="code-sm" fill="#5B21B6">while (1) &#123;</text>
+  <text x="728" y="200" class="code-sm" font-weight="700" fill="#6D28D9">  connfd = sbuf_remove(&amp;sbuf);</text>
+  <text x="728" y="218" class="code-sm">  echo_cnt(connfd); Close(connfd);</text>
+  <text x="728" y="234" class="code-sm" fill="#5B21B6">&#125; // 不销毁! 循环复用服务下一连接</text>
+  <text x="849" y="266" text-anchor="middle" class="small" fill="#5B21B6">echo_cnt 内用 mutex 保护全局累计 byte_cnt</text>
+
+  <path d="M 166 144 L 196 144" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <path d="M 436 196 L 468 196" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <path d="M 664 196 L 696 196" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+  <!-- Lower half -->
+  <rect x="24" y="312" width="992" height="198" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="338" class="sec-title" fill="#0F172A">2. echo_cnt 模块自包含秘诀：static pthread_once_t once = PTHREAD_ONCE_INIT 状态演进</text>
+
+  <rect x="42" y="358" width="260" height="96" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="172" y="381" text-anchor="middle" class="body" font-weight="700" fill="#334155">状态 0：UNINITIALIZED</text>
+  <text x="172" y="403" text-anchor="middle" class="small">编译加载期直接写入 .data/.bss 段</text>
+  <text x="172" y="423" text-anchor="middle" class="small" fill="#DC2626" font-weight="700">绝非每次调用进入栈帧时重新赋值!</text>
+  <text x="172" y="442" text-anchor="middle" class="code-sm">once == PTHREAD_ONCE_INIT</text>
+
+  <rect x="372" y="358" width="296" height="96" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="520" y="381" text-anchor="middle" class="body" font-weight="700" fill="#B45309">状态 1：IN_PROGRESS (初始化中)</text>
+  <text x="520" y="402" text-anchor="middle" class="small">首个进入的 Worker 原子抢占执行权：</text>
+  <text x="520" y="421" text-anchor="middle" class="code-sm" fill="#92400E">init_echo_cnt(): Sem_init(&amp;mutex,0,1)</text>
+  <text x="520" y="441" text-anchor="middle" class="small" fill="#B91C1C" font-weight="700">同时到达的其余线程在此阻塞等它跑完!</text>
+
+  <rect x="738" y="358" width="260" height="96" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="868" y="381" text-anchor="middle" class="body" font-weight="700" fill="#047857">状态 2：DONE (已完成)</text>
+  <text x="868" y="403" text-anchor="middle" class="small">init_echo_cnt 全局恰好执行完 1 次</text>
+  <text x="868" y="424" text-anchor="middle" class="small">唤醒等待线程；此后所有后续调用</text>
+  <text x="868" y="443" text-anchor="middle" class="code-bold" fill="#065F46">全部作为无开销 No-op 直接返回!</text>
+
+  <path d="M 302 406 L 366 406" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <text x="334" y="396" text-anchor="middle" class="small" fill="#B45309">首线程CAS</text>
+  <path d="M 668 406 L 732 406" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="700" y="396" text-anchor="middle" class="small" fill="#047857">初始化完毕</text>
+
+  <text x="520" y="488" text-anchor="middle" class="small" fill="#475569">关键防护：若状态 1 不阻塞同时到达的第 2 个线程，该线程就会直接冲向下一行 P(&amp;mutex) 访问尚未 Sem_init 完成的半成品信号量！</text>
+</svg>

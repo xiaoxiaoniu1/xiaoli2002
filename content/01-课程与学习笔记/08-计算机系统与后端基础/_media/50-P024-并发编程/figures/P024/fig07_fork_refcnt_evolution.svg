@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="750" viewBox="0 0 1240 750">
+  
+  <style>
+    path { fill: none; }
+    .bg { fill: #f8fafc; }
+    .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; rx: 12; }
+    .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; rx: 10; }
+    .card-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.8; rx: 10; }
+    .card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; rx: 10; }
+    .card-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.8; rx: 10; }
+    .card-purple { fill: #faf5ff; stroke: #9333ea; stroke-width: 1.8; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-red { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .code-green { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #15803d; }
+    .badge-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.2; rx: 6; }
+    .badge-green { fill: #dcfce7; stroke: #22c55e; stroke-width: 1.2; rx: 6; }
+    .badge-blue { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.2; rx: 6; }
+    .badge-amber { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1.2; rx: 6; }
+    marker path { fill: currentColor; }
+    #arrow path { fill: #475569; }
+    #arrow-red path { fill: #dc2626; }
+    #arrow-green path { fill: #16a34a; }
+    #arrow-blue path { fill: #2563eb; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1240" height="750"/>
+  <text x="36" y="42" class="title">echoserverp.c 中 Fork() 前后内核打开文件表引用计数 refcnt 演化全解（据课堂机制重绘）</text>
+  <text x="36" y="65" class="subtitle">铁律：内核仅当打开文件表项的引用计数 refcnt 降为 0 时，才会真正销毁套接字并向客户端发送 TCP FIN 挥手包！</text>
+
+  <!-- Step 1: After Accept, before Fork -->
+  <rect x="28" y="88" width="580" height="280" class="card"/>
+  <rect x="28" y="88" width="580" height="40" rx="12" fill="#dbeafe"/>
+  <text x="46" y="114" class="h2" fill="#1e40af">阶段 ①：Accept() 刚返回，Fork() 调用前</text>
+
+  <rect x="48" y="148" width="180" height="125" class="card-blue"/>
+  <text x="62" y="172" class="h3">父进程描述符表</text>
+  <rect x="62" y="186" width="152" height="32" fill="#ffffff" stroke="#3b82f6" rx="5"/>
+  <text x="72" y="207" class="code">fd 3 (listenfd)</text>
+  <rect x="62" y="226" width="152" height="32" fill="#ffffff" stroke="#16a34a" rx="5"/>
+  <text x="72" y="247" class="code">fd 4 (connfd)</text>
+
+  <rect x="305" y="148" width="280" height="135" class="card"/>
+  <text x="320" y="172" class="h3">内核打开文件表（Open File Table）</text>
+  <rect x="320" y="186" width="250" height="36" class="badge-blue"/>
+  <text x="332" y="209" class="code-bold">监听套接字表项 | refcnt = 1</text>
+  <rect x="320" y="232" width="250" height="36" class="badge-green"/>
+  <text x="332" y="255" class="code-green">已连接套接字表项 | refcnt = 1</text>
+
+  <path d="M 214 202 L 318 202" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 214 242 L 318 248" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="48" y="315" class="body">• 父进程独占 listenfd(3) 与刚建立连接的 connfd(4)。</text>
+  <text x="48" y="340" class="body">• 两个内核文件表项的引用计数均为 refcnt = 1。</text>
+
+  <!-- Step 2: Right after Fork -->
+  <rect x="632" y="88" width="580" height="280" class="card"/>
+  <rect x="632" y="88" width="580" height="40" rx="12" fill="#fef3c7"/>
+  <text x="650" y="114" class="h2" fill="#92400e">阶段 ②：Fork() 刚返回瞬间（父子尚未 Close）</text>
+
+  <rect x="650" y="142" width="165" height="92" class="card-blue"/>
+  <text x="662" y="162" class="small" font-weight="700">父进程描述符表</text>
+  <text x="662" y="186" class="code">fd 3 (listenfd)</text>
+  <text x="662" y="212" class="code">fd 4 (connfd)</text>
+
+  <rect x="650" y="244" width="165" height="92" class="card-purple"/>
+  <text x="662" y="264" class="small" font-weight="700">子进程描述符表(拷贝)</text>
+  <text x="662" y="288" class="code">fd 3 (listenfd)</text>
+  <text x="662" y="314" class="code">fd 4 (connfd)</text>
+
+  <rect x="895" y="156" width="295" height="150" class="card"/>
+  <text x="910" y="180" class="h3">内核打开文件表（父子指向同一表项）</text>
+  <rect x="910" y="196" width="265" height="40" class="badge-amber"/>
+  <text x="920" y="221" class="code-bold">监听套接字表项 | refcnt = 2 (+1)</text>
+  <rect x="910" y="248" width="265" height="40" class="badge-amber"/>
+  <text x="920" y="273" class="code-red">已连接套接字表项 | refcnt = 2 (+1)</text>
+
+  <path d="M 815 182 L 908 210" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 815 284 L 908 220" stroke="#9333ea" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 815 208 L 908 262" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <path d="M 815 310 L 908 274" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="895" y="335" class="small" fill="#92400e">Fork 复制描述符表，导致两个套接字的 refcnt 全部翻倍为 2！</text>
+
+  <!-- Step 3: Correct Close path -->
+  <rect x="28" y="392" width="580" height="330" class="card"/>
+  <rect x="28" y="392" width="580" height="40" rx="12" fill="#dcfce7"/>
+  <text x="46" y="418" class="h2" fill="#166534">阶段 ③（正确写法）：子关 listenfd + 父关 connfd</text>
+
+  <rect x="48" y="448" width="250" height="125" class="card-green"/>
+  <text x="62" y="472" class="h3" fill="#166534">各司其职立即关闭无用副本</text>
+  <text x="62" y="498" class="code">子进程: Close(listenfd);</text>
+  <text x="62" y="520" class="small">→ listenfd 的 refcnt: 2 → 1</text>
+  <text x="62" y="544" class="code-green">父进程: Close(connfd);</text>
+  <text x="62" y="564" class="small">→ connfd 的 refcnt: 2 → 1</text>
+
+  <rect x="322" y="448" width="265" height="125" class="card-green"/>
+  <text x="336" y="472" class="h3" fill="#166534">当子进程 echo 完毕退出时</text>
+  <text x="336" y="498" class="code">子进程: Close(connfd);</text>
+  <text x="336" y="522" class="code-green">refcnt(connfd): 1 → 0 !</text>
+  <text x="336" y="548" class="small" fill="#15803d">✓ 内核立即发送 TCP FIN 关闭连接</text>
+  <text x="336" y="566" class="small" fill="#15803d">✓ 父进程 fd 4 早已释放，下一轮可复用</text>
+
+  <path d="M 298 510 L 320 510" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="48" y="590" width="539" height="110" class="badge-green"/>
+  <text x="64" y="616" class="h3" fill="#14532d">长期稳态运行效果（无限循环 7×24 小时不泄漏）：</text>
+  <text x="64" y="642" class="body">1. 父进程描述符表始终只占用 0, 1, 2 和 listenfd(3)，绝不耗尽 fd 上限；</text>
+  <text x="64" y="666" class="body">2. 子进程退出触发 SIGCHLD，父进程在处理器中非阻塞 waitpid 彻底回收僵尸 PCB；</text>
+  <text x="64" y="690" class="body">3. 客户端收到正常 EOF，四次挥手干净利落完成。</text>
+
+  <!-- Step 4: Buggy path if Parent omits Close(connfd) -->
+  <rect x="632" y="392" width="580" height="330" class="card"/>
+  <rect x="632" y="392" width="580" height="40" rx="12" fill="#fee2e2"/>
+  <text x="650" y="418" class="h2" fill="#991b1b">阶段 ④（致命反例）：父进程漏写 Close(connfd)！</text>
+
+  <rect x="650" y="448" width="250" height="125" class="card-red"/>
+  <text x="664" y="472" class="h3" fill="#991b1b">子进程服务结束并退出</text>
+  <text x="664" y="498" class="code">子进程: Close(connfd);</text>
+  <text x="664" y="520" class="code">子进程: exit(0);</text>
+  <text x="664" y="548" class="code-red">refcnt(connfd): 2 → 1 (≠0!)</text>
+  <text x="664" y="566" class="small" fill="#b91c1c">因为父进程仍攥着 fd 4 没松手！</text>
+
+  <rect x="924" y="448" width="268" height="125" class="card-red"/>
+  <text x="938" y="472" class="h3" fill="#991b1b">双重系统级灾难同时爆发</text>
+  <text x="938" y="498" class="small" fill="#991b1b">✗ TCP 连接永不关闭（不发 FIN），</text>
+  <text x="938" y="518" class="small" fill="#991b1b">  客户端若等服务端关连接将永久挂死</text>
+  <text x="938" y="542" class="small" fill="#991b1b">✗ 内核 Socket 缓冲区内存永久泄漏</text>
+  <text x="938" y="564" class="small" fill="#991b1b">✗ 父进程 fd 从 4, 5, 6... 一路涨爆</text>
+
+  <path d="M 900 510 L 922 510" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="650" y="590" width="542" height="110" class="badge-red"/>
+  <text x="666" y="616" class="h3" fill="#991b1b">定量算账：父进程多久彻底崩溃？</text>
+  <text x="666" y="642" class="body">Linux 默认单进程打开文件描述符上限为 ulimit -n = 1024（减去 0,1,2,3 剩 1020 个）。</text>
+  <text x="666" y="666" class="body">哪怕前面 1020 个客户端早已退光，只要累计处理满 1020 次连接，第 1021 个客户端连入时</text>
+  <text x="666" y="690" class="code-red">Accept() 立即报错 EMFILE (Too many open files)，整个服务器当场宕机退出！</text>
+</svg>

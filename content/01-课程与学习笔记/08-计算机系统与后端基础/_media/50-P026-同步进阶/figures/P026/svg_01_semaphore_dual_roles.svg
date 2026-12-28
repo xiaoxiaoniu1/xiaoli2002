@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" width="1040" height="500">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #475569; }
+      .sec-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+      .body { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1E293B; }
+      .small { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .code-sm { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .code-bold { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="492" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="36" text-anchor="middle" class="title">补充示意：信号量的双重使命——互斥锁（Mutual Exclusion）vs 资源调度（Scheduling）</text>
+  <text x="520" y="58" text-anchor="middle" class="subtitle">同一套 P / V 原子原语，因初始值与调用拓扑（同线程对称包夹 vs 跨线程非对称通知）不同而承担截然不同的并发职责</text>
+
+  <!-- Left Card: Mutual Exclusion -->
+  <rect x="24" y="78" width="484" height="398" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8"/>
+  <rect x="24" y="78" width="484" height="40" rx="12" fill="#EFF6FF"/>
+  <rect x="24" y="104" width="484" height="14" fill="#EFF6FF"/>
+  <text x="266" y="104" text-anchor="middle" class="sec-title" fill="#1D4ED8">使命一：互斥（保护临界区 · 初值 mutex = 1）</text>
+
+  <rect x="44" y="136" width="196" height="180" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="142" y="158" text-anchor="middle" class="body" font-weight="700" fill="#1E40AF">线程 T1（对称加解锁）</text>
+  <rect x="66" y="170" width="152" height="30" rx="6" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="142" y="190" text-anchor="middle" class="code-bold" fill="#1D4ED8">P(&amp;mutex)  // 1→0</text>
+  <rect x="66" y="212" width="152" height="44" rx="6" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="142" y="231" text-anchor="middle" class="code-bold" fill="#B45309">cnt++ (临界区)</text>
+  <text x="142" y="248" text-anchor="middle" class="small" fill="#92400E">独占读写共享变量</text>
+  <rect x="66" y="268" width="152" height="30" rx="6" fill="#D1FAE5" stroke="#10B981"/>
+  <text x="142" y="288" text-anchor="middle" class="code-bold" fill="#047857">V(&amp;mutex)  // 0→1</text>
+
+  <rect x="292" y="136" width="196" height="180" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="390" y="158" text-anchor="middle" class="body" font-weight="700" fill="#64748B">线程 T2（竞争同一把锁）</text>
+  <rect x="312" y="194" width="156" height="44" rx="6" fill="#FEE2E2" stroke="#EF4444"/>
+  <text x="390" y="213" text-anchor="middle" class="code-bold" fill="#B91C1C">P(&amp;mutex) 阻塞!</text>
+  <text x="390" y="230" text-anchor="middle" class="small" fill="#991B1B">因 mutex==0 挂起等待</text>
+  <rect x="312" y="268" width="156" height="30" rx="6" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="390" y="288" text-anchor="middle" class="small" fill="#1D4ED8">被唤醒后获锁进入临界区</text>
+
+  <path d="M 218 283 L 306 283" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="264" y="274" text-anchor="middle" class="small" fill="#047857" font-weight="700">移交锁</text>
+
+  <rect x="44" y="332" width="444" height="126" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="58" y="355" class="body" font-weight="700" fill="#1E3A8A">核心特征总结：</text>
+  <text x="58" y="377" class="small">• 二元取值：信号量值仅在 (0, 1) 之间切换（二元信号量）。</text>
+  <text x="58" y="399" class="small">• 同线程配对：由同一个线程先调 P 拿锁、访问完后自己调 V 放锁。</text>
+  <text x="58" y="421" class="small">• 解决痛点：消除数据竞争（Data Race），但不约束谁先谁后的执行次序。</text>
+  <text x="58" y="443" class="small" fill="#1D4ED8" font-weight="700">• 实例：goodcnt.c 的 mutex、sbuf 的 sp-&gt;mutex、rw1.c 的 mutex。</text>
+
+  <!-- Right Card: Scheduling -->
+  <rect x="532" y="78" width="484" height="398" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.8"/>
+  <rect x="532" y="78" width="484" height="40" rx="12" fill="#ECFDF5"/>
+  <rect x="532" y="104" width="484" height="14" fill="#ECFDF5"/>
+  <text x="774" y="104" text-anchor="middle" class="sec-title" fill="#047857">使命二：调度（跨线程跟踪资源与事件通知 · 计数信号量）</text>
+
+  <rect x="552" y="136" width="192" height="180" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="648" y="158" text-anchor="middle" class="body" font-weight="700" fill="#047857">生产者线程 (Producer)</text>
+  <rect x="570" y="174" width="156" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="648" y="194" text-anchor="middle" class="code-sm">1. P(&amp;slots) 等空槽</text>
+  <rect x="570" y="216" width="156" height="32" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="648" y="236" text-anchor="middle" class="code-sm">2. 持 mutex 写入数据</text>
+  <rect x="570" y="260" width="156" height="40" rx="6" fill="#D1FAE5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="648" y="278" text-anchor="middle" class="code-bold" fill="#047857">3. V(&amp;items)</text>
+  <text x="648" y="294" text-anchor="middle" class="small" fill="#065F46">通知: 新元素已就绪!</text>
+
+  <rect x="804" y="136" width="192" height="180" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="900" y="158" text-anchor="middle" class="body" font-weight="700" fill="#7C3AED">消费者线程 (Consumer)</text>
+  <rect x="822" y="172" width="156" height="44" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="900" y="190" text-anchor="middle" class="code-bold" fill="#6D28D9">1. P(&amp;items)</text>
+  <text x="900" y="208" text-anchor="middle" class="small" fill="#5B21B6">空则休眠 (零CPU忙等)</text>
+  <rect x="822" y="226" width="156" height="32" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="900" y="246" text-anchor="middle" class="code-sm">2. 持 mutex 取出数据</text>
+  <rect x="822" y="268" width="156" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="900" y="288" text-anchor="middle" class="code-sm">3. V(&amp;slots) 归还空槽</text>
+
+  <path d="M 726 280 C 768 280, 774 196, 816 196" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <path d="M 822 284 C 776 284, 772 190, 732 190" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+
+  <rect x="552" y="332" width="444" height="126" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="566" y="355" class="body" font-weight="700" fill="#065F46">核心特征总结：</text>
+  <text x="566" y="377" class="small">• 计数状态：初值可为任意非负整数（slots=n, items=0），精确度量可用资源。</text>
+  <text x="566" y="399" class="small">• 跨线程非对称协作：线程 A 调 P 等待条件成立，由线程 B 调 V 发出唤醒通知。</text>
+  <text x="566" y="421" class="small">• 解决痛点：免除自旋空转浪费 CPU，由内核挂起并在资源满足时精准唤醒。</text>
+  <text x="566" y="443" class="small" fill="#047857" font-weight="700">• 实例：sbuf 的 slots/items 计数信号量、rw1.c 首末读者操控的写锁 w。</text>
+</svg>

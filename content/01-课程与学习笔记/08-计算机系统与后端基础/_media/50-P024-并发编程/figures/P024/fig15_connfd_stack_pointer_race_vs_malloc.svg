@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720">
+  
+  <style>
+    path { fill: none; }
+    .bg { fill: #f8fafc; }
+    .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; rx: 12; }
+    .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; rx: 10; }
+    .card-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.8; rx: 10; }
+    .card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; rx: 10; }
+    .card-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.8; rx: 10; }
+    .card-purple { fill: #faf5ff; stroke: #9333ea; stroke-width: 1.8; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-red { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .code-green { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #15803d; }
+    .badge-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.2; rx: 6; }
+    .badge-green { fill: #dcfce7; stroke: #22c55e; stroke-width: 1.2; rx: 6; }
+    .badge-blue { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.2; rx: 6; }
+    .badge-amber { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1.2; rx: 6; }
+    marker path { fill: currentColor; }
+    #arrow path { fill: #475569; }
+    #arrow-red path { fill: #dc2626; }
+    #arrow-green path { fill: #16a34a; }
+    #arrow-blue path { fill: #2563eb; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1240" height="720"/>
+  <text x="36" y="42" class="title">echoservert.c 致命竞态剖析：传递栈指针 &amp;connfd vs Malloc 独立堆块（据 01:04:10–01:08:50 重绘）</text>
+  <text x="36" y="65" class="subtitle">并发铁律：绝不能假设新创建的对等线程会在主线程进入下一轮 while 循环覆写栈变量之前率先获得 CPU 并完成解引用！</text>
+
+  <!-- Left: Buggy &connfd -->
+  <rect x="28" y="88" width="582" height="605" class="card"/>
+  <rect x="28" y="88" width="582" height="42" rx="12" fill="#fee2e2"/>
+  <text x="46" y="115" class="h2" fill="#991b1b">✗ 错误写法：Pthread_create(&amp;tid, NULL, thread, &amp;connfd)</text>
+
+  <text x="64" y="154" class="h3">主线程 (栈帧变量 connfd @ 0x7fff10)</text>
+  <text x="362" y="154" class="h3" fill="#991b1b">对等线程 1 / 对等线程 2</text>
+  <line x1="175" y1="168" x2="175" y2="545" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="420" y1="245" x2="420" y2="545" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="535" y1="400" x2="535" y2="545" stroke="#9333ea" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- T1 -->
+  <rect x="52" y="180" width="248" height="34" class="badge-blue"/>
+  <text x="62" y="202" class="code">T1: connfd = Accept() → 写入 4</text>
+
+  <!-- T2 -->
+  <rect x="52" y="226" width="248" height="34" class="badge-blue"/>
+  <text x="62" y="248" class="code">T2: create(线程1, &amp;connfd)</text>
+  <path d="M 300 243 L 415 262" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <text x="312" y="242" class="small" fill="#b91c1c">传入地址 0x7fff10</text>
+  <text x="360" y="284" class="small" fill="#64748b">(线程1 就绪排队，尚未上 CPU)</text>
+
+  <!-- T3: Overwrite! -->
+  <rect x="52" y="305" width="256" height="46" class="badge-red"/>
+  <text x="62" y="325" class="code-red">T3: 下一轮 Accept() 极快返回!</text>
+  <text x="62" y="343" class="code-red">0x7fff10 被原地覆写: 4 → 5 !</text>
+
+  <!-- T4 -->
+  <rect x="52" y="366" width="248" height="34" class="badge-blue"/>
+  <text x="62" y="388" class="code">T4: create(线程2, &amp;connfd)</text>
+  <path d="M 300 383 L 530 402" stroke="#9333ea" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- T5: Peer 1 finally dereferences! -->
+  <rect x="330" y="424" width="185" height="52" class="badge-red"/>
+  <text x="340" y="445" class="code-red">T5: 线程1 终于解引用</text>
+  <text x="340" y="465" class="code-red">*vargp 读到的是 5 !</text>
+
+  <!-- T6: Peer 2 also dereferences -->
+  <rect x="425" y="488" width="170" height="46" class="badge-amber"/>
+  <text x="435" y="508" class="code">T6: 线程2 解引用</text>
+  <text x="435" y="526" class="code">*vargp 也读到 5 !</text>
+
+  <rect x="48" y="558" width="542" height="118" class="card-red"/>
+  <text x="64" y="582" class="h3" fill="#991b1b">三重灾难后果：</text>
+  <text x="64" y="606" class="body">1. Client 1 (connfd=4) 无人服务永久挂死，且 fd=4 永远无人 Close 造成描述符泄漏；</text>
+  <text x="64" y="630" class="body">2. 线程 1 与线程 2 同时在 connfd=5 上并发调用 Rio_readlineb 争抢 Client 2 的字节流；</text>
+  <text x="64" y="654" class="body">3. 当其中一个线程率先 Close(5) 后，另一个线程对已关闭或新分配的 fd 5 读写引发崩溃！</text>
+
+  <!-- Right: Correct Malloc -->
+  <rect x="630" y="88" width="582" height="605" class="card"/>
+  <rect x="630" y="88" width="582" height="42" rx="12" fill="#dcfce7"/>
+  <text x="648" y="115" class="h2" fill="#166534">✓ 正确写法：每次 Malloc(sizeof(int)) 分配独立堆块</text>
+
+  <text x="664" y="154" class="h3">主线程 (每次指向全新堆地址)</text>
+  <text x="965" y="154" class="h3" fill="#166534">对等线程 1 / 对等线程 2</text>
+  <line x1="775" y1="168" x2="775" y2="545" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1015" y1="255" x2="1015" y2="545" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="1135" y1="395" x2="1135" y2="545" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- T1 -->
+  <rect x="652" y="180" width="260" height="46" class="badge-green"/>
+  <text x="662" y="200" class="code">T1: connfdp = Malloc() → 0x600100</text>
+  <text x="662" y="218" class="code-green">    *0x600100 = Accept() = 4</text>
+
+  <!-- T2 -->
+  <rect x="652" y="238" width="260" height="34" class="badge-blue"/>
+  <text x="662" y="260" class="code">T2: create(线程1, 0x600100)</text>
+  <path d="M 912 255 L 1010 270" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-green)"/>
+
+  <!-- T3 -->
+  <rect x="652" y="294" width="260" height="46" class="badge-green"/>
+  <text x="662" y="314" class="code">T3: connfdp = Malloc() → 0x600120</text>
+  <text x="662" y="332" class="code-green">    *0x600120 = Accept() = 5</text>
+
+  <!-- T4 -->
+  <rect x="652" y="354" width="260" height="34" class="badge-blue"/>
+  <text x="662" y="376" class="code">T4: create(线程2, 0x600120)</text>
+  <path d="M 912 371 L 1130 392" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+
+  <!-- T5 -->
+  <rect x="922" y="418" width="196" height="54" class="badge-green"/>
+  <text x="932" y="438" class="code-green">T5: 线程1 读 *0x600100 → 4</text>
+  <text x="932" y="458" class="code">    Free(0x600100) 归还堆块</text>
+
+  <!-- T6 -->
+  <rect x="988" y="486" width="202" height="50" class="badge-green"/>
+  <text x="998" y="506" class="code-green">T6: 线程2 读 *0x600120 → 5</text>
+  <text x="998" y="524" class="code">    Free(0x600120) 归还堆块</text>
+
+  <rect x="650" y="558" width="542" height="118" class="card-green"/>
+  <text x="666" y="582" class="h3" fill="#166534">所有权移交闭环（Ownership Handoff）与课堂补充方案：</text>
+  <text x="666" y="606" class="small">1. 主线程每轮 Malloc 独立 4 字节堆块，移交给对应子线程后主线程指针立即改指新块；</text>
+  <text x="666" y="630" class="small">2. 子线程取出局部 int connfd 后立刻 Free(vargp)，既无数据竞争又零堆内存泄漏；</text>
+  <text x="666" y="654" class="small">3. 课堂问答替代法：将整数强转为指针 (void *)(intptr_t)connfd 按值传参（无需 Malloc/Free）。</text>
+</svg>

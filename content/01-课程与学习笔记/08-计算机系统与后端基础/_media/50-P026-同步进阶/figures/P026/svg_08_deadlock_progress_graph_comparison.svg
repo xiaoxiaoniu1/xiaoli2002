@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #475569; }
+      .sec-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+      .body { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1E293B; }
+      .small { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .code-sm { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .code-bold { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="532" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="36" text-anchor="middle" class="title">据课堂进度图重绘：反序加锁围出“死锁凹角” vs 同序加锁铁律彻底抹平凹角</text>
+  <text x="520" y="58" text-anchor="middle" class="subtitle">时间单调向前决定了合法轨迹只能向右（Thread 0 前进）或向上（Thread 1 前进），绝不能向左或向下倒退</text>
+
+  <!-- LEFT GRAPH: OPPOSITE ORDER -->
+  <rect x="22" y="76" width="486" height="444" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.8"/>
+  <text x="265" y="102" text-anchor="middle" class="sec-title" fill="#B91C1C">左图：反序加锁 T0: P(s0)→P(s1) vs T1: P(s1)→P(s0)</text>
+
+  <!-- Deadlock Region -->
+  <rect x="172" y="272" width="72" height="72" fill="#E2E8F0" stroke="#94A3B8" stroke-dasharray="4,2"/>
+  <text x="208" y="320" text-anchor="middle" class="small" font-weight="700" fill="#B91C1C">死锁区域</text>
+  <text x="208" y="336" text-anchor="middle" class="small" fill="#991B1B">Deadlock</text>
+
+  <!-- Forbidden s0 -->
+  <rect x="172" y="128" width="144" height="144" fill="#FCA5A5" fill-opacity="0.48" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="244" y="162" text-anchor="middle" class="body" font-weight="700" fill="#991B1B">s0 禁止区</text>
+  <text x="244" y="180" text-anchor="middle" class="small" fill="#991B1B">(s0 == 0 互斥)</text>
+
+  <!-- Forbidden s1 -->
+  <rect x="244" y="200" width="144" height="144" fill="#FDBA74" fill-opacity="0.48" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="324" y="308" text-anchor="middle" class="body" font-weight="700" fill="#9A3412">s1 禁止区</text>
+  <text x="324" y="326" text-anchor="middle" class="small" fill="#9A3412">(s1 == 0 互斥)</text>
+
+  <!-- Axes -->
+  <line x1="100" y1="416" x2="452" y2="416" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <line x1="100" y1="416" x2="100" y2="110" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <text x="458" y="420" class="body" font-weight="700">T0</text>
+  <text x="84" y="114" text-anchor="end" class="body" font-weight="700">T1</text>
+
+  <g class="code-sm" text-anchor="middle">
+    <line x1="172" y1="416" x2="172" y2="423" stroke="#1E293B" stroke-width="1.5"/><text x="172" y="438">P(s0)</text>
+    <line x1="244" y1="416" x2="244" y2="423" stroke="#1E293B" stroke-width="1.5"/><text x="244" y="438">P(s1)</text>
+    <line x1="316" y1="416" x2="316" y2="423" stroke="#1E293B" stroke-width="1.5"/><text x="316" y="438">V(s0)</text>
+    <line x1="388" y1="416" x2="388" y2="423" stroke="#1E293B" stroke-width="1.5"/><text x="388" y="438">V(s1)</text>
+  </g>
+  <g class="code-sm" text-anchor="end">
+    <line x1="93" y1="344" x2="100" y2="344" stroke="#1E293B" stroke-width="1.5"/><text x="89" y="348">P(s1)</text>
+    <line x1="93" y1="272" x2="100" y2="272" stroke="#1E293B" stroke-width="1.5"/><text x="89" y="276">P(s0)</text>
+    <line x1="93" y1="200" x2="100" y2="200" stroke="#1E293B" stroke-width="1.5"/><text x="89" y="204">V(s1)</text>
+    <line x1="93" y1="128" x2="100" y2="128" stroke="#1E293B" stroke-width="1.5"/><text x="89" y="132">V(s0)</text>
+  </g>
+  <text x="64" y="438" class="code-sm" fill="#475569">s0=s1=1</text>
+
+  <!-- Lucky green trajectory placed cleanly at x=428 avoiding any label -->
+  <path d="M 100 416 L 262 416 L 262 364 L 428 364 L 428 122" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arr-green)"/>
+  <text x="342" y="382" text-anchor="middle" class="small" fill="#047857" font-weight="700">幸运轨迹：T0 连拿两锁绕过凹角</text>
+
+  <!-- Doomed red trajectory -->
+  <path d="M 100 416 L 192 416 L 192 292 L 236 292 L 236 278" fill="none" stroke="#DC2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <circle cx="244" cy="272" r="7" fill="#0F172A" stroke="#DC2626" stroke-width="2.5"/>
+  <line x1="336" y1="158" x2="253" y2="263" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="340" y="148" class="small" font-weight="700" fill="#0F172A">死锁状态点</text>
+  <text x="340" y="165" class="small" fill="#B91C1C">(双向撞墙卡死)</text>
+
+  <rect x="36" y="454" width="458" height="54" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="265" y="475" text-anchor="middle" class="small" fill="#991B1B" font-weight="700">非确定性噩梦：跑 1000 次可能全走绿线正常结束，第 1001 次调度走红线</text>
+  <text x="265" y="495" text-anchor="middle" class="small" fill="#991B1B">一旦踏入灰色凹角，向右撞 s1=0 墙、向上撞 s0=0 墙，必然滑向黑点死锁！</text>
+
+
+  <!-- RIGHT GRAPH: SAME ORDER -->
+  <rect x="532" y="76" width="486" height="444" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.8"/>
+  <text x="775" y="102" text-anchor="middle" class="sec-title" fill="#047857">右图：同序加锁铁律 T0 与 T1 统一先 P(s0) 后 P(s1)</text>
+
+  <!-- Forbidden s0: x=[680, 824], y=[128, 344] -->
+  <rect x="680" y="128" width="144" height="216" fill="#93C5FD" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="752" y="166" text-anchor="middle" class="body" font-weight="700" fill="#1E3A8A">s0 禁止区</text>
+  <text x="752" y="184" text-anchor="middle" class="small" fill="#1D4ED8">两线程均先争抢 s0</text>
+
+  <!-- Forbidden s1: x=[752, 896], y=[200, 272] -->
+  <rect x="752" y="200" width="144" height="72" fill="#6EE7B7" fill-opacity="0.55" stroke="#059669" stroke-width="1.6"/>
+  <text x="838" y="233" text-anchor="middle" class="body" font-weight="700" fill="#065F46">s1 禁止区</text>
+  <text x="838" y="251" text-anchor="middle" class="small" fill="#047857">(无左下凹陷夹角)</text>
+
+  <!-- Axes -->
+  <line x1="608" y1="416" x2="960" y2="416" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <line x1="608" y1="416" x2="608" y2="110" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <text x="966" y="420" class="body" font-weight="700">T0</text>
+  <text x="592" y="114" text-anchor="end" class="body" font-weight="700">T1</text>
+
+  <g class="code-sm" text-anchor="middle">
+    <line x1="680" y1="416" x2="680" y2="423" stroke="#1E293B" stroke-width="1.5"/><text x="680" y="438" fill="#047857" font-weight="700">P(s0)</text>
+    <line x1="752" y1="416" x2="752" y2="423" stroke="#1E293B" stroke-width="1.5"/><text x="752" y="438" fill="#047857" font-weight="700">P(s1)</text>
+    <line x1="824" y1="416" x2="824" y2="423" stroke="#1E293B" stroke-width="1.5"/><text x="824" y="438">V(s0)</text>
+    <line x1="896" y1="416" x2="896" y2="423" stroke="#1E293B" stroke-width="1.5"/><text x="896" y="438">V(s1)</text>
+  </g>
+  <g class="code-sm" text-anchor="end">
+    <line x1="601" y1="344" x2="608" y2="344" stroke="#1E293B" stroke-width="1.5"/><text x="597" y="348" fill="#047857" font-weight="700">P(s0)</text>
+    <line x1="601" y1="272" x2="608" y2="272" stroke="#1E293B" stroke-width="1.5"/><text x="597" y="276" fill="#047857" font-weight="700">P(s1)</text>
+    <line x1="601" y1="200" x2="608" y2="200" stroke="#1E293B" stroke-width="1.5"/><text x="597" y="204">V(s1)</text>
+    <line x1="601" y1="128" x2="608" y2="128" stroke="#1E293B" stroke-width="1.5"/><text x="597" y="132">V(s0)</text>
+  </g>
+  <text x="572" y="438" class="code-sm" fill="#475569">s0=s1=1</text>
+
+  <!-- Safe trajectories with non-overlapping labels -->
+  <path d="M 608 416 L 716 416 L 716 366 L 926 366 L 926 120" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <path d="M 608 416 L 644 416 L 644 114 L 916 114" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arr-blue)"/>
+  <text x="822" y="385" text-anchor="middle" class="small" fill="#047857" font-weight="700">T0 先得 s0：沿下缘畅通向右</text>
+  <text x="772" y="109" text-anchor="middle" class="small" fill="#1D4ED8" font-weight="700" dy="15"></text>
+  <text x="648" y="395" class="small" fill="#1D4ED8" font-weight="700">↑ T1 先得</text>
+
+  <rect x="546" y="454" width="458" height="54" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="775" y="475" text-anchor="middle" class="small" fill="#065F46" font-weight="700">互斥锁加锁顺序规则：定义锁的全局顺序，所有线程严格按同一顺序获取锁</text>
+  <text x="775" y="495" text-anchor="middle" class="small" fill="#065F46">左下死锁凹角彻底消失！任何合法轨迹均畅通无阻（且释放锁的顺序不影响无死锁性）</text>
+</svg>

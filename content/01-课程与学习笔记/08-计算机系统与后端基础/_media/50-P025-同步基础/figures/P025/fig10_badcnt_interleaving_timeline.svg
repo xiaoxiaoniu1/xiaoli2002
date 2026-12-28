@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 560" width="1050" height="560">
+  <defs>
+    <marker id="arr-err" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1050" height="560" fill="#f8fafc" rx="10"/>
+  <text x="525" y="32" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">badcnt 机器指令级交错对比：临界区串行（OK）vs 临界区穿插丢失更新（Oops!）（据课堂例子重绘）</text>
+
+  <!-- Panel A: OK -->
+  <rect x="20" y="48" width="1010" height="222" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+  <text x="38" y="74" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#15803d">场景 A（良性交错）：T1 完整执行完 (L₁, U₁, S₁) 将 cnt=1 写回主存后，T2 才执行 L₂ 读取 → 最终 cnt = 2（正确）</text>
+  <rect x="35" y="92" width="115" height="34" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="92" y="114" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">步序/指令</text>
+  <rect x="35" y="132" width="115" height="34" rx="4" fill="#f0fdf4" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="92" y="154" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">T1 %rdx₁</text>
+  <rect x="35" y="170" width="115" height="34" rx="4" fill="#fffbeb" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="92" y="192" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">主存 cnt</text>
+  <rect x="35" y="208" width="115" height="34" rx="4" fill="#f5f3ff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="92" y="230" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">T2 %rdx₂</text>
+  <rect x="155" y="92" width="72" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="191.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:H₁</text>
+  <rect x="155" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="191.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="155" y="170" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="191.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">0</text>
+  <rect x="155" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="191.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="233" y="92" width="72" height="34" rx="4" fill="#dcfce7" stroke="#64748b" stroke-width="1.3"/>
+  <text x="269.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:L₁</text>
+  <rect x="233" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="269.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">0</text>
+  <rect x="233" y="170" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="269.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">0</text>
+  <rect x="233" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="269.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="311" y="92" width="72" height="34" rx="4" fill="#dcfce7" stroke="#64748b" stroke-width="1.3"/>
+  <text x="347.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:U₁</text>
+  <rect x="311" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="347.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">1</text>
+  <rect x="311" y="170" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="347.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">0</text>
+  <rect x="311" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="347.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="389" y="92" width="72" height="34" rx="4" fill="#bbf7d0" stroke="#64748b" stroke-width="1.3"/>
+  <text x="425.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:S₁</text>
+  <rect x="389" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="425.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">1</text>
+  <rect x="389" y="170" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="425.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="389" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="425.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="467" y="92" width="72" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="503.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:H₂</text>
+  <rect x="467" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="503.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="467" y="170" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="503.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="467" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="503.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="545" y="92" width="72" height="34" rx="4" fill="#ede9fe" stroke="#64748b" stroke-width="1.3"/>
+  <text x="581.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:L₂</text>
+  <rect x="545" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="581.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="545" y="170" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="581.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="545" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="581.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">1</text>
+  <rect x="623" y="92" width="72" height="34" rx="4" fill="#ede9fe" stroke="#64748b" stroke-width="1.3"/>
+  <text x="659.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:U₂</text>
+  <rect x="623" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="659.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="623" y="170" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="659.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="623" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="659.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">2</text>
+  <rect x="701" y="92" width="72" height="34" rx="4" fill="#ddd6fe" stroke="#64748b" stroke-width="1.3"/>
+  <text x="737.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:S₂</text>
+  <rect x="701" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="737.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="701" y="170" width="72" height="34" rx="4" fill="#dcfce7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="737.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">2</text>
+  <rect x="701" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="737.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">2</text>
+  <rect x="779" y="92" width="72" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="815.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:T₂</text>
+  <rect x="779" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="815.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="779" y="170" width="72" height="34" rx="4" fill="#dcfce7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="815.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">2</text>
+  <rect x="779" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="815.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">2</text>
+  <rect x="857" y="92" width="72" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="893.0" y="114" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:T₁</text>
+  <rect x="857" y="132" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="893.0" y="154" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">1</text>
+  <rect x="857" y="170" width="72" height="34" rx="4" fill="#dcfce7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="893.0" y="192" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">2</text>
+  <rect x="857" y="208" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="893.0" y="230" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="938" y="132" width="76" height="74" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="976" y="164" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="15" font-weight="bold" fill="#15803d">OK!</text>
+  <text x="976" y="188" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="bold" fill="#166534">cnt = 2</text>
+
+  <!-- Panel B: Lost Update -->
+  <rect x="20" y="286" width="1010" height="256" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8"/>
+  <text x="38" y="312" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#b91c1c">场景 B（恶性交错 · 丢失更新）：T1 更新 %rdx₁=1 但尚未 S₁ 写回时被抢占，T2 执行 L₂ 读走旧值 0 → 最终 cnt = 1（丢掉 1 次自增！）</text>
+  <rect x="35" y="328" width="115" height="34" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="92" y="350" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">步序/指令</text>
+  <rect x="35" y="368" width="115" height="34" rx="4" fill="#f0fdf4" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="92" y="390" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">T1 %rdx₁</text>
+  <rect x="35" y="406" width="115" height="34" rx="4" fill="#fffbeb" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="92" y="428" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">主存 cnt</text>
+  <rect x="35" y="444" width="115" height="34" rx="4" fill="#f5f3ff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="92" y="466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">T2 %rdx₂</text>
+  <rect x="155" y="328" width="72" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="191.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:H₁</text>
+  <rect x="155" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="191.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="155" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="191.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">0</text>
+  <rect x="155" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="191.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="233" y="328" width="72" height="34" rx="4" fill="#dcfce7" stroke="#64748b" stroke-width="1.3"/>
+  <text x="269.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:L₁</text>
+  <rect x="233" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="269.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">0</text>
+  <rect x="233" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="269.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">0</text>
+  <rect x="233" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="269.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="311" y="328" width="72" height="34" rx="4" fill="#dcfce7" stroke="#64748b" stroke-width="1.3"/>
+  <text x="347.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:U₁</text>
+  <rect x="311" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="347.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">1</text>
+  <rect x="311" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="347.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">0</text>
+  <rect x="311" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="347.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="389" y="328" width="72" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="425.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:H₂</text>
+  <rect x="389" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="425.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">(1)</text>
+  <rect x="389" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="425.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">0</text>
+  <rect x="389" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="425.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">-</text>
+  <rect x="467" y="328" width="72" height="34" rx="4" fill="#fee2e2" stroke="#64748b" stroke-width="1.3"/>
+  <text x="503.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:L₂</text>
+  <rect x="467" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="503.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">(1)</text>
+  <rect x="467" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="503.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">0</text>
+  <rect x="467" y="444" width="72" height="34" rx="4" fill="#fef2f2" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="503.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">0</text>
+  <rect x="545" y="328" width="72" height="34" rx="4" fill="#dcfce7" stroke="#64748b" stroke-width="1.3"/>
+  <text x="581.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:S₁</text>
+  <rect x="545" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="581.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">1</text>
+  <rect x="545" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="581.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="545" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="581.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">(0)</text>
+  <rect x="623" y="328" width="72" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="659.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T1:T₁</text>
+  <rect x="623" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="659.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">1</text>
+  <rect x="623" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="659.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="623" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="659.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">(0)</text>
+  <rect x="701" y="328" width="72" height="34" rx="4" fill="#ede9fe" stroke="#64748b" stroke-width="1.3"/>
+  <text x="737.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:U₂</text>
+  <rect x="701" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="737.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="701" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="737.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="701" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="737.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">1</text>
+  <rect x="779" y="328" width="72" height="34" rx="4" fill="#fecaca" stroke="#64748b" stroke-width="1.3"/>
+  <text x="815.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:S₂</text>
+  <rect x="779" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="815.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="779" y="406" width="72" height="34" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="815.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="779" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="815.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">1</text>
+  <rect x="857" y="328" width="72" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="893.0" y="350" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#0f172a">T2:T₂</text>
+  <rect x="857" y="368" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="893.0" y="390" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#166534">-</text>
+  <rect x="857" y="406" width="72" height="34" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="893.0" y="428" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="bold" fill="#991b1b">1</text>
+  <rect x="857" y="444" width="72" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="893.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#5b21b6">1</text>
+  <rect x="938" y="368" width="76" height="74" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="976" y="400" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="15" font-weight="bold" fill="#b91c1c">Oops!</text>
+  <text x="976" y="424" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="bold" fill="#991b1b">cnt = 1</text>
+
+  <!-- Causal curve under Panel B -->
+  <path d="M 503 482 C 503 522, 815 522, 815 482" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-err)"/>
+  <text x="660" y="528" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#b91c1c">第 5 步 T2:L₂ 读到未提交前的过期旧值 0 → 第 9 步 T2:S₂ 用 1 强行覆盖主存已有的 1（T1 的累加彻底蒸发！）</text>
+</svg>

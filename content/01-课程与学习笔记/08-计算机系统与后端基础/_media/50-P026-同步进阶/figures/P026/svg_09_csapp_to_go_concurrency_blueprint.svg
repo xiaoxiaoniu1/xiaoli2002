@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 530" width="1040" height="530">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #475569; }
+      .sec-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+      .body { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1E293B; }
+      .small { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .code-sm { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .code-bold { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="522" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="36" text-anchor="middle" class="title">延伸解释示意图：CSAPP 第 25 讲 C 并发原语与 Go 语言运行时（runtime / sync）的一一映射</text>
+  <text x="520" y="58" text-anchor="middle" class="subtitle">本讲的 4 套 C 语言经典源码，正是现代 Go 语言核心并发原语在操作系统与运行时层面的直接设计蓝图</text>
+
+  <rect x="24" y="76" width="458" height="36" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="253" y="99" text-anchor="middle" class="sec-title" fill="#1D4ED8">CSAPP 课堂 C 语言原语实现 (POSIX Pthreads / Semaphores)</text>
+
+  <rect x="558" y="76" width="458" height="36" rx="8" fill="#ECFEFF" stroke="#67E8F9"/>
+  <text x="787" y="99" text-anchor="middle" class="sec-title" fill="#0E7490">Go 语言标准库与运行时实现 (Go runtime / sync)</text>
+
+  <!-- Row 1 -->
+  <rect x="24" y="124" width="458" height="90" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="40" y="146" class="body" font-weight="700" fill="#1E3A8A">① sbuf_t 有界环形缓冲区 (sbuf.h / sbuf.c)</text>
+  <text x="40" y="167" class="code-sm">buf[n] + front/rear + mutex + slots(n) + items(0)</text>
+  <text x="40" y="187" class="small">空/满时内核挂起线程于信号量等待队列，V 操作精准唤醒对端</text>
+  <text x="40" y="204" class="small" fill="#64748B">代价：阻塞涉及系统调用陷入内核，OS 线程栈默认 MB 级</text>
+
+  <path d="M 488 169 L 552 169" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="520" y="160" text-anchor="middle" class="small" fill="#1D4ED8" font-weight="700">同构演进</text>
+
+  <rect x="558" y="124" width="458" height="90" rx="8" fill="#FFFFFF" stroke="#67E8F9" stroke-width="1.6"/>
+  <text x="574" y="146" class="body" font-weight="700" fill="#0E7490">① 有缓冲通道 make(chan T, n) (runtime/chan.go: hchan)</text>
+  <text x="574" y="167" class="code-sm">buf 环形数组 + sendx/recvx + lock + sendq/recvq 队列</text>
+  <text x="574" y="187" class="small">满时 gopark 挂起 G 到 sendq，空时挂起到 recvq，goready 唤醒</text>
+  <text x="574" y="204" class="small" fill="#059669" font-weight="700">进化：用户态 GMP 调度切换 Goroutine，初始栈仅 2KB!</text>
+
+  <!-- Row 2 -->
+  <rect x="24" y="226" width="458" height="84" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="40" y="248" class="body" font-weight="700" fill="#1E3A8A">② echoservert_pre.c 预线程化并发服务器</text>
+  <text x="40" y="269" class="code-sm">Master 循环 Accept → sbuf_insert → N 个预创建 Worker</text>
+  <text x="40" y="290" class="small">复用固定大小线程池，既消除建毁线程开销，又自带背压限流</text>
+
+  <path d="M 488 268 L 552 268" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="520" y="259" text-anchor="middle" class="small" fill="#1D4ED8" font-weight="700">架构等价</text>
+
+  <rect x="558" y="226" width="458" height="84" rx="8" fill="#FFFFFF" stroke="#67E8F9" stroke-width="1.6"/>
+  <text x="574" y="248" class="body" font-weight="700" fill="#0E7490">② Go 有界协程池 (Bounded Worker Pool 限流架构)</text>
+  <text x="574" y="269" class="code-sm">tasks := make(chan Conn, 16) + N 个 for c := range tasks</text>
+  <text x="574" y="290" class="small">防止海量突发流量无限 go func() 打爆下游连接池与内存 OOM</text>
+
+  <!-- Row 3 -->
+  <rect x="24" y="322" width="458" height="80" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="40" y="344" class="body" font-weight="700" fill="#1E3A8A">③ echo_cnt.c 中的 Pthread_once(&amp;once, init_fn)</text>
+  <text x="40" y="365" class="code-sm">static pthread_once_t once = PTHREAD_ONCE_INIT;</text>
+  <text x="40" y="385" class="small">无需主线程显式初始化，确保多线程并发进入时恰好初始化 1 次</text>
+
+  <path d="M 488 362 L 552 362" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="520" y="353" text-anchor="middle" class="small" fill="#1D4ED8" font-weight="700">语义等价</text>
+
+  <rect x="558" y="322" width="458" height="80" rx="8" fill="#FFFFFF" stroke="#67E8F9" stroke-width="1.6"/>
+  <text x="574" y="344" class="body" font-weight="700" fill="#0E7490">③ sync.Once.Do(initFn) (sync/once.go)</text>
+  <text x="574" y="365" class="code-sm">done atomic.Uint32 (热路径原子判1) + m Mutex (慢路径阻塞)</text>
+  <text x="574" y="385" class="small">懒加载单例利器：等 initFn 真正返回后才置 done=1 防半成品逃逸</text>
+
+  <!-- Row 4 -->
+  <rect x="24" y="414" width="458" height="94" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="40" y="436" class="body" font-weight="700" fill="#B45309">④ rw1.c 第一类读者优先锁</text>
+  <text x="40" y="457" class="code-sm">readcnt + mutex + w (首读者 P(w)，末读者 V(w))</text>
+  <text x="40" y="478" class="small" fill="#B91C1C" font-weight="700">缺陷：后续新读者可源源不断插队越过等待中的写者 → 写者饿死!</text>
+  <text x="40" y="497" class="small">每次读进出都要争抢保护 readcnt 的那把 mutex 锁</text>
+
+  <path d="M 488 461 L 552 461" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="520" y="452" text-anchor="middle" class="small" fill="#047857" font-weight="700">根治饥饿</text>
+
+  <rect x="558" y="414" width="458" height="94" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="574" y="436" class="body" font-weight="700" fill="#047857">④ sync.RWMutex 读写互斥锁 (sync/rwmutex.go)</text>
+  <text x="574" y="457" class="code-sm">RLock 用 atomic readerCount.Add(1) 替代加锁改 readcnt!</text>
+  <text x="574" y="478" class="small" fill="#065F46" font-weight="700">防饿死绝招：写者 Lock() 时将 readerCount 减去 2^30 变负数!</text>
+  <text x="574" y="497" class="small">后续新读者见负值立即阻塞排队；存量读者退完唤醒写者，写完再放行新读者</text>
+</svg>

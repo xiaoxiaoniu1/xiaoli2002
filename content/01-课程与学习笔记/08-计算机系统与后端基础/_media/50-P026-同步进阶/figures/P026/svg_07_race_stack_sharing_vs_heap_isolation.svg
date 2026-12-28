@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" width="1040" height="490">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #475569; }
+      .sec-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+      .body { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1E293B; }
+      .small { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .code-sm { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .code-bold { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="482" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="36" text-anchor="middle" class="title">据课堂 race.c 与 norace.c 重绘：意外共享主线程栈地址 &amp;i 的竞争真相 vs 堆块隔离根治</text>
+  <text x="520" y="58" text-anchor="middle" class="subtitle">本机多核实测 race 输出“1, 2, 3, 1”（0 丢失、1 重复），100 线程带 detach 实测甚至读出越界值 i == 100！</text>
+
+  <!-- Left: race.c -->
+  <rect x="22" y="76" width="486" height="390" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="22" y="76" width="486" height="40" rx="12" fill="#FEF2F2"/>
+  <rect x="22" y="102" width="486" height="14" fill="#FEF2F2"/>
+  <text x="265" y="102" text-anchor="middle" class="sec-title" fill="#B91C1C">✗ race.c：N 个子线程共享主线程栈上同一个 &amp;i</text>
+
+  <rect x="38" y="134" width="186" height="172" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="131" y="156" text-anchor="middle" class="body" font-weight="700" fill="#B45309">主线程栈帧 (Main Stack)</text>
+  <rect x="50" y="170" width="162" height="68" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="131" y="190" text-anchor="middle" class="code-sm" fill="#991B1B">地址 0x7ffee4b8 (&amp;i)</text>
+  <text x="131" y="211" text-anchor="middle" class="code-sm" font-weight="700" fill="#DC2626">i: 0→1→2→3→4</text>
+  <text x="131" y="229" text-anchor="middle" class="small" fill="#991B1B">主线程循环不断自增改写</text>
+  <text x="131" y="264" text-anchor="middle" class="code-sm">Pthread_create(.., &amp;i)</text>
+  <text x="131" y="286" text-anchor="middle" class="small" fill="#78350F">传给所有子线程同一地址!</text>
+
+  <g transform="translate(274, 134)">
+    <rect x="0" y="0" width="218" height="44" rx="6" fill="#FEF2F2" stroke="#EF4444"/>
+    <text x="109" y="19" text-anchor="middle" class="code-sm" font-weight="700">Thread 0: vargp=0x7ffee4b8</text>
+    <text x="109" y="36" text-anchor="middle" class="small" fill="#B91C1C">晚于 i++ 解引用 → 错拿 myid = 1!</text>
+
+    <rect x="0" y="58" width="218" height="44" rx="6" fill="#FEF2F2" stroke="#EF4444"/>
+    <text x="109" y="77" text-anchor="middle" class="code-sm" font-weight="700">Thread 1: vargp=0x7ffee4b8</text>
+    <text x="109" y="94" text-anchor="middle" class="small" fill="#B91C1C">在 i==1 时解引用 → 也拿 myid = 1!</text>
+
+    <rect x="0" y="116" width="218" height="44" rx="6" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="109" y="135" text-anchor="middle" class="code-sm">Thread 2: vargp=0x7ffee4b8</text>
+    <text x="109" y="152" text-anchor="middle" class="small">解引用同一地址 → 读出瞬时 i 值</text>
+
+    <rect x="0" y="174" width="218" height="44" rx="6" fill="#FEF2F2" stroke="#EF4444"/>
+    <text x="109" y="193" text-anchor="middle" class="code-sm" font-weight="700">Thread 3: vargp=0x7ffee4b8</text>
+    <text x="109" y="210" text-anchor="middle" class="small" fill="#B91C1C">若主循环已结束 → 读出越界 i = 4!</text>
+  </g>
+
+  <path d="M 274 156 L 216 192" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 274 214 L 216 202" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 274 272 L 216 212" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 274 330 L 216 222" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <rect x="38" y="366" width="454" height="84" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="50" y="388" class="small" font-weight="700" fill="#991B1B">双重灾难后果：</text>
+  <text x="50" y="408" class="small">1. 编号重号与漏号：主线程写 i 与子线程读 *vargp 发生无保护数据竞争。</text>
+  <text x="50" y="428" class="small">2. 越界与悬垂栈指针：若创建者已 return 退栈，子线程解引用即踩踏已销毁栈帧！</text>
+
+  <!-- Right: norace.c -->
+  <rect x="532" y="76" width="486" height="390" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.8"/>
+  <rect x="532" y="76" width="486" height="40" rx="12" fill="#ECFDF5"/>
+  <rect x="532" y="102" width="486" height="14" fill="#ECFDF5"/>
+  <text x="775" y="102" text-anchor="middle" class="sec-title" fill="#047857">✓ norace.c：每轮 Malloc 独立堆块彻底消除状态共享</text>
+
+  <rect x="548" y="134" width="184" height="218" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.6"/>
+  <text x="640" y="156" text-anchor="middle" class="body" font-weight="700" fill="#1D4ED8">进程堆区 (4 块独立内存)</text>
+
+  <rect x="565" y="168" width="150" height="36" rx="5" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="640" y="191" text-anchor="middle" class="code-sm" fill="#1E3A8A">0x600010: *ptr = 0</text>
+  <rect x="565" y="212" width="150" height="36" rx="5" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="640" y="235" text-anchor="middle" class="code-sm" fill="#1E3A8A">0x600030: *ptr = 1</text>
+  <rect x="565" y="256" width="150" height="36" rx="5" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="640" y="279" text-anchor="middle" class="code-sm" fill="#1E3A8A">0x600050: *ptr = 2</text>
+  <rect x="565" y="300" width="150" height="36" rx="5" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="640" y="323" text-anchor="middle" class="code-sm" fill="#1E3A8A">0x600070: *ptr = 3</text>
+
+  <g transform="translate(778, 166)">
+    <rect x="0" y="0" width="222" height="38" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="111" y="17" text-anchor="middle" class="code-sm" fill="#065F46">Thread 0 → 读 0, Free(0x600010)</text>
+    <text x="111" y="32" text-anchor="middle" class="small" fill="#047857">独占堆块，永不被主线程覆盖</text>
+
+    <rect x="0" y="44" width="222" height="38" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="111" y="61" text-anchor="middle" class="code-sm" fill="#065F46">Thread 1 → 读 1, Free(0x600030)</text>
+    <text x="111" y="76" text-anchor="middle" class="small" fill="#047857">独占堆块，所有权清晰移交</text>
+
+    <rect x="0" y="88" width="222" height="38" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="111" y="105" text-anchor="middle" class="code-sm" fill="#065F46">Thread 2 → 读 2, Free(0x600050)</text>
+    <text x="111" y="120" text-anchor="middle" class="small" fill="#047857">独占堆块</text>
+
+    <rect x="0" y="132" width="222" height="38" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="111" y="149" text-anchor="middle" class="code-sm" fill="#065F46">Thread 3 → 读 3, Free(0x600070)</text>
+    <text x="111" y="164" text-anchor="middle" class="small" fill="#047857">独占堆块</text>
+  </g>
+
+  <path d="M 778 185 L 721 185" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <path d="M 778 229 L 721 229" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <path d="M 778 273 L 721 273" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <path d="M 778 317 L 721 317" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <rect x="548" y="366" width="454" height="84" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="560" y="388" class="small" font-weight="700" fill="#065F46">所有权契约与值强转位宽提醒：</text>
+  <text x="560" y="408" class="small">• 堆块方案通用安全（支持传任意结构体）：主线程 Malloc，子线程读取后负责 Free。</text>
+  <text x="560" y="428" class="small">• 强转 (void *)(intptr_t)i 虽免堆分配，但仅限小整数且 64 位下需用 intptr_t 防位宽告警。</text>
+</svg>

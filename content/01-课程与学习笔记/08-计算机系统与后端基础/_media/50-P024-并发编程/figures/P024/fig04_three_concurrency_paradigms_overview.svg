@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610">
+  
+  <style>
+    path { fill: none; }
+    .bg { fill: #f8fafc; }
+    .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; rx: 12; }
+    .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; rx: 10; }
+    .card-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.8; rx: 10; }
+    .card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; rx: 10; }
+    .card-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.8; rx: 10; }
+    .card-purple { fill: #faf5ff; stroke: #9333ea; stroke-width: 1.8; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-red { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .code-green { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #15803d; }
+    .badge-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.2; rx: 6; }
+    .badge-green { fill: #dcfce7; stroke: #22c55e; stroke-width: 1.2; rx: 6; }
+    .badge-blue { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.2; rx: 6; }
+    .badge-amber { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1.2; rx: 6; }
+    marker path { fill: currentColor; }
+    #arrow path { fill: #475569; }
+    #arrow-red path { fill: #dc2626; }
+    #arrow-green path { fill: #16a34a; }
+    #arrow-blue path { fill: #2563eb; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="610"/>
+  <text x="36" y="42" class="title">构造并发服务器的三大经典架构全景对照（据课堂第 7 页与全讲脉络重绘）</text>
+  <text x="36" y="65" class="subtitle">核心分类坐标轴：① 谁负责交错调度多个逻辑控制流（内核自动抢占 vs 程序员手动状态机）？ ② 各流是否共享虚拟地址空间？</text>
+
+  <!-- Paradigm 1: Process-based -->
+  <rect x="28" y="88" width="368" height="495" class="card"/>
+  <rect x="28" y="88" width="368" height="46" rx="12" fill="#dbeafe"/>
+  <text x="46" y="117" class="h2" fill="#1e40af">范式一：基于进程（Process-Based）</text>
+
+  <rect x="46" y="148" width="332" height="176" class="card-blue"/>
+  <text x="60" y="170" class="h3" fill="#1e3a8a">独立虚拟地址空间 × 内核自动抢占调度</text>
+  <rect x="60" y="182" width="96" height="82" fill="#ffffff" stroke="#3b82f6" rx="6"/>
+  <text x="70" y="202" class="small" font-weight="700">父进程(监听)</text>
+  <text x="70" y="222" class="code">listenfd=3</text>
+  <text x="70" y="242" class="small" fill="#dc2626">关 connfd!</text>
+
+  <rect x="166" y="182" width="96" height="82" fill="#ffffff" stroke="#16a34a" rx="6"/>
+  <text x="174" y="202" class="small" font-weight="700">子进程 1</text>
+  <text x="174" y="222" class="code">connfd=4</text>
+  <text x="174" y="242" class="small" fill="#64748b">私有地址空间</text>
+
+  <rect x="272" y="182" width="96" height="82" fill="#ffffff" stroke="#16a34a" rx="6"/>
+  <text x="280" y="202" class="small" font-weight="700">子进程 2</text>
+  <text x="280" y="222" class="code">connfd=5</text>
+  <text x="280" y="242" class="small" fill="#64748b">私有地址空间</text>
+
+  <rect x="60" y="276" width="308" height="36" fill="#e0f2fe" stroke="#0284c7" rx="6"/>
+  <text x="82" y="299" class="small" font-weight="700" fill="#0369a1">内核：共享打开文件表(注意 refcnt) + 自动时间片调度</text>
+
+  <text x="46" y="352" class="h3">调度与共享特征</text>
+  <text x="46" y="374" class="body">• 调度者：操作系统内核自动交错，天然吃满多核</text>
+  <text x="46" y="396" class="body">• 内存隔离：各自拥有独立页表，绝无意外内存踩踏</text>
+  <text x="46" y="418" class="body">• 共享状态：极难共享内存数据，必须走显式 IPC</text>
+
+  <rect x="46" y="436" width="332" height="130" class="card-amber"/>
+  <text x="60" y="458" class="h3" fill="#92400e">工程生死线与开销</text>
+  <text x="60" y="480" class="small">1. 必须注册 SIGCHLD 用 while(waitpid WNOHANG) 收尸</text>
+  <text x="60" y="500" class="small">2. 父进程必须 Close(connfd)，否则 refcnt 永不为 0</text>
+  <text x="60" y="520" class="small">3. 进程创建+回收约 ~20,000 CPU 周期（开销最高）</text>
+  <text x="60" y="544" class="small" font-weight="700">代表：echoserverp.c / PostgreSQL / 早期 Apache</text>
+
+  <!-- Paradigm 2: Event-based -->
+  <rect x="416" y="88" width="368" height="495" class="card"/>
+  <rect x="416" y="88" width="368" height="46" rx="12" fill="#dcfce7"/>
+  <text x="434" y="117" class="h2" fill="#166534">范式二：基于事件（Event / I/O 复用）</text>
+
+  <rect x="434" y="148" width="332" height="176" class="card-green"/>
+  <text x="448" y="170" class="h3" fill="#14532d">单一进程单控制流 × 程序员手动推进状态机</text>
+  <rect x="448" y="182" width="304" height="82" fill="#ffffff" stroke="#16a34a" rx="6"/>
+  <text x="460" y="203" class="small" font-weight="700">单个进程虚拟地址空间（pool 连接池结构体）</text>
+  <rect x="460" y="214" width="88" height="38" class="badge-green"/>
+  <text x="468" y="237" class="code">SM1(fd=4)</text>
+  <rect x="556" y="214" width="88" height="38" class="badge-amber"/>
+  <text x="564" y="237" class="code">SM2(fd=7)</text>
+  <rect x="652" y="214" width="88" height="38" class="badge-green"/>
+  <text x="660" y="237" class="code">SM3(fd=12)</text>
+
+  <rect x="448" y="276" width="304" height="36" fill="#dcfce7" stroke="#16a34a" rx="6"/>
+  <text x="462" y="299" class="small" font-weight="700" fill="#166534">内核 select / epoll / kqueue：一次性通知就绪集合</text>
+
+  <text x="434" y="352" class="h3">调度与共享特征</text>
+  <text x="434" y="374" class="body">• 调度者：用户态事件循环完全掌控先服务谁、做多少</text>
+  <text x="434" y="396" class="body">• 内存共享：同一地址空间且单执行流，零锁竞争！</text>
+  <text x="434" y="418" class="body">• 调试体验：犹如普通顺序 C 程序，可直接用 gdb 单步</text>
+
+  <rect x="434" y="436" width="332" height="130" class="card-amber"/>
+  <text x="448" y="458" class="h3" fill="#92400e">工程生死线与局限</text>
+  <text x="448" y="480" class="small">1. 零进程/线程切换开销，轻松突破 10,000+ QPS (C10K)</text>
+  <text x="448" y="500" class="small">2. 状态机编码繁琐：若在半行输入上阻塞将卡死全服！</text>
+  <text x="448" y="520" class="small">3. 单进程自身无法利用多核（需多 Worker 进程复制）</text>
+  <text x="448" y="544" class="small" font-weight="700">代表：echoservers.c / Nginx / Node.js / Redis</text>
+
+  <!-- Paradigm 3: Thread-based -->
+  <rect x="804" y="88" width="368" height="495" class="card"/>
+  <rect x="804" y="88" width="368" height="46" rx="12" fill="#f3e8ff"/>
+  <text x="822" y="117" class="h2" fill="#6b21a8">范式三：基于线程（Thread-Based）</text>
+
+  <rect x="822" y="148" width="332" height="176" class="card-purple"/>
+  <text x="836" y="170" class="h3" fill="#581c87">共享地址空间 × 内核自动调度（前两者混合体）</text>
+  <rect x="836" y="182" width="304" height="82" fill="#ffffff" stroke="#9333ea" rx="6"/>
+  <text x="848" y="202" class="small" font-weight="700">共享代码 / 全局数据 / 堆 / 文件表（同页表）</text>
+  <rect x="848" y="212" width="90" height="42" class="badge-blue"/>
+  <text x="855" y="230" class="small">主线程栈</text>
+  <text x="855" y="246" class="code">TID1/SP1</text>
+  <rect x="944" y="212" width="90" height="42" class="badge-green"/>
+  <text x="951" y="230" class="small">对等线程 1</text>
+  <text x="951" y="246" class="code">TID2/SP2</text>
+  <rect x="1040" y="212" width="90" height="42" class="badge-green"/>
+  <text x="1047" y="230" class="small">对等线程 2</text>
+  <text x="1047" y="246" class="code">TID3/SP3</text>
+
+  <rect x="836" y="276" width="304" height="36" fill="#f3e8ff" stroke="#9333ea" rx="6"/>
+  <text x="852" y="299" class="small" font-weight="700" fill="#6b21a8">内核调度器：多核真并行 + 仅切换寄存器无需换页表</text>
+
+  <text x="822" y="352" class="h3">调度与共享特征</text>
+  <text x="822" y="374" class="body">• 调度者：内核自动抢占交错，天然吃满多核 CPU</text>
+  <text x="822" y="396" class="body">• 内存共享：极易共享全局缓存与日志，但“太容易共享”</text>
+  <text x="822" y="418" class="body">• 控制开销：创建+回收约 ~10,000 周期（进程的一半）</text>
+
+  <rect x="822" y="436" width="332" height="130" class="card-red"/>
+  <text x="836" y="458" class="h3" fill="#991b1b">工程生死线与暗礁</text>
+  <text x="836" y="480" class="small">1. 必须 Pthread_detach 分离（或 join），严防内存泄漏</text>
+  <text x="836" y="500" class="small">2. 严禁传栈地址 &amp;connfd！必须 Malloc 独立堆块防竞态</text>
+  <text x="836" y="520" class="small">3. 调用的所有函数必须线程安全（下两讲同步锁主题）</text>
+  <text x="836" y="544" class="small" font-weight="700">代表：echoservert.c（及现代演进 Go GMP 协程）</text>
+</svg>

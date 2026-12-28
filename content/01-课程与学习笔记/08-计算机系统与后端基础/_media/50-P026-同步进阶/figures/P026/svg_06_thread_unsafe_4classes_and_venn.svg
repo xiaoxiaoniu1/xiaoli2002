@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #475569; }
+      .sec-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+      .body { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1E293B; }
+      .small { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .code-sm { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .code-bold { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="532" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="36" text-anchor="middle" class="title">据课堂集合图与分类表重绘：所有函数 ⊃ 线程安全函数 ⊃ 可重入函数 及四大反模式改造处方</text>
+  <text x="520" y="58" text-anchor="middle" class="subtitle">可重入函数完全不触碰任何共享数据（无需加锁，效率最高）；加锁虽能挽救第 1/3 类，但挽救第 2 类（如 rand）唯有改写为可重入（rand_r）</text>
+
+  <!-- Left Panel: Nested Venn Diagram -->
+  <rect x="22" y="76" width="436" height="440" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="240" y="102" text-anchor="middle" class="sec-title">函数并发安全性三层真包含集合关系</text>
+
+  <rect x="40" y="118" width="400" height="378" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="56" y="142" class="body" font-weight="700" fill="#B91C1C">所有函数 (All Functions)</text>
+  <text x="56" y="161" class="small" fill="#991B1B">外圈补集：线程不安全函数（Class 1 ~ 4）</text>
+  <text x="56" y="179" class="code-sm" fill="#991B1B">badcnt, rand, strtok, ctime, gethostbyname, inet_ntoa</text>
+
+  <rect x="54" y="195" width="372" height="286" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="219" class="body" font-weight="700" fill="#1D4ED8">线程安全函数 (Thread-Safe Functions)</text>
+  <text x="72" y="238" class="small" fill="#1E40AF">靠互斥锁保护共享状态（安全但有同步开销，不可重入）：</text>
+  <text x="72" y="256" class="code-sm" fill="#1E3A8A">printf, malloc, free, echo_cnt, ctime_ts, sbuf_*</text>
+
+  <rect x="70" y="273" width="340" height="194" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <text x="240" y="297" text-anchor="middle" class="body" font-weight="700" fill="#047857">可重入函数 (Reentrant Functions)</text>
+  <text x="240" y="316" text-anchor="middle" class="small" fill="#065F46">零共享变量访问 · 零锁同步开销 · 多核完全并行</text>
+
+  <rect x="84" y="328" width="150" height="124" rx="8" fill="#FFFFFF" stroke="#34D399"/>
+  <text x="159" y="349" text-anchor="middle" class="small" font-weight="700" fill="#047857">显式可重入</text>
+  <text x="159" y="368" text-anchor="middle" class="small">参数全传值、仅用局部</text>
+  <text x="159" y="385" text-anchor="middle" class="small">栈变量，无指针无全局</text>
+  <text x="159" y="406" text-anchor="middle" class="small" fill="#059669" font-weight="700">无条件绝对可重入</text>
+  <text x="159" y="425" text-anchor="middle" class="small" fill="#64748B">(衔接 P016 信号安全)</text>
+
+  <rect x="246" y="328" width="150" height="124" rx="8" fill="#FFFFFF" stroke="#34D399"/>
+  <text x="321" y="349" text-anchor="middle" class="small" font-weight="700" fill="#0891B2">隐式可重入</text>
+  <text x="321" y="368" text-anchor="middle" class="small">参数含指针（如 nextp）</text>
+  <text x="321" y="385" text-anchor="middle" class="small">调用者须传私有地址</text>
+  <text x="321" y="406" text-anchor="middle" class="code-sm" fill="#0E7490" font-weight="700">rand_r, strtok_r</text>
+  <text x="321" y="425" text-anchor="middle" class="code-sm" fill="#0E7490">ctime_r, localtime_r</text>
+
+  <!-- Right Panel: 4 Classes Decision Cards -->
+  <rect x="476" y="76" width="542" height="440" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="747" y="102" text-anchor="middle" class="sec-title">四类线程不安全函数诊断与工程改造处方</text>
+
+  <rect x="494" y="118" width="506" height="86" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="510" y="140" class="body" font-weight="700" fill="#1D4ED8">第 1 类：不保护共享变量（如 badcnt.c 直接读写全局 cnt）</text>
+  <text x="510" y="161" class="small">• 处方：用 P(&amp;mutex) / V(&amp;mutex) 包裹临界区 → 升级为线程安全（非可重入）。</text>
+  <text x="510" y="181" class="small">• 代价：同步系统调用与串行化会显著拖慢紧密内循环（Tight Inner Loop）吞吐量。</text>
+
+  <rect x="494" y="216" width="506" height="96" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="510" y="238" class="body" font-weight="700" fill="#B45309">第 2 类：跨多次调用保持内部 static 状态（如 rand / srand、strtok）</text>
+  <text x="510" y="259" class="small" fill="#991B1B">• 陷阱：仅给 rand() 套互斥锁无效！多线程交错仍会打乱单线程可复现伪随机序列！</text>
+  <text x="510" y="279" class="small" fill="#065F46" font-weight="700">• 唯一处方：消灭内部 static，改由调用者在各自栈上维护状态传指针 → rand_r(&amp;seed)。</text>
+  <text x="510" y="299" class="small">• 铁律：把第 2 类改造成线程安全的唯一正途，就是改写为可重入函数！</text>
+
+  <rect x="494" y="324" width="506" height="98" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="510" y="346" class="body" font-weight="700" fill="#6D28D9">第 3 类：返回指向内部 static 变量的指针（ctime, gethostbyname, inet_ntoa）</text>
+  <text x="510" y="367" class="small">• 处方 A（改接口用 _r）：调用者传入私有结果缓冲区地址（如 ctime_r、inet_ntop）。</text>
+  <text x="510" y="387" class="small">• 处方 B（无源码时 Lock-and-Copy）：P(mutex) → 调原函数 → 深拷贝至私有区 → V(mutex)。</text>
+  <text x="510" y="407" class="small" fill="#5B21B6">  代价：对 hostent 等多层嵌套指针结构体，深拷贝极繁琐且增加内存分配/释放负担。</text>
+
+  <rect x="494" y="434" width="506" height="66" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="510" y="456" class="body" font-weight="700" fill="#047857">第 4 类：调用了线程不安全函数的函数</text>
+  <text x="510" y="477" class="small">• 被调属第 1/3 类：外层可用互斥锁 + Lock-and-Copy 挽救；属第 2 类：必须换调 _r 可重入版！</text>
+</svg>

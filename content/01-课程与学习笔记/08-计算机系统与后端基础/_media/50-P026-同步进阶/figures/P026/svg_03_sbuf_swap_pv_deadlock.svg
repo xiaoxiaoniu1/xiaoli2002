@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" width="1040" height="500">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #475569; }
+      .sec-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+      .body { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1E293B; }
+      .small { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .code-sm { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .code-bold { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="492" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="36" text-anchor="middle" class="title">补充反例推演：若 sbuf_insert 写反顺序（先 P(&amp;mutex) 后 P(&amp;slots)）引发的全系统死锁</text>
+  <text x="520" y="58" text-anchor="middle" class="subtitle">前置条件：缓冲区已满（n 个槽全部占满，此时初态 mutex = 1, slots = 0, items = n）</text>
+
+  <rect x="26" y="76" width="482" height="72" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="42" y="98" class="body" font-weight="700" fill="#047857">✓ 官方正确写法（先等资源空槽，确认有位再拿互斥锁）：</text>
+  <text x="42" y="120" class="code-sm" fill="#065F46">P(&amp;sp-&gt;slots);   /* 没空槽时无锁休眠，绝不妨碍消费者取数据! */</text>
+  <text x="42" y="138" class="code-sm" fill="#065F46">P(&amp;sp-&gt;mutex);   /* 确认拿到空槽配额后，才短暂加锁写数组 */</text>
+
+  <rect x="532" y="76" width="482" height="72" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="548" y="98" class="body" font-weight="700" fill="#B91C1C">✗ 致命错误写法（先抢互斥锁，怀揣锁去等空槽）：</text>
+  <text x="548" y="120" class="code-sm" fill="#991B1B">P(&amp;sp-&gt;mutex);   /* 错误！满队列时先把唯一的缓冲区大门反锁 */</text>
+  <text x="548" y="138" class="code-sm" fill="#991B1B">P(&amp;sp-&gt;slots);   /* slots==0，抱着 mutex 锁永久睡死在临界区内！ */</text>
+
+  <rect x="26" y="164" width="988" height="270" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="26" y1="202" x2="1014" y2="202" stroke="#CBD5E1"/>
+  <line x1="138" y1="164" x2="138" y2="434" stroke="#E2E8F0"/>
+  <line x1="494" y1="164" x2="494" y2="434" stroke="#E2E8F0"/>
+  <line x1="836" y1="164" x2="836" y2="434" stroke="#E2E8F0"/>
+
+  <text x="82" y="188" text-anchor="middle" class="body" font-weight="700">时刻步序</text>
+  <text x="316" y="188" text-anchor="middle" class="body" font-weight="700" fill="#B91C1C">生产者线程 (调用错误版 sbuf_insert)</text>
+  <text x="665" y="188" text-anchor="middle" class="body" font-weight="700" fill="#1D4ED8">消费者线程 (调用正常版 sbuf_remove)</text>
+  <text x="925" y="188" text-anchor="middle" class="body" font-weight="700">信号量实时状态</text>
+
+  <!-- Step 1 -->
+  <rect x="27" y="203" width="986" height="54" fill="#F8FAFC"/>
+  <text x="82" y="235" text-anchor="middle" class="code-bold">Step 1</text>
+  <rect x="156" y="212" width="320" height="36" rx="6" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="316" y="235" text-anchor="middle" class="code-sm" fill="#1E3A8A">执行 P(&amp;sp-&gt;mutex) → 成功获锁返回!</text>
+  <text x="665" y="235" text-anchor="middle" class="small" fill="#94A3B8">（尚未调用 sbuf_remove）</text>
+  <text x="925" y="227" text-anchor="middle" class="code-sm" fill="#DC2626" font-weight="700">mutex = 0 (已锁)</text>
+  <text x="925" y="245" text-anchor="middle" class="code-sm">slots=0, items=n</text>
+
+  <!-- Step 2 -->
+  <line x1="26" y1="257" x2="1014" y2="257" stroke="#E2E8F0"/>
+  <text x="82" y="289" text-anchor="middle" class="code-bold">Step 2</text>
+  <rect x="156" y="266" width="320" height="38" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="316" y="283" text-anchor="middle" class="code-bold" fill="#B91C1C">执行 P(&amp;sp-&gt;slots) → 阻塞休眠!</text>
+  <text x="316" y="298" text-anchor="middle" class="small" fill="#991B1B">持有 mutex 不放，苦等别人调 V(&amp;slots)</text>
+  <text x="665" y="289" text-anchor="middle" class="small" fill="#64748B">准备前来消费腾出空槽...</text>
+  <text x="925" y="282" text-anchor="middle" class="code-sm" fill="#DC2626">mutex = 0</text>
+  <text x="925" y="298" text-anchor="middle" class="code-sm">slots=0, items=n</text>
+
+  <!-- Step 3 -->
+  <line x1="26" y1="312" x2="1014" y2="312" stroke="#E2E8F0"/>
+  <rect x="27" y="313" width="986" height="54" fill="#F8FAFC"/>
+  <text x="82" y="345" text-anchor="middle" class="code-bold">Step 3</text>
+  <text x="316" y="345" text-anchor="middle" class="small" fill="#991B1B">（仍在 P(&amp;slots) 队列中昏睡）</text>
+  <rect x="512" y="322" width="306" height="36" rx="6" fill="#D1FAE5" stroke="#10B981"/>
+  <text x="665" y="345" text-anchor="middle" class="code-sm" fill="#065F46">执行 P(&amp;sp-&gt;items) → 成功 (items→n-1)</text>
+  <text x="925" y="337" text-anchor="middle" class="code-sm" fill="#DC2626">mutex = 0</text>
+  <text x="925" y="353" text-anchor="middle" class="code-sm">slots=0, items=n-1</text>
+
+  <!-- Step 4 -->
+  <line x1="26" y1="367" x2="1014" y2="367" stroke="#E2E8F0"/>
+  <text x="82" y="403" text-anchor="middle" class="code-bold" fill="#DC2626">Step 4</text>
+  <rect x="156" y="378" width="320" height="42" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-dasharray="5,3"/>
+  <text x="316" y="403" text-anchor="middle" class="small" fill="#B91C1C" font-weight="700">死等消费者调 V(&amp;slots) 唤醒自己</text>
+  <rect x="512" y="378" width="306" height="42" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="665" y="396" text-anchor="middle" class="code-bold" fill="#B91C1C">执行 P(&amp;sp-&gt;mutex) → 阻塞休眠!</text>
+  <text x="665" y="413" text-anchor="middle" class="small" fill="#991B1B">被挡在锁外，永远走不到后续 V(&amp;slots)!</text>
+  <text x="925" y="397" text-anchor="middle" class="code-bold" fill="#DC2626">永久死锁!</text>
+  <text x="925" y="414" text-anchor="middle" class="small" fill="#991B1B">循环等待闭环达成</text>
+
+  <path d="M 476 399 L 508 399" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <rect x="26" y="446" width="988" height="36" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="520" y="469" text-anchor="middle" class="body" font-weight="700" fill="#991B1B">铁律：永远不要怀揣互斥锁（mutex）去阻塞等待必须由其他线程拿同一把锁才能产出的调度资源（slots / items）！</text>
+</svg>

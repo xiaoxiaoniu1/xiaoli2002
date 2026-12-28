@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 530" width="1040" height="530">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #475569; }
+      .sec-title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+      .body { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1E293B; }
+      .small { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #0F172A; }
+      .code-sm { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1E293B; }
+      .code-bold { font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="522" rx="14" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="36" text-anchor="middle" class="title">据课堂 sbuf 源码重绘：sbuf_t 有界环形缓冲区（n = 4）的下标环绕与三信号量守恒</text>
+  <text x="520" y="58" text-anchor="middle" class="subtitle">每次入队写 buf[(++rear) % n]，每次出队读 buf[(++front) % n]；临界区外恒满足不变量：slots + items == n 且 rear - front == items</text>
+
+  <g transform="translate(22,76)">
+<rect x="0" y="0" width="484" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="0" y="0" width="484" height="34" rx="10" fill="#F1F5F9"/>
+<rect x="0" y="22" width="484" height="12" fill="#F1F5F9"/>
+<text x="14" y="23" class="body" font-weight="700" fill="#475569">状态 ①：sbuf_init(&amp;sp, 4) 初态空队列</text>
+<text x="470" y="23" text-anchor="end" class="code-sm" fill="#334155">mutex=1 | slots=4 | items=0</text>
+<rect x="50" y="64" width="90" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="95.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[0]</text>
+<text x="95.0" y="93" text-anchor="middle" class="small" fill="#94A3B8">空槽</text>
+<rect x="148" y="64" width="90" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="193.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[1]</text>
+<text x="193.0" y="93" text-anchor="middle" class="small" fill="#94A3B8">空槽</text>
+<rect x="246" y="64" width="90" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="291.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[2]</text>
+<text x="291.0" y="93" text-anchor="middle" class="small" fill="#94A3B8">空槽</text>
+<rect x="344" y="64" width="90" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="389.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[3]</text>
+<text x="389.0" y="93" text-anchor="middle" class="small" fill="#94A3B8">空槽</text>
+<text x="95.0" y="132" text-anchor="middle" class="code-sm" fill="#7C3AED" font-weight="700">▲ front=0, rear=0</text>
+<text x="14" y="176" class="small" fill="#334155">front == rear == 0 标志着空缓冲区；消费者若调 P(&amp;items) 将立即休眠</text>
+</g>
+
+  <g transform="translate(534,76)">
+<rect x="0" y="0" width="484" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="0" y="0" width="484" height="34" rx="10" fill="#F1F5F9"/>
+<rect x="0" y="22" width="484" height="12" fill="#F1F5F9"/>
+<text x="14" y="23" class="body" font-weight="700" fill="#2563EB">状态 ②：连续 3 次 insert(4, 5, 6)</text>
+<text x="470" y="23" text-anchor="end" class="code-sm" fill="#334155">mutex=1 | slots=1 | items=3</text>
+<rect x="50" y="64" width="90" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="95.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[0]</text>
+<text x="95.0" y="93" text-anchor="middle" class="small" fill="#94A3B8">空槽</text>
+<rect x="148" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="193.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[1]</text>
+<text x="193.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=4</text>
+<rect x="246" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="291.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[2]</text>
+<text x="291.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=5</text>
+<rect x="344" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="389.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[3]</text>
+<text x="389.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=6</text>
+<text x="76" y="130" text-anchor="middle" class="code-sm" fill="#D97706" font-weight="700">▲front=0</text>
+<text x="408" y="145" text-anchor="middle" class="code-sm" fill="#059669" font-weight="700">▲rear=3</text>
+<text x="14" y="164" class="small" font-weight="700" fill="#1E3A8A">首元素 buf[(0+1)%4]=buf[1]，尾元素 buf[3%4]=buf[3]</text>
+<text x="14" y="183" class="small" fill="#334155">++rear 依次为 1, 2, 3（跳过 buf[0]，首元素落在 (front+1)%4 = 1）</text>
+</g>
+
+  <g transform="translate(22,288)">
+<rect x="0" y="0" width="484" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="0" y="0" width="484" height="34" rx="10" fill="#F1F5F9"/>
+<rect x="0" y="22" width="484" height="12" fill="#F1F5F9"/>
+<text x="14" y="23" class="body" font-weight="700" fill="#059669">状态 ③：1 次 remove + insert(fd=7)</text>
+<text x="470" y="23" text-anchor="end" class="code-sm" fill="#334155">mutex=1 | slots=1 | items=3</text>
+<rect x="50" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="95.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[0]</text>
+<text x="95.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=7</text>
+<rect x="148" y="64" width="90" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="193.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[1]</text>
+<text x="193.0" y="93" text-anchor="middle" class="small" fill="#94A3B8">空槽</text>
+<rect x="246" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="291.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[2]</text>
+<text x="291.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=5</text>
+<rect x="344" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="389.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[3]</text>
+<text x="389.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=6</text>
+<text x="174" y="130" text-anchor="middle" class="code-sm" fill="#D97706" font-weight="700">▲front=1</text>
+<text x="114" y="145" text-anchor="middle" class="code-sm" fill="#059669" font-weight="700">▲rear=4</text>
+<text x="14" y="164" class="small" font-weight="700" fill="#1E3A8A">首元素 buf[(1+1)%4]=buf[2]，尾元素 buf[4%4]=buf[0]</text>
+<text x="14" y="183" class="small" fill="#334155">++front=1 取走 fd=4；++rear=4 经 4%4=0 环绕写回 buf[0]！</text>
+</g>
+
+  <g transform="translate(534,288)">
+<rect x="0" y="0" width="484" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="0" y="0" width="484" height="34" rx="10" fill="#F1F5F9"/>
+<rect x="0" y="22" width="484" height="12" fill="#F1F5F9"/>
+<text x="14" y="23" class="body" font-weight="700" fill="#DC2626">状态 ④：再 insert(fd=8) 4 槽满载</text>
+<text x="470" y="23" text-anchor="end" class="code-sm" fill="#334155">mutex=1 | slots=0 | items=4</text>
+<rect x="50" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="95.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[0]</text>
+<text x="95.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=7</text>
+<rect x="148" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="193.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[1]</text>
+<text x="193.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=8</text>
+<rect x="246" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="291.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[2]</text>
+<text x="291.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=5</text>
+<rect x="344" y="64" width="90" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="389.0" y="56" text-anchor="middle" class="code-sm" fill="#64748B">buf[3]</text>
+<text x="389.0" y="94" text-anchor="middle" class="code-bold" fill="#1E3A8A">fd=6</text>
+<text x="193.0" y="132" text-anchor="middle" class="code-sm" fill="#7C3AED" font-weight="700">▲ front=1, rear=5</text>
+<text x="14" y="164" class="small" font-weight="700" fill="#1E3A8A">首元素 buf[(1+1)%4]=buf[2]，尾元素 buf[5%4]=buf[1]</text>
+<text x="14" y="183" class="small" fill="#334155">++rear=5 经 5%4=1 填满 4 槽！slots==0，再 insert 将阻塞于 P(&amp;slots)</text>
+</g>
+
+  <rect x="22" y="494" width="996" height="24" rx="5" fill="#EFF6FF"/>
+  <text x="520" y="510" text-anchor="middle" class="small" fill="#1E40AF" font-weight="700">设计精髓：传统无锁环形队列若靠 front%n == rear%n 区分空/满需浪费 1 槽；sbuf 由计数信号量 slots 与 items 把关空/满，n 个槽位 100% 满额利用！</text>
+</svg>

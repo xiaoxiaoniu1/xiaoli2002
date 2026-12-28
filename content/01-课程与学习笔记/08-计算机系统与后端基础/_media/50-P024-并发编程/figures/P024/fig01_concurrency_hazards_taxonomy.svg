@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540">
+  
+  <style>
+    path { fill: none; }
+    .bg { fill: #f8fafc; }
+    .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; rx: 12; }
+    .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; rx: 10; }
+    .card-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.8; rx: 10; }
+    .card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; rx: 10; }
+    .card-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.8; rx: 10; }
+    .card-purple { fill: #faf5ff; stroke: #9333ea; stroke-width: 1.8; rx: 10; }
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .h2 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h3 { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #475569; }
+    .code { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; fill: #0f172a; }
+    .code-bold { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .code-red { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .code-green { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #15803d; }
+    .badge-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.2; rx: 6; }
+    .badge-green { fill: #dcfce7; stroke: #22c55e; stroke-width: 1.2; rx: 6; }
+    .badge-blue { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.2; rx: 6; }
+    .badge-amber { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1.2; rx: 6; }
+    marker path { fill: currentColor; }
+    #arrow path { fill: #475569; }
+    #arrow-red path { fill: #dc2626; }
+    #arrow-green path { fill: #16a34a; }
+    #arrow-blue path { fill: #2563eb; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="540"/>
+  <text x="36" y="42" class="title">并发程序三大经典失效模式（据课堂例子重绘与补充示意）</text>
+  <text x="36" y="65" class="subtitle">人类思维天然擅长单步顺序推理，而 N 条并发控制流的指令交错数随步数呈指数爆炸，极易触发以下三类系统级灾难</text>
+
+  <!-- Column 1: Race -->
+  <rect x="30" y="88" width="368" height="425" class="card"/>
+  <rect x="30" y="88" width="368" height="44" rx="12" fill="#fee2e2"/>
+  <text x="50" y="116" class="h2" fill="#991b1b">① 竞争（Races）：正确性取决于调度运气</text>
+  <text x="48" y="152" class="body">本质：多个并发流在缺乏同步时访问共享状态，</text>
+  <text x="48" y="172" class="body">结果好坏完全取决于内核任意的调度先后决策。</text>
+
+  <rect x="48" y="190" width="332" height="225" class="card-red"/>
+  <text x="62" y="213" class="h3" fill="#991b1b">课堂实例：Shell Lab 作业列表竞态</text>
+  <line x1="150" y1="230" x2="150" y2="395" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="295" y1="230" x2="295" y2="395" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="102" y="226" class="small" font-weight="700">主程序流</text>
+  <text x="242" y="226" class="small" font-weight="700" fill="#b91c1c">子进程 / SIGCHLD</text>
+
+  <rect x="60" y="242" width="115" height="26" class="badge-blue"/>
+  <text x="70" y="259" class="code">pid = fork()</text>
+  <path d="M 175 255 L 235 272" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+
+  <rect x="218" y="274" width="148" height="26" class="badge-red"/>
+  <text x="225" y="291" class="code-red">子进程极快结束!</text>
+  <rect x="218" y="308" width="148" height="28" class="badge-red"/>
+  <text x="225" y="326" class="code-red">deletejob(pid) 空删</text>
+
+  <rect x="60" y="352" width="128" height="28" class="badge-amber"/>
+  <text x="68" y="370" class="code">addjob(pid)</text>
+  <text x="62" y="406" class="small" fill="#991b1b">后果：已死子进程被永久挂入 jobs 表成为幽灵项！</text>
+  <text x="48" y="442" class="small">现实类比：两人同时抢航班最后一个座位，谁抢到</text>
+  <text x="48" y="460" class="small">取决于订票系统底层的任意线程调度交错。</text>
+  <text x="48" y="492" class="code-green">解法预告：阻塞信号(Sigprocmask) / 互斥锁</text>
+
+  <!-- Column 2: Deadlock -->
+  <rect x="416" y="88" width="368" height="425" class="card"/>
+  <rect x="416" y="88" width="368" height="44" rx="12" fill="#fef3c7"/>
+  <text x="436" y="116" class="h2" fill="#92400e">② 死锁（Deadlock）：等待永不发生的事件</text>
+  <text x="434" y="152" class="body">本质：资源分配或加锁顺序不当，导致一组控制流</text>
+  <text x="434" y="172" class="body">彼此持有对方所需资源，形成环路永久停滞。</text>
+
+  <rect x="434" y="190" width="332" height="225" class="card-amber"/>
+  <text x="448" y="213" class="h3" fill="#92400e">课堂实例：信号处理器中误调 printf</text>
+
+  <rect x="452" y="232" width="132" height="58" class="card-blue"/>
+  <text x="462" y="253" class="h3">主控制流 main</text>
+  <text x="462" y="274" class="code">printf("...")</text>
+
+  <rect x="616" y="232" width="134" height="58" class="card-red"/>
+  <text x="626" y="253" class="h3" fill="#991b1b">终端缓冲区互斥锁</text>
+  <text x="626" y="274" class="code-red">Lock = 已占用</text>
+
+  <rect x="520" y="330" width="168" height="60" class="card-red"/>
+  <text x="532" y="352" class="h3" fill="#991b1b">信号处理器 handler</text>
+  <text x="532" y="373" class="code-red">printf() 等锁释放</text>
+
+  <path d="M 584 256 L 614 256" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="586" y="246" class="small" fill="#1d4ed8">1.持锁</text>
+  <path d="M 505 290 L 545 328" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <text x="454" y="316" class="small" fill="#b91c1c">2.信号中断挂起 main</text>
+  <path d="M 660 330 L 675 292" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="676" y="318" class="small" fill="#b91c1c">3.死等锁</text>
+
+  <text x="448" y="408" class="small" fill="#92400e">main 等 handler 返回才解锁；handler 等解锁才返回！</text>
+  <text x="434" y="442" class="small">现实类比：四向停车路口（Four-way stop）四辆车分秒</text>
+  <text x="434" y="460" class="small">不差同时抵达，都按规则等“先到者”先走而集体锁死。</text>
+  <text x="434" y="492" class="code-green">解法：异步信号安全函数(sio_puts) / 固定加锁序</text>
+
+  <!-- Column 3: Livelock / Starvation -->
+  <rect x="802" y="88" width="368" height="425" class="card"/>
+  <rect x="802" y="88" width="368" height="44" rx="12" fill="#f3e8ff"/>
+  <text x="820" y="116" class="h2" fill="#6b21a8">③ 活锁 / 饥饿 / 公平性（Starvation）</text>
+  <text x="820" y="152" class="body">本质：系统整体并未卡死，但外部事件或调度器偏置</text>
+  <text x="820" y="172" class="body">导致某个子任务长期拿不到 CPU 或资源而无法推进。</text>
+
+  <rect x="820" y="190" width="332" height="225" class="card-purple"/>
+  <text x="834" y="213" class="h3" fill="#6b21a8">课堂实例：不公平内核调度器偏置</text>
+
+  <text x="836" y="248" class="code-bold">进程 A</text>
+  <rect x="892" y="232" width="54" height="24" class="badge-green"/>
+  <rect x="952" y="232" width="54" height="24" class="badge-green"/>
+  <rect x="1012" y="232" width="54" height="24" class="badge-green"/>
+  <rect x="1072" y="232" width="54" height="24" class="badge-green"/>
+  <text x="903" y="248" class="small" fill="#15803d">运行</text>
+  <text x="963" y="248" class="small" fill="#15803d">运行</text>
+  <text x="1023" y="248" class="small" fill="#15803d">运行</text>
+  <text x="1083" y="248" class="small" fill="#15803d">运行</text>
+
+  <text x="836" y="298" class="code-bold" fill="#b91c1c">进程 B</text>
+  <rect x="892" y="282" width="234" height="24" class="badge-red"/>
+  <text x="920" y="298" class="small" fill="#991b1b">就绪队列永久排队（0% CPU 时间片）</text>
+
+  <line x1="892" y1="326" x2="1128" y2="326" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="965" y="344" class="small">时间轴 Time</text>
+  <text x="834" y="374" class="small">• 饥饿（Starvation）：别人不断插队抢走所有工作机会</text>
+  <text x="834" y="396" class="small">• 活锁（Livelock）：双方都在互相谦让重试却零进展</text>
+
+  <text x="820" y="442" class="small">现实类比：排队买票时总有人不断插到你前面，窗口</text>
+  <text x="820" y="460" class="small">一直在出票（非死锁），但永远轮不到你。</text>
+  <text x="820" y="492" class="code-green">解法：保证调度的公平性（Fairness / CFS 权重）</text>
+</svg>

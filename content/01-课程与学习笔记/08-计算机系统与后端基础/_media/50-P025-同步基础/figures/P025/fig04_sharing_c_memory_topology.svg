@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 580" width="1050" height="580">
+  <defs>
+    <marker id="ptr-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ptr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ptr-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="1050" height="580" fill="#f8fafc" rx="10"/>
+  <text x="525" y="32" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">sharing.c 单一进程虚拟地址空间与跨线程栈指针穿透拓扑（据课堂例子重绘）</text>
+
+  <!-- Outer Process Virtual Address Space -->
+  <rect x="20" y="48" width="1010" height="465" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="40" y="74" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#334155">同一进程虚拟地址空间（共用同一张页表，线程栈之间无 MMU 硬件隔离！）</text>
+
+  <!-- Left Column: .data/.bss and .rodata -->
+  <rect x="40" y="95" width="350" height="215" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+  <text x="215" y="119" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#854d0e">全局 / 静态数据段（.data / .bss）</text>
+  <text x="215" y="138" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" fill="#a16207">虚拟内存中严格只有 1 个实例</text>
+
+  <!-- ptr global -->
+  <rect x="56" y="152" width="318" height="62" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="68" y="175" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#713f12">char **ptr;  /* 全局变量 */</text>
+  <text x="68" y="198" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.3" fill="#854d0e">值 = &amp;msgs.m[0]（主线程栈地址）| 共享：main, p0, p1</text>
+
+  <!-- cnt static -->
+  <rect x="60" y="228" width="310" height="66" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="74" y="251" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="bold" fill="#78350f">static int cnt = 0; /* 本地静态 */</text>
+  <text x="74" y="272" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" fill="#92400e">词法作用域限 thread() 内，但实体在数据段</text>
+  <text x="74" y="288" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#b45309">共享：p0 与 p1 并发执行 ++cnt（存在竞争！）</text>
+
+  <!-- .rodata -->
+  <rect x="40" y="330" width="350" height="160" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="215" y="355" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#334155">只读常量数据段（.rodata）</text>
+  <rect x="65" y="375" width="300" height="42" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+  <text x="215" y="401" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#0f172a">0x400a10: "Hello from foo\0"</text>
+  <rect x="65" y="430" width="300" height="42" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+  <text x="215" y="456" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#0f172a">0x400a20: "Hello from bar\0"</text>
+
+  <!-- Middle Column: Main Thread Stack -->
+  <rect x="435" y="95" width="285" height="395" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="577" y="120" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#9f1239">主线程栈（Main Thread Stack）</text>
+  <text x="577" y="139" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" fill="#be123c">Pthread_exit(NULL) 保活主线程栈帧</text>
+
+  <rect x="455" y="155" width="245" height="50" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="468" y="177" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#334155">i.m (long i)</text>
+  <text x="468" y="196" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" fill="#475569">仅 main 引用（按值强转传参）→ 非共享</text>
+
+  <rect x="455" y="216" width="245" height="44" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="468" y="237" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#334155">tid.m (pthread_t tid)</text>
+  <text x="468" y="253" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" fill="#475569">仅 main 写入线程号 → 非共享</text>
+
+  <!-- msgs.m array on main stack -->
+  <rect x="455" y="278" width="245" height="145" rx="6" fill="#ffe4e6" stroke="#dc2626" stroke-width="2"/>
+  <text x="577" y="301" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="bold" fill="#991b1b">msgs.m (char *msgs[2])</text>
+  <text x="577" y="319" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">本地自动变量，却被三线程共享！</text>
+
+  <rect x="470" y="332" width="215" height="36" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="480" y="355" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7f1d1d">msgs.m[0] = 0x400a10</text>
+
+  <rect x="470" y="376" width="215" height="36" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="480" y="399" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7f1d1d">msgs.m[1] = 0x400a20</text>
+
+  <text x="577" y="454" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" fill="#9f1239">⚠ 若所在函数 return 销毁栈帧，</text>
+  <text x="577" y="472" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" fill="#9f1239">ptr 将沦为悬垂指针（Dangling Pointer）</text>
+
+  <!-- Right Column: Peer Thread 0 & Peer Thread 1 Stacks -->
+  <!-- Peer Thread 0 -->
+  <rect x="755" y="95" width="255" height="185" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="882" y="120" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e40af">对等线程 0 栈（Peer 0 Stack）</text>
+  <rect x="773" y="138" width="220" height="52" rx="5" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="785" y="160" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#1e3a8a">myid.p0 = 0</text>
+  <text x="785" y="179" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" fill="#1d4ed8">仅 p0 自身引用 → 非共享</text>
+  <rect x="773" y="204" width="220" height="58" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="783" y="226" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1e3a8a">读取 ptr[myid.p0]</text>
+  <text x="783" y="246" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e40af">经 ptr 跨栈读取 msgs.m[0]！</text>
+
+  <!-- Peer Thread 1 -->
+  <rect x="755" y="305" width="255" height="185" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="882" y="330" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#5b21b6">对等线程 1 栈（Peer 1 Stack）</text>
+  <rect x="773" y="348" width="220" height="52" rx="5" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text x="785" y="370" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#4c1d95">myid.p1 = 1</text>
+  <text x="785" y="389" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" fill="#6d28d9">仅 p1 自身引用 → 非共享</text>
+  <rect x="773" y="414" width="220" height="58" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="783" y="436" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4c1d95">读取 ptr[myid.p1]</text>
+  <text x="783" y="456" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#5b21b6">经 ptr 跨栈读取 msgs.m[1]！</text>
+
+  <!-- Arrows -->
+  <!-- ptr -> msgs.m[0] -->
+  <path d="M 374 183 C 420 183, 410 345, 466 348" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ptr-red)"/>
+  <rect x="378" y="241" width="76" height="19" rx="4" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="416" y="255" text-anchor="middle" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="bold" fill="#dc2626">ptr = msgs</text>
+
+  <!-- msgs.m[0] -> .rodata foo -->
+  <path d="M 470 354 C 425 354, 415 396, 370 396" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ptr-blue)"/>
+  <!-- msgs.m[1] -> .rodata bar -->
+  <path d="M 470 398 C 425 398, 415 451, 370 451" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ptr-purple)"/>
+
+  <!-- p0 -> msgs.m[0] -->
+  <path d="M 773 235 C 730 235, 730 350, 690 350" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#ptr-blue)"/>
+  <!-- p1 -> msgs.m[1] -->
+  <path d="M 773 442 C 735 442, 730 395, 690 395" fill="none" stroke="#7c3aed" stroke-width="2.1" marker-end="url(#ptr-purple)"/>
+
+  <!-- Bottom summary bar -->
+  <rect x="20" y="523" width="1010" height="42" rx="7" fill="#0f172a"/>
+  <text x="525" y="549" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="bold" fill="#f8fafc">核心判定铁律：共享变量 ⇔ 某一个内存实例被 &gt;1 个线程引用。故 ptr、cnt、msgs 均为共享变量；i 与 myid（两独立实例）非共享。</text>
+</svg>
