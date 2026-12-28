@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #475569; }
+      .sec-hdr { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1e293b; }
+      .lbl-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #334155; }
+      .sm-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .code { font-family: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #0f172a; }
+      .code-sm { font-family: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #1e293b; }
+      .white-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .white-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 600; fill: #ffffff; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="680" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="34" text-anchor="middle" class="title">向文件末尾追加 1 个 4 KiB 块（write(fd, buf, 4096)）的 2³ = 8 种断电落盘子集灾难矩阵（据课堂推演与 OSTEP 重绘）</text>
+  <text x="560" y="56" text-anchor="middle" class="subtitle">追加第 #40 号物理块必须修改磁盘上 3 个不同位置：D = 新数据块 (#40)　｜　B = 数据位图块 (d-bitmap[40]=1)　｜　I = 文件 Inode 块 (size+=4096, ptr=#40)</text>
+
+  <rect x="24" y="70" width="1072" height="58" rx="8" fill="#1e293b"/>
+  <text x="560" y="95" text-anchor="middle" class="white-b">为什么顺序无法保证？ Page Cache 异步脏页回写 → 内核块层 I/O 合并调度 → DMA 队列 → HDD 磁头电梯算法 / SSD FTL 并发通道乱序落盘</text>
+  <text x="560" y="116" text-anchor="middle" class="white-sm" fill="#cbd5e1">在无屏障/无日志时，磁盘控制器如同一个 Relaxed Memory Model：中途掉电可停留在 {D, B, I} 任意非原子子集！</text>
+
+  <rect x="24" y="142" width="528" height="114" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <rect x="24" y="142" width="528" height="28" rx="6" fill="#16a34a"/>
+  <text x="40" y="161" class="white-b">子集 000：∅（D=✗, B=✗, I=✗ 全未落盘）—— ✅ 一致（等效未发生）</text>
+  <text x="40" y="188" class="sm"><tspan font-weight="700">磁盘现场</tspan>：Inode 仍为旧 size，d-bitmap[40]=0，块 #40 未写入。</text>
+  <text x="40" y="210" class="sm"><tspan font-weight="700">崩溃后果</tspan>：文件系统结构 100% 自洽；刚在内存缓存里 write() 返回的 4 KiB</text>
+  <text x="40" y="230" class="sm">新数据丢失（因为应用未调 fsync），无需任何修复即可安全重新挂载。</text>
+
+  <rect x="568" y="142" width="528" height="114" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <rect x="568" y="142" width="528" height="28" rx="6" fill="#15803d"/>
+  <text x="584" y="161" class="white-b">子集 111：{D, B, I}（D=✓, B=✓, I=✓ 全部落盘）—— ✅ 一致（原子成功）</text>
+  <text x="584" y="188" class="sm"><tspan font-weight="700">磁盘现场</tspan>：块 #40 存好新数据，d-bitmap[40]=1 标占用，Inode 指向 #40。</text>
+  <text x="584" y="210" class="sm"><tspan font-weight="700">崩溃后果</tspan>：状态跃迁彻底完成！数据与元数据完全匹配，这就是崩溃一致性</text>
+  <text x="584" y="230" class="sm">追求的理想终点（要么停在左图 000，要么跃迁到本图 111）。</text>
+
+  <rect x="24" y="268" width="528" height="118" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="24" y="268" width="528" height="28" rx="6" fill="#2563eb"/>
+  <text x="40" y="287" class="white-b">子集 100：仅写 {D}（D=✓, B=✗, I=✗）—— 🟢 良性状态（关键优化伏笔！）</text>
+  <text x="40" y="314" class="sm"><tspan font-weight="700">磁盘现场</tspan>：新数据写进了空闲块 #40，但位图仍标 0（空闲），Inode 未指向它。</text>
+  <text x="40" y="336" class="sm"><tspan font-weight="700">崩溃后果</tspan>：<tspan font-weight="700" fill="#1d4ed8">没有任何元数据不一致！</tspan>对文件系统而言，空闲块里原本就是无主</text>
+  <text x="40" y="356" class="sm">字节，下次分配直接覆盖即可。这正是 ext4 <tspan font-weight="700">data=ordered</tspan> 先刷数据的理论基石！</text>
+
+  <rect x="568" y="268" width="528" height="118" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="568" y="268" width="528" height="28" rx="6" fill="#d97706"/>
+  <text x="584" y="287" class="white-b">子集 010：仅写 {B}（D=✗, B=✓, I=✗）—— 🟡 空间永久泄漏（孤儿块）</text>
+  <text x="584" y="314" class="sm"><tspan font-weight="700">磁盘现场</tspan>：d-bitmap[40]=1 声称 #40 已被占用，但全盘没有任何 Inode 指向 #40。</text>
+  <text x="584" y="336" class="sm"><tspan font-weight="700">崩溃后果</tspan>：块 #40 变成永远无法再被分配的“孤儿泄漏块”（Space Leak）。必须</text>
+  <text x="584" y="356" class="sm">靠 fsck 遍历全盘所有 Inode 的块指针求并集，才能发现并把 bitmap[40] 清零。</text>
+
+  <rect x="24" y="398" width="528" height="122" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="24" y="398" width="528" height="28" rx="6" fill="#d97706"/>
+  <text x="40" y="417" class="white-b">子集 110：只写 {D, B} 缺 I（D=✓, B=✓, I=✗）—— 🟡 空间永久泄漏（孤儿块）</text>
+  <text x="40" y="444" class="sm"><tspan font-weight="700">磁盘现场</tspan>：数据已写妥、位图也标了 1，偏偏最后一步 Inode 没落盘。</text>
+  <text x="40" y="466" class="sm"><tspan font-weight="700">崩溃后果</tspan>：追加的数据因无主引用而丢失，且块 #40 被位图锁死成孤儿块，</text>
+  <text x="40" y="486" class="sm">同样造成磁盘容量静默缩水，需 fsck 对比全盘可达块集合回收。</text>
+
+  <rect x="568" y="398" width="528" height="122" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="568" y="398" width="528" height="28" rx="6" fill="#dc2626"/>
+  <text x="584" y="417" class="white-b">子集 011：只写 {B, I} 缺 D（D=✗, B=✓, I=✓）—— 🔴 隐私旧垃圾数据泄漏！</text>
+  <text x="584" y="444" class="sm"><tspan font-weight="700">磁盘现场</tspan>：Inode 已指向 #40 且位图也标了 1，但新数据 D 根本没写进 #40！</text>
+  <text x="584" y="466" class="sm"><tspan font-weight="700">致命后果</tspan>：<tspan font-weight="700" fill="#b91c1c">连 fsck 都查不出任何错误</tspan>（因为 B 与 I 完全吻合）！用户读文件时，</text>
+  <text x="584" y="486" class="sm">会把块 #40 上别人刚删掉的旧私钥、密码或隐私照片当成合法文件内容读出来！</text>
+
+  <rect x="24" y="532" width="528" height="126" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="24" y="532" width="528" height="28" rx="6" fill="#dc2626"/>
+  <text x="40" y="551" class="white-b">子集 101：只写 {D, I} 缺 B（D=✓, B=✗, I=✓）—— 🔴 双重分配交叉踩踏炸弹！</text>
+  <text x="40" y="578" class="sm"><tspan font-weight="700">磁盘现场</tspan>：当前文件 Inode 指向 #40 且数据正确，但 d-bitmap[40] 仍是 0（空闲）！</text>
+  <text x="40" y="600" class="sm"><tspan font-weight="700">致命后果</tspan>：重启后新建另一个文件 B 时，分配器看位图为 0 会把 #40 <tspan font-weight="700" fill="#b91c1c">再次分给文件 B</tspan>！</text>
+  <text x="40" y="620" class="sm">两个不同文件的 Inode 同时指向同一物理块 #40，任一方写入都会静默摧毁对方数据！</text>
+
+  <rect x="568" y="532" width="528" height="126" rx="8" fill="#fff1f2" stroke="#9f1239" stroke-width="2.2"/>
+  <rect x="568" y="532" width="528" height="28" rx="6" fill="#9f1239"/>
+  <text x="584" y="551" class="white-b">子集 001：仅写 {I}（D=✗, B=✗, I=✓）—— ☠️ 终极灾难（旧隐私泄漏 + 双重踩踏）</text>
+  <text x="584" y="578" class="sm"><tspan font-weight="700">磁盘现场</tspan>：只有 Inode 孤零零更新了指针 #40 和 size，数据未写且位图仍标 0。</text>
+  <text x="584" y="600" class="sm"><tspan font-weight="700">致命后果</tspan>：同时引爆 011 与 101 两大灾难——眼下立刻读出 #40 里的旧残余隐私垃圾</text>
+  <text x="584" y="620" class="sm">数据，稍后分配器又把 #40 分给新文件，造成跨文件互相覆盖与文件系统彻底错乱！</text>
+</svg>

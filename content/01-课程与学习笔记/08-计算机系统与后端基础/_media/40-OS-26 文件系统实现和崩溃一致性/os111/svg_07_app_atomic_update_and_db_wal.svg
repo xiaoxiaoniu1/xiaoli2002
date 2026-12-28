@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #475569; }
+      .sec-hdr { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1e293b; }
+      .lbl-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #334155; }
+      .sm-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .code { font-family: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #0f172a; }
+      .code-sm { font-family: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #1e293b; }
+      .white-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .white-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 600; fill: #ffffff; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="660" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="34" text-anchor="middle" class="title">应用层文件崩溃原子更新协议（cc-check.py 实测对照）与后端数据库 WAL 体系全景打通（延伸示意）</text>
+  <text x="560" y="56" text-anchor="middle" class="subtitle">文件系统日志只保内核目录树不坏，绝不自动替应用程序把多条 syscall 打包成事务！业务持久化的原子性必须由应用显式编排 fsync + rename</text>
+
+  <rect x="24" y="74" width="554" height="564" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="100" class="sec-hdr">A. 更新重要配置文件 a.txt 的三种写法与断电真相</text>
+
+  <rect x="44" y="116" width="514" height="106" rx="8" fill="#fef2f2" stroke="#f87171"/>
+  <text x="58" y="138" class="sm-b" fill="#991b1b">❌ 错误写法 1：原地截断覆写 open("a.txt", O_WRONLY | O_TRUNC) + write()</text>
+  <text x="58" y="159" class="code-sm" font-size="10.2">cc-check 4 状态: {"OLD", ""(0B清空!), "NEW_CONF"(撕裂!), "NEW"}</text>
+  <text x="58" y="180" class="sm">• O_TRUNC 元数据操作先把文件长度清零；一旦在 write 刷盘前掉电，原配置与新配置</text>
+  <text x="58" y="199" class="sm">  <tspan font-weight="700" fill="#b91c1c">同归于尽</tspan>，重启后服务读到 0 字节或半截损坏的 JSON/YAML 直接启动崩溃！</text>
+
+  <rect x="44" y="234" width="514" height="130" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="58" y="256" class="sm-b" fill="#b45309">❌ 错误写法 2（课堂反例）：write("a.txt.tmp") → unlink("a.txt") → rename()</text>
+  <text x="58" y="277" class="code-sm" font-size="10.2">cc-check 10 状态: 含 &lt;MISSING!&gt;、""(0字节空文件)、"NEW_CONF"!</text>
+  <text x="58" y="298" class="sm">• <tspan font-weight="700">漏洞 1（多此一举的 unlink）</tspan>：unlink 与 rename 之间存在 a.txt 彻底消失的时间窗！</text>
+  <text x="58" y="318" class="sm">• <tspan font-weight="700">漏洞 2（缺 fsync 的延迟分配乱序）</tspan>：ext4 中 close 不触发刷盘！rename 元数据可能</text>
+  <text x="58" y="338" class="sm">  先随日志落盘，而 a.txt.tmp 的数据块还在 Page Cache 里未写，掉电后得到 0 字节空文件！</text>
+
+  <rect x="44" y="376" width="514" height="244" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="58" y="399" class="sm-b" fill="#166534">✅ 工业级标准四步原子更新协议（Git / SQLite / 编辑器保存 / 配置中心通用）</text>
+
+  <rect x="58" y="412" width="486" height="36" rx="5" fill="#ffffff" stroke="#86efac"/>
+  <text x="68" y="435" class="code-sm" font-size="9.8">① fd = open("a.txt.tmp", O_WRONLY|O_CREAT|O_TRUNC, 0644); write(fd, buf);</text>
+
+  <rect x="58" y="454" width="486" height="38" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="68" y="478" class="code-sm" font-weight="700">② fsync(fd); close(fd);</text>
+  <text x="240" y="478" class="sm" fill="#166534">← 屏障 1：强制临时文件数据 + 大小先落盘！</text>
+
+  <rect x="58" y="498" width="486" height="38" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="68" y="522" class="code-sm" font-weight="700">③ rename("a.txt.tmp", "a.txt");</text>
+  <text x="292" y="522" class="sm" fill="#166534">← POSIX 原子覆盖目录项（绝不先 unlink!）</text>
+
+  <rect x="58" y="542" width="486" height="38" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="68" y="566" class="code-sm" font-weight="700">④ fsync(dir_fd); close(dir_fd);</text>
+  <text x="292" y="566" class="sm" fill="#166534">← 屏障 2：强制父目录新目录项持久化！</text>
+
+  <text x="58" y="604" class="sm-b" fill="#15803d">cc-check 实测：全部 6 种崩溃态下 a.txt ∈ {"OLD_V1", "NEW_V2"}，零损坏！</text>
+
+  <rect x="594" y="74" width="502" height="564" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="614" y="100" class="sec-hdr">B. 同一物理根基：三大后端存储引擎的 WAL 崩溃恢复设计</text>
+
+  <rect x="614" y="116" width="462" height="162" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="628" y="139" class="lbl-b" fill="#1e40af">1. MySQL InnoDB：redo log + Doublewrite + binlog 2PC</text>
+  <text x="628" y="161" class="sm">• <tspan font-weight="700">redo log（物理逻辑 WAL）</tspan>：随机改 16 KiB B+ 树数据页太慢，先顺序追加</text>
+  <text x="628" y="180" class="sm">  “对表空间页 P 偏移 O 做什么修改”并按 innodb_flush_log_at_trx_commit=1</text>
+  <text x="628" y="199" class="sm">  每次提交调 fsync() 刷盘；Buffer Pool 脏页后台慢慢 Checkpoint。</text>
+  <text x="628" y="220" class="sm">• <tspan font-weight="700">为什么还要 Doublewrite Buffer？</tspan>磁盘原子块仅 4 KiB，16 KiB 页写一半掉电</text>
+  <text x="628" y="239" class="sm">  会“页撕裂（Torn Page）”，物理逻辑 redo 无法在残页上重放！必须先顺序写双写</text>
+  <text x="628" y="258" class="sm">  区 fsync 留整页备份，再写回 B+ 树；并用两阶段提交对齐 Server 层 binlog。</text>
+
+  <rect x="614" y="292" width="462" height="126" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="628" y="315" class="lbl-b" fill="#3730a3">2. PostgreSQL：pg_wal + full_page_writes 防 8 KiB 页撕裂</text>
+  <text x="628" y="337" class="sm">• 同样遵循 WAL 铁律：事务 Commit 返回前，XLog 记录必须经 fdatasync()</text>
+  <text x="628" y="356" class="sm">  刷入 pg_wal/ 段文件（段大小预分配固定，fdatasync 可省一次 inode 元数据写）。</text>
+  <text x="628" y="377" class="sm">• 不用 Doublewrite，而是开 full_page_writes=on：每次 Checkpoint 后首次</text>
+  <text x="628" y="396" class="sm">  触碰某 8 KiB 页时，直接把整页完整镜像写进 WAL，一举兜住页撕裂！</text>
+
+  <rect x="614" y="432" width="462" height="188" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="628" y="455" class="lbl-b" fill="#9a3412">3. Redis AOF（Append-Only File）：视角 2“操作历史即状态”极致体现</text>
+  <text x="628" y="477" class="sm">• 直接把每条写命令（SET/HSET）追加到 AOF，提供三档 appendfsync 权衡：</text>
+  <text x="628" y="498" class="code-sm">  - always   : 每条写命令后立刻 fsync（零丢数据，吞吐受限于磁盘 IOPS）</text>
+  <text x="628" y="517" class="code-sm">  - everysec : 后台线程每秒 fsync 一次（默认！高吞吐，掉电最多丢 ~1-2 秒）</text>
+  <text x="628" y="536" class="code-sm">  - no       : 只 write 进内核 Page Cache，完全交由 OS 30s 周期回写</text>
+  <text x="628" y="559" class="sm">• <tspan font-weight="700">BGREWRITEAOF 日志瘦身</tspan>：子进程把内存快照写成新临时 AOF → 补齐重写</text>
+  <text x="628" y="578" class="sm">  期间增量缓冲 → fsync(tmp) → rename(tmp, appendonly.aof) 原子切换！</text>
+  <text x="628" y="599" class="sm" fill="#9a3412">  完全复刻本讲“Append-only 日志 + 定期 Compaction + 四步原子替换”范式！</text>
+</svg>

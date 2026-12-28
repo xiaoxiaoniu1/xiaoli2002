@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #475569; }
+      .sec-hdr { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1e293b; }
+      .lbl-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #334155; }
+      .sm-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .code { font-family: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #0f172a; }
+      .code-sm { font-family: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #1e293b; }
+      .white-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .white-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 600; fill: #ffffff; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="650" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="34" text-anchor="middle" class="title">预写式日志（Journaling / WAL）三大模式时序与落盘屏障对比（据课堂 WAL 推导与 ext4/jbd2 机制重绘）</text>
+  <text x="560" y="56" text-anchor="middle" class="subtitle">核心公理：先把变更意图顺序追加进环形日志区（Journal），经落盘屏障（Flush/Barrier）跨越原子提交点 TxE 后，再异步 Checkpoint 写回原位</text>
+
+  <rect x="24" y="74" width="1072" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="99" class="sec-hdr" fill="#1e40af">模式 A：全量数据日志（Data Journaling，ext4 data=journal）—— 绝对安全，但所有数据写两遍（吞吐腰斩）</text>
+
+  <line x1="50" y1="190" x2="1064" y2="190" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1055" y="182" text-anchor="end" class="sm-b">时间轴 t →</text>
+
+  <rect x="56" y="114" width="330" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="221" y="137" text-anchor="middle" class="lbl-b" fill="#1e40af">① 顺序写日志：TxB + I[v2] + B[v2] + D</text>
+  <text x="221" y="156" text-anchor="middle" class="code-sm">Journal 区：元数据与 4KiB 数据块全入日志</text>
+
+  <line x1="410" y1="108" x2="410" y2="196" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
+  <rect x="386" y="196" width="48" height="19" rx="3" fill="#dc2626"/>
+  <text x="410" y="210" text-anchor="middle" class="white-sm">屏障 1</text>
+
+  <rect x="434" y="114" width="150" height="56" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="509" y="137" text-anchor="middle" class="lbl-b" fill="#166534">② 写 TxE (id=1)</text>
+  <text x="509" y="156" text-anchor="middle" class="sm-b" fill="#15803d">⚡ 原子提交点!</text>
+
+  <line x1="606" y1="108" x2="606" y2="196" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
+  <rect x="582" y="196" width="48" height="19" rx="3" fill="#dc2626"/>
+  <text x="606" y="210" text-anchor="middle" class="white-sm">屏障 2</text>
+
+  <rect x="630" y="114" width="268" height="56" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="764" y="137" text-anchor="middle" class="lbl-b" fill="#92400e">③ Checkpoint 写回文件系统原位</text>
+  <text x="764" y="156" text-anchor="middle" class="code-sm">bwrite(I), bwrite(B), bwrite(D) 第二遍!</text>
+
+  <rect x="916" y="114" width="154" height="56" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="993" y="137" text-anchor="middle" class="sm-b">④ 推进日志头</text>
+  <text x="993" y="156" text-anchor="middle" class="code-sm">回收该事务槽位</text>
+
+  <text x="56" y="232" class="sm">• <tspan font-weight="700" fill="#dc2626">为什么 TxE 前必须加屏障 1？</tspan>若磁盘乱序先把 TxE 落了盘、D 却丢了，重启恢复会把日志里未写完的半截垃圾当真数据重放进文件系统！</text>
+
+  <rect x="24" y="256" width="1072" height="224" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="44" y="282" class="sec-hdr" fill="#166534">模式 B：有序元数据日志（Ordered Metadata Journaling，ext3/ext4 默认 data=ordered）—— 数据只写一遍 + 零垃圾暴露！</text>
+
+  <line x1="50" y1="392" x2="1064" y2="392" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="56" y="302" width="246" height="68" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="179" y="325" text-anchor="middle" class="lbl-b" fill="#166534">① 先直接把数据块 D 写入原位</text>
+  <text x="179" y="344" text-anchor="middle" class="code-sm">bwrite(Data Block #40)</text>
+  <text x="179" y="361" text-anchor="middle" class="sm" fill="#15803d">不进日志！此时崩溃 = 良性状态 100</text>
+
+  <line x1="324" y1="294" x2="324" y2="400" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
+  <rect x="284" y="402" width="82" height="21" rx="4" fill="#dc2626"/>
+  <text x="325" y="417" text-anchor="middle" class="white-sm">D 落盘屏障</text>
+
+  <rect x="348" y="302" width="318" height="68" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="507" y="325" text-anchor="middle" class="lbl-b" fill="#1e40af">② 仅把元数据写进日志（含 ext4 Checksum）</text>
+  <text x="507" y="344" text-anchor="middle" class="code-sm" font-size="10.3">[Hdr(len) | I[v2] | B[v2] | Commit+CRC32c]</text>
+  <text x="507" y="361" text-anchor="middle" class="sm" fill="#1d4ed8">省掉 4KiB 数据双写；CRC 校验一次屏障即可提交！</text>
+
+  <line x1="688" y1="294" x2="688" y2="400" stroke="#16a34a" stroke-width="3"/>
+  <rect x="645" y="402" width="88" height="21" rx="4" fill="#16a34a"/>
+  <text x="689" y="417" text-anchor="middle" class="white-sm">⚡ 原子提交点</text>
+
+  <rect x="712" y="302" width="214" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="819" y="325" text-anchor="middle" class="lbl-b" fill="#92400e">③ 异步 Checkpoint 元数据</text>
+  <text x="819" y="344" text-anchor="middle" class="code-sm">写回 Inode Table &amp; Bitmap</text>
+  <text x="819" y="361" text-anchor="middle" class="sm" fill="#92400e">jbd2 内核线程批量合并回写</text>
+
+  <rect x="942" y="302" width="128" height="68" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="1006" y="330" text-anchor="middle" class="sm-b">④ 释放日志</text>
+  <text x="1006" y="350" text-anchor="middle" class="code-sm">循环复用</text>
+
+  <text x="44" y="446" class="sm">• <tspan font-weight="700" fill="#166534">断电推演</tspan>：(1) 提交点前断电 → 无合法 CRC 提交块，恢复时跳过，磁盘停在 000 或良性 100（零泄漏、零垃圾暴露）；</text>
+  <text x="44" y="467" class="sm">  (2) 提交点后断电 → 重启幂等重放 I[v2] 与 B[v2]；因 D happens-before TxCommit，块 #40 内的新数据必已落盘！</text>
+
+  <rect x="24" y="494" width="1072" height="136" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="519" class="sec-hdr">Journaling 三大工程加速技巧（xv6 / Linux jbd2 / ext4）</text>
+
+  <rect x="44" y="532" width="336" height="84" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="56" y="553" class="sm-b" fill="#0f172a">技巧 1：事务批处理（Group Commit / Batching）</text>
+  <text x="56" y="573" class="sm">jbd2 默认每 5 秒（或 fsync 时）把成百上千次系统调用</text>
+  <text x="56" y="591" class="sm">对同一 Bitmap / Inode 块的反复修改合并进同一个全局</text>
+  <text x="56" y="609" class="sm">复合事务，大幅摊薄日志体积与磁盘 Flush 屏障次数。</text>
+
+  <rect x="392" y="532" width="336" height="84" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="404" y="553" class="sm-b" fill="#0f172a">技巧 2：ext4 日志校验和（Journal Checksum）</text>
+  <text x="404" y="573" class="sm">传统日志需两次屏障（先刷日志体，再刷 TxE）。ext4 在</text>
+  <text x="404" y="591" class="sm">头块记事务长度与全事务 CRC32c，连同 TxE 一次性下发：</text>
+  <text x="404" y="609" class="sm">若半途掉电，重算 CRC 必不匹配，直接砍掉一次屏障等待！</text>
+
+  <rect x="740" y="532" width="336" height="84" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="752" y="553" class="sm-b" fill="#0f172a">技巧 3：物理块日志天然幂等（Idempotent Replay）</text>
+  <text x="752" y="573" class="sm">哪怕在恢复重放（Replay）中途再次断电也不怕！因为</text>
+  <text x="752" y="591" class="sm">jbd2 记录的是更新后的整块物理镜像（Physical Redo），</text>
+  <text x="752" y="609" class="sm">f(f(x)) = f(x)，重复覆盖写 1 次与 10 次结果完全相同。</text>
+</svg>

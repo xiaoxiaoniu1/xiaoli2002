@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  
+  <defs>
+    <style>
+      .title { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #475569; }
+      .sec-hdr { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #1e293b; }
+      .lbl-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #334155; }
+      .sm-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .code { font-family: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #0f172a; }
+      .code-sm { font-family: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #1e293b; }
+      .white-b { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .white-sm { font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 600; fill: #ffffff; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="34" text-anchor="middle" class="title">块设备抽象契约、LVM 存储虚拟化流水线与读写放大/Page Cache 机制（据课堂 lvm-demo 重绘）</text>
+  <text x="560" y="56" text-anchor="middle" class="subtitle">左：8 个镜像文件经 Loop + Device Mapper 合成为逻辑卷并切分双分区　｜　右：1 字节更新引发的块级/FTL 写放大与内存缓存吸收</text>
+
+  <rect x="24" y="74" width="536" height="524" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="102" class="sec-hdr">A. Linux 块设备多级虚拟化栈（lvm-demo.sh 实测拓扑）</text>
+
+  <rect x="44" y="118" width="496" height="68" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="56" y="138" class="sm-b">① 宿主文件层：8 × 32 MiB 稀疏镜像文件（共 256 MiB）</text>
+  <rect x="56" y="147" width="54" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="83" y="165" text-anchor="middle" class="code-sm">disk1</text><rect x="116" y="147" width="54" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="143" y="165" text-anchor="middle" class="code-sm">disk2</text><rect x="176" y="147" width="54" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="203" y="165" text-anchor="middle" class="code-sm">disk3</text><rect x="236" y="147" width="54" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="263" y="165" text-anchor="middle" class="code-sm">disk4</text><rect x="296" y="147" width="54" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="323" y="165" text-anchor="middle" class="code-sm">disk5</text><rect x="356" y="147" width="54" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="383" y="165" text-anchor="middle" class="code-sm">disk6</text><rect x="416" y="147" width="54" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="443" y="165" text-anchor="middle" class="code-sm">disk7</text><rect x="476" y="147" width="54" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="503" y="165" text-anchor="middle" class="code-sm">disk8</text>
+
+  <line x1="120" y1="186" x2="120" y2="212" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="134" y="204" class="code-sm" fill="#1d4ed8">losetup → ioctl(/dev/loop-control, LOOP_CONFIGURE)</text>
+
+  <rect x="44" y="216" width="496" height="66" rx="8" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="56" y="236" class="sm-b" fill="#1e40af">② 物理卷层（PV）：/dev/loop0 .. /dev/loop7 写入 LVM PV Label</text>
+  <rect x="56" y="245" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="83" y="262" text-anchor="middle" class="code-sm">PV loop0</text><rect x="116" y="245" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="143" y="262" text-anchor="middle" class="code-sm">PV loop1</text><rect x="176" y="245" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="203" y="262" text-anchor="middle" class="code-sm">PV loop2</text><rect x="236" y="245" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="263" y="262" text-anchor="middle" class="code-sm">PV loop3</text><rect x="296" y="245" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="323" y="262" text-anchor="middle" class="code-sm">PV loop4</text><rect x="356" y="245" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="383" y="262" text-anchor="middle" class="code-sm">PV loop5</text><rect x="416" y="245" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="443" y="262" text-anchor="middle" class="code-sm">PV loop6</text><rect x="476" y="245" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="503" y="262" text-anchor="middle" class="code-sm">PV loop7</text>
+
+  <line x1="120" y1="282" x2="120" y2="308" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="134" y="300" class="code-sm" fill="#1d4ed8">pvcreate → vgcreate vg_demo → lvcreate -l 100%FREE lv_demo</text>
+
+  <rect x="44" y="312" width="496" height="72" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="56" y="333" class="sm-b" fill="#3730a3">③ 卷组（VG: vg_demo）与逻辑卷（LV: /dev/vg_demo/lv_demo = 224 MiB）</text>
+  <rect x="56" y="343" width="472" height="30" rx="5" fill="#4f46e5"/>
+  <text x="292" y="362" text-anchor="middle" class="white-sm" font-size="10.8">统一逻辑块空间 LBA [0..458751]（每盘扣 4 MiB LVM 元数据头，8×28 = 224 MiB）</text>
+
+  <line x1="120" y1="384" x2="120" y2="410" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="134" y="402" class="code-sm" fill="#1d4ed8">sgdisk GPT 均分双分区 + kpartx (DM_TABLE_LOAD linear)</text>
+
+  <rect x="44" y="414" width="496" height="92" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="56" y="434" class="sm-b" fill="#166534">④ GPT 分区映射与上层文件系统（mount 到 ./p1 与 ./p2）</text>
+  <rect x="56" y="444" width="52" height="50" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="82" y="466" text-anchor="middle" class="sm-b">GPT 头</text>
+  <text x="82" y="483" text-anchor="middle" class="code-sm">0..2047</text>
+
+  <rect x="114" y="444" width="180" height="50" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="204" y="464" text-anchor="middle" class="lbl-b" fill="#166534">lv_demo1 (FAT32)</text>
+  <text x="204" y="483" text-anchor="middle" class="code-sm" font-size="10.2">254:0 @ 2048 → ./p1</text>
+
+  <rect x="300" y="444" width="180" height="50" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="390" y="464" text-anchor="middle" class="lbl-b" fill="#1e40af">lv_demo2 (ext4)</text>
+  <text x="390" y="483" text-anchor="middle" class="code-sm" font-size="10.2">254:0 @ 231424 → ./p2</text>
+
+  <rect x="486" y="444" width="42" height="50" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="507" y="466" text-anchor="middle" class="sm-b">GPT备</text>
+  <text x="507" y="483" text-anchor="middle" class="code-sm">末尾</text>
+
+  <rect x="44" y="518" width="496" height="66" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="539" class="sm-b">核心洞察：一切块设备皆是对“定长块数组 Block[0..N-1]”的地址线性/非线性变换</text>
+  <text x="56" y="558" class="sm">• 文件系统只调 bread / bwrite / bsync，无需关心底层是物理 NVMe 还是 8 盘拼接 LV。</text>
+  <text x="56" y="575" class="sm">• Device Mapper 在内核态做区间算术转发，支持在线 lvextend 扩容 + resize2fs 动态生长。</text>
+
+  <rect x="576" y="74" width="520" height="524" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="596" y="102" class="sec-hdr">B. 为什么必须引入内存 Page Cache？（写放大账本）</text>
+
+  <rect x="596" y="118" width="480" height="196" rx="8" fill="#fef2f2" stroke="#f87171"/>
+  <text x="610" y="140" class="sm-b" fill="#991b1b">无缓存直写灾难：仅修改文件 1 个字节（或更新 4B mtime 时间戳）</text>
+
+  <rect x="612" y="154" width="128" height="52" rx="6" fill="#ffffff" stroke="#ef4444"/>
+  <text x="676" y="175" text-anchor="middle" class="lbl-b">应用修改 1 B</text>
+  <text x="676" y="194" text-anchor="middle" class="code-sm">mtime += 1</text>
+
+  <line x1="740" y1="180" x2="772" y2="180" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <rect x="776" y="154" width="136" height="52" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="844" y="175" text-anchor="middle" class="lbl-b" fill="#991b1b">块接口对齐放大</text>
+  <text x="844" y="194" text-anchor="middle" class="code-sm">bread(4K)+bwrite(4K)</text>
+
+  <line x1="912" y1="180" x2="940" y2="180" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <rect x="944" y="154" width="120" height="52" rx="6" fill="#991b1b"/>
+  <text x="1004" y="175" text-anchor="middle" class="white-sm">SSD FTL 内部放大</text>
+  <text x="1004" y="194" text-anchor="middle" class="white-sm">可达 10³ ~ 10⁴ 倍</text>
+
+  <text x="612" y="230" class="sm">• <tspan font-weight="700">第一级（块接口 4096×）</tspan>：块设备最小读写单位 4 KiB，改 1B 必须先读整块、改完再写整块。</text>
+  <text x="612" y="251" class="sm">• <tspan font-weight="700">第二级（SSD FTL 异地更新 + 擦除块 GC）</tspan>：NAND 闪存不能原地覆盖，4 KiB 写入需分配新</text>
+  <text x="612" y="270" class="sm">  物理页、更新 FTL L2P 表，GC 搬移擦除块（256K~4M），写放大可达几万倍！</text>
+  <text x="612" y="293" class="sm-b" fill="#b91c1c">写放大 WA = 闪存实际物理写入量 / 应用逻辑修改量（1 B → 数十 KiB 乃至 MiB）</text>
+
+  <rect x="596" y="330" width="480" height="254" rx="8" fill="#f0fdf4" stroke="#4ade80"/>
+  <text x="610" y="352" class="sm-b" fill="#166534">现代 OS 解法：内存 Page Cache（读缓存 + 异步 Write-Back 合并）</text>
+
+  <rect x="612" y="368" width="124" height="68" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="674" y="392" text-anchor="middle" class="lbl-b">VFS / 文件系统</text>
+  <text x="674" y="412" text-anchor="middle" class="code-sm">bread / bwrite</text>
+  <text x="674" y="427" text-anchor="middle" class="sm" fill="#15803d">总是只访问内存</text>
+
+  <line x1="736" y1="402" x2="770" y2="402" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="774" y="368" width="148" height="68" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="848" y="390" text-anchor="middle" class="lbl-b" fill="#166534">DRAM Page Cache</text>
+  <text x="848" y="409" text-anchor="middle" class="code-sm">Dirty Block 合并</text>
+  <text x="848" y="426" text-anchor="middle" class="sm" fill="#166534">1000 次修改 = 1 次落盘</text>
+
+  <line x1="922" y1="402" x2="956" y2="402" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+
+  <rect x="960" y="368" width="104" height="68" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="1012" y="392" text-anchor="middle" class="lbl-b" fill="#92400e">底层块设备</text>
+  <text x="1012" y="411" text-anchor="middle" class="sm" fill="#92400e">后台批量刷盘</text>
+  <text x="1012" y="427" text-anchor="middle" class="code-sm">或 fsync 触发</text>
+
+  <text x="612" y="462" class="sm">1. <tspan font-weight="700">时间局部性吸收</tspan>：频繁更新同一 inode 或目录块只在内存置 Dirty 位，后台合并写回。</text>
+  <text x="612" y="483" class="sm">2. <tspan font-weight="700">空间局部性共置</tspan>：把同一目录/相邻文件的 inode 紧凑排在同一个 4 KiB 块内，一次</text>
+  <text x="612" y="502" class="sm">   Cache Miss 预取多个热元数据。</text>
+  <rect x="612" y="516" width="448" height="54" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="624" y="536" class="sm-b" fill="#b45309">⚠️ 打开了“魔鬼的盒子”（伏笔 → 第二部分崩溃一致性）</text>
+  <text x="624" y="556" class="sm" fill="#92400e">异步 Write-Back + 磁盘队列乱序调度 = 突然断电时内存中未刷出的 Dirty 块瞬间蒸发！</text>
+</svg>
