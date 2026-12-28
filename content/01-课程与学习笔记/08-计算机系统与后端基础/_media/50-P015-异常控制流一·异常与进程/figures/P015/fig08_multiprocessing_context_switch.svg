@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" width="1080" height="660" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect x="0" y="0" width="1080" height="660" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+
+  <rect x="16" y="16" width="1048" height="628" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="52" font-size="21" font-weight="bold" fill="#0f172a">多进程并发的物理真相：内存保存寄存器、内核上下文切换与并发时间线</text>
+  <rect x="880" y="28" width="160" height="30" rx="6" fill="#e2e8f0"/>
+  <text x="960" y="48" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">据课堂原例重绘</text>
+
+  <!-- Top half: Physical memory + single/multi CPU context switch steps -->
+  <rect x="38" y="74" width="1004" height="252" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="58" y="102" font-size="16" font-weight="bold" fill="#0f172a">一、物理内存中的多进程上下文与三步切换（Context = 私有地址空间 + 寄存器组）</text>
+
+  <!-- Physical Memory box -->
+  <rect x="58" y="116" width="600" height="130" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="76" y="138" font-size="14" font-weight="bold" fill="#9d174d">物理主存（Main Memory）</text>
+
+  <!-- Proc A in mem -->
+  <rect x="80" y="148" width="166" height="88" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="163" y="167" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">进程 A 上下文</text>
+  <text x="163" y="186" font-size="11" fill="#1e40af" text-anchor="middle">Stack / Heap / Data / Code</text>
+  <rect x="94" y="196" width="138" height="30" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="163" y="216" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Saved registers A</text>
+
+  <!-- Proc B in mem -->
+  <rect x="268" y="148" width="166" height="88" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="351" y="167" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">进程 B 上下文</text>
+  <text x="351" y="186" font-size="11" fill="#047857" text-anchor="middle">Stack / Heap / Data / Code</text>
+  <rect x="282" y="196" width="138" height="30" rx="4" fill="#d1fae5" stroke="#10b981"/>
+  <text x="351" y="216" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">Saved registers B</text>
+
+  <!-- Proc C in mem -->
+  <rect x="456" y="148" width="166" height="88" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="539" y="167" font-size="13" font-weight="bold" fill="#4c1d95" text-anchor="middle">进程 C 上下文</text>
+  <text x="539" y="186" font-size="11" fill="#5b21b6" text-anchor="middle">Stack / Heap / Data / Code</text>
+  <rect x="470" y="196" width="138" height="30" rx="4" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="539" y="216" font-size="12" font-weight="bold" fill="#4c1d95" text-anchor="middle">Saved registers C</text>
+
+  <!-- CPU Core box -->
+  <rect x="180" y="264" width="230" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="295" y="295" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">CPU 核寄存器组（Registers）</text>
+
+  <!-- Save / Load arrows -->
+  <path d="M 235 264 L 165 238" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="112" y="262" font-size="12" font-weight="bold" fill="#1e3a8a">① 保存 A 寄存器</text>
+  <path d="M 351 238 L 335 262" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="418" y="262" font-size="12" font-weight="bold" fill="#065f46">③ 加载 B 寄存器并切页表</text>
+
+  <!-- Right explanation box -->
+  <rect x="680" y="116" width="342" height="196" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="698" y="142" font-size="14" font-weight="bold" fill="#92400e">内核上下文切换三步曲：</text>
+  <text x="698" y="168" font-size="13" fill="#78350f">① 将当前进程 A 的寄存器值保存到主存</text>
+  <text x="698" y="194" font-size="13" fill="#78350f">② 调度器（Scheduler）选定下一进程 B</text>
+  <text x="698" y="220" font-size="13" fill="#78350f">③ 从主存加载 B 的寄存器并切换地址空间</text>
+  <line x1="698" y1="236" x2="1004" y2="236" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="698" y="258" font-size="12.5" font-weight="bold" fill="#991b1b">核心铁律：内核（Kernel）不是独立进程！</text>
+  <text x="698" y="278" font-size="12.5" fill="#78350f">内核常驻在每个进程虚拟地址空间的高地址区，</text>
+  <text x="698" y="296" font-size="12.5" fill="#78350f">总是在某个现存进程的上下文中代表它执行。</text>
+
+  <!-- Bottom half: Left = Concurrent vs Sequential timeline (Slide 24); Right = Context switch flow (Slide 26) -->
+  <rect x="38" y="342" width="490" height="282" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="58" y="370" font-size="16" font-weight="bold" fill="#0f172a">二、单核三进程并发判定（时间重叠即并发）</text>
+
+  <!-- Time arrow -->
+  <line x1="78" y1="395" x2="78" y2="575" stroke="#64748b" stroke-width="3" marker-end="url(#arr-dark)"/>
+  <text x="78" y="598" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">时间 Time</text>
+
+  <text x="165" y="398" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Process A</text>
+  <text x="275" y="398" font-size="14" font-weight="bold" fill="#059669" text-anchor="middle">Process B</text>
+  <text x="385" y="398" font-size="14" font-weight="bold" fill="#7c3aed" text-anchor="middle">Process C</text>
+
+  <!-- Horizontal slice grid lines -->
+  <line x1="115" y1="410" x2="435" y2="410" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <line x1="115" y1="442" x2="435" y2="442" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <line x1="115" y1="474" x2="435" y2="474" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <line x1="115" y1="506" x2="435" y2="506" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <line x1="115" y1="538" x2="435" y2="538" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <line x1="115" y1="570" x2="435" y2="570" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+  <!-- Active bars: A runs t0-t1 and t3-t4; B runs t1-t2 (starts & finishes!); C runs t2-t3 and t4-t5 -->
+  <line x1="165" y1="410" x2="165" y2="442" stroke="#2563eb" stroke-width="6"/>
+  <line x1="275" y1="442" x2="275" y2="474" stroke="#059669" stroke-width="6"/>
+  <line x1="385" y1="474" x2="385" y2="506" stroke="#7c3aed" stroke-width="6"/>
+  <line x1="165" y1="506" x2="165" y2="538" stroke="#2563eb" stroke-width="6"/>
+  <line x1="385" y1="538" x2="385" y2="570" stroke="#7c3aed" stroke-width="6"/>
+
+  <text x="275" y="435" font-size="11.5" fill="#059669" text-anchor="middle">B 启动</text>
+  <text x="275" y="490" font-size="11.5" fill="#059669" text-anchor="middle">B 已终止</text>
+  <text x="438" y="478" font-size="11.5" fill="#7c3aed">C 启动</text>
+
+  <rect x="122" y="578" width="394" height="36" rx="6" fill="#f1f5f9"/>
+  <text x="319" y="601" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">结论：A与B并发、A与C并发；B在C启动前结束 → B与C顺序执行</text>
+
+  <!-- Bottom Right: Slide 26 Context Switch Zig-Zag -->
+  <rect x="546" y="342" width="496" height="282" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="566" y="370" font-size="16" font-weight="bold" fill="#0f172a">三、经由内核代码的控制流移交（Slide 26）</text>
+
+  <text x="660" y="398" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Process A</text>
+  <text x="820" y="398" font-size="14" font-weight="bold" fill="#059669" text-anchor="middle">Process B</text>
+  <line x1="740" y1="385" x2="740" y2="605" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Bands -->
+  <rect x="576" y="408" width="350" height="36" fill="#eff6ff"/>
+  <rect x="576" y="444" width="350" height="42" fill="#fef3c7"/>
+  <rect x="576" y="486" width="350" height="38" fill="#ecfdf5"/>
+  <rect x="576" y="524" width="350" height="42" fill="#fef3c7"/>
+  <rect x="576" y="566" width="350" height="38" fill="#eff6ff"/>
+
+  <text x="936" y="431" font-size="12.5" fill="#1e3a8a">用户态代码</text>
+  <text x="936" y="469" font-size="12.5" font-weight="bold" fill="#b45309">内核态切换</text>
+  <text x="936" y="509" font-size="12.5" fill="#065f46">用户态代码</text>
+  <text x="936" y="549" font-size="12.5" font-weight="bold" fill="#b45309">内核态切换</text>
+  <text x="936" y="589" font-size="12.5" fill="#1e3a8a">用户态代码</text>
+
+  <!-- Zigzag control flow arrows -->
+  <line x1="660" y1="408" x2="660" y2="444" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <line x1="660" y1="444" x2="820" y2="486" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <line x1="820" y1="486" x2="820" y2="524" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <line x1="820" y1="524" x2="660" y2="566" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <line x1="660" y1="566" x2="660" y2="604" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+</svg>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect x="0" y="0" width="1080" height="620" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+
+  <rect x="16" y="16" width="1048" height="588" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="52" font-size="21" font-weight="bold" fill="#0f172a">execve 加载新程序后的用户栈初始内存布局（libc_start_main 调用 main 前夕）</text>
+  <rect x="880" y="28" width="160" height="30" rx="6" fill="#e2e8f0"/>
+  <text x="960" y="48" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">据课堂原例重绘</text>
+
+  <!-- Central stack column x=340..720 -->
+  <text x="740" y="96" font-size="14" font-weight="bold" fill="#475569">← 栈底 Bottom of stack（高虚拟地址）</text>
+
+  <!-- Block 1: Env strings -->
+  <rect x="340" y="78" width="380" height="54" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+  <text x="530" y="101" font-size="13.5" font-weight="bold" fill="#065f46" text-anchor="middle">以 '\0' 结尾的环境变量字符串字节区</text>
+  <text x="530" y="121" font-size="12.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#047857" text-anchor="middle">"USER=droh\0"  "PWD=/usr/droh\0" ...</text>
+
+  <!-- Block 2: Arg strings -->
+  <rect x="340" y="132" width="380" height="54" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="530" y="155" font-size="13.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">以 '\0' 结尾的命令行参数字符串字节区</text>
+  <text x="530" y="175" font-size="12.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e40af" text-anchor="middle">"/bin/ls\0"  "-lt\0"  "/usr/include\0"</text>
+
+  <!-- Alignment padding -->
+  <rect x="340" y="186" width="380" height="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <text x="530" y="202" font-size="11.5" fill="#334155" text-anchor="middle">字节对齐填充（Alignment Padding）</text>
+
+  <!-- envp pointer array -->
+  <rect x="340" y="210" width="380" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="530" y="230" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#065f46" text-anchor="middle">envp[n] == NULL  (8 字节全 0 结尾哨兵)</text>
+
+  <rect x="340" y="240" width="380" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="530" y="260" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#065f46" text-anchor="middle">envp[n-1]  (char * 指针)</text>
+
+  <rect x="340" y="270" width="380" height="24" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="530" y="287" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#065f46" text-anchor="middle">...</text>
+
+  <rect x="340" y="294" width="380" height="32" fill="#a7f3d0" stroke="#059669" stroke-width="2"/>
+  <text x="530" y="315" font-size="13.5" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#065f46" text-anchor="middle">envp[0]  ●</text>
+
+  <!-- argv pointer array -->
+  <rect x="340" y="326" width="380" height="30" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="530" y="346" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e3a8a" text-anchor="middle">argv[argc] == NULL  (8 字节全 0 结尾哨兵)</text>
+
+  <rect x="340" y="356" width="380" height="30" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="530" y="376" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e3a8a" text-anchor="middle">argv[argc-1]  (char * 指针)</text>
+
+  <rect x="340" y="386" width="380" height="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="530" y="403" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e3a8a" text-anchor="middle">...</text>
+
+  <rect x="340" y="410" width="380" height="32" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <text x="530" y="431" font-size="13.5" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e3a8a" text-anchor="middle">argv[0]  ●</text>
+
+  <!-- Padding 2 -->
+  <rect x="340" y="442" width="380" height="22" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <text x="530" y="457" font-size="11.5" fill="#334155" text-anchor="middle">16 字节栈对齐填充</text>
+
+  <!-- libc_start_main frame -->
+  <rect x="340" y="464" width="380" height="54" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="530" y="487" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle">libc_start_main 的活动栈帧</text>
+  <text x="530" y="507" font-size="12" fill="#475569" text-anchor="middle">C 运行时启动例程（负责初始化环境并调用 main）</text>
+
+  <!-- Future main frame -->
+  <rect x="340" y="518" width="380" height="56" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="530" y="542" font-size="13.5" font-weight="bold" fill="#92400e" text-anchor="middle">main 函数的未来栈帧（向低地址生长 ↓）</text>
+  <text x="530" y="562" font-size="12" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#78350f" text-anchor="middle">int main(int argc, char *argv[], char *envp[])</text>
+
+  <text x="740" y="520" font-size="14" font-weight="bold" fill="#d97706">← 当前栈顶 %rsp（低虚拟地址）</text>
+
+  <!-- Left side registers: argc (%rdi) and argv (%rsi) + pointer from argv[0] up to arg strings -->
+  <rect x="54" y="396" width="185" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="146" y="419" font-size="14" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e3a8a" text-anchor="middle">argv（存于 %rsi）</text>
+  <text x="146" y="439" font-size="12" fill="#1e40af" text-anchor="middle">main 第 2 参数：char **</text>
+  <line x1="239" y1="426" x2="336" y2="426" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <rect x="54" y="472" width="185" height="54" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="146" y="495" font-size="14" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#312e81" text-anchor="middle">argc（存于 %rdi）</text>
+  <text x="146" y="515" font-size="12" fill="#3730a3" text-anchor="middle">main 第 1 参数：参数个数</text>
+
+  <!-- Pointer from argv[0] up to Command-line arg strings -->
+  <path d="M 340 418 L 288 418 L 288 159 L 336 159" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-blue)"/>
+  <text x="165" y="290" font-size="12.5" fill="#1e40af" text-anchor="middle">argv[i] 向上指向</text>
+  <text x="165" y="308" font-size="12.5" fill="#1e40af" text-anchor="middle">具体参数字符串首字节</text>
+
+  <!-- Right side: environ global var + envp (%rdx) + pointer from envp[0] up to env strings -->
+  <rect x="830" y="242" width="204" height="54" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+  <text x="932" y="265" font-size="14" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#065f46" text-anchor="middle">全局变量 environ</text>
+  <text x="932" y="285" font-size="12" fill="#047857" text-anchor="middle">libc 定义，getenv() 据此查找</text>
+
+  <rect x="830" y="314" width="204" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="932" y="337" font-size="14" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#065f46" text-anchor="middle">envp（存于 %rdx）</text>
+  <text x="932" y="357" font-size="12" fill="#047857" text-anchor="middle">main 第 3 参数（POSIX 扩展）</text>
+
+  <path d="M 830 272 L 775 310 L 724 310" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 830 338 L 775 310 L 724 310" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Pointer from envp[0] up to Env strings -->
+  <path d="M 720 302 L 762 302 L 762 105 L 724 105" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+
+</svg>

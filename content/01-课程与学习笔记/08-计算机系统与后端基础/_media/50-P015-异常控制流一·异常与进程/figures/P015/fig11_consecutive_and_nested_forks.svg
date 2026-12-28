@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" width="1180" height="620" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect x="0" y="0" width="1180" height="620" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+
+  <rect x="16" y="16" width="1148" height="588" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="52" font-size="21" font-weight="bold" fill="#0f172a">三种多级 fork 拓扑结构对比：指数分裂（fork2）、父分支嵌套（fork4）与子分支嵌套（fork5）</text>
+  <rect x="975" y="28" width="165" height="30" rx="6" fill="#e2e8f0"/>
+  <text x="1057" y="48" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">据课堂原例重绘</text>
+
+  <!-- Panel A: fork2 -->
+  <rect x="34" y="78" width="360" height="506" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+  <rect x="34" y="78" width="360" height="38" rx="10" fill="#dbeafe"/>
+  <text x="214" y="102" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="middle">(a) 连续两次无条件 fork：fork2()</text>
+  <text x="50" y="138" font-size="12" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155">printf("L0"); fork(); printf("L1");</text>
+  <text x="50" y="156" font-size="12" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155">fork(); printf("Bye");  /* 共 2²=4 进程 */</text>
+
+  <!-- Graph fork2 -->
+  <line x1="68" y1="330" x2="132" y2="330" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="140" y1="330" x2="205" y2="330" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="213" y1="330" x2="276" y2="330" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="284" y1="330" x2="344" y2="330" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 280 330 L 280 285 L 344 285" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 136 330 L 136 232 L 205 232" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="213" y1="232" x2="276" y2="232" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="284" y1="232" x2="344" y2="232" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 280 232 L 280 188 L 344 188" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+
+  <circle cx="64" cy="330" r="5" fill="#1e293b"/>
+  <circle cx="136" cy="330" r="5" fill="#2563eb"/>
+  <circle cx="209" cy="330" r="5" fill="#2563eb"/>
+  <circle cx="280" cy="330" r="5" fill="#2563eb"/>
+  <circle cx="350" cy="330" r="5" fill="#2563eb"/>
+  <circle cx="350" cy="285" r="5" fill="#059669"/>
+  <circle cx="209" cy="232" r="5" fill="#059669"/>
+  <circle cx="280" cy="232" r="5" fill="#059669"/>
+  <circle cx="350" cy="232" r="5" fill="#059669"/>
+  <circle cx="350" cy="188" r="5" fill="#7c3aed"/>
+
+  <text x="64" y="318" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L0</text>
+  <text x="136" y="348" font-size="11" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork</text>
+  <text x="209" y="318" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L1</text>
+  <text x="209" y="220" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L1</text>
+  <text x="280" y="348" font-size="11" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork</text>
+  <text x="280" y="248" font-size="11" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork</text>
+  <text x="350" y="178" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+  <text x="350" y="223" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+  <text x="350" y="276" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+  <text x="350" y="321" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+
+  <rect x="48" y="370" width="332" height="198" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="394" font-size="12" font-weight="bold" fill="#065f46">✓ 合法：L0 → L1 → Bye → Bye → L1 → Bye → Bye</text>
+  <text x="60" y="416" font-size="12" fill="#334155">（上半支 C1 先跑完 L1 并分裂出 2 个 Bye，下半支再跑）</text>
+  <line x1="60" y1="430" x2="366" y2="430" stroke="#e2e8f0"/>
+  <text x="60" y="452" font-size="12" font-weight="bold" fill="#991b1b">✗ 非法：L0 → Bye → L1 → Bye → L1 → Bye → Bye</text>
+  <text x="60" y="474" font-size="12" fill="#7f1d1d">排错关键：图中所有 4 个 Bye 顶点都位于某个 L1</text>
+  <text x="60" y="494" font-size="12" fill="#7f1d1d">顶点的下游！因此在第一个 L1 打印之前，绝不可能</text>
+  <text x="60" y="514" font-size="12" fill="#7f1d1d">有任何进程提前到达并打印出 Bye！</text>
+  <text x="60" y="546" font-size="12" font-weight="bold" fill="#1e3a8a">规律：连续 k 次无条件 fork 共产生 2^k 个进程</text>
+
+  <!-- Panel B: fork4 -->
+  <rect x="410" y="78" width="360" height="506" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="410" y="78" width="360" height="38" rx="10" fill="#fef3c7"/>
+  <text x="590" y="102" font-size="15" font-weight="bold" fill="#92400e" text-anchor="middle">(b) 父分支嵌套 if (fork()!=0)：fork4()</text>
+  <text x="426" y="138" font-size="11.8" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155">printf("L0"); if (fork() != 0) { printf("L1");</text>
+  <text x="426" y="156" font-size="11.8" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155">  if (fork() != 0) printf("L2"); } printf("Bye");</text>
+
+  <!-- Graph fork4 -->
+  <line x1="440" y1="315" x2="486" y2="315" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="496" y1="315" x2="544" y2="315" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="554" y1="315" x2="602" y2="315" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="612" y1="315" x2="664" y2="315" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="674" y1="315" x2="728" y2="315" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <path d="M 491 315 L 491 230 L 560 230" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 607 315 L 607 230 L 676 230" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <circle cx="436" cy="315" r="5" fill="#1e293b"/>
+  <circle cx="491" cy="315" r="5" fill="#2563eb"/>
+  <circle cx="549" cy="315" r="5" fill="#2563eb"/>
+  <circle cx="607" cy="315" r="5" fill="#2563eb"/>
+  <circle cx="669" cy="315" r="5" fill="#2563eb"/>
+  <circle cx="734" cy="315" r="5" fill="#2563eb"/>
+  <circle cx="566" cy="230" r="5" fill="#059669"/>
+  <circle cx="682" cy="230" r="5" fill="#059669"/>
+
+  <text x="436" y="302" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L0</text>
+  <text x="491" y="334" font-size="11" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork</text>
+  <text x="549" y="302" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L1</text>
+  <text x="607" y="334" font-size="11" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork</text>
+  <text x="669" y="302" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L2</text>
+  <text x="734" y="302" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+  <text x="566" y="218" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+  <text x="682" y="218" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+
+  <rect x="424" y="370" width="332" height="198" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="436" y="394" font-size="12" font-weight="bold" fill="#065f46">✓ 合法：L0 → L1 → Bye → Bye → L2 → Bye</text>
+  <text x="436" y="416" font-size="12" fill="#334155">（两个子进程先各自打印 Bye，主父进程最后打印 L2, Bye）</text>
+  <line x1="436" y1="430" x2="742" y2="430" stroke="#e2e8f0"/>
+  <text x="436" y="452" font-size="12" font-weight="bold" fill="#991b1b">✗ 非法：L0 → Bye → L1 → Bye → Bye → L2</text>
+  <text x="436" y="474" font-size="12" fill="#7f1d1d">排错关键：总共只有 3 个进程（3 个 Bye）。其中主父</text>
+  <text x="436" y="494" font-size="12" fill="#7f1d1d">进程自己的 Bye 位于 L2 右侧（L2 → Bye），因此在</text>
+  <text x="436" y="514" font-size="12" fill="#7f1d1d">L2 出现之前最多只能出现 2 个子进程的 Bye，绝不可</text>
+  <text x="436" y="534" font-size="12" fill="#7f1d1d">能把全部 3 个 Bye 都排在 L2 前面！</text>
+
+  <!-- Panel C: fork5 -->
+  <rect x="786" y="78" width="360" height="506" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="786" y="78" width="360" height="38" rx="10" fill="#d1fae5"/>
+  <text x="966" y="102" font-size="15" font-weight="bold" fill="#065f46" text-anchor="middle">(c) 子分支嵌套 if (fork()==0)：fork5()</text>
+  <text x="802" y="138" font-size="11.8" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155">printf("L0"); if (fork() == 0) { printf("L1");</text>
+  <text x="802" y="156" font-size="11.8" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155">  if (fork() == 0) printf("L2"); } printf("Bye");</text>
+
+  <!-- Graph fork5 -->
+  <line x1="820" y1="330" x2="870" y2="330" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="880" y1="330" x2="936" y2="330" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 875 330 L 875 262 L 936 262" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="946" y1="262" x2="998" y2="262" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="1008" y1="262" x2="1062" y2="262" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 1003 262 L 1003 195 L 1058 195" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <line x1="1068" y1="195" x2="1114" y2="195" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+
+  <circle cx="816" cy="330" r="5" fill="#1e293b"/>
+  <circle cx="875" cy="330" r="5" fill="#2563eb"/>
+  <circle cx="942" cy="330" r="5" fill="#2563eb"/>
+  <circle cx="942" cy="262" r="5" fill="#059669"/>
+  <circle cx="1003" cy="262" r="5" fill="#059669"/>
+  <circle cx="1068" cy="262" r="5" fill="#059669"/>
+  <circle cx="1064" cy="195" r="5" fill="#7c3aed"/>
+  <circle cx="1120" cy="195" r="5" fill="#7c3aed"/>
+
+  <text x="816" y="318" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L0</text>
+  <text x="875" y="348" font-size="11" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork</text>
+  <text x="942" y="318" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+  <text x="942" y="250" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L1</text>
+  <text x="1003" y="280" font-size="11" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork</text>
+  <text x="1068" y="250" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+  <text x="1064" y="183" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">L2</text>
+  <text x="1120" y="183" font-size="12" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#dc2626" text-anchor="middle">Bye</text>
+
+  <rect x="800" y="370" width="332" height="198" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="812" y="394" font-size="12" font-weight="bold" fill="#065f46">✓ 合法：L0 → Bye → L1 → L2 → Bye → Bye</text>
+  <text x="812" y="416" font-size="12" fill="#334155">（父先打印首个 Bye 退出，子打印 L1，孙打印 L2, Bye）</text>
+  <line x1="812" y1="430" x2="1118" y2="430" stroke="#e2e8f0"/>
+  <text x="812" y="452" font-size="12" font-weight="bold" fill="#991b1b">✗ 非法：L0 → Bye → L1 → Bye → Bye → L2</text>
+  <text x="812" y="474" font-size="12" fill="#7f1d1d">排错关键（讲者留作课后练习）：孙进程是唯一打印 L2</text>
+  <text x="812" y="494" font-size="12" fill="#7f1d1d">的进程，它自己的 Bye 在 L2 之后（L2 → Bye），故</text>
+  <text x="812" y="514" font-size="12" fill="#7f1d1d">L2 绝不可能出现在全部 3 个 Bye 都打印完之后！</text>
+  <text x="812" y="546" font-size="12" font-weight="bold" fill="#065f46">结构特征：父→子→孙三代链式派生（共 3 个进程）</text>
+
+</svg>

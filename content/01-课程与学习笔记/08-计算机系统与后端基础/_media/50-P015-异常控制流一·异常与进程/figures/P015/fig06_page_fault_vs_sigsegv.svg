@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect x="0" y="0" width="1080" height="500" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+
+  <rect x="16" y="16" width="1048" height="468" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="52" font-size="21" font-weight="bold" fill="#0f172a">同为硬件缺页异常（Page Fault）：合法虚页换入重试 vs 非法虚址段错误（SIGSEGV）</text>
+  <rect x="880" y="28" width="160" height="30" rx="6" fill="#e2e8f0"/>
+  <text x="960" y="48" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">据课堂原例重绘</text>
+
+  <!-- Left: Recoverable Page Fault -->
+  <rect x="38" y="78" width="486" height="384" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="58" y="108" font-size="17" font-weight="bold" fill="#065f46">情形 A：合法地址但页在磁盘（可恢复故障）</text>
+  <rect x="58" y="122" width="446" height="62" rx="6" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="74" y="145" font-size="13.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#0f172a">int a[1000];  a[500] = 13;</text>
+  <text x="74" y="170" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#047857">80483b7: movl $0xd, 0x8049d10  (I_current)</text>
+
+  <!-- Timeline Left -->
+  <text x="115" y="212" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">用户代码</text>
+  <text x="380" y="212" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">内核缺页处理程序</text>
+  <line x1="115" y1="224" x2="115" y2="274" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <rect x="64" y="276" width="102" height="30" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="115" y="296" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e3a8a" text-anchor="middle">movl 触发缺页</text>
+
+  <line x1="168" y1="291" x2="278" y2="291" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <text x="223" y="282" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">Page Fault</text>
+
+  <rect x="282" y="270" width="218" height="80" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="391" y="295" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">1. 查区域表：0x8049d10 合法！</text>
+  <text x="391" y="317" font-size="12.5" fill="#78350f" text-anchor="middle">2. 从磁盘将该 4KB 页拷入物理内存</text>
+  <text x="391" y="338" font-size="12.5" fill="#78350f" text-anchor="middle">3. 更新页表项 PTE 标记为已驻留</text>
+
+  <path d="M 282 338 L 190 338 L 168 302" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="235" y="362" font-size="12.5" font-weight="bold" fill="#065f46" text-anchor="middle">返回并重新执行同一条 movl！</text>
+
+  <line x1="115" y1="308" x2="115" y2="388" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <rect x="58" y="392" width="446" height="52" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="281" y="414" font-size="13.5" font-weight="bold" fill="#065f46" text-anchor="middle">第二次执行同一条 movl 命中物理内存，写入 13 成功</text>
+  <text x="281" y="434" font-size="12.5" fill="#047857" text-anchor="middle">程序无感知地继续向下执行后续指令（按需调页的基石）</text>
+
+  <!-- Right: Unrecoverable Invalid Memory Reference -->
+  <rect x="556" y="78" width="486" height="384" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="576" y="108" font-size="17" font-weight="bold" fill="#991b1b">情形 B：越界未分配虚址（不可恢复保护故障）</text>
+  <rect x="576" y="122" width="446" height="62" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="592" y="145" font-size="13.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#0f172a">int a[1000];  a[5000] = 13;  /* 严重越界 */</text>
+  <text x="592" y="170" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#b91c1c">80483b7: movl $0xd, 0x804e360  (I_current)</text>
+
+  <!-- Timeline Right -->
+  <text x="633" y="212" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">用户代码</text>
+  <text x="898" y="212" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">内核缺页处理程序</text>
+  <line x1="633" y1="224" x2="633" y2="274" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <rect x="582" y="276" width="102" height="30" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="633" y="296" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e3a8a" text-anchor="middle">movl 触发缺页</text>
+
+  <line x1="686" y1="291" x2="796" y2="291" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <text x="741" y="282" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">Page Fault</text>
+
+  <rect x="800" y="270" width="222" height="80" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="911" y="295" font-size="13" font-weight="bold" fill="#991b1b" text-anchor="middle">1. 查区域表：0x804e360 非法！</text>
+  <text x="911" y="317" font-size="12.5" fill="#7f1d1d" text-anchor="middle">2. 虚拟地址未分配，磁盘无对应页</text>
+  <text x="911" y="338" font-size="12.5" fill="#7f1d1d" text-anchor="middle">3. 判定为不可恢复内存访问违规</text>
+
+  <line x1="911" y1="350" x2="911" y2="388" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <rect x="616" y="392" width="406" height="52" rx="6" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="819" y="414" font-size="13.5" font-weight="bold" fill="#991b1b" text-anchor="middle">向用户进程发送 SIGSEGV 信号（绝不返回 movl）</text>
+  <text x="819" y="434" font-size="12.5" fill="#7f1d1d" text-anchor="middle">用户进程默认以 "Segmentation fault"（段错误）终止退出</text>
+
+</svg>

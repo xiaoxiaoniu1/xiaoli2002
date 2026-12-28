@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect x="0" y="0" width="1080" height="560" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+
+  <rect x="16" y="16" width="1048" height="528" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="52" font-size="21" font-weight="bold" fill="#0f172a">fork() 克隆解剖：私有虚拟地址空间（写时复制 COW）与共享打开文件表</text>
+  <rect x="815" y="28" width="225" height="30" rx="6" fill="#e2e8f0"/>
+  <text x="927" y="48" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">补充示意（结合 fork.c 原例）</text>
+
+  <!-- Parent VM -->
+  <rect x="38" y="82" width="280" height="330" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="178" y="112" font-size="16" font-weight="bold" fill="#1e3a8a" text-anchor="middle">父进程（PID = 4000）</text>
+  <rect x="58" y="128" width="240" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="178" y="155" font-size="13.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1e3a8a" text-anchor="middle">返回值 pid = 4001 (&gt;0)</text>
+
+  <rect x="58" y="184" width="240" height="68" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="178" y="208" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">父私有用户栈（Stack）</text>
+  <text x="178" y="234" font-size="14" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1d4ed8" text-anchor="middle">执行 --x 后：x = 0</text>
+
+  <rect x="58" y="264" width="240" height="58" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="178" y="288" font-size="13" fill="#1e40af" text-anchor="middle">代码段 / 数据段（只读共享）</text>
+  <text x="178" y="309" font-size="12.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork.c 同一份机器指令</text>
+
+  <rect x="58" y="334" width="240" height="60" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="178" y="358" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">父描述符表 fd[1] (stdout)</text>
+  <text x="178" y="380" font-size="12" fill="#78350f" text-anchor="middle">复制描述符表项，指向同一打开文件</text>
+
+  <!-- Center: Physical Memory COW + Kernel Open File Table -->
+  <rect x="358" y="82" width="364" height="238" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="540" y="110" font-size="15.5" font-weight="bold" fill="#4c1d95" text-anchor="middle">物理内存与写时复制（Copy-On-Write）</text>
+
+  <rect x="380" y="124" width="320" height="48" rx="6" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="540" y="145" font-size="12.5" font-weight="bold" fill="#4c1d95" text-anchor="middle">① fork() 返回瞬间：父子页表均指向同一物理栈页</text>
+  <text x="540" y="163" font-size="12" fill="#5b21b6" text-anchor="middle">（初始 x == 1，PTE 临时标为只读 Read-Only）</text>
+
+  <rect x="378" y="186" width="152" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="454" y="208" font-size="12.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">父新物理页帧 P1</text>
+  <text x="454" y="230" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#1d4ed8" text-anchor="middle">x = 0 (--x)</text>
+
+  <rect x="550" y="186" width="152" height="58" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="626" y="208" font-size="12.5" font-weight="bold" fill="#065f46" text-anchor="middle">子新物理页帧 P2</text>
+  <text x="626" y="230" font-size="13" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#047857" text-anchor="middle">x = 2 (++x)</text>
+
+  <rect x="380" y="256" width="320" height="48" rx="6" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="540" y="277" font-size="12.5" fill="#4c1d95" text-anchor="middle">② 任一方修改 x 触发写保护故障 → 内核自动分配</text>
+  <text x="540" y="296" font-size="12.5" font-weight="bold" fill="#4c1d95" text-anchor="middle">独立物理页！此后父子对 x 的修改互不影响</text>
+
+  <!-- Arrows from parent/child stack to COW pages -->
+  <line x1="298" y1="215" x2="376" y2="215" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="782" y1="215" x2="704" y2="215" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+  <!-- Shared Kernel Open File Table -->
+  <rect x="358" y="334" width="364" height="184" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="540" y="362" font-size="15.5" font-weight="bold" fill="#92400e" text-anchor="middle">内核全局打开文件表（Shared Open Files）</text>
+  <rect x="386" y="378" width="308" height="60" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="540" y="402" font-size="13.5" font-weight="bold" fill="#92400e" text-anchor="middle">同一个终端标准输出表项（stdout, refcnt = 2）</text>
+  <text x="540" y="424" font-size="12.5" fill="#78350f" text-anchor="middle">共享同一个文件读写偏移量与当前终端屏幕！</text>
+  <rect x="386" y="450" width="308" height="54" rx="6" fill="#1e293b"/>
+  <text x="404" y="472" font-size="12.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#f8fafc">linux&gt; ./fork    (父子输出同屏交错，顺序不定)</text>
+  <text x="404" y="493" font-size="12.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#38bdf8">parent: x=0   |   child : x=2</text>
+
+  <!-- Child VM -->
+  <rect x="762" y="82" width="280" height="330" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="902" y="112" font-size="16" font-weight="bold" fill="#065f46" text-anchor="middle">子进程（PID = 4001）</text>
+  <rect x="782" y="128" width="240" height="44" rx="6" fill="#d1fae5" stroke="#10b981"/>
+  <text x="902" y="155" font-size="13.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#065f46" text-anchor="middle">返回值 pid = 0 (识别为子)</text>
+
+  <rect x="782" y="184" width="240" height="68" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="902" y="208" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">子私有用户栈（Stack）</text>
+  <text x="902" y="234" font-size="14" font-weight="bold" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#047857" text-anchor="middle">执行 ++x 后：x = 2</text>
+
+  <rect x="782" y="264" width="240" height="58" rx="6" fill="#ffffff" stroke="#34d399"/>
+  <text x="902" y="288" font-size="13" fill="#047857" text-anchor="middle">代码段 / 数据段（只读共享）</text>
+  <text x="902" y="309" font-size="12.5" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" fill="#334155" text-anchor="middle">fork.c 同一份机器指令</text>
+
+  <rect x="782" y="334" width="240" height="60" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="902" y="358" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">子描述符表 fd[1] (stdout)</text>
+  <text x="902" y="380" font-size="12" fill="#78350f" text-anchor="middle">继承自父进程，无需重新打开终端</text>
+
+  <!-- Arrows from fd[1] to shared open file table -->
+  <path d="M 298 364 L 384 405" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <path d="M 782 364 L 696 405" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- Bottom Left/Right summary badges -->
+  <rect x="38" y="432" width="280" height="86" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="54" y="458" font-size="13" font-weight="bold" fill="#1e3a8a">父子三大相同点：</text>
+  <text x="54" y="480" font-size="12.5" fill="#334155">1. 返回瞬间局部变量值完全一致 (x=1)</text>
+  <text x="54" y="500" font-size="12.5" fill="#334155">2. 打开的文件描述符一致；3. 代码一致</text>
+
+  <rect x="762" y="432" width="280" height="86" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="778" y="458" font-size="13" font-weight="bold" fill="#065f46">父子两大不同点：</text>
+  <text x="778" y="480" font-size="12.5" fill="#334155">1. 进程号 PID 不同（getpid() 不同）</text>
+  <text x="778" y="500" font-size="12.5" fill="#334155">2. fork() 返回值不同（父拿子PID，子拿0）</text>
+
+</svg>
