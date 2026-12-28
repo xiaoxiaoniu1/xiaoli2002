@@ -39,18 +39,6 @@
     "00-学习路线与求职/03-LLM与Agent/08-推理与部署",
     "08-推理与部署"
   ],
-  "01-课程与学习笔记/08-计算机系统与后端基础/20-FastAPI-Python类型指示.md": [
-    "01-课程与知识笔记/CS/FastAPI/Python类型指示",
-    "Python类型指示"
-  ],
-  "01-课程与学习笔记/08-计算机系统与后端基础/20-FastAPI-并发async await.md": [
-    "01-课程与知识笔记/CS/FastAPI/并发async await",
-    "并发async await"
-  ],
-  "01-课程与学习笔记/08-计算机系统与后端基础/50-GitHub.md": [
-    "01-课程与知识笔记/CS/GitHub",
-    "GitHub"
-  ],
   "01-课程与学习笔记/08-计算机系统与后端基础/50-00-课程目录.md": [
     "01-课程与知识笔记/CS/Go与后端/00-课程目录",
     "00-课程目录"
@@ -779,12 +767,20 @@
     "01-课程与知识笔记/CS/Go与后端/10-Linux入门/课程目录",
     "课程目录"
   ],
+  "01-课程与学习笔记/08-计算机系统与后端基础/50-FastAPI-Python类型提示.md": [
+    "01-课程与知识笔记/CS/Python与开发工具速查/FastAPI-Python类型提示",
+    "FastAPI-Python类型提示"
+  ],
+  "01-课程与学习笔记/08-计算机系统与后端基础/50-GitHub.md": [
+    "01-课程与知识笔记/CS/Python与开发工具速查/GitHub",
+    "GitHub"
+  ],
   "01-课程与学习笔记/08-计算机系统与后端基础/50-Linux.md": [
-    "01-课程与知识笔记/CS/Linux",
+    "01-课程与知识笔记/CS/Python与开发工具速查/Linux",
     "Linux"
   ],
   "01-课程与学习笔记/08-计算机系统与后端基础/50-Python.md": [
-    "01-课程与知识笔记/CS/Python",
+    "01-课程与知识笔记/CS/Python与开发工具速查/Python",
     "Python"
   ],
   "01-课程与学习笔记/08-计算机系统与后端基础/01-Python与FastAPI.md": [
@@ -2218,26 +2214,6 @@
   "01-课程与学习笔记/05-CS336与大模型训练推理/30-Karpathy-nanoGPT-model逐行解析.md": [
     "01-课程与知识笔记/LLM/Andrej karpathy：从零构建GPT/model.py",
     "model.py"
-  ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-BPE_Tokenizer.md": [
-    "01-课程与知识笔记/LLM/CS336/_旧版作业笔记备份_20261226/Assignment 1-Basics/BPE_Tokenizer",
-    "BPE_Tokenizer"
-  ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-Transformer LM Architecture.md": [
-    "01-课程与知识笔记/LLM/CS336/_旧版作业笔记备份_20261226/Assignment 1-Basics/Transformer LM Architecture",
-    "Transformer LM Architecture"
-  ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-Lec01&02-分词器.md": [
-    "01-课程与知识笔记/LLM/CS336/_旧版课程笔记备份_20261225/Lec01&02-分词器",
-    "Lec01&02-分词器"
-  ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-Lec03-Pytorch 与资源核算.md": [
-    "01-课程与知识笔记/LLM/CS336/_旧版课程笔记备份_20261225/Lec03-Pytorch 与资源核算",
-    "Lec03-Pytorch 与资源核算"
-  ],
-  "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-Lec04-语言模型架构与训练细节.md": [
-    "01-课程与知识笔记/LLM/CS336/_旧版课程笔记备份_20261225/Lec04-语言模型架构与训练细节",
-    "Lec04-语言模型架构与训练细节"
   ],
   "01-课程与学习笔记/05-CS336与大模型训练推理/20-Assignment1-00-CS336五大作业实战总目录与实验室集群运行指南.md": [
     "01-课程与知识笔记/LLM/CS336/作业/00-CS336五大作业实战总目录与实验室集群运行指南",
