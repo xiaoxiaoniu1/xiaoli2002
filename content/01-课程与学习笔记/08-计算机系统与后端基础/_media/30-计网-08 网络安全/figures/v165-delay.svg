@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="598" viewBox="0 0 1120 598" role="img" aria-labelledby="title description"><title id="title">三次单向传递以后，谁能先作出判断</title><desc id="description">三次单向传递以后，谁能先作出判断</desc>
+<rect x="1" y="1" width="1118" height="596" rx="16" fill="#FFFFFF" stroke="#CCD9E4" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="32" rx="3" fill="#007466" stroke="none" stroke-width="1.5"/>
+<text x="53" y="55.04" font-size="32" font-weight="700" fill="#122C42" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">三次单向传递以后，谁能先作出判断</text>
+<text x="1083" y="51.59" font-size="22" font-weight="600" fill="#455E73" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">理想时延</text>
+<polyline points="32.0,82.0 1088.0,82.0" stroke="#E4EBF1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="16" y="101" width="232" height="53" rx="12" fill="#E1EFFF" stroke="none" stroke-width="1.5"/>
+<text x="132" y="135.435" font-size="23" font-weight="650" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Alice</text>
+<polyline points="132.0,158.0 132.0,485.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="872" y="101" width="232" height="53" rx="12" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="988" y="135.435" font-size="23" font-weight="650" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Bob</text>
+<polyline points="988.0,158.0 988.0,485.0" stroke="#B6C9D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<polyline points="132.0,211.0 980.3,211.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="988.0,211.0 974.0,203.6 974.0,218.4" fill="#2259A3"/>
+<circle cx="132" cy="211" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="560" y="194.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">0 → 30 ms　声明身份</text>
+<polyline points="988.0,274.0 139.7,274.0" stroke="#007466" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.0,274.0 146.0,281.4 146.0,266.6" fill="#007466"/>
+<circle cx="988" cy="274" r="5" fill="#007466" stroke="none" stroke-width="2"/>
+<text x="560" y="257.935" font-size="23" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">30 → 60 ms　发出本轮挑战</text>
+<polyline points="132.0,337.0 980.3,337.0" stroke="#2259A3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="988.0,337.0 974.0,329.6 974.0,344.4" fill="#2259A3"/>
+<circle cx="132" cy="337" r="5" fill="#2259A3" stroke="none" stroke-width="2"/>
+<text x="560" y="320.935" font-size="23" font-weight="600" fill="#2259A3" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">60 → 90 ms　返回证明</text>
+<polyline points="988.0,400.0 139.7,400.0" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="132.0,400.0 146.0,407.4 146.0,392.6" fill="#A84B10"/>
+<circle cx="988" cy="400" r="5" fill="#A84B10" stroke="none" stroke-width="2"/>
+<text x="560" y="383.935" font-size="23" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">90 → 120 ms　如按投影另行索取公钥</text>
+<polyline points="132.0,463.0 980.3,463.0" stroke="#A84B10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="988.0,463.0 974.0,455.6 974.0,470.4" fill="#A84B10"/>
+<circle cx="132" cy="463" r="5" fill="#A84B10" stroke="none" stroke-width="2"/>
+<text x="560" y="446.935" font-size="23" font-weight="600" fill="#A84B10" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">120 → 150 ms　收到公钥，归属仍须独立核实</text>
+<rect x="28" y="523" width="1064" height="56" rx="9" fill="#D9F3EB" stroke="none" stroke-width="1.5"/>
+<text x="560" y="559.28" font-size="24" font-weight="600" fill="#007466" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">前三程合计 90 ms，后两程额外 60 ms。这里按投影数消息，并未假定收到的公钥天然可信。</text>
+</svg>
