@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .lvl-title { font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+      .lvl-en { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 11.5px; fill: #334155; }
+      .lvl-desc { font-size: 12px; fill: #334155; }
+      .tag-db { font-size: 11.5px; font-weight: 700; fill: #1d4ed8; }
+      .tag-warn { font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
+      .axis-lbl { font-size: 13px; font-weight: 700; fill: #475569; }
+    </style>
+    <marker id="up-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="down-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" fill="#ffffff" rx="12"/>
+  <text x="34" y="38" class="title">隔离级别格状层级（Isolation Level Lattice）与真实数据库默认/最高能力映射</text>
+  <text x="34" y="62" class="subtitle">严格遵循课堂 Slide 52–53：Read Committed 之上的“锁分支”与“快照分支”并非线性包含，而是并行演进后汇合于 Serializable</text>
+
+  <!-- Left Strength Axis -->
+  <line x1="68" y1="548" x2="68" y2="108" stroke="#0f766e" stroke-width="3" marker-end="url(#down-arr)"/>
+  <text x="68" y="96" text-anchor="middle" class="axis-lbl" style="fill:#0f766e;">一致性更强</text>
+  <text x="68" y="572" text-anchor="middle" class="axis-lbl" style="fill:#b91c1c;">并发度更高</text>
+  <text x="68" y="590" text-anchor="middle" class="lvl-desc">（异常更多）</text>
+
+  <!-- Level 1 (Top): STRICT SERIALIZABLE -->
+  <rect x="330" y="88" width="460" height="64" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="560" y="112" text-anchor="middle" class="lvl-title">严格可串行化（Strict Serializable / 外部一致性）</text>
+  <text x="560" y="132" text-anchor="middle" class="lvl-desc">等价串行序必须服从真实物理到达顺序 · 零并发异常</text>
+  <text x="808" y="116" class="tag-db">代表：Google Spanner（默认/最高）</text>
+  <text x="808" y="135" class="lvl-desc">依赖 TrueTime 原子钟+GPS 硬件定序</text>
+
+  <!-- Level 2: SERIALIZABLE -->
+  <rect x="330" y="176" width="460" height="68" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+  <text x="560" y="200" text-anchor="middle" class="lvl-title">可串行化（Serializable）</text>
+  <text x="560" y="220" text-anchor="middle" class="lvl-desc">杜绝脏读 / 不可重复读 / 幻读 / 写偏斜（Write Skew）</text>
+  <text x="560" y="236" text-anchor="middle" class="lvl-en">实现：SS2PL + 谓词/间隙锁 | OCC + 扫描重验 | SSI</text>
+  <text x="808" y="204" class="tag-db">默认即 Serializable：CockroachDB / VoltDB</text>
+  <text x="808" y="224" class="lvl-desc">最高可达：PostgreSQL / MySQL / SQL Server</text>
+
+  <!-- Arrow Serializable -> Strict Serializable -->
+  <line x1="560" y1="176" x2="560" y2="156" stroke="#475569" stroke-width="2" marker-end="url(#up-arr)"/>
+
+  <!-- Left Branch: REPEATABLE READS -->
+  <rect x="148" y="276" width="360" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="328" y="300" text-anchor="middle" class="lvl-title">可重复读（Repeatable Reads）</text>
+  <text x="328" y="320" text-anchor="middle" class="lvl-desc">无脏读、无不可重复读 · ANSI 标准允许幻读</text>
+  <text x="328" y="340" text-anchor="middle" class="tag-db">MySQL InnoDB 默认（配 Next-Key Lock 额外防幻读）</text>
+
+  <!-- Left Branch: CURSOR STABILITY -->
+  <rect x="148" y="376" width="360" height="62" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="328" y="400" text-anchor="middle" class="lvl-title">游标稳定性（Cursor Stability）</text>
+  <text x="328" y="421" text-anchor="middle" class="lvl-desc">扫描当前页/行加锁、移开即放 · IBM DB2 默认级别</text>
+
+  <!-- Right Branch: SNAPSHOT ISOLATION -->
+  <rect x="596" y="294" width="474" height="122" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="833" y="318" text-anchor="middle" class="lvl-title">快照隔离（Snapshot Isolation, SI · 下一讲 MVCC 重点）</text>
+  <text x="833" y="340" text-anchor="middle" class="lvl-desc">事务全程读启动瞬间的一致性快照，读不阻塞写、写不阻塞读</text>
+  <text x="833" y="360" text-anchor="middle" class="lvl-desc">防脏读、不可重复读与部分幻读，但仍可能发生写偏斜（Write Skew）</text>
+  <text x="833" y="382" text-anchor="middle" class="tag-warn">课堂名言警告：Oracle 宣称的 "SERIALIZABLE" 实际最高仅达 SI！</text>
+  <text x="833" y="402" text-anchor="middle" class="tag-db">YugaByte 默认即 Snapshot Isolation</text>
+
+  <!-- Arrows connecting branches -->
+  <line x1="328" y1="376" x2="328" y2="358" stroke="#475569" stroke-width="2" marker-end="url(#up-arr)"/>
+  <path d="M 328 276 L 328 258 L 480 258 L 480 248" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#up-arr)"/>
+  <path d="M 833 294 L 833 258 L 640 258 L 640 248" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#up-arr)"/>
+
+  <!-- Level 4: READ COMMITTED -->
+  <rect x="260" y="468" width="590" height="62" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="555" y="492" text-anchor="middle" class="lvl-title">读已提交（Read Committed）— 真实生产环境压倒性主流</text>
+  <text x="555" y="514" text-anchor="middle" class="lvl-desc">无脏读 · 允许不可重复读与幻读 · PostgreSQL / Oracle / SQL Server / SAP HANA 均以此为默认</text>
+
+  <!-- Split arrows from RC to CS and SI -->
+  <path d="M 460 468 L 460 452 L 328 452 L 328 442" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#up-arr)"/>
+  <path d="M 650 468 L 650 442 L 833 442 L 833 420" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#up-arr)"/>
+
+  <!-- Level 5 (Bottom): READ UNCOMMITTED -->
+  <rect x="330" y="552" width="460" height="50" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="560" y="574" text-anchor="middle" class="lvl-title">读未提交（Read Uncommitted）</text>
+  <text x="560" y="593" text-anchor="middle" class="lvl-desc">允许脏读、不可重复读、幻读 · 仅长写锁（防脏写），不加读锁</text>
+
+  <line x1="560" y1="552" x2="560" y2="534" stroke="#475569" stroke-width="2" marker-end="url(#up-arr)"/>
+</svg>

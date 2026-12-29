@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .card-title { font-size: 15.5px; font-weight: 700; fill: #0f172a; }
+      .tx-label { font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .phase-text { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .cond-text { font-size: 13px; fill: #1e293b; }
+      .formula { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .note { font-size: 12px; fill: #475569; }
+      .warn { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+      .ok { font-size: 12px; font-weight: 700; fill: #047857; }
+    </style>
+    <marker id="time-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="650" fill="#ffffff" rx="12"/>
+  <text x="34" y="38" class="title">OCC 校验阶段：保证 TS(T_i) &lt; TS(T_j) 串行等价的三种放行条件</text>
+  <text x="34" y="62" class="subtitle">只要逻辑在前的 T_i 与逻辑在后的 T_j 满足以下任意一条（Case #1 / #2 / #3），即可通过校验安全提交</text>
+
+  <!-- Legend -->
+  <rect x="740" y="22" width="16" height="16" rx="3" fill="#3b82f6"/>
+  <text x="762" y="35" class="note">Read 阶段</text>
+  <rect x="838" y="22" width="16" height="16" rx="3" fill="#f59e0b"/>
+  <text x="860" y="35" class="note">Validate 阶段</text>
+  <rect x="954" y="22" width="16" height="16" rx="3" fill="#10b981"/>
+  <text x="976" y="35" class="note">Write 阶段</text>
+
+  <!-- CASE 1 -->
+  <rect x="30" y="82" width="1060" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="110" class="card-title">Case #1：严格无交叠（T_i 在 T_j 启动前已全部写完）</text>
+  <rect x="498" y="92" width="146" height="24" rx="12" fill="#dcfce7"/>
+  <text x="571" y="109" text-anchor="middle" class="ok">无需比对读写集</text>
+
+  <!-- Timeline Case 1 -->
+  <text x="52" y="152" class="tx-label">T_i (TS 小)</text>
+  <rect x="145" y="132" width="140" height="28" rx="4" fill="#3b82f6"/>
+  <text x="215" y="151" text-anchor="middle" class="phase-text">READ</text>
+  <rect x="287" y="132" width="76" height="28" rx="4" fill="#f59e0b"/>
+  <text x="325" y="151" text-anchor="middle" class="phase-text">VAL</text>
+  <rect x="365" y="132" width="84" height="28" rx="4" fill="#10b981"/>
+  <text x="407" y="151" text-anchor="middle" class="phase-text">WRITE</text>
+
+  <line x1="454" y1="126" x2="454" y2="216" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <text x="52" y="198" class="tx-label">T_j (TS 大)</text>
+  <rect x="464" y="178" width="150" height="28" rx="4" fill="#3b82f6"/>
+  <text x="539" y="197" text-anchor="middle" class="phase-text">READ</text>
+  <rect x="616" y="178" width="76" height="28" rx="4" fill="#f59e0b"/>
+  <text x="654" y="197" text-anchor="middle" class="phase-text">VAL</text>
+  <rect x="694" y="178" width="84" height="28" rx="4" fill="#10b981"/>
+  <text x="736" y="197" text-anchor="middle" class="phase-text">WRITE</text>
+
+  <!-- Condition box Case 1 -->
+  <rect x="802" y="122" width="268" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="816" y="146" class="formula">End(Write_i) &lt; Start(Read_j)</text>
+  <text x="816" y="170" class="cond-text">天然等价于物理串行执行 T_i → T_j，</text>
+  <text x="816" y="190" class="cond-text">T_j 读到的必是 T_i 写回后的最新值，</text>
+  <text x="816" y="207" class="ok">恒安全放行。</text>
+
+  <!-- CASE 2 -->
+  <rect x="30" y="248" width="1060" height="168" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="276" class="card-title">Case #2：写-读交叠（T_i 在 T_j 进入写阶段前写完，但 T_j 读阶段与之重叠）</text>
+  <rect x="646" y="258" width="142" height="24" rx="12" fill="#fef3c7"/>
+  <text x="717" y="275" text-anchor="middle" class="cond-text" style="font-weight:700;fill:#92400e;">最常见校验情形</text>
+
+  <!-- Timeline Case 2 -->
+  <text x="52" y="320" class="tx-label">T_i (TS 小)</text>
+  <rect x="145" y="300" width="140" height="28" rx="4" fill="#3b82f6"/>
+  <text x="215" y="319" text-anchor="middle" class="phase-text">READ</text>
+  <rect x="287" y="300" width="76" height="28" rx="4" fill="#f59e0b"/>
+  <text x="325" y="319" text-anchor="middle" class="phase-text">VAL</text>
+  <rect x="365" y="300" width="84" height="28" rx="4" fill="#10b981"/>
+  <text x="407" y="319" text-anchor="middle" class="phase-text">WRITE</text>
+
+  <line x1="454" y1="292" x2="454" y2="386" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <text x="52" y="366" class="tx-label">T_j (TS 大)</text>
+  <rect x="240" y="346" width="230" height="28" rx="4" fill="#3b82f6"/>
+  <text x="355" y="365" text-anchor="middle" class="phase-text">READ（可能读到 T_i 改前的旧值）</text>
+  <rect x="472" y="346" width="76" height="28" rx="4" fill="#f59e0b"/>
+  <text x="510" y="365" text-anchor="middle" class="phase-text">VAL</text>
+  <rect x="550" y="346" width="84" height="28" rx="4" fill="#10b981"/>
+  <text x="592" y="365" text-anchor="middle" class="phase-text">WRITE</text>
+
+  <text x="145" y="402" class="note">反直觉陷阱（课堂例）：即使 T_j 纯只读，若 T_i 先校验(TS=1)且写集含 T_j 已读的 A，向前校验下 T_i 必须中止！</text>
+
+  <!-- Condition box Case 2 -->
+  <rect x="668" y="290" width="402" height="96" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="684" y="314" class="formula">WriteSet(T_i) ∩ ReadSet(T_j) = ∅</text>
+  <text x="684" y="338" class="cond-text">• T_i 已在 T_j 写之前写完 → 不会发生 Write-Write 覆盖乱序</text>
+  <text x="684" y="358" class="cond-text">• 只要 T_j 没读过 T_i 写过的任何对象 → 无 Read-Write 冲突</text>
+  <text x="684" y="378" class="ok">• 等价串行序 T_i → T_j 成立，可安全提交</text>
+
+  <!-- CASE 3 -->
+  <rect x="30" y="432" width="1060" height="190" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="460" class="card-title">Case #3：写-读/写均交叠（T_i 先于 T_j 结束读阶段，但 T_i 写回与 T_j 读写重叠）</text>
+  <rect x="678" y="442" width="154" height="24" rx="12" fill="#fee2e2"/>
+  <text x="755" y="459" text-anchor="middle" class="warn">须防 W-W 与 R-W 双冲突</text>
+
+  <!-- Timeline Case 3 -->
+  <text x="52" y="504" class="tx-label">T_i (TS 小)</text>
+  <rect x="145" y="484" width="130" height="28" rx="4" fill="#3b82f6"/>
+  <text x="210" y="503" text-anchor="middle" class="phase-text">READ</text>
+  <rect x="277" y="484" width="74" height="28" rx="4" fill="#f59e0b"/>
+  <text x="314" y="503" text-anchor="middle" class="phase-text">VAL</text>
+  <rect x="353" y="484" width="150" height="28" rx="4" fill="#10b981"/>
+  <text x="428" y="503" text-anchor="middle" class="phase-text">WRITE（与 T_j 并行）</text>
+
+  <line x1="276" y1="476" x2="276" y2="572" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <text x="52" y="550" class="tx-label">T_j (TS 大)</text>
+  <rect x="220" y="530" width="160" height="28" rx="4" fill="#3b82f6"/>
+  <text x="300" y="549" text-anchor="middle" class="phase-text">READ</text>
+  <rect x="382" y="530" width="74" height="28" rx="4" fill="#f59e0b"/>
+  <text x="419" y="549" text-anchor="middle" class="phase-text">VAL</text>
+  <rect x="458" y="530" width="120" height="28" rx="4" fill="#10b981"/>
+  <text x="518" y="549" text-anchor="middle" class="phase-text">WRITE</text>
+
+  <!-- Condition box Case 3 -->
+  <rect x="614" y="476" width="456" height="106" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="630" y="500" class="formula">WriteSet(T_i) ∩ (ReadSet(T_j) ∪ WriteSet(T_j)) = ∅</text>
+  <text x="630" y="524" class="cond-text">• T_i 写集与 T_j 读集不相交 → 避免 T_j 读到旧值（R-W 冲突）</text>
+  <text x="630" y="544" class="cond-text">• T_i 与 T_j 写集不相交 → 避免并行写回互相覆盖（W-W 冲突）</text>
+  <text x="630" y="566" class="warn">• 课堂答疑要点：若 T_j 在校验后才读 A，需保证 T_i 校验+写回原子可见</text>
+
+  <!-- Time Axis bottom -->
+  <line x1="145" y1="600" x2="585" y2="600" stroke="#64748b" stroke-width="1.8" marker-end="url(#time-arr)"/>
+  <text x="596" y="604" class="note">时间轴（Time）</text>
+</svg>
