@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 570" width="1120" height="570">
+  <defs>
+    <style>
+      .title { font-size: 18.5px; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 13px; fill: #475569; }
+      .card-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .card-sub { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12px; fill: #475569; }
+      .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11px; fill: #334155; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 10.5px; fill: #334155; }
+      .badge-hit { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11px; font-weight: 700; fill: #065f46; }
+      .badge-waste { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11px; font-weight: 700; fill: #991b1b; }
+      .badge-meta { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif; font-size: 11px; font-weight: 700; fill: #1e40af; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="570" rx="12" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="28" y="36" class="title">三种物理存储模型对比：NSM 行存 vs DSM 纯列存 vs PAX 页内列存（以 Wikipedia useracct 查询为例）</text>
+  <text x="28" y="58" class="subtitle">查询目标：SELECT COUNT(lastLogin), EXTRACT(month FROM lastLogin) FROM useracct WHERE hostName LIKE '%.gov' GROUP BY month</text>
+
+  <!-- Legend -->
+  <rect x="28" y="72" width="16" height="14" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+  <text x="50" y="83" class="small">查询所需列（hostName / lastLogin）</text>
+  <rect x="275" y="72" width="16" height="14" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="297" y="83" class="small">被迫读入的无关列（userID / userName）</text>
+  <rect x="545" y="72" width="16" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="567" y="83" class="small">页头 / 文件尾元数据（偏移、Min/Max 统计）</text>
+
+  <!-- ================= CARD 1: NSM ================= -->
+  <rect x="28" y="100" width="335" height="446" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="100" width="335" height="46" rx="10" fill="#fef2f2"/>
+  <rect x="28" y="136" width="335" height="10" fill="#fef2f2"/>
+  <text x="44" y="122" class="card-title">1. NSM 行存（Row Store）</text>
+  <text x="44" y="139" class="card-sub">代表：PostgreSQL、MySQL InnoDB、Oracle</text>
+
+  <!-- NSM Page 1 -->
+  <rect x="44" y="160" width="303" height="118" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="44" y="160" width="303" height="24" rx="6" fill="#dbeafe"/>
+  <text x="54" y="176" class="badge-meta">Page 0 · Slotted Page Header（槽位目录）</text>
+
+  <!-- Tuple 0 -->
+  <text x="52" y="204" class="mono-sm">t0</text>
+  <rect x="70" y="191" width="58" height="22" rx="3" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="76" y="206" class="mono-sm">uid:1</text>
+  <rect x="131" y="191" width="66" height="22" rx="3" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="136" y="206" class="mono-sm">name:A</text>
+  <rect x="200" y="191" width="70" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="205" y="206" class="mono-sm">host:.gov</text>
+  <rect x="273" y="191" width="66" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="278" y="206" class="mono-sm">login:09</text>
+
+  <!-- Tuple 1 -->
+  <text x="52" y="233" class="mono-sm">t1</text>
+  <rect x="70" y="220" width="58" height="22" rx="3" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="76" y="235" class="mono-sm">uid:2</text>
+  <rect x="131" y="220" width="66" height="22" rx="3" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="136" y="235" class="mono-sm">name:B</text>
+  <rect x="200" y="220" width="70" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="205" y="235" class="mono-sm">host:.edu</text>
+  <rect x="273" y="220" width="66" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="278" y="235" class="mono-sm">login:10</text>
+
+  <!-- Tuple 2 -->
+  <text x="52" y="262" class="mono-sm">t2</text>
+  <rect x="70" y="249" width="58" height="22" rx="3" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="76" y="264" class="mono-sm">uid:3</text>
+  <rect x="131" y="249" width="66" height="22" rx="3" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="136" y="264" class="mono-sm">name:C</text>
+  <rect x="200" y="249" width="70" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="205" y="264" class="mono-sm">host:.gov</text>
+  <rect x="273" y="249" width="66" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="278" y="264" class="mono-sm">login:09</text>
+
+  <!-- NSM Page 2 -->
+  <rect x="44" y="290" width="303" height="62" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="44" y="290" width="303" height="22" rx="6" fill="#dbeafe"/>
+  <text x="54" y="305" class="badge-meta">Page 1 · 同上（整页混合多列数据）</text>
+  <text x="56" y="335" class="badge-waste">OLAP 必须加载整张 Page 0 / Page 1…</text>
+
+  <!-- NSM Summary -->
+  <rect x="44" y="366" width="303" height="164" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="56" y="388" class="label">机制特征与代价分析</text>
+  <text x="56" y="410" class="small">• 单条元组的全部属性物理相邻，一次 I/O 即可</text>
+  <text x="66" y="427" class="small">完成整行读取、INSERT 与 UPDATE（OLTP 最优）。</text>
+  <text x="56" y="449" class="small">• 分析查询仅用 2 列，却把 uid / name / pass 等</text>
+  <text x="66" y="466" class="small">无关字节全部搬入 Buffer Pool 与 CPU 缓存。</text>
+  <text x="56" y="488" class="small">• 同一页内混杂整数、字符串、时间戳等不同</text>
+  <text x="66" y="505" class="small">值域，难以套用轻量列式压缩。</text>
+
+  <!-- ================= CARD 2: DSM ================= -->
+  <rect x="388" y="100" width="344" height="446" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="388" y="100" width="344" height="46" rx="10" fill="#ecfdf5"/>
+  <rect x="388" y="136" width="344" height="10" fill="#ecfdf5"/>
+  <text x="404" y="122" class="card-title">2. DSM 纯列存（Column Store）</text>
+  <text x="404" y="139" class="card-sub">代表：ClickHouse、Vertica、MonetDB、Redshift</text>
+
+  <!-- 4 column boxes -->
+  <!-- Col 1: uid (skipped) -->
+  <rect x="404" y="160" width="72" height="156" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="419" y="178" class="small" fill="#64748b">uid 列</text>
+  <text x="415" y="196" class="small" fill="#94a3b8">不读取</text>
+  <rect x="412" y="206" width="56" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="433" y="221" class="mono-sm">1</text>
+  <rect x="412" y="236" width="56" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="433" y="251" class="mono-sm">2</text>
+  <rect x="412" y="266" width="56" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="433" y="281" class="mono-sm">3</text>
+  <text x="424" y="306" class="small" fill="#94a3b8">跳过</text>
+
+  <!-- Col 2: name (skipped) -->
+  <rect x="484" y="160" width="72" height="156" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="495" y="178" class="small" fill="#64748b">name 列</text>
+  <text x="495" y="196" class="small" fill="#94a3b8">不读取</text>
+  <rect x="492" y="206" width="56" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="513" y="221" class="mono-sm">A</text>
+  <rect x="492" y="236" width="56" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="513" y="251" class="mono-sm">B</text>
+  <rect x="492" y="266" width="56" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="513" y="281" class="mono-sm">C</text>
+  <text x="504" y="306" class="small" fill="#94a3b8">跳过</text>
+
+  <!-- Col 3: hostName (READ) -->
+  <rect x="564" y="160" width="76" height="156" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="572" y="178" class="badge-hit">hostName</text>
+  <text x="575" y="195" class="small">定长字典码</text>
+  <rect x="572" y="206" width="60" height="22" rx="3" fill="#a7f3d0" stroke="#059669"/>
+  <text x="577" y="221" class="mono-sm">0: .gov</text>
+  <rect x="572" y="236" width="60" height="22" rx="3" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="577" y="251" class="mono-sm">1: .edu</text>
+  <rect x="572" y="266" width="60" height="22" rx="3" fill="#a7f3d0" stroke="#059669"/>
+  <text x="577" y="281" class="mono-sm">2: .gov</text>
+  <text x="572" y="306" class="badge-hit">命中 0, 2</text>
+
+  <!-- Col 4: lastLogin (READ) -->
+  <rect x="648" y="160" width="70" height="156" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="653" y="178" class="badge-hit">lastLogin</text>
+  <text x="657" y="195" class="small">定长偏移</text>
+  <rect x="655" y="206" width="56" height="22" rx="3" fill="#a7f3d0" stroke="#059669"/>
+  <text x="661" y="221" class="mono-sm">0: 09</text>
+  <rect x="655" y="236" width="56" height="22" rx="3" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="661" y="251" class="mono-sm">1: 10</text>
+  <rect x="655" y="266" width="56" height="22" rx="3" fill="#a7f3d0" stroke="#059669"/>
+  <text x="661" y="281" class="mono-sm">2: 09</text>
+  <text x="655" y="306" class="badge-hit">取偏移 0,2</text>
+
+  <!-- Alignment arrows -->
+  <line x1="632" y1="217" x2="653" y2="217" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <line x1="632" y1="277" x2="653" y2="277" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <!-- Offset note -->
+  <rect x="404" y="326" width="314" height="28" rx="5" fill="#fefce8" stroke="#eab308"/>
+  <text x="414" y="344" class="small">隐式定长偏移对齐：offset = i × width（勿嵌 Tuple ID）</text>
+
+  <!-- DSM Summary -->
+  <rect x="404" y="366" width="314" height="164" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="416" y="388" class="label">机制特征与代价分析</text>
+  <text x="416" y="410" class="small">• 彻底消除无关列 I/O；同列同值域，压缩率极高。</text>
+  <text x="416" y="432" class="small">• 变长字符串先经字典转为定长整数，才能维持</text>
+  <text x="426" y="449" class="small">O(1) 定长偏移跳转。</text>
+  <text x="416" y="471" class="small">• 痛点：点查/更新整行需跨多列拆拼（Tuple</text>
+  <text x="426" y="488" class="small">Stitching）；多列分析时各列文件可能分散在</text>
+  <text x="426" y="505" class="small">磁盘/对象存储不同位置，丧失空间局部性。</text>
+
+  <!-- ================= CARD 3: PAX ================= -->
+  <rect x="756" y="100" width="336" height="446" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="756" y="100" width="336" height="46" rx="10" fill="#eff6ff"/>
+  <rect x="756" y="136" width="336" height="10" fill="#eff6ff"/>
+  <text x="772" y="122" class="card-title">3. PAX 页内列存（Hybrid）</text>
+  <text x="772" y="139" class="card-sub">代表：Apache Parquet、ORC、Arrow（及 Lance）</text>
+
+  <!-- Row Group 0 -->
+  <rect x="772" y="160" width="304" height="114" rx="6" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="772" y="160" width="304" height="24" rx="6" fill="#dbeafe"/>
+  <text x="782" y="176" class="badge-meta">Row Group 0（水平分片，如 Parquet 默认 128 MB）</text>
+
+  <!-- Column chunks inside RG 0 -->
+  <rect x="782" y="192" width="62" height="72" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+  <text x="795" y="210" class="small" fill="#64748b">uid 块</text>
+  <text x="790" y="232" class="mono-sm" fill="#94a3b8">1,2,3</text>
+  <text x="799" y="254" class="small" fill="#94a3b8">跳过</text>
+
+  <rect x="850" y="192" width="66" height="72" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+  <text x="858" y="210" class="small" fill="#64748b">name 块</text>
+  <text x="860" y="232" class="mono-sm" fill="#94a3b8">A,B,C</text>
+  <text x="869" y="254" class="small" fill="#94a3b8">跳过</text>
+
+  <rect x="922" y="192" width="72" height="72" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="928" y="210" class="badge-hit">host 块</text>
+  <text x="928" y="230" class="mono-sm">.gov,.edu</text>
+  <text x="928" y="250" class="mono-sm">.gov</text>
+
+  <rect x="1000" y="192" width="66" height="72" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="1005" y="210" class="badge-hit">login 块</text>
+  <text x="1007" y="230" class="mono-sm">09,10</text>
+  <text x="1007" y="250" class="mono-sm">09</text>
+
+  <!-- Row Group 1 -->
+  <rect x="772" y="282" width="304" height="34" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="784" y="303" class="small">Row Group 1（下一批行：内部同样按列分块…）</text>
+
+  <!-- Global Footer -->
+  <rect x="772" y="324" width="304" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="782" y="343" class="badge-meta">File Footer 元数据：各块偏移 + Min/Max（先读尾！）</text>
+
+  <!-- PAX Summary -->
+  <rect x="772" y="366" width="304" height="164" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="784" y="388" class="label">机制特征与代价分析</text>
+  <text x="784" y="410" class="small">• 先水平切行组（Row Group），再在组内垂直</text>
+  <text x="794" y="427" class="small">切列块（Column Chunk）与数据页（1 MB）。</text>
+  <text x="784" y="449" class="small">• 兼得两利：同一批行的多列物理邻近（降低拼接</text>
+  <text x="794" y="466" class="small">代价与缓存未命中），块内纯列存可高效压缩。</text>
+  <text x="784" y="488" class="small">• 写一次不可变（Immutable）：写完后落盘</text>
+  <text x="794" y="505" class="small">Footer，读时靠 Min/Max 直接裁剪整块。</text>
+</svg>
