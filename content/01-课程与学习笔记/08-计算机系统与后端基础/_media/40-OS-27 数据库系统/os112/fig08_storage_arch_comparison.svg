@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 730" width="1260" height="730">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="1260" height="730" fill="#f8fafc" rx="14"/>
+  <text x="630" y="42" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#0f172a">应用结构化数据持久化三大路线与崩溃一致性边界（据课堂 mmds/jw.c 实测与 DBMS 内核对比重绘）</text>
+  <text x="630" y="68" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#475569">核心矛盾：操作系统 Page Cache 只认识无结构字节页，不理解应用跨文件 / 跨页数据结构的不变式（Invariants）与落盘先后依赖</text>
+
+  <!-- Column 1: Directory & Files -->
+  <rect x="24" y="88" width="388" height="618" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="24" y="88" width="388" height="46" rx="12" fill="#e2e8f0"/>
+  <text x="218" y="117" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.5" font-weight="700" fill="#1e293b">路线一：目录树与普通文件 (Everything is a File)</text>
+
+  <rect x="48" y="152" width="340" height="64" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="218" y="177" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="600" fill="#0f172a">应用程序 / UNIX 工具 / Coding Agent</text>
+  <text x="218" y="200" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#334155">find / grep / cat / rm *.result / symlink</text>
+
+  <line x1="218" y1="216" x2="218" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <text x="230" y="238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569">每次访问绕经 VFS 系统调用</text>
+
+  <rect x="48" y="254" width="340" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="218" y="278" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="600" fill="#1d4ed8">OS VFS 目录解析 + 文件系统日志 (jbd2)</text>
+  <text x="64" y="302" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#1e3a8a">open("OS2026/M5/231220001/sub.result")</text>
+  <text x="64" y="324" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" fill="#334155">仅保证文件系统自身元数据不坏，不管业务多文件原子性</text>
+
+  <line x1="218" y1="344" x2="218" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+  <rect x="48" y="382" width="340" height="118" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text x="218" y="405" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">块设备目录树（如 .pptx XML 树 / OJ 提交目录）</text>
+  <text x="66" y="429" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">├── enrollment/231220001.md</text>
+  <text x="66" y="450" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">├── courses/OS2026/quota.txt  (剩余名额 -1)</text>
+  <text x="66" y="471" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#dc2626">└── [断电!] 名额已扣，选课文件未生成 → 半途而废</text>
+
+  <rect x="44" y="518" width="348" height="170" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="60" y="542" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">工程权衡小结（适合小规模 / Append-only 场景）</text>
+  <text x="60" y="566" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#15803d">✔ 极大优势：Tool &amp; Agent Friendly，零配置透明可读</text>
+  <text x="60" y="590" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#b91c1c">✘ 缺乏多维索引：反查“选了某课且姓张的学生”需全盘扫描</text>
+  <text x="60" y="614" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#b91c1c">✘ 无跨文件事务：多文件联动更新遇崩溃必然破坏业务一致性</text>
+  <text x="60" y="638" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#b91c1c">✘ 读写放大与锁粗糙：4B 修改触发 4KiB 块 + 目录项开销</text>
+  <text x="60" y="664" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569">代表案例：课程主页 OJ 提交目录、解压态 Office XML</text>
+
+  <!-- Column 2: MMDS (mmap) -->
+  <rect x="436" y="88" width="388" height="618" rx="12" fill="#ffffff" stroke="#f87171" stroke-width="2"/>
+  <rect x="436" y="88" width="388" height="46" rx="12" fill="#fee2e2"/>
+  <text x="630" y="117" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.5" font-weight="700" fill="#991b1b">路线二：mmap 内存映射结构 (mmds/jw.c)</text>
+
+  <rect x="460" y="152" width="340" height="64" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="630" y="177" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="600" fill="#7f1d1d">C 结构体裸指针直接解引用 (MAP_FIXED)</text>
+  <text x="630" y="200" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#991b1b">BASE = 0x100000000000; SB-&gt;head = s;</text>
+
+  <line x1="630" y1="216" x2="630" y2="250" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="640" y="238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#991b1b">Load/Store 直写，零序列化</text>
+
+  <rect x="460" y="254" width="340" height="96" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="630" y="277" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#be123c">OS Page Cache (MAP_SHARED 脏页失控区)</text>
+  <rect x="474" y="289" width="150" height="48" rx="6" fill="#ffe4e6" stroke="#e11d48"/>
+  <text x="549" y="308" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9f1239">Page 0 (0x0000)</text>
+  <text x="549" y="326" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#881337">SB-&gt;head = 0x1020</text>
+  <rect x="636" y="289" width="150" height="48" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="711" y="308" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#92400e">Page 1 (0x1000)</text>
+  <text x="711" y="326" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#78350f">s-&gt;next = 0x0fe0</text>
+
+  <line x1="549" y1="350" x2="549" y2="386" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <text x="541" y="372" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">① OS 偷刷 Page 0</text>
+  <line x1="711" y1="350" x2="711" y2="382" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="642" y="372" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">② Page 1 未刷即断电 ⚡</text>
+
+  <rect x="460" y="390" width="340" height="110" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="630" y="413" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#991b1b">磁盘 jw.db 崩溃现场（本讲第 61 名学生跨页实测）</text>
+  <text x="472" y="436" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="10.8" fill="#7f1d1d">Disk Page 0: head=0x100000001020 (已落盘)</text>
+  <text x="476" y="456" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#dc2626">Disk Page 1: 00 00 00 00 (id=0, next=NULL!)</text>
+  <text x="472" y="478" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#991b1b">后果：悬空指针截断链表，前 60 名学生重启后全部丢失</text>
+
+  <rect x="456" y="518" width="348" height="170" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.4"/>
+  <text x="472" y="542" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#991b1b">为什么现代 DBMS 拒绝用 mmap 管数据页？</text>
+  <text x="472" y="566" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#b91c1c">1. 违背 WAL 铁律：OS 可在日志落盘前先把脏数据页刷盘</text>
+  <text x="472" y="590" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#b91c1c">2. 裸指针脆弱性：依赖 MAP_FIXED，与 ASLR 及结构体演进冲突</text>
+  <text x="472" y="614" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#b91c1c">3. 缺页阻塞失控：Page Fault 阻塞工作线程，DBMS 无法异步调度</text>
+  <text x="472" y="638" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#b91c1c">4. 同步陷阱：不调 msync+fdatasync 不保证落盘，调则阻塞吞吐</text>
+  <text x="472" y="664" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569">理论渊源：Single-Level Store / CMU 15-445 Pavlo (2022)</text>
+
+  <!-- Column 3: DBMS Buffer Pool + WAL -->
+  <rect x="848" y="88" width="388" height="618" rx="12" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+  <rect x="848" y="88" width="388" height="46" rx="12" fill="#dcfce7"/>
+  <text x="1042" y="117" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.5" font-weight="700" fill="#166534">路线三：DBMS 自主 Buffer Pool + WAL</text>
+
+  <rect x="872" y="152" width="340" height="64" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4"/>
+  <text x="1042" y="177" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="600" fill="#14532d">声明式 SQL 事务 + MVCC / 2PL 并发控制</text>
+  <text x="1042" y="200" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#166534">BEGIN; INSERT ...; UPDATE ...; COMMIT;</text>
+
+  <line x1="1042" y1="216" x2="1042" y2="250" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="1052" y="238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#166534">PageID+Offset 寻址(无裸指针)</text>
+
+  <rect x="872" y="254" width="340" height="96" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1042" y="277" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#065f46">用户态 Buffer Pool（DBMS 独占刷盘调度权）</text>
+  <rect x="886" y="289" width="146" height="48" rx="6" fill="#d1fae5" stroke="#059669"/>
+  <text x="959" y="308" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#065f46">Log Buffer</text>
+  <text x="959" y="326" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#047857">LSN=105 (Redo/Undo)</text>
+  <rect x="1044" y="289" width="154" height="48" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="1121" y="308" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0369a1">Pinned Dirty Pages</text>
+  <text x="1121" y="326" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#075985">pageLSN=105 (Pin!)</text>
+
+  <line x1="959" y1="350" x2="959" y2="386" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="951" y="372" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">① 先刷 WAL!</text>
+  <line x1="1121" y1="350" x2="1121" y2="386" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+  <text x="1129" y="372" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="600" fill="#0369a1">② LSN达标才刷页</text>
+
+  <rect x="872" y="390" width="340" height="110" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="1042" y="413" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#14532d">磁盘受控持久化（ARIES / SQLite WAL 协议）</text>
+  <text x="882" y="436" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="10.8" fill="#166534">1. jw.db-wal: 顺序追加 + fdatasync 即提交</text>
+  <text x="888" y="456" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#0369a1">2. jw.db (B+Tree): Checkpointer 后台按序安全写回</text>
+  <text x="882" y="478" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.3" font-weight="600" fill="#15803d">铁律：flushed_LSN &gt;= pageLSN，任意时刻断电可恢复</text>
+
+  <rect x="868" y="518" width="348" height="170" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.4"/>
+  <text x="884" y="542" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#166534">ACID 数据库“一劳永逸”的四大内核支点</text>
+  <text x="884" y="566" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#15803d">✔ Pin/Unpin 页钉机制：彻底剥夺 OS 乱序刷脏页的权力</text>
+  <text x="884" y="590" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#15803d">✔ WAL 预写日志：随机写转顺序写，已提交必持久、未提交可回滚</text>
+  <text x="884" y="614" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#15803d">✔ B+Tree / LSM-Tree：页内槽数组 (Slotted Page) 免疫地址漂移</text>
+  <text x="884" y="638" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#15803d">✔ 细粒度行锁 / MVCC：效果等价于全局大锁，吞吐高几个数量级</text>
+  <text x="884" y="664" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569">代表系统：SQLite、PostgreSQL、MySQL (InnoDB)</text>
+</svg>

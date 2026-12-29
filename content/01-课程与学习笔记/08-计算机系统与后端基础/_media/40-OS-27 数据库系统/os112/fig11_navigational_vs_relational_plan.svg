@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 760" width="1260" height="760">
+  <defs>
+    <marker id="arr2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr2-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="1260" height="760" fill="#f8fafc" rx="14"/>
+  <text x="630" y="40" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#0f172a">从指针导航式模型到 Codd 关系模型与查询编译优化（据课堂选课板书重绘与推演）</text>
+  <text x="630" y="65" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#475569">Edgar F. Codd (1970) 核心洞见：将“世界上有哪些不可再分的原子事实”与“机器里怎样用指针/索引高效查找”彻底解耦</text>
+
+  <!-- Top Left: Navigational / Pointer Model -->
+  <rect x="24" y="84" width="585" height="276" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="24" y="84" width="585" height="40" rx="12" fill="#fee2e2"/>
+  <text x="316" y="110" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.5" font-weight="700" fill="#991b1b">旧范式：层次 / 网状指针导航模型（存储结构与单一查询路径死锁耦合）</text>
+
+  <rect x="46" y="144" width="220" height="84" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="58" y="166" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#991b1b">struct Student (0x1020)</text>
+  <text x="58" y="188" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">id=231220001, name="张三"</text>
+  <text x="58" y="210" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#dc2626">courses_head = 0x2080 ──┐</text>
+
+  <rect x="336" y="140" width="250" height="52" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+  <text x="348" y="162" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9a3412">CourseNode (0x2080) → "操作系统"</text>
+  <text x="348" y="181" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#c2410c">next_course = 0x20c0</text>
+
+  <rect x="336" y="206" width="250" height="52" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+  <text x="348" y="228" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9a3412">CourseNode (0x20c0) → "数据库"</text>
+  <text x="348" y="247" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#c2410c">next_course = NULL</text>
+
+  <line x1="266" y1="205" x2="332" y2="168" stroke="#d97706" stroke-width="2" marker-end="url(#arr2-amber)"/>
+  <line x1="460" y1="192" x2="460" y2="203" stroke="#d97706" stroke-width="2" marker-end="url(#arr2-amber)"/>
+
+  <text x="46" y="286" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#991b1b">● 顺着预埋指针查“张三选了什么课”很快；但反查“选了操作系统且姓张的学生”被迫扫全库！</text>
+  <text x="46" y="310" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#991b1b">● 若再加反向指针链表（课程→学生），每次选课/退课需双向同步多处裸指针，极易悬空损坏。</text>
+  <text x="46" y="334" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#475569">● 程序员必须亲手编写底层的指针追逐（Pointer Chasing）代码，无法自动适应新业务查询。</text>
+
+  <!-- Top Right: Relational Model -->
+  <rect x="640" y="84" width="596" height="276" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <rect x="640" y="84" width="596" height="40" rx="12" fill="#dbeafe"/>
+  <text x="938" y="110" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.5" font-weight="700" fill="#1e40af">Codd 关系模型：三张正交原子事实表（外键逻辑配对替代物理裸指针）</text>
+
+  <!-- Student Table -->
+  <rect x="658" y="142" width="175" height="118" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <rect x="658" y="142" width="175" height="26" rx="6" fill="#3b82f6"/>
+  <text x="745" y="160" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">Student (原子事实1)</text>
+  <text x="666" y="185" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1e3a8a">ID(PK)     Name</text>
+  <text x="666" y="206" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#0f172a">231220001  张三</text>
+  <text x="666" y="225" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#0f172a">231220002  李四</text>
+  <text x="666" y="244" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#0f172a">231220003  张伟</text>
+
+  <!-- Takes_Course Table -->
+  <rect x="854" y="142" width="188" height="118" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+  <rect x="854" y="142" width="188" height="26" rx="6" fill="#16a34a"/>
+  <text x="948" y="160" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">Takes_Course (二元关系)</text>
+  <text x="862" y="185" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#14532d">ID(FK)     ClassID(FK)</text>
+  <text x="862" y="206" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#0f172a">231220001  CS2202</text>
+  <text x="862" y="225" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#0f172a">231220001  CS3105</text>
+  <text x="862" y="244" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#0f172a">231220003  CS2202</text>
+
+  <!-- Courses Table -->
+  <rect x="1062" y="142" width="158" height="118" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <rect x="1062" y="142" width="158" height="26" rx="6" fill="#3b82f6"/>
+  <text x="1141" y="160" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">Courses (原子事实2)</text>
+  <text x="1070" y="185" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1e3a8a">ClassID(PK) Title</text>
+  <text x="1070" y="206" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#0f172a">CS2202      操作系统</text>
+  <text x="1070" y="225" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#0f172a">CS3105      数据库</text>
+
+  <path d="M 860 202 L 836 202" stroke="#2563eb" stroke-width="2" marker-end="url(#arr2-blue)"/>
+  <path d="M 1038 202 L 1059 202" stroke="#2563eb" stroke-width="2" marker-end="url(#arr2-blue)"/>
+
+  <text x="658" y="286" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1e40af">● 每行 = 一个 C struct 实例；主键 (Primary Key) = 逻辑地址，外键 (Foreign Key) = 逻辑指针。</text>
+  <text x="658" y="310" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1e40af">● 零数据冗余（第三范式 3NF）：学生改名只改 Student 一行，退课只删 Takes_Course 一行。</text>
+  <text x="658" y="334" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#15803d">● 双向对称检索：无论从学生查课还是从课查学生，皆由 SQL 声明式 JOIN 交由优化器选索引执行。</text>
+
+  <!-- Bottom Section: Query Compilation & Rewriting -->
+  <rect x="24" y="380" width="1212" height="356" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="24" y="380" width="1212" height="42" rx="12" fill="#f1f5f9"/>
+  <text x="630" y="407" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Databases v.s. Compilers：同一条声明式 SQL 的逻辑语义树与优化器等价重写（Rewriting）后的物理执行树</text>
+
+  <!-- Left Tree: Naive Cartesian Product -->
+  <rect x="46" y="438" width="470" height="278" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="281" y="463" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#b45309">1. 课堂黑板逻辑语义定义（三重循环笛卡尔积过滤）</text>
+
+  <rect x="196" y="478" width="170" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="281" y="500" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#92400e">π (Courses.Title)</text>
+
+  <rect x="86" y="534" width="390" height="42" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="281" y="553" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#92400e">σ (s.ID=e.ID ∧ e.ClassID=c.ClassID ∧ s.Name LIKE '张%')</text>
+  <text x="281" y="569" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" fill="#b45309">过滤条件集中在最顶层</text>
+
+  <rect x="196" y="598" width="170" height="34" rx="6" fill="#fde68a" stroke="#d97706"/>
+  <text x="281" y="620" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#78350f">× 笛卡尔积 (S × E × C)</text>
+
+  <rect x="68" y="656" width="118" height="32" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="127" y="677" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">Student |S|</text>
+  <rect x="214" y="656" width="134" height="32" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="281" y="677" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">Takes_Course |E|</text>
+  <rect x="376" y="656" width="118" height="32" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="435" y="677" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">Courses |C|</text>
+
+  <line x1="281" y1="534" x2="281" y2="515" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr2-amber)"/>
+  <line x1="281" y1="598" x2="281" y2="579" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr2-amber)"/>
+  <line x1="127" y1="656" x2="235" y2="632" stroke="#d97706" stroke-width="1.6"/>
+  <line x1="281" y1="656" x2="281" y2="632" stroke="#d97706" stroke-width="1.6"/>
+  <line x1="435" y1="656" x2="325" y2="632" stroke="#d97706" stroke-width="1.6"/>
+  <text x="281" y="706" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">朴素复杂度：O(|S|·|E|·|C|) = 10⁴ × 10⁵ × 10³ = 10¹² 次比较（不可接受）</text>
+
+  <!-- Center Rewrite Arrow -->
+  <rect x="534" y="532" width="172" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="620" y="558" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">查询优化器编译重写</text>
+  <text x="620" y="579" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1e40af">① 谓词下推 (Pushdown)</text>
+  <text x="620" y="598" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1e40af">② 笛卡尔积转索引 JOIN</text>
+  <text x="620" y="615" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1e40af">③ 基于代价选最优连接序</text>
+  <line x1="518" y1="577" x2="532" y2="577" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="706" y1="577" x2="722" y2="577" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr2-blue)"/>
+
+  <!-- Right Tree: Optimized Physical Plan -->
+  <rect x="726" y="438" width="490" height="278" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="971" y="463" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#166534">2. 优化器生成的物理执行计划树（谓词下推 + B+Tree 索引探测）</text>
+
+  <rect x="886" y="478" width="170" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="971" y="499" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#14532d">π (Courses.Title)</text>
+
+  <rect x="826" y="528" width="290" height="36" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+  <text x="971" y="551" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#14532d">⋈ Index Join (e.ClassID = c.ClassID)</text>
+
+  <rect x="748" y="586" width="228" height="36" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+  <text x="862" y="609" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#14532d">⋈ Index Join (s.ID = e.ID)</text>
+
+  <rect x="996" y="586" width="204" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="1098" y="605" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0369a1">PK B+Tree Lookup Courses</text>
+  <text x="1098" y="622" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" fill="#075985">按 ClassID O(log|C|) 精确点查</text>
+
+  <rect x="742" y="646" width="196" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="840" y="664" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0369a1">Index Range Scan Student</text>
+  <text x="840" y="680" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#075985">idx_name: '张%' (先筛出极少行!)</text>
+
+  <rect x="950" y="646" width="196" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="1048" y="664" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0369a1">Index Probe Takes_Course</text>
+  <text x="1048" y="680" text-anchor="middle" font-family="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#075985">PK 前缀 (ID=?) 索引范围探测</text>
+
+  <line x1="971" y1="528" x2="971" y2="512" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr2-green)"/>
+  <line x1="862" y1="586" x2="930" y2="564" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr2-green)"/>
+  <line x1="1098" y1="586" x2="1015" y2="564" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr2-green)"/>
+  <line x1="840" y1="646" x2="852" y2="622" stroke="#16a34a" stroke-width="1.6"/>
+  <line x1="1010" y1="646" x2="895" y2="622" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="971" y="706" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#15803d">优化后复杂度：O(k · log|E| + m · log|C|) ≈ 数十次微秒级内存页探测！</text>
+</svg>
