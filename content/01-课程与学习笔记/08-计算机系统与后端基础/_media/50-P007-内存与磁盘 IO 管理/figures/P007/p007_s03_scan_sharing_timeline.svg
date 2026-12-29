@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+  <defs>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="560" fill="#f8fafc" rx="10"/>
+
+  <!-- Title -->
+  <text x="560" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0f172a">
+    Scan Sharing（同步扫描）游标共享与绕回补读时序
+  </text>
+  <text x="560" y="61" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569">
+    据课堂例子重绘 · 表 A 共 6 页 (P0–P5)，缓冲池 3 帧 · Q1: SELECT SUM(val) FROM A，Q2: SELECT AVG(val) FROM A
+  </text>
+
+  <!-- Baseline comparison strip -->
+  <rect x="40" y="80" width="1040" height="78" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="64" y="108" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#9a3412">
+    对照：无 Scan Sharing 时的独立顺序扫描（总计 12 次磁盘页读）
+  </text>
+  <text x="64" y="136" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7c2d12">
+    Q1 独立从头读 P0→P5（6 次磁盘 I/O），随后 Q2 到达时缓冲池已被 P3–P5 占满，Q2 从 P0 重新读盘又把 P3–P5 挤出，导致再产生 6 次磁盘 I/O。
+  </text>
+
+  <!-- Main Scan Sharing 3-phase flow -->
+  <rect x="40" y="176" width="1040" height="316" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="204" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#0f172a">
+    开启 Scan Sharing（DB2 / SQL Server Merry-Go-Round / Postgres）—— 仅需 9 次磁盘页读（节省 25% I/O）
+  </text>
+
+  <!-- Phase 1 -->
+  <rect x="64" y="222" width="300" height="248" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="64" y="222" width="300" height="34" rx="10" fill="#dbeafe"/>
+  <text x="214" y="244" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#1e40af">阶段 1：Q1 独立扫描前半表</text>
+  <text x="84" y="280" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">游标推进：P0 → P1 → P2</text>
+  <text x="84" y="304" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• Q1 顺序从磁盘读入 P0, P1, P2</text>
+  <text x="84" y="326" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• 缓冲池 3 帧被填满：[P0, P1, P2]</text>
+  <rect x="84" y="346" width="260" height="44" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="214" y="373" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="13" fill="#1d4ed8">Pool: [ P0 | P1 | P2 ]</text>
+  <rect x="84" y="406" width="260" height="44" rx="6" fill="#bfdbfe"/>
+  <text x="214" y="433" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">本阶段磁盘读：3 次</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 364 346 L 404 346" stroke="#2563eb" stroke-width="2.5" marker-end="url(#a-blue)"/>
+
+  <!-- Phase 2 (Highlighted Sharing) -->
+  <rect x="410" y="222" width="300" height="248" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="410" y="222" width="300" height="34" rx="10" fill="#bbf7d0"/>
+  <text x="560" y="244" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#166534">阶段 2：Q2 抵达，挂载共享游标！</text>
+  <text x="430" y="280" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#15803d">Q1 + Q2 同步：P3 → P4 → P5</text>
+  <text x="430" y="304" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• Q2 不从 P0 重扫，直接搭 Q1 便车</text>
+  <text x="430" y="326" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• P3–P5 只从磁盘读一次，两查询共用</text>
+  <rect x="430" y="346" width="260" height="44" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="560" y="373" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="13" fill="#15803d">Pool: [ P3 | P4 | P5 ]</text>
+  <rect x="430" y="406" width="260" height="44" rx="6" fill="#bbf7d0"/>
+  <text x="560" y="433" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#14532d">磁盘读：3 次（Q2 省下 3 次 I/O！）</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 710 346 L 750 346" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#a-purple)"/>
+
+  <!-- Phase 3 -->
+  <rect x="756" y="222" width="300" height="248" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="756" y="222" width="300" height="34" rx="10" fill="#ede9fe"/>
+  <text x="906" y="244" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#5b21b6">阶段 3：Q1 结束，Q2 绕回补读</text>
+  <text x="776" y="280" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#6d28d9">Q2 绕回补扫：P0 → P1 → P2</text>
+  <text x="776" y="304" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• Q1 已读完 P0–P5，返回 SUM 结果</text>
+  <text x="776" y="326" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• Q2 从表头补齐遗漏的 P0–P2 后结束</text>
+  <rect x="776" y="346" width="260" height="44" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="906" y="373" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="13" fill="#6d28d9">Pool: [ P0 | P1 | P2 ]</text>
+  <rect x="776" y="406" width="260" height="44" rx="6" fill="#ddd6fe"/>
+  <text x="906" y="433" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#4c1d95">本阶段磁盘读：3 次（总计 9 次）</text>
+
+  <!-- Footnote banner -->
+  <rect x="40" y="504" width="1040" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="560" y="528" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">
+    关键前提：关系模型不保证无 ORDER BY 查询的元组返回顺序，因此 Q2 可以任意起始页搭车并绕回；注意 Scan Sharing ≠ Result Caching（Q1 算 SUM，Q2 算 AVG）
+  </text>
+</svg>

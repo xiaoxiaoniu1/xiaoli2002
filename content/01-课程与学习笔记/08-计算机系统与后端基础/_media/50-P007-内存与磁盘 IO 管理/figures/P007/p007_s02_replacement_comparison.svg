@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 690" width="1140" height="690">
+  <rect width="1140" height="690" fill="#f8fafc" rx="10"/>
+
+  <!-- Title -->
+  <text x="570" y="36" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#0f172a">
+    Sequential Flooding 崩溃推演与页面置换策略实测对比
+  </text>
+  <text x="570" y="58" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569">
+    补充示意与隔离实测结果 · 上：3 帧缓冲池序列 [P0, P0, P1, P2, P3, P4, P0] 分叉 · 下：16 帧混合负载 Python 实测热点命中率
+  </text>
+
+  <!-- TOP HALF: Step-by-step fork -->
+  <!-- Left Card: LRU & CLOCK failure -->
+  <rect x="36" y="76" width="522" height="266" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <text x="297" y="104" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#9f1239">
+    LRU / CLOCK 崩溃路径（仅看最近一次访问）
+  </text>
+  <text x="297" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#881337">
+    t=1..4 后缓冲池满：[P0(热, 访问2次), P1(冷, 1次), P2(冷, 1次)]
+  </text>
+
+  <!-- t=5 step -->
+  <rect x="54" y="138" width="486" height="86" rx="8" fill="#ffffff" stroke="#fda4af"/>
+  <text x="70" y="160" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#be123c">t=5 顺序扫描请求 P3 → 必须驱逐 1 页：</text>
+  <text x="70" y="182" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• LRU：P0 最近访问时刻 t=2 最早 → 错误淘汰热点 P0！</text>
+  <text x="70" y="203" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• CLOCK：三页 ref 均为 1，指针清零一圈回到 P0(0) → 同样淘汰 P0！</text>
+
+  <!-- t=6..7 result -->
+  <rect x="54" y="236" width="486" height="90" rx="8" fill="#ffe4e6" stroke="#f43f5e"/>
+  <text x="70" y="258" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#9f1239">t=6 扫入 P4（淘汰 P1），t=7 点查再次请求热点 P0：</text>
+  <text x="70" y="282" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12.5" font-weight="700" fill="#be123c">Frames = [P2, P3, P4]  →  请求 P0：MISS（被迫重读磁盘！）</text>
+  <text x="70" y="308" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#881337">结论：只读一次的顺序扫描冷页把高频热点页全部“洗出”缓冲池</text>
+
+  <!-- Right Card: LRU-2 protection -->
+  <rect x="582" y="76" width="522" height="266" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="843" y="104" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#166534">
+    LRU-K (K=2, BusTub 规范) 保护路径（兼顾频次）
+  </text>
+  <text x="843" y="125" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d">
+    维护每页最近 K=2 次访问时间戳，计算反向 K-距离 d₂ = t_now − t_(倒数第2次)
+  </text>
+
+  <!-- t=5 step -->
+  <rect x="600" y="138" width="486" height="86" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="616" y="160" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#15803d">t=5 顺序扫描请求 P3 → 比较三页反向 2-距离：</text>
+  <text x="616" y="182" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#0f172a">P0:[1,2] → d₂=5-1=4 | P1:[3] → d₂=+∞ | P2:[4] → d₂=+∞</text>
+  <text x="616" y="203" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">规则：优先淘汰 d₂=+∞ 且最早访问者(FIFO) → 精准淘汰冷页 P1！</text>
+
+  <!-- t=6..7 result -->
+  <rect x="600" y="236" width="486" height="90" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="616" y="258" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#166534">t=6 扫入 P4（淘汰冷页 P2），t=7 点查再次请求热点 P0：</text>
+  <text x="616" y="282" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12.5" font-weight="700" fill="#15803d">Frames = [P0, P3, P4]  →  请求 P0：HIT（热点稳留内存！）</text>
+  <text x="616" y="308" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d">结论：只读一次的扫描页仅在冷槽内部互相覆盖，无法染指热页</text>
+
+  <!-- BOTTOM HALF: Benchmark Bar Chart -->
+  <rect x="36" y="362" width="1068" height="306" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="570" y="390" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#0f172a">
+    隔离实测：16 帧缓冲池在“10 热点页 + 全表顺序扫描”混合负载下的热点页命中率（%）
+  </text>
+
+  <!-- Legend centered below chart title -->
+  <rect x="315" y="405" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="335" y="417" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">负载 B：交替扫 80 冷页 × 5 轮（共 820 请求）</text>
+  <rect x="615" y="405" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="635" y="417" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">负载 C：突发扫 30 冷页 × 10 轮（共 420 请求）</text>
+
+  <!-- Y axis gridlines: y=612 is 0%, y=462 is 100% (height=150px, 1.5px per 1%) -->
+  <line x1="110" y1="612" x2="1060" y2="612" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="110" y1="574.5" x2="1060" y2="574.5" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+  <line x1="110" y1="537" x2="1060" y2="537" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+  <line x1="110" y1="499.5" x2="1060" y2="499.5" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+  <line x1="110" y1="462" x2="1060" y2="462" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+
+  <text x="100" y="616" text-anchor="end" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#475569">0%</text>
+  <text x="100" y="578.5" text-anchor="end" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#475569">25%</text>
+  <text x="100" y="541" text-anchor="end" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#475569">50%</text>
+  <text x="100" y="503.5" text-anchor="end" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#475569">75%</text>
+  <text x="100" y="466" text-anchor="end" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#475569">100%</text>
+
+  <!-- Group 1: LRU (3.8%, 8.3%) -->
+  <rect x="175" y="606.3" width="56" height="5.7" rx="3" fill="#2563eb"/>
+  <text x="203" y="599" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#1e40af">3.8%</text>
+  <rect x="241" y="599.5" width="56" height="12.5" rx="3" fill="#0d9488"/>
+  <text x="269" y="592" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#0f766e">8.3%</text>
+  <text x="236" y="634" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0f172a">LRU</text>
+  <text x="236" y="652" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#dc2626">严重泛滥崩溃</text>
+
+  <!-- Group 2: CLOCK (4.8%, 8.3%) -->
+  <rect x="405" y="604.8" width="56" height="7.2" rx="3" fill="#2563eb"/>
+  <text x="433" y="598" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#1e40af">4.8%</text>
+  <rect x="471" y="599.5" width="56" height="12.5" rx="3" fill="#0d9488"/>
+  <text x="499" y="592" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#0f766e">8.3%</text>
+  <text x="466" y="634" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0f172a">CLOCK</text>
+  <text x="466" y="652" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#dc2626">同样无法抗扫</text>
+
+  <!-- Group 3: LRU-2 BusTub (97.6%, 91.7%) -->
+  <rect x="635" y="465.6" width="56" height="146.4" rx="3" fill="#2563eb"/>
+  <text x="663" y="456" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#1e40af">97.6%</text>
+  <rect x="701" y="474.5" width="56" height="137.5" rx="3" fill="#0d9488"/>
+  <text x="729" y="466" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#0f766e">91.7%</text>
+  <text x="696" y="634" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0f172a">LRU-2 (BusTub)</text>
+  <text x="696" y="652" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#15803d">除首轮冷加载外 100% 命中</text>
+
+  <!-- Group 4: Approx LRU-K InnoDB (97.6%, 91.7%) -->
+  <rect x="875" y="465.6" width="56" height="146.4" rx="3" fill="#2563eb"/>
+  <text x="903" y="456" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#1e40af">97.6%</text>
+  <rect x="941" y="474.5" width="56" height="137.5" rx="3" fill="#0d9488"/>
+  <text x="969" y="466" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#0f766e">91.7%</text>
+  <text x="936" y="634" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0f172a">InnoDB Young/Old</text>
+  <text x="936" y="652" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#15803d">中点插入低开销近似</text>
+</svg>
