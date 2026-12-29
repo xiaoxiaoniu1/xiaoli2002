@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660">
+  <defs>
+    <marker id="a-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <filter id="sh3" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1120" height="660" fill="#f8fafc" rx="12"/>
+  <text x="560" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="700" fill="#0f172a">存算分离湖仓架构：如何在不可变对象存储（S3）上用元数据树实现 ACID 快照与时间旅行</text>
+  <text x="560" y="61" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#475569">以 Apache Iceberg 表格式为例：无原地修改 → 写新文件 + 构造新快照 → 目录层原子 CAS 切换当前元数据指针</text>
+
+  <!-- Layer 0: Compute Engines -->
+  <g transform="translate(28, 78)" filter="url(#sh3)">
+    <rect width="1064" height="68" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="20" y="25" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a">无状态弹性计算引擎层（多引擎共享同一份开放表，支持读写隔离与按需扩缩容）</text>
+    <rect x="20" y="35" width="142" height="24" rx="5" fill="#ffffff" stroke="#60a5fa"/><text x="91" y="51" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">Trino / Presto</text>
+    <rect x="176" y="35" width="142" height="24" rx="5" fill="#ffffff" stroke="#60a5fa"/><text x="247" y="51" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">Apache Spark</text>
+    <rect x="332" y="35" width="142" height="24" rx="5" fill="#ffffff" stroke="#60a5fa"/><text x="403" y="51" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">Snowflake</text>
+    <rect x="488" y="35" width="142" height="24" rx="5" fill="#ffffff" stroke="#60a5fa"/><text x="559" y="51" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">Databricks</text>
+    <rect x="644" y="35" width="142" height="24" rx="5" fill="#ffffff" stroke="#60a5fa"/><text x="715" y="51" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">DuckDB</text>
+    <rect x="800" y="35" width="244" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="922" y="51" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#1e3a8a">本地 NVMe SSD 仅作热块缓存</text>
+  </g>
+
+  <!-- Arrow down to Catalog -->
+  <line x1="560" y1="146" x2="560" y2="174" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="572" y="165" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#1e40af">1. 查询当前表指针 / 2. 写入提交时原子 CAS 交换</text>
+
+  <!-- Layer 1: Catalog -->
+  <g transform="translate(150, 178)" filter="url(#sh3)">
+    <rect width="820" height="72" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
+    <text x="20" y="25" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#854d0e">系统目录层（Catalog：AWS Glue / Unity / Polaris / Hive）</text>
+    <text x="20" y="47" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#713f12">仅保存极小状态：表名 → 当前 Metadata File 路径；靠原子 Compare-And-Swap（CAS）解决并发写冲突！</text>
+    <rect x="602" y="10" width="198" height="24" rx="12" fill="#ca8a04"/>
+    <text x="701" y="26" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="700" fill="#ffffff">CAS: v1.json → v2.json</text>
+  </g>
+
+  <!-- Object Storage Container -->
+  <g transform="translate(28, 272)">
+    <rect width="1064" height="368" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="20" y="26" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#334155">云对象存储层（Amazon S3 / GCS / Azure Blob —— 不可变对象，禁止原地修改）</text>
+
+    <!-- Metadata Files -->
+    <g transform="translate(150, 44)">
+      <rect width="260" height="62" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3"/>
+      <text x="130" y="22" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12.5" font-weight="700" fill="#475569">metadata/v1.json（历史快照）</text>
+      <text x="130" y="44" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#64748b">current_snapshot = S1（时间旅行可读）</text>
+    </g>
+    <g transform="translate(560, 44)">
+      <rect width="290" height="62" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="145" y="22" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12.5" font-weight="700" fill="#166534">metadata/v2.json（当前活跃）</text>
+      <text x="145" y="44" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#15803d">current_snapshot = S2；含 Schema 与分区规格</text>
+    </g>
+
+    <!-- Arrows from Catalog to Metadata -->
+    <line x1="420" y1="-22" x2="280" y2="42" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a-slate)"/>
+    <line x1="620" y1="-22" x2="705" y2="42" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+
+    <!-- Manifest Lists -->
+    <g transform="translate(115, 134)">
+      <rect width="290" height="54" rx="7" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="145" y="21" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#475569">Manifest List (Snapshot S1)</text>
+      <text x="145" y="41" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#64748b">索引：[Manifest A]（t = 10:00 状态）</text>
+    </g>
+    <g transform="translate(560, 134)">
+      <rect width="340" height="54" rx="7" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="170" y="21" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#166534">Manifest List (Snapshot S2)</text>
+      <text x="170" y="41" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#15803d">复用 [Manifest A] + 新增 [Manifest B]（零拷贝！）</text>
+    </g>
+    <line x1="280" y1="106" x2="260" y2="132" stroke="#64748b" stroke-width="1.5" marker-end="url(#a-slate)"/>
+    <line x1="705" y1="106" x2="725" y2="132" stroke="#15803d" stroke-width="1.8" marker-end="url(#a-green)"/>
+
+    <!-- Manifest Files (with Zone Maps!) -->
+    <g transform="translate(80, 214)">
+      <rect width="415" height="58" rx="7" fill="#eff6ff" stroke="#3b82f6"/>
+      <text x="207" y="21" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">Manifest A（被 S1 与 S2 共同引用）</text>
+      <text x="207" y="42" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#1e3a8a">含列级 Zone Map：f1[date:01..10], f2[date:11..20]</text>
+    </g>
+    <g transform="translate(560, 214)">
+      <rect width="430" height="58" rx="7" fill="#fef3c7" stroke="#d97706"/>
+      <text x="215" y="21" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#92400e">Manifest B（S2 新增提交文件列表）</text>
+      <text x="215" y="42" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#78350f">含列级 Zone Map：f3[date:21..30, price:5..99]</text>
+    </g>
+    <line x1="260" y1="188" x2="260" y2="212" stroke="#64748b" stroke-width="1.5" marker-end="url(#a-slate)"/>
+    <line x1="650" y1="188" x2="415" y2="212" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#a-blue)"/>
+    <line x1="755" y1="188" x2="755" y2="212" stroke="#15803d" stroke-width="1.8" marker-end="url(#a-green)"/>
+
+    <!-- Parquet Data Files -->
+    <g transform="translate(65, 296)">
+      <rect width="205" height="54" rx="6" fill="#f8fafc" stroke="#64748b"/>
+      <text x="102" y="22" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">data_001.parquet</text>
+      <text x="102" y="42" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#475569">列存行组 · 不可变（剪枝跳过）</text>
+    </g>
+    <g transform="translate(300, 296)">
+      <rect width="205" height="54" rx="6" fill="#f8fafc" stroke="#64748b"/>
+      <text x="102" y="22" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">data_002.parquet</text>
+      <text x="102" y="42" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#475569">列存行组 · 不可变</text>
+    </g>
+    <g transform="translate(565, 296)">
+      <rect width="215" height="54" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="107" y="22" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#166534">data_003.parquet (新写)</text>
+      <text x="107" y="42" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#15803d">查询按 Zone Map 仅拉取此文件</text>
+    </g>
+    <g transform="translate(808, 296)">
+      <rect width="215" height="54" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-dasharray="4,3"/>
+      <text x="107" y="22" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#991b1b">delete_003.parquet</text>
+      <text x="107" y="42" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#b91c1c">可选：Merge-on-Read 删除向量</text>
+    </g>
+
+    <line x1="210" y1="272" x2="175" y2="294" stroke="#475569" stroke-width="1.5" marker-end="url(#a-slate)"/>
+    <line x1="350" y1="272" x2="395" y2="294" stroke="#475569" stroke-width="1.5" marker-end="url(#a-slate)"/>
+    <line x1="705" y1="272" x2="675" y2="294" stroke="#15803d" stroke-width="1.8" marker-end="url(#a-green)"/>
+    <line x1="860" y1="272" x2="905" y2="294" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  </g>
+</svg>

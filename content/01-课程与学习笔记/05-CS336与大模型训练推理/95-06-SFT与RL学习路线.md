@@ -20,7 +20,7 @@
 
 **选做验证**　模拟推演只用口述。复用真实轨迹时，到 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度#实验记录|OpsGuard 实验记录]] 同一条 `run_id` 下补一条示范、一对偏好、奖励规则和反例判断。注明“概念推演”及人工改写处。固定权重下修改 Skill、提示或评分器，分别记录实际改动，不能据此声称完成微调或 RL 训练。
 
-**主读课程与补充**　主读 [[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/课程/Lec12-中期训练与后训练对齐(SFT_DPO_RLHF)|CS336 Lec12 SFT / RLHF / DPO 推导]] · [[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/课程/Lec13-推理强化学习(RLVR)与GRPO算法深度解析|CS336 Lec13 RLVR 与 GRPO / Dr.GRPO]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/09-提示词与权重优化/note|CS329Z P09 提示词与权重优化]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L08-监督微调与轨迹/note|CMU L08 监督微调与轨迹]]；实战对照 [[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/作业/Assignment 5-Alignment-RL/A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战|CS336 A5-02/03 GRPO 与消融实战]] 与 [[01-课程与知识笔记/06-论文精读/04-推理与智能体/12-DeepSeek-R1/DeepSeek-R1|DeepSeek-R1 论文精读]]；飞书按需补充 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#训练与数据|第 3 章与 11.1]]。算法细节查 [[#从RL基础走到Agentic RL|下表第 1、4 步]]。
+**主读课程与补充**　主读 [[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/课程/Lec12-中期训练与后训练对齐(SFT_DPO_RLHF)|CS336 Lec12 SFT / RLHF / DPO 推导]] · [[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/课程/Lec13-推理强化学习(RLVR)与GRPO算法深度解析|CS336 Lec13 RLVR 与 GRPO / Dr.GRPO]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/09-提示词与权重优化/note|CS329Z P09 提示词与权重优化]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L08-监督微调与轨迹/note|CMU L08 监督微调与轨迹]]；实战对照 [[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/作业/Assignment 5-Alignment-RL/A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战|CS336 A5-02 GRPO]] / [[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/作业/Assignment 5-Alignment-RL/A5-03-RL算法消融实战：Dr.GRPO、拒绝采样RFT、MaxRL与Off-Policy裁剪|A5-03 消融实战]] 与 [[01-课程与知识笔记/06-论文精读/04-推理与智能体/12-DeepSeek-R1/DeepSeek-R1|DeepSeek-R1 论文精读]]；飞书按需补充 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#训练与数据|第 3 章与 11.1]]。算法细节查 [[#从RL基础走到Agentic RL|下表第 1、4 步]]。
 
 ## 原材料各自怎么用
 
@@ -38,7 +38,7 @@
 | 1 轨迹与SFT | 现有SFT/RL笔记第3—5节；[LLaMA-Factory文档](https://llamafactory.readthedocs.io/en/latest/)中Data Preparation、SFT、保存与推理 | system／user／assistant／tool、chat template、EOS、截断、assistant loss mask、LoRA；手工检查一条渲染与标签，小样本拟合后做真实任务评测 |
 | 2 RL基本概念 | [赵世钰教材／PPT](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)基本概念／Bellman／策略梯度主题；[动手学RL](https://hrl.boyuai.com/chapter/)第3／4／5章 | 状态、动作、奖励、回报、策略、V／Q与Bellman；手算一次更新，跟一个Q-learning小例子理解采样与更新 |
 | 3 策略梯度到PPO | 《动手学RL》第9／10／12章；赵世钰策略梯度／Actor-Critic相关小节 | REINFORCE、优势、critic、重要性采样、PPO概率比与clip、KL；找到采样动作、logprob、reward、backward与optimizer.step |
-| 4 DPO与GRPO | 已有MiniMind in Depth DPO篇；CS336后训练资料、PDF第3节；MiniMind对应trainer | DPO使用同一上下文的chosen／rejected；GRPO同题多采样、组内优势、不使用独立critic的典型实现；手算0／0／1／1的优势并指出完整损失还包括哪些项 |
+| 4 DPO与GRPO | 已有MiniMind in Depth DPO篇；[[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/课程/Lec12-中期训练与后训练对齐(SFT_DPO_RLHF)\|CS336 偏好学习]]、[[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/课程/Lec13-推理强化学习(RLVR)与GRPO算法深度解析\|GRPO]]、PDF第3节；MiniMind对应trainer | DPO使用同一上下文的chosen／rejected；GRPO同题多采样、组内优势、不使用独立critic的典型实现；手算0／0／1／1的优势并指出完整损失还包括哪些项 |
 | 5 单轮RL最小闭环 | [veRL Quickstart](https://verl.readthedocs.io/en/latest/start/quickstart.html)与所锁版本示例 | 小模型／数学任务上追rollout→reward→advantage→actor update→下一轮生成；保留模型、数据、配置、日志、checkpoint与留出得分 |
 | 6 多轮工具交互 | Hello-Agents第11章；[[02-项目实战笔记/OpsGuard-Agent/01-项目学习主线\|OpsGuard 教程与代码]]；PDF第4节 | 工具动作和观察交替，环境reset／step／done、预算、失败／超时；将reward与模型更新连起来，验证多轮轨迹完整 |
 | 7 可靠性与资源 | PDF第5—6节；veRL所用版本配置与算法说明 | 区分训练端FSDP／Megatron和生成端vLLM／SGLang；理解权重同步、显存、采样长度和组大小；联合看验证得分、reward、entropy、KL、clip、grad norm、截断与阶段耗时 |

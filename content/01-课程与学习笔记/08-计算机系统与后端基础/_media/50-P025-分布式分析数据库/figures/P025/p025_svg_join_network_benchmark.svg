@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650">
+  <rect width="1120" height="650" fill="#f8fafc" rx="12"/>
+  <text x="560" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="700" fill="#0f172a">分布式连接跨节点网络流量实测对比（对数坐标 · 集群 N = 8 节点）</text>
+  <text x="560" y="62" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#475569">基于 Python 隔离基准（Fact = 1,000 万行 × 128 B = 1,220.7 MB；SplitMix64 布隆过滤 k = 10，实测假阳性率 0.099%）</text>
+
+  <line x1="258" y1="82" x2="258" y2="590" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="258" y="610" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#64748b">0.1 MB</text>
+  <line x1="342.0" y1="82" x2="342.0" y2="590" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="342.0" y="610" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#64748b">1 MB</text>
+  <line x1="434.0" y1="82" x2="434.0" y2="590" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="434.0" y="610" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#64748b">10 MB</text>
+  <line x1="526.0" y1="82" x2="526.0" y2="590" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="526.0" y="610" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#64748b">100 MB</text>
+  <line x1="618.0" y1="82" x2="618.0" y2="590" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="618.0" y="610" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#64748b">1,000 MB</text>
+  <line x1="710.0" y1="82" x2="710.0" y2="590" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="710.0" y="610" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#64748b">10,000 MB</text>
+  <rect x="24" y="92" width="1072" height="150" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="116" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#1e293b">场景 1：极小窄维表（Dim_filt = 1K行 × 64B = 62.5KB，Fact 1%命中）</text>
+  <text x="238" y="150" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Shuffle Hash Join</text>
+  <rect x="250" y="135" width="370.6" height="22" rx="4" fill="#dc2626" opacity="0.9"/>
+  <text x="630.6" y="150" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">1,067.70 MB（全事实表洗牌）</text>
+  <text x="238" y="184" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Semi-Join</text>
+  <rect x="250" y="169" width="106.0" height="22" rx="4" fill="#0284c7" opacity="0.9"/>
+  <text x="366.0" y="184" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">1.42 MB（减流 99.87%）</text>
+  <text x="238" y="218" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Broadcast Join ★最优</text>
+  <rect x="250" y="203" width="58.3" height="22" rx="4" fill="#16a34a" opacity="0.9"/>
+  <text x="318.3" y="218" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">0.43 MB（减流 99.96%，7 份小副本极廉价）</text>
+  <rect x="24" y="258" width="1072" height="184" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="282" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#1e293b">场景 2：宽维表 + 高选择性（Dim_filt = 50K行 × 512B = 24.4MB，投影 16B）</text>
+  <text x="238" y="316" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Shuffle Hash Join</text>
+  <rect x="250" y="301" width="371.4" height="22" rx="4" fill="#dc2626" opacity="0.9"/>
+  <text x="631.4" y="316" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">1,089.01 MB（基准 100%）</text>
+  <text x="238" y="350" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Broadcast Join</text>
+  <rect x="250" y="335" width="297.4" height="22" rx="4" fill="#ea580c" opacity="0.9"/>
+  <text x="557.4" y="350" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">170.90 MB（宽维表 × 7 份副本显著膨胀）</text>
+  <text x="238" y="384" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Semi-Join</text>
+  <rect x="250" y="369" width="147.7" height="22" rx="4" fill="#0284c7" opacity="0.9"/>
+  <text x="407.7" y="384" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">4.03 MB（键集 2.67 MB + 回传 1.36 MB）</text>
+  <text x="238" y="418" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Bloom Join (0.1% FPR) ★最优</text>
+  <rect x="250" y="403" width="121.5" height="22" rx="4" fill="#0f766e" opacity="0.9"/>
+  <text x="381.5" y="418" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">2.09 MB（位图 0.60 MB + 回传 1.49 MB，减流 99.81%）</text>
+  <rect x="24" y="458" width="1072" height="116" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="482" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#1e293b">场景 3：大表 ⋈ 大表无高选择性过滤（R = 1,220.7MB，S = 610.4MB）</text>
+  <text x="238" y="516" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Broadcast Join</text>
+  <rect x="250" y="501" width="426.0" height="22" rx="4" fill="#dc2626" opacity="0.9"/>
+  <text x="686.0" y="516" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">4,272.46 MB（(N-1)·|S| 灾难性带宽放大！）</text>
+  <text x="238" y="550" text-anchor="end" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Shuffle Hash Join ★最优</text>
+  <rect x="250" y="535" width="386.8" height="22" rx="4" fill="#2563eb" opacity="0.9"/>
+  <text x="646.8" y="550" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a">1,602.17 MB（(N-1)/N·(|R|+|S|)，仅为广播的 37.5%）</text>
+  <text x="560" y="636" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#0f766e">结论：没有“永远最优”的连接算法——极小窄维表用 Broadcast，宽维表高选择性用 Bloom/Semi-Join，双大表必须用 Shuffle。</text>
+</svg>

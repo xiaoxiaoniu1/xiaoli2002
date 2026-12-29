@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740">
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="1120" height="740" fill="#f8fafc" rx="12"/>
+  <text x="560" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#0f172a">分布式连接算法的四种分区场景与半连接 / 布隆过滤前置剪枝</text>
+  <text x="560" y="62" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" fill="#475569">核心博弈：跨节点网络传输字节数 vs 本地哈希连接并行度（设集群共 N 个计算节点，连接 R ⋈ S ON R.id = S.id）</text>
+
+  <!-- Scenario 1 -->
+  <g transform="translate(28, 84)" filter="url(#shadow)">
+    <rect width="518" height="225" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="518" height="36" rx="10" fill="#ecfdf5"/>
+    <rect y="26" width="518" height="10" fill="#ecfdf5"/>
+    <text x="16" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="700" fill="#065f46">场景 1：全表复制（Replicated Table）</text>
+    <rect x="355" y="7" width="148" height="22" rx="11" fill="#15803d"/>
+    <text x="429" y="22" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">洗牌流量 = 0</text>
+    <text x="16" y="56" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#334155">前提：大表 R 按分区散落各节点，小维表 S 已在每个节点保留完整静态副本。</text>
+    <!-- 3 nodes -->
+    <g transform="translate(22, 72)">
+      <rect width="140" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="70" y="20" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">节点 1</text>
+      <rect x="12" y="28" width="52" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="38" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#1e3a8a">R₁</text>
+      <rect x="76" y="28" width="52" height="26" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <text x="102" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#92400e">全量 S</text>
+      <text x="70" y="77" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d">本地 R₁ ⋈ S</text>
+    </g>
+    <g transform="translate(189, 72)">
+      <rect width="140" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="70" y="20" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">节点 2</text>
+      <rect x="12" y="28" width="52" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="38" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#1e3a8a">R₂</text>
+      <rect x="76" y="28" width="52" height="26" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <text x="102" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#92400e">全量 S</text>
+      <text x="70" y="77" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d">本地 R₂ ⋈ S</text>
+    </g>
+    <g transform="translate(356, 72)">
+      <rect width="140" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="70" y="20" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">节点 3</text>
+      <rect x="12" y="28" width="52" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="38" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#1e3a8a">R₃</text>
+      <rect x="76" y="28" width="52" height="26" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <text x="102" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#92400e">全量 S</text>
+      <text x="70" y="77" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d">本地 R₃ ⋈ S</text>
+    </g>
+    <text x="16" y="190" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">结论：仅回传最终结果给协调器；代价是更新 S 时需同步维护全部 N 份副本。</text>
+    <text x="16" y="210" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#0f766e">典型应用：星型模式中变化极慢的小维度表（如国家/邮编/类目表）。</text>
+  </g>
+
+  <!-- Scenario 2 -->
+  <g transform="translate(574, 84)" filter="url(#shadow)">
+    <rect width="518" height="225" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="518" height="36" rx="10" fill="#ecfdf5"/>
+    <rect y="26" width="518" height="10" fill="#ecfdf5"/>
+    <text x="16" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="700" fill="#065f46">场景 2：同键同分布（Colocated Join）</text>
+    <rect x="355" y="7" width="148" height="22" rx="11" fill="#15803d"/>
+    <text x="429" y="22" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">洗牌流量 = 0</text>
+    <text x="16" y="56" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#334155">前提：R 与 S 均按同一连接键 id 与同一哈希/范围分区函数物理共存。</text>
+    <g transform="translate(22, 72)">
+      <rect width="140" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="70" y="20" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">节点 1 (id: 1..100)</text>
+      <rect x="12" y="28" width="52" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="38" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#1e3a8a">R(id₁)</text>
+      <rect x="76" y="28" width="52" height="26" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+      <text x="102" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#14532d">S(id₁)</text>
+      <text x="70" y="77" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d">本地 R₁ ⋈ S₁</text>
+    </g>
+    <g transform="translate(189, 72)">
+      <rect width="140" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="70" y="20" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">节点 2 (id: 101..200)</text>
+      <rect x="12" y="28" width="52" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="38" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#1e3a8a">R(id₂)</text>
+      <rect x="76" y="28" width="52" height="26" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+      <text x="102" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#14532d">S(id₂)</text>
+      <text x="70" y="77" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d">本地 R₂ ⋈ S₂</text>
+    </g>
+    <g transform="translate(356, 72)">
+      <rect width="140" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="70" y="20" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">节点 3 (id: 201..300)</text>
+      <rect x="12" y="28" width="52" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="38" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#1e3a8a">R(id₃)</text>
+      <rect x="76" y="28" width="52" height="26" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+      <text x="102" y="45" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" fill="#14532d">S(id₃)</text>
+      <text x="70" y="77" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d">本地 R₃ ⋈ S₃</text>
+    </g>
+    <text x="16" y="190" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">结论：完全避免跨节点数据搬运，各节点无通信并行连接，吞吐随节点数线性扩展。</text>
+    <text x="16" y="210" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#0f766e">局限：一张表只能有一种物理分区键，无法同时满足所有外键连接都同分布。</text>
+  </g>
+
+  <!-- Scenario 3 -->
+  <g transform="translate(28, 328)" filter="url(#shadow)">
+    <rect width="518" height="225" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="518" height="36" rx="10" fill="#eff6ff"/>
+    <rect y="26" width="518" height="10" fill="#eff6ff"/>
+    <text x="16" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="700" fill="#1e40af">场景 3：广播连接（Broadcast Join）</text>
+    <rect x="335" y="7" width="168" height="22" rx="11" fill="#1d4ed8"/>
+    <text x="419" y="22" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">网络流量 = (N-1)·|S|</text>
+    <text x="16" y="56" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#334155">前提：R 按 id 分区、S 按 val 分区（不同键），且过滤后的 |S| 远小于 |R|。</text>
+    <g transform="translate(24, 72)">
+      <rect width="128" height="58" rx="6" fill="#fef3c7" stroke="#d97706"/>
+      <text x="64" y="24" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#92400e">小表 S（各分片）</text>
+      <text x="64" y="44" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#78350f">先做 σ/Π 裁剪</text>
+    </g>
+    <!-- Broadcast arrows -->
+    <line x1="154" y1="90" x2="220" y2="85" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <line x1="154" y1="101" x2="220" y2="112" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <line x1="154" y1="112" x2="220" y2="140" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <text x="188" y="73" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">广播 S</text>
+
+    <g transform="translate(226, 68)">
+      <rect width="268" height="28" rx="5" fill="#f8fafc" stroke="#3b82f6"/>
+      <text x="134" y="19" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#1e3a8a">节点 1：本地 R₁（不动）⋈ 全量 S</text>
+      <rect y="34" width="268" height="28" rx="5" fill="#f8fafc" stroke="#3b82f6"/>
+      <text x="134" y="53" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#1e3a8a">节点 2：本地 R₂（不动）⋈ 全量 S</text>
+      <rect y="68" width="268" height="28" rx="5" fill="#f8fafc" stroke="#3b82f6"/>
+      <text x="134" y="87" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#1e3a8a">节点 3：本地 R₃（不动）⋈ 全量 S</text>
+    </g>
+    <text x="16" y="186" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">原理：动态将小表广播到全部计算节点，即时退化为“场景 1”，彻底免去大表 R 的洗牌。</text>
+    <text x="16" y="206" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#b91c1c">失灵条件：当 (N-1)·|S| &gt; (N-1)/N·(|R|+|S|)，即 |S| &gt; |R|/(N-1) 时，广播反比洗牌更贵！</text>
+  </g>
+
+  <!-- Scenario 4 -->
+  <g transform="translate(574, 328)" filter="url(#shadow)">
+    <rect width="518" height="225" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="518" height="36" rx="10" fill="#fef2f2"/>
+    <rect y="26" width="518" height="10" fill="#fef2f2"/>
+    <text x="16" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#991b1b">场景 4：洗牌连接（Shuffle Hash Join）</text>
+    <rect x="328" y="7" width="178" height="22" rx="11" fill="#b91c1c"/>
+    <text x="417" y="22" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">流量 ≈ (N-1)/N·(|R|+|S|)</text>
+    <text x="16" y="56" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#334155">前提：R(按 name) 与 S(按 val) 均未按连接键 id 分区，且两表规模均很大。</text>
+
+    <g transform="translate(22, 68)">
+      <rect width="122" height="26" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+      <text x="61" y="17" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#7f1d1d">节点 1: R₁, S₁</text>
+      <rect y="34" width="122" height="26" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+      <text x="61" y="51" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#7f1d1d">节点 2: R₂, S₂</text>
+      <rect y="68" width="122" height="26" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+      <text x="61" y="85" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#7f1d1d">节点 3: R₃, S₃</text>
+    </g>
+    <!-- All-to-all mesh -->
+    <g stroke="#b91c1c" stroke-width="1.3" opacity="0.85">
+      <line x1="146" y1="81" x2="236" y2="81" marker-end="url(#arr-red)"/>
+      <line x1="146" y1="81" x2="236" y2="115" marker-end="url(#arr-red)"/>
+      <line x1="146" y1="81" x2="236" y2="149" marker-end="url(#arr-red)"/>
+      <line x1="146" y1="115" x2="236" y2="81" marker-end="url(#arr-red)"/>
+      <line x1="146" y1="115" x2="236" y2="115" marker-end="url(#arr-red)"/>
+      <line x1="146" y1="115" x2="236" y2="149" marker-end="url(#arr-red)"/>
+      <line x1="146" y1="149" x2="236" y2="81" marker-end="url(#arr-red)"/>
+      <line x1="146" y1="149" x2="236" y2="115" marker-end="url(#arr-red)"/>
+      <line x1="146" y1="149" x2="236" y2="149" marker-end="url(#arr-red)"/>
+    </g>
+    <rect x="162" y="102" width="60" height="22" rx="4" fill="#ffffff" stroke="#b91c1c"/>
+    <text x="192" y="117" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="700" fill="#991b1b">h(id)%N</text>
+
+    <g transform="translate(242, 68)">
+      <rect width="254" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="127" y="17" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#0f172a">节点 1：收 h(id)=0 → 本地 Hash Join</text>
+      <rect y="34" width="254" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="127" y="51" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#0f172a">节点 2：收 h(id)=1 → 本地 Hash Join</text>
+      <rect y="68" width="254" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="127" y="85" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#0f172a">节点 3：收 h(id)=2 → 本地 Hash Join</text>
+    </g>
+    <text x="16" y="186" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">原理：即时按连接键哈希重分区，使相同 id 汇入同一节点；查询结束后销毁临时分片。</text>
+    <text x="16" y="206" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#991b1b">瓶颈：N² 级全网连接易产生尾延迟与数据倾斜（热点 key 压垮单个 Consumer 节点）。</text>
+  </g>
+
+  <!-- Bottom Banner: Semi-Join & Bloom Join Pre-filtering -->
+  <g transform="translate(28, 572)" filter="url(#shadow)">
+    <rect width="1064" height="142" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="1064" height="34" rx="10" fill="#f0fdfa"/>
+    <rect y="24" width="1064" height="10" fill="#f0fdfa"/>
+    <text x="16" y="23" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#115e59">前置减流利器：半连接（Semi-Join）与布隆过滤连接（Bloom Join）—— 在 Shuffle 之前先砍掉 99% 无效事实表流量</text>
+
+    <!-- 4-step pipeline -->
+    <g transform="translate(20, 48)">
+      <rect width="218" height="74" rx="8" fill="#f8fafc" stroke="#0d9488"/>
+      <text x="109" y="21" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">① 维表侧单表过滤</text>
+      <text x="109" y="42" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#334155">σ(Dim.zip = 15213)</text>
+      <text x="109" y="61" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#64748b">仅留匹配键或压缩为 Bloom 位图</text>
+    </g>
+    <line x1="242" y1="85" x2="278" y2="85" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+    <g transform="translate(284, 48)">
+      <rect width="234" height="74" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+      <text x="117" y="21" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#15803d">② 下推键集 / 布隆位图</text>
+      <text x="117" y="42" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">Semi-Join：发 8 B/key 精确键集</text>
+      <text x="117" y="61" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#166534">Bloom Join：仅 ~1.8 B/key 位图</text>
+    </g>
+    <line x1="522" y1="85" x2="558" y2="85" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+    <g transform="translate(564, 48)">
+      <rect width="228" height="74" rx="8" fill="#fffbeb" stroke="#d97706"/>
+      <text x="114" y="21" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#b45309">③ 事实表侧就地剪枝+投影</text>
+      <text x="114" y="42" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">未命中行直接丢弃，不入网卡</text>
+      <text x="114" y="61" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#92400e">仅保留 Fact_small(id, price)</text>
+    </g>
+    <line x1="796" y1="85" x2="832" y2="85" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+    <g transform="translate(838, 48)">
+      <rect width="206" height="74" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="103" y="21" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">④ 精确回连并滤除假阳性</text>
+      <text x="103" y="42" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#334155">Dim ⋈ Fact_small</text>
+      <text x="103" y="61" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#475569">Bloom 零漏报；假阳性在此剔除</text>
+    </g>
+  </g>
+</svg>

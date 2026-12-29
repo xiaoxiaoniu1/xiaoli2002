@@ -1038,18 +1038,18 @@ flowchart TD
 
 | 术语 / 核心疑问 | 首次用它解决的问题 | 极易混淆对象 | 正文定位 |
 | :--- | :--- | :--- | :--- |
-| **Lost in the Middle & 大海捞针** | 揭露多文档中段 U 形失守与 `10–20` 篇阅读器饱和 | 误以为支持 128K/200K 窗口就等于全位置检索准确 | [第 1.2 & 1.4 节](#12-中间迷失u-形曲线与召回阅读饱和鸿沟liu-et-al-2023) |
-| **Citation Precision / Recall** | 量化 RAG 引用真实性（均值 `74.5% / 51.5%`，NeurIPS/ICLR 警示） | 误以为高流畅度（`4.5/5`）和可点击链接代表有据可查 | [第 1.3 节](#13-引用幻觉机制四引擎定量拆穿与学术界冲击) |
-| **`extend` vs. `facilitate`** | 区分工具拓展新能力（读时间/实时状态）与提效保准（算术/DP） | 把两种工具角色混为一谈，或指望强推理模型取代确定性计算器 | [第 2.1–2.2 节](#22-盲区能力九项对照与工具的精确定义) |
-| **Toolformer 双基线过滤 $L_i^-$** | 用 $\min(L_A, L_B) - L_C \ge \tau_f$ 剥离仅靠提问语境带来的伪降损 | 漏掉未执行基线 $L_B$，错把结果无用的调用留进训练集 | [第 3.2 节](#32-三步自监督数据增强与损失过滤数学推导) |
-| **ToolkenGPT & `W_T` 词元化** | 冻结大模型、只学工具词元嵌入 + ICL 填参，扩至 234 工具 | 忽视其 Multi-Hops 崩盘（`0.15`）与新工具仍需重训嵌入的短板 | [第 3.4 节](#34-toolkengpthao-et-al-neurips-2023--课件标作-2024将工具化作词表工具词元与多跳瓶颈) |
-| **ToolLLM & 轨迹 SFT 蒸馏** | 爬 16k+ RapidAPI + 合成解题树 + API 检索器蒸馏 `ToolLLaMA` | 混淆经典 Hinton 软标签蒸馏与输出级分步轨迹 SFT 蒸馏 | [第 4.1 节](#41-toolllmqin-et-al-2023合成轨迹蒸馏与神经-api-检索器) |
-| **Gorilla RAT & AST 子树匹配** | 混入错检索文档防盲抄；用 AST `∈` 区分“幻觉”与“选错节点” | 只喂正确检索文档训练；用死板精确字符串匹配评 API 代码 | [第 4.3 节](#43-检索感知训练ratast-子树匹配与帕累托实证) |
-| **REST → FC → MCP** | 从面向人（URL）→ 面向模型（JSON Schema）→ 面向生态（$M+N$ 枢纽） | 误以为 Function Calling 写完工具后能零改动跨应用复用 | [第 5.2 节](#52-标准接口三代演进rest-api--function-calling--mcp) |
-| **MCP Host / Client / Server** | 明确 Client 是 Host 内的 1-to-1 专有连接对象 + `tools/list & call` | 把图中 `MCP Client 1–4` 误解为 4 个并发人类用户 | [第 5.3 节](#53-mcp-架构host--client--server与-json-rpc-20-核心原语) |
-| **Inbound vs. Outbound Auth** | 用 MCP Server 隔离 `AGENT_TOKEN` 与 `LMS_TOKEN` 保护写接口 | 把后端密钥塞进提示词，或仅靠软提示词约束高危写操作 | [第 5.4 节](#54-工程实战与安全隔离fastmcpfrom_openapi-与双边凭据边界) |
-| **BFCL（AST / Multi-Turn / Irrelevance）** | 全面评测函数调用、多轮缺参/缺工具状态及无工具时的拒答能力 | 只看单轮 AST 高分（`~89%`）忽视多轮（`~60–68%`）与拒答 | [第 6.1 节](#61-bfclberkeley-function-calling-leaderboard-patil-et-al-2025) |
-| **`τ-bench` & `pass^k` vs. `pass@k`** | 工具–政策–用户三方多轮仿真；用全成功 `pass^k` 衡量生产可靠性 | 拿乐观上升的 `pass@k` 代替真实暴跌的 `pass^k` 验收上线 | [第 6.3 节](#63-τ-benchyao-et-al-2024三方多轮交互passk-一致性指标与演进) |
+| **Lost in the Middle & 大海捞针** | 揭露多文档中段 U 形失守与 `10–20` 篇阅读器饱和 | 误以为支持 128K/200K 窗口就等于全位置检索准确 | [第 1.2 & 1.4 节](#1.2%20“中间迷失”U%20形曲线与召回–阅读饱和鸿沟（Liu%20et%20al.,%202023）) |
+| **Citation Precision / Recall** | 量化 RAG 引用真实性（均值 `74.5% / 51.5%`，NeurIPS/ICLR 警示） | 误以为高流畅度（`4.5/5`）和可点击链接代表有据可查 | [第 1.3 节](#1.3%20引用幻觉机制、四引擎定量拆穿与学术界冲击) |
+| **`extend` vs. `facilitate`** | 区分工具拓展新能力（读时间/实时状态）与提效保准（算术/DP） | 把两种工具角色混为一谈，或指望强推理模型取代确定性计算器 | [第 2.1–2.2 节](#2.2%20盲区–能力九项对照与“工具”的精确定义) |
+| **Toolformer 双基线过滤 $L_i^-$** | 用 $\min(L_A, L_B) - L_C \ge \tau_f$ 剥离仅靠提问语境带来的伪降损 | 漏掉未执行基线 $L_B$，错把结果无用的调用留进训练集 | [第 3.2 节](#3.2%20三步自监督数据增强与损失过滤数学推导) |
+| **ToolkenGPT & `W_T` 词元化** | 冻结大模型、只学工具词元嵌入 + ICL 填参，扩至 234 工具 | 忽视其 Multi-Hops 崩盘（`0.15`）与新工具仍需重训嵌入的短板 | [第 3.4 节](#3.4%20ToolkenGPT（Hao%20et%20al.,%20NeurIPS%202023%20/%20课件标作%202024）：将工具化作词表“工具词元”与多跳瓶颈) |
+| **ToolLLM & 轨迹 SFT 蒸馏** | 爬 16k+ RapidAPI + 合成解题树 + API 检索器蒸馏 `ToolLLaMA` | 混淆经典 Hinton 软标签蒸馏与输出级分步轨迹 SFT 蒸馏 | [第 4.1 节](#4.1%20ToolLLM（Qin%20et%20al.,%202023）：合成轨迹蒸馏与神经%20API%20检索器) |
+| **Gorilla RAT & AST 子树匹配** | 混入错检索文档防盲抄；用 AST `∈` 区分“幻觉”与“选错节点” | 只喂正确检索文档训练；用死板精确字符串匹配评 API 代码 | [第 4.3 节](#4.3%20检索感知训练（RAT）、AST%20子树匹配与帕累托实证) |
+| **REST → FC → MCP** | 从面向人（URL）→ 面向模型（JSON Schema）→ 面向生态（$M+N$ 枢纽） | 误以为 Function Calling 写完工具后能零改动跨应用复用 | [第 5.2 节](#5.2%20标准接口三代演进：REST%20API%20→%20Function%20Calling%20→%20MCP) |
+| **MCP Host / Client / Server** | 明确 Client 是 Host 内的 1-to-1 专有连接对象 + `tools/list & call` | 把图中 `MCP Client 1–4` 误解为 4 个并发人类用户 | [第 5.3 节](#5.3%20MCP%20架构（Host%20/%20Client%20/%20Server）与%20JSON-RPC%202.0%20核心原语) |
+| **Inbound vs. Outbound Auth** | 用 MCP Server 隔离 `AGENT_TOKEN` 与 `LMS_TOKEN` 保护写接口 | 把后端密钥塞进提示词，或仅靠软提示词约束高危写操作 | [第 5.4 节](#5.4%20工程实战与安全隔离：FastMCP.from_openapi%20与双边凭据边界) |
+| **BFCL（AST / Multi-Turn / Irrelevance）** | 全面评测函数调用、多轮缺参/缺工具状态及无工具时的拒答能力 | 只看单轮 AST 高分（`~89%`）忽视多轮（`~60–68%`）与拒答 | [第 6.1 节](#6.1%20BFCL（Berkeley%20Function-Calling%20Leaderboard,%20Patil%20et%20al.,%202025）) |
+| **`τ-bench` & `pass^k` vs. `pass@k`** | 工具–政策–用户三方多轮仿真；用全成功 `pass^k` 衡量生产可靠性 | 拿乐观上升的 `pass@k` 代替真实暴跌的 `pass^k` 验收上线 | [第 6.3 节](#6.3%20τ-bench（Yao%20et%20al.,%202024）：三方多轮交互、pass%5Ek%20一致性指标与演进) |
 
 ### 拓展阅读
 
