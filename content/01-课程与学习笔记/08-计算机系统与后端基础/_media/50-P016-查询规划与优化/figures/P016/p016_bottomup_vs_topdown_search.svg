@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 670" width="1120" height="670">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 13px; fill: #4B5563; }
+      .panel-title { font-size: 16px; font-weight: 700; }
+      .node-title { font-size: 13px; font-weight: 700; fill: #111827; }
+      .node-sub { font-size: 11.5px; fill: #374151; }
+      .note { font-size: 12px; fill: #1F2937; }
+      .small { font-size: 11px; fill: #4B5563; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="670" fill="#FFFFFF"/>
+
+  <text x="560" y="34" text-anchor="middle" class="title">多表查询计划枚举双架构对照：System R 自底向上 vs Volcano/Cascades 自顶向下</text>
+  <text x="560" y="56" text-anchor="middle" class="subtitle">据课堂 Spotify 三表算例重绘：ARTIST ⋈ APPEARS ⋈ ALBUM，附加物理序要求 ORDER BY ARTIST.ID</text>
+
+  <!-- LEFT PANEL: Bottom-Up (System R) -->
+  <rect x="20" y="74" width="530" height="510" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+  <rect x="20" y="74" width="530" height="40" rx="12" fill="#2563EB"/>
+  <rect x="20" y="102" width="530" height="12" fill="#2563EB"/>
+  <text x="285" y="100" text-anchor="middle" class="panel-title" fill="#FFFFFF">① 自底向上动态规划（Bottom-Up / System R）</text>
+
+  <text x="38" y="138" class="small" font-weight="700">典型代表：IBM System R / DB2 / PostgreSQL / MySQL</text>
+
+  <rect x="38" y="150" width="494" height="32" rx="6" fill="#DBEAFE"/>
+  <text x="285" y="171" text-anchor="middle" class="note" font-weight="700" fill="#1E40AF">方向：单表 → 2 表 → 3 表逐层向上（仅限左深树），靠“有趣序”补救排序</text>
+
+  <!-- Layer 3: 3-table DP states -->
+  <rect x="38" y="198" width="232" height="86" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="154" y="219" text-anchor="middle" class="node-title">状态 A：无序最优（连接最省）</text>
+  <text x="154" y="237" text-anchor="middle" class="node-sub">HJ(HJ(P, L), SeqScan(A))</text>
+  <text x="154" y="255" text-anchor="middle" class="small" fill="#DC2626">末尾必须补 Sort(A.id) → 总代价反超</text>
+  <text x="154" y="273" text-anchor="middle" class="small" font-weight="700" fill="#DC2626">实验：650.2 + 180 = 830.2 ✕</text>
+
+  <rect x="284" y="198" width="248" height="86" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <text x="408" y="219" text-anchor="middle" class="node-title" fill="#065F46">状态 B：有趣序保留（全局胜出 ✓）</text>
+  <text x="408" y="237" text-anchor="middle" class="node-sub">SMJ(HJ(P, L), IdxScan(A.id))</text>
+  <text x="408" y="255" text-anchor="middle" class="small" fill="#065F46">输出天然按 A.id 排序，省去最终 Sort</text>
+  <text x="408" y="273" text-anchor="middle" class="small" font-weight="700" fill="#065F46">实验：总代价 670.3（胜出）</text>
+
+  <!-- Layer 2: 2-table DP states -->
+  <rect x="38" y="330" width="224" height="76" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="150" y="352" text-anchor="middle" class="node-title">2 表子集 {P, L}（胜出主路径）</text>
+  <text x="150" y="371" text-anchor="middle" class="node-sub">无序最优：HJ(P, L) [保留]</text>
+  <text x="150" y="390" text-anchor="middle" class="small" fill="#DC2626">剪枝：NLJ(L, P) 等高成本变体 ✕</text>
+
+  <rect x="284" y="330" width="248" height="76" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="408" y="352" text-anchor="middle" class="node-title">2 表子集 {A, P}（跳过笛卡尔积 {A,L}）</text>
+  <text x="408" y="371" text-anchor="middle" class="node-sub">无序最优：HJ(A, P)</text>
+  <text x="408" y="390" text-anchor="middle" class="node-sub" fill="#B45309">有趣序：SMJ(A, P) 按 A.id 有序</text>
+
+  <!-- Layer 1: Single tables -->
+  <rect x="38" y="454" width="144" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="110" y="476" text-anchor="middle" class="node-title">ARTIST (A)</text>
+  <text x="110" y="495" text-anchor="middle" class="node-sub">SeqScan / Idx(A.id)</text>
+
+  <rect x="210" y="454" width="148" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="284" y="476" text-anchor="middle" class="node-title">APPEARS (P)</text>
+  <text x="284" y="495" text-anchor="middle" class="node-sub">SeqScan / Idx(P.aid)</text>
+
+  <rect x="386" y="454" width="146" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="459" y="476" text-anchor="middle" class="node-title">ALBUM (L)</text>
+  <text x="459" y="495" text-anchor="middle" class="node-sub">IdxLookup(L.name)</text>
+
+  <!-- Arrows Bottom -> Up -->
+  <line x1="254" y1="454" x2="174" y2="408" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="436" y1="454" x2="215" y2="408" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="126" y1="454" x2="345" y2="408" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <line x1="312" y1="454" x2="398" y2="408" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <line x1="150" y1="330" x2="150" y2="286" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="196" y1="330" x2="364" y2="286" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="408" y1="330" x2="408" y2="286" stroke="#9CA3AF" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <rect x="38" y="524" width="494" height="48" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="50" y="544" class="small"><tspan font-weight="700" fill="#1E3A8A">关键权衡：</tspan>实现简洁、严格遵循最优子结构；但物理属性（排序/分区）非一等公民，</text>
+  <text x="50" y="562" class="small">必须为每个子集显式保留“无序最优”与各“有趣序最优”多个 DP 槽位。</text>
+
+  <!-- RIGHT PANEL: Top-Down (Volcano / Cascades) -->
+  <rect x="570" y="74" width="530" height="510" rx="12" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="570" y="74" width="530" height="40" rx="12" fill="#7C3AED"/>
+  <rect x="570" y="102" width="530" height="12" fill="#7C3AED"/>
+  <text x="835" y="100" text-anchor="middle" class="panel-title" fill="#FFFFFF">② 自顶向下分支定界（Top-Down / Volcano &amp; Cascades）</text>
+
+  <text x="588" y="138" class="small" font-weight="700">典型代表：SQL Server / CockroachDB / Greenplum (Orca) / TiDB</text>
+
+  <rect x="588" y="150" width="494" height="32" rx="6" fill="#EDE9FE"/>
+  <text x="835" y="171" text-anchor="middle" class="note" font-weight="700" fill="#5B21B6">方向：从目标逻辑表达式 + 物理需求出发向下展开 → 成本超上界即剪枝</text>
+
+  <!-- Root Goal -->
+  <rect x="645" y="198" width="380" height="52" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="835" y="219" text-anchor="middle" class="node-title">目标逻辑群组：JOIN(A, P, L)</text>
+  <text x="835" y="238" text-anchor="middle" class="node-sub" fill="#6D28D9">一等物理需求：Required Order = (ARTIST.ID)</text>
+
+  <!-- Branch 1: MERGE_JOIN -->
+  <rect x="588" y="294" width="238" height="98" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <text x="707" y="315" text-anchor="middle" class="node-title" fill="#065F46">实现规则 1：MERGE_JOIN ✓</text>
+  <text x="707" y="334" text-anchor="middle" class="node-sub">天然满足 ORDER BY (A.id)</text>
+  <text x="707" y="352" text-anchor="middle" class="small">向子群组下传有序需求：</text>
+  <text x="707" y="368" text-anchor="middle" class="small">JOIN(A, P) 按 A.id 序 ⋈ ALBUM</text>
+  <text x="707" y="385" text-anchor="middle" class="small" font-weight="700" fill="#065F46">触底求得可行上界 BestCost = U</text>
+
+  <!-- Branch 2: HASH_JOIN + Enforcer -> Pruned -->
+  <rect x="844" y="294" width="238" height="98" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="963" y="315" text-anchor="middle" class="node-title" fill="#991B1B">实现规则 2：HASH_JOIN</text>
+  <text x="963" y="334" text-anchor="middle" class="node-sub">输出无序 → 触发 Enforcer 规则</text>
+  <rect x="862" y="342" width="202" height="24" rx="4" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="963" y="358" text-anchor="middle" class="small" font-weight="700" fill="#991B1B">+ Enforcer: QUICKSORT(A.id)</text>
+  <text x="963" y="383" text-anchor="middle" class="small" font-weight="700" fill="#DC2626">累计代价已 &gt; U → 立即红叉剪枝 ✕</text>
+
+  <line x1="780" y1="250" x2="715" y2="292" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="890" y1="250" x2="955" y2="292" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <!-- Memo Table & Pruned Subtree -->
+  <rect x="588" y="424" width="238" height="86" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="707" y="445" text-anchor="middle" class="node-title" fill="#5B21B6">Memo 记忆化表（Group 缓存）</text>
+  <text x="707" y="464" text-anchor="middle" class="small">• 缓存每个等价逻辑子群组最优计划</text>
+  <text x="707" y="482" text-anchor="middle" class="small">• 至少触底一次算准基数，后续复用</text>
+  <text x="707" y="500" text-anchor="middle" class="small">• 支持变换规则 JOIN(A,B)↔JOIN(B,A)</text>
+
+  <rect x="844" y="424" width="238" height="86" rx="8" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="963" y="454" text-anchor="middle" class="node-title" fill="#6B7280">被跳过的子树展开</text>
+  <text x="963" y="474" text-anchor="middle" class="small" fill="#6B7280">因算子代价单调非负，不再探索</text>
+  <text x="963" y="492" text-anchor="middle" class="small" fill="#6B7280">HASH_JOIN 下方的各种连接组合</text>
+
+  <line x1="707" y1="392" x2="707" y2="422" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <line x1="963" y1="392" x2="963" y2="422" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="963" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#DC2626">✕ 剪枝</text>
+
+  <rect x="588" y="524" width="494" height="48" rx="6" fill="#F3E8FF" stroke="#DDD6FE"/>
+  <text x="600" y="544" class="small"><tspan font-weight="700" fill="#5B21B6">前沿演进（课堂点睛）：</tspan>Cascades 发明者 Goetz Graefe 晚近建议混合架构——</text>
+  <text x="600" y="562" class="small">用 Cascades 做顶层规则框架，将多表连接重排交给 TUM (Umbra) 超图动态规划。</text>
+
+  <!-- Bottom Comparison Strip -->
+  <rect x="20" y="600" width="1080" height="54" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="38" y="622" class="note"><tspan font-weight="700" fill="#0F172A">核心差异速记：</tspan>System R 按表集合大小 k = 1→n 逐层自底向上构表，易编码但需“有趣序”外挂；Volcano/Cascades 将物理属性</text>
+  <text x="38" y="642" class="note">（排序/分区/压缩）视为一等公民，靠 Transformation + Implementation + Enforcer 规则配合 Memo 与分支定界上界剪枝。</text>
+</svg>
