@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 550" width="1120" height="550">
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="550" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="560" y="34" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="bold" fill="#0F172A">
+    FTL 核心状态机：LBA→PPA 异地更新、GC 有效页搬移（写放大）与 TRIM 救命机制（补充推演）
+  </text>
+
+  <!-- Legend -->
+  <g transform="translate(185, 50)" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12">
+    <rect x="0" y="0" width="18" height="18" rx="3" fill="#DCFCE7" stroke="#22C55E"/>
+    <text x="24" y="14" fill="#166534">Valid（有效页）</text>
+    <rect x="150" y="0" width="18" height="18" rx="3" fill="#FEE2E2" stroke="#EF4444"/>
+    <text x="174" y="14" fill="#991B1B">Stale（已失效旧页）</text>
+    <rect x="325" y="0" width="18" height="18" rx="3" fill="#F1F5F9" stroke="#94A3B8"/>
+    <text x="349" y="14" fill="#475569">Free（已擦净空白页）</text>
+    <rect x="505" y="0" width="18" height="18" rx="3" fill="#FEF3C7" stroke="#F59E0B"/>
+    <text x="529" y="14" fill="#92400E">僵尸有效页（删文件未发 TRIM）</text>
+  </g>
+
+  <!-- Stage 1: Initial & Out-of-place overwrite (x=24..364, w=340) -->
+  <rect x="24" y="82" width="340" height="260" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="24" y="82" width="340" height="34" rx="9" fill="#E0F2FE"/>
+  <text x="194" y="104" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="bold" fill="#075985">
+    阶段 ①：覆写 LBA 0 → 异地追加 + 旧页失效
+  </text>
+
+  <text x="40" y="136" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#1E293B">DRAM L2P 映射表：</text>
+  <rect x="40" y="145" width="308" height="54" rx="5" fill="#EEF2FF" stroke="#818CF8"/>
+  <text x="52" y="166" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#312E81">LBA 0: [旧 B0:P0] → 改指 B0:P3 (新 A')</text>
+  <text x="52" y="186" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#312E81">LBA 1: B0:P1 (B)   |   LBA 2: B0:P2 (C)</text>
+
+  <text x="40" y="222" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#1E293B">物理块 Block 0（4 页已写满）：</text>
+  <rect x="40" y="230" width="71" height="44" rx="4" fill="#FEE2E2" stroke="#EF4444"/>
+  <text x="75" y="249" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#991B1B">P0: A</text>
+  <text x="75" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10" fill="#B91C1C">Stale</text>
+
+  <rect x="119" y="230" width="71" height="44" rx="4" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="154" y="249" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#166534">P1: B</text>
+  <text x="154" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10" fill="#15803D">Valid</text>
+
+  <rect x="198" y="230" width="71" height="44" rx="4" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="233" y="249" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#166534">P2: C</text>
+  <text x="233" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10" fill="#15803D">Valid</text>
+
+  <rect x="277" y="230" width="71" height="44" rx="4" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="312" y="249" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#166534">P3: A'</text>
+  <text x="312" y="266" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10" fill="#15803D">Valid</text>
+
+  <text x="40" y="299" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#334155">• 再次改写 LBA 0 (A'') 时写入 B1:P0，B0:P3 亦</text>
+  <text x="40" y="318" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#334155">  变为 Stale → B0 内剩 2 个无效页 + 2 个有效页</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="366" y1="212" x2="386" y2="212" stroke="#334155" stroke-width="2" marker-end="url(#arr3)"/>
+
+  <!-- Stage 2: Garbage Collection & Write Amplification (x=390..730, w=340) -->
+  <rect x="390" y="82" width="340" height="260" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="390" y="82" width="340" height="34" rx="9" fill="#FFEDD5"/>
+  <text x="560" y="104" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="bold" fill="#9A3412">
+    阶段 ②：空闲块不足 → GC 搬移有效页并整擦
+  </text>
+
+  <text x="406" y="136" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#9A3412">Victim Block 0（2 Stale + 2 Valid）：</text>
+  <rect x="406" y="145" width="71" height="38" rx="4" fill="#FEE2E2" stroke="#EF4444"/>
+  <text x="441" y="168" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#991B1B">P0:Stale</text>
+  <rect x="485" y="145" width="71" height="38" rx="4" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="520" y="168" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#166534">P1: B</text>
+  <rect x="564" y="145" width="71" height="38" rx="4" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="599" y="168" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#166534">P2: C</text>
+  <rect x="643" y="145" width="71" height="38" rx="4" fill="#FEE2E2" stroke="#EF4444"/>
+  <text x="678" y="168" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#991B1B">P3:Stale</text>
+
+  <text x="560" y="204" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" fill="#B45309">
+    ① 抢救搬移 B、C 至预留块 B2（额外产生 2 次闪存写）
+  </text>
+
+  <rect x="406" y="214" width="71" height="38" rx="4" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="441" y="237" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#166534">B2:P0 B</text>
+  <rect x="485" y="214" width="71" height="38" rx="4" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="520" y="237" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#166534">B2:P1 C</text>
+  <rect x="564" y="214" width="71" height="38" rx="4" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="599" y="237" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#64748B">Free</text>
+  <rect x="643" y="214" width="71" height="38" rx="4" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="678" y="237" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', monospace" font-size="11" fill="#64748B">Free</text>
+
+  <text x="406" y="276" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#334155">② 更新 L2P：LBA 1 → B2:P0,  LBA 2 → B2:P1</text>
+  <text x="406" y="296" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#334155">③ 整块擦除 Block 0 → 收获 4 个 Free 页（净腾出 2 页）</text>
+  <text x="406" y="318" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" fill="#B91C1C">
+    写放大：主机写 2 页，GC 陪写 2 页 → WAF = 4/2 = 2.0！
+  </text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="732" y1="212" x2="752" y2="212" stroke="#334155" stroke-width="2" marker-end="url(#arr3)"/>
+
+  <!-- Stage 3: Why TRIM saves SSD life (x=756..1096, w=340) -->
+  <rect x="756" y="82" width="340" height="260" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="756" y="82" width="340" height="34" rx="9" fill="#DCFCE7"/>
+  <text x="926" y="104" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="bold" fill="#166534">
+    阶段 ③：删除文件 rm file（无 TRIM vs 开 TRIM）
+  </text>
+
+  <rect x="772" y="126" width="308" height="94" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+  <text x="784" y="146" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#92400E">无 TRIM：文件系统只改自身 inode/位图</text>
+  <text x="784" y="166" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#78350F">SSD 对“文件已删”毫不知情！B、C 在 L2P 表仍为</text>
+  <text x="784" y="185" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#78350F">Valid，GC 每次回收都把死数据当有效页反复搬移，</text>
+  <text x="784" y="204" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" fill="#B45309">白白消耗擦写寿命并严重挤占 OP 预留空间！</text>
+
+  <rect x="772" y="230" width="308" height="98" rx="6" fill="#F0FDF4" stroke="#22C55E"/>
+  <text x="784" y="250" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#166534">开启 TRIM / DISCARD (通知释放 LBA 1, 2)：</text>
+  <text x="784" y="270" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#14532D">FTL 立即解绑 LBA 1、2 并将物理页标为 Stale</text>
+  <text x="784" y="289" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#14532D">→ Block 0 四个页全部 Stale，GC 零搬移直接整块</text>
+  <text x="784" y="309" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" fill="#15803D">擦除回收（WAF → 1.0，等效预留空间大幅增加）！</text>
+
+  <!-- Bottom Formula & System Design Connection Box -->
+  <rect x="24" y="360" width="1072" height="168" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="386" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="bold" fill="#0F172A">
+    写放大因子（Write Amplification Factor, WAF）定量法则与上层存储引擎设计启示
+  </text>
+  <text x="44" y="414" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#1E293B">
+    • 严格定义：WAF = 闪存芯片实际物理写入字节数 / 主机下发逻辑写入字节数 = (Host 写入页数 + GC 搬移页数) / Host 写入页数 ≥ 1.0
+  </text>
+  <text x="44" y="440" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">
+    • 预留空间（Over-Provisioning, OP = (物理总容量 - 用户可见容量) / 用户可见容量）：盘越满则 Victim 块残存有效页越多，随机写 WAF 呈双曲攀升！
+  </text>
+  <text x="44" y="466" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#0369A1">
+    • 为什么现代数据库钟爱 LSM-Tree (RocksDB/LevelDB) 与顺序追加 WAL？将随机小改聚合成大块顺序流（同一物理块内各页同生共死），把 WAF 压近 1.0！
+  </text>
+  <text x="44" y="492" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#5B21B6">
+    • 为什么超大规模系统演化出 NVMe ZNS (Zoned Namespaces)？干脆取消盘内黑盒 GC 与大 DRAM 映射表，由主机直接按 Zone 顺序追加并整区重置！
+  </text>
+</svg>

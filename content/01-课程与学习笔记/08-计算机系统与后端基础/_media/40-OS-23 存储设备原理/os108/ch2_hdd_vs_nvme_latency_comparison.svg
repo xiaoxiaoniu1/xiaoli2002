@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="560" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="560" y="34" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="bold" fill="#0F172A">
+    机械硬盘（7200 RPM HDD）三维机械延迟分解 vs 现代 NVMe SSD 多通道并行读写（据课堂例子重绘补充）
+  </text>
+
+  <!-- Left Panel: 7200 RPM HDD -->
+  <rect x="24" y="54" width="524" height="322" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="24" y="54" width="524" height="36" rx="10" fill="#FEF3C7"/>
+  <text x="286" y="78" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="bold" fill="#92400E">
+    7200 RPM 机械硬盘：单次 4KB 随机读 = 两次机械运动等待
+  </text>
+
+  <!-- Platter illustration (cleanly separated on left x=40..235) -->
+  <text x="135" y="114" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" fill="#DC2626">红色圆弧：目标扇区 (4KB)</text>
+  <circle cx="135" cy="204" r="78" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <circle cx="135" cy="204" r="55" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="135" cy="204" r="34" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="135" cy="204" r="13" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+  <!-- Target sector arc -->
+  <path d="M 135 149 A 55 55 0 0 1 182 174" fill="none" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
+  <!-- Rotation arrow -->
+  <path d="M 86 168 A 58 58 0 0 0 90 240" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr1)"/>
+  <!-- Actuator arm -->
+  <line x1="216" y1="274" x2="168" y2="204" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="216" cy="274" r="7" fill="#475569"/>
+  <rect x="162" y="198" width="11" height="11" rx="2" fill="#EA580C"/>
+  <text x="135" y="302" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#1E40AF">120 转/秒 → 1 圈 8.33 ms</text>
+  <text x="135" y="320" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#9A3412">橙色块：磁头径向摆动寻道</text>
+
+  <!-- Step breakdown bars on right side of HDD box (x=246..532, width=286) -->
+  <text x="248" y="116" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="bold" fill="#1E293B">T_I/O = T_seek + T_rot + T_xfer</text>
+
+  <rect x="248" y="128" width="284" height="52" rx="6" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="260" y="148" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#9A3412">① 寻道 T_seek ≈ 4~9 ms（典型 6.0 ms）</text>
+  <text x="260" y="168" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#7C2D12">音圈电机驱动磁臂跨越上万磁道并稳轨</text>
+
+  <rect x="248" y="190" width="284" height="52" rx="6" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="260" y="210" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">② 旋转延迟 T_rot ≈ 4.17 ms（半圈均值）</text>
+  <text x="260" y="230" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#1E3A8A">刚错过磁头最坏需等整圈 1/120s = 8.33 ms</text>
+
+  <rect x="248" y="252" width="284" height="52" rx="6" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="260" y="272" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#166534">③ 传输 T_xfer ≈ 0.02 ms（按 200 MB/s）</text>
+  <text x="260" y="292" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#14532D">真正扫过 4KB 磁畴仅占总耗时的 0.2%！</text>
+
+  <text x="248" y="330" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#B91C1C">
+    合计 ≈ 10.19 ms → 98 IOPS，随机带宽仅 0.39 MB/s
+  </text>
+  <text x="248" y="350" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#475569">
+    顺序读写免去 ①+②，带宽飙升 500 倍至 ~200 MB/s
+  </text>
+
+  <!-- Right Panel: NVMe SSD Parallelism -->
+  <rect x="572" y="54" width="524" height="322" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="572" y="54" width="524" height="36" rx="10" fill="#E0F2FE"/>
+  <text x="834" y="78" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="bold" fill="#075985">
+    NVMe SSD：零机械部件 + 四级电路天然并行（容量越大越快）
+  </text>
+
+  <!-- Controller + DRAM -->
+  <rect x="592" y="108" width="132" height="162" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="658" y="134" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="bold" fill="#312E81">SSD 主控 SoC</text>
+  <text x="658" y="153" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#4338CA">多核 ARM + ECC</text>
+  <rect x="604" y="166" width="108" height="40" rx="5" fill="#C7D2FE"/>
+  <text x="658" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" fill="#1E1B4B">FTL (L2P 映射)</text>
+  <rect x="604" y="214" width="108" height="40" rx="5" fill="#DDD6FE"/>
+  <text x="658" y="238" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#4C1D95">板载 DRAM 缓存</text>
+
+  <!-- 4 Parallel Channels -->
+  <line x1="724" y1="130" x2="768" y2="130" stroke="#0284C7" stroke-width="2" marker-end="url(#arr1)"/>
+  <line x1="724" y1="169" x2="768" y2="169" stroke="#0284C7" stroke-width="2" marker-end="url(#arr1)"/>
+  <line x1="724" y1="208" x2="768" y2="208" stroke="#0284C7" stroke-width="2" marker-end="url(#arr1)"/>
+  <line x1="724" y1="247" x2="768" y2="247" stroke="#0284C7" stroke-width="2" marker-end="url(#arr1)"/>
+
+  <rect x="774" y="112" width="302" height="33" rx="5" fill="#F0FDF4" stroke="#22C55E"/>
+  <text x="925" y="133" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#166534">Channel 0: Die 0 | Die 1 → Plane → Page (16KB)</text>
+
+  <rect x="774" y="151" width="302" height="33" rx="5" fill="#F0FDF4" stroke="#22C55E"/>
+  <text x="925" y="172" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#166534">Channel 1: Die 2 | Die 3 → Plane → Page (16KB)</text>
+
+  <rect x="774" y="190" width="302" height="33" rx="5" fill="#F0FDF4" stroke="#22C55E"/>
+  <text x="925" y="211" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#166534">Channel 2: Die 4 | Die 5 → Plane → Page (16KB)</text>
+
+  <rect x="774" y="229" width="302" height="33" rx="5" fill="#F0FDF4" stroke="#22C55E"/>
+  <text x="925" y="250" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#166534">Channel 3..7: 多 Die 交错并发读写 (Interleaving)</text>
+
+  <rect x="592" y="282" width="484" height="78" rx="6" fill="#F0F9FF" stroke="#38BDF8"/>
+  <text x="606" y="304" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#0369A1">
+    纯电路选通延迟：TLC 单页读取 t_R ≈ 40~70 μs（比 HDD 快 150~250 倍！）
+  </text>
+  <text x="606" y="325" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#0C4A6E">
+    • 8 通道 × 多 Die × 双 Plane 并发：4KB 随机读达 500,000 ~ 1,000,000+ IOPS
+  </text>
+  <text x="606" y="346" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#0C4A6E">
+    • 颗粒越多并行度越高，故同代 SSD 常出现“容量越大（2TB vs 512GB），速度越快”
+  </text>
+
+  <!-- Bottom Logarithmic Order-of-Magnitude Comparison Strip -->
+  <rect x="24" y="394" width="1072" height="144" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="420" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="bold" fill="#0F172A">
+    存储层次 4KB 随机访问延迟与吞吐数量级横评（对数标尺直观对照）
+  </text>
+
+  <text x="44" y="452" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#334155">DRAM 内存</text>
+  <rect x="195" y="438" width="28" height="20" rx="3" fill="#10B981"/>
+  <text x="234" y="453" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#065F46">~0.1 μs (100 ns) · 数十 GB/s 字节级随机寻址（掉电易失）</text>
+
+  <text x="44" y="484" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#0369A1">NVMe SSD (PCIe 4.0)</text>
+  <rect x="195" y="470" width="180" height="20" rx="3" fill="#0EA5E9"/>
+  <text x="386" y="485" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#075985">~60 μs (0.06 ms) · 随机 ~800K IOPS (~3.2 GB/s)，顺序 ~7.0 GB/s</text>
+
+  <text x="44" y="516" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#B45309">7200 RPM 机械盘</text>
+  <rect x="195" y="502" width="440" height="20" rx="3" fill="#F59E0B"/>
+  <text x="646" y="517" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="bold" fill="#92400E">~10,200 μs (10.2 ms) · 随机仅 ~100 IOPS (0.4 MB/s)，顺序 ~200 MB/s</text>
+</svg>
