@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 570" width="1120" height="570">
+  <defs>
+    <marker id="arr3-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#475569"/>
+    </marker>
+    <marker id="arr3-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr3-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr3-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <filter id="sh3" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="570" fill="#f8fafc" rx="12"/>
+  <text x="560" y="38" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#0f172a">
+    延伸工业方案：PostgreSQL B-link Tree（Lehman-Yao）右兄指针与 High Key
+  </text>
+  <text x="560" y="61" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13.5" fill="#475569">
+    补充示意（衔接课堂结论）· 通过“半分裂（Half-Split）”解耦父子加锁，读者全程最多只持 1 把读闩锁
+  </text>
+
+  <!-- Main Diagram Card -->
+  <rect x="24" y="80" width="1072" height="332" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" filter="url(#sh3)"/>
+  <rect x="24" y="80" width="1072" height="40" rx="12" fill="#f5f3ff"/>
+  <rect x="24" y="106" width="1072" height="14" fill="#f5f3ff"/>
+  <text x="44" y="106" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#5b21b6">
+    关键中间态（Half-Split）：P 已分裂出新右兄 P' 并挂好 right_link 与 High Key，但父节点 C 尚未插入新键 25
+  </text>
+
+  <!-- Parent Node C -->
+  <rect x="380" y="138" width="320" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="540" y="161" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#92400e">父节点 C（尚未更新，仍指向旧范围）</text>
+  <text x="540" y="182" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" fill="#78350f">[ 23 | (空位待写 25) ]   HK = 35</text>
+
+  <!-- Step label for delayed parent update -->
+  <rect x="744" y="142" width="324" height="46" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="758" y="162" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#b45309">阶段 ②（异步/延迟更新父节点）：</text>
+  <text x="758" y="180" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#475569">释放 P、P' 后，再去给父节点 C 加 W 锁插入 (25 → P')</text>
+
+  <!-- Pointer from C to P (old pointer still valid!) -->
+  <line x1="470" y1="192" x2="320" y2="258" stroke="#475569" stroke-width="2.2" marker-end="url(#arr3-gray)"/>
+  <!-- Dashed future pointer from C to P' -->
+  <line x1="600" y1="192" x2="730" y2="258" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr3-amber)"/>
+  <text x="698" y="222" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#b45309">稍后阶段②补链</text>
+
+  <!-- Leaf P -->
+  <rect x="115" y="264" width="315" height="82" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2"/>
+  <text x="272" y="288" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#4c1d95">原节点 P（已拆半）</text>
+  <rect x="133" y="298" width="128" height="34" rx="5" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="197" y="320" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1e1b4b">Keys: 23, 25</text>
+  <rect x="271" y="298" width="142" height="34" rx="5" fill="#7c3aed"/>
+  <text x="342" y="320" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">High Key = 25</text>
+
+  <!-- Right-Link arrow from P to P' -->
+  <line x1="432" y1="305" x2="626" y2="305" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr3-purple)"/>
+  <rect x="462" y="274" width="136" height="24" rx="5" fill="#7c3aed"/>
+  <text x="530" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">right_link → P'</text>
+  <text x="530" y="328" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#2563eb">查找 31 &gt; HK(25) → 直接右移!</text>
+
+  <!-- New Leaf P' -->
+  <rect x="634" y="264" width="335" height="82" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="801" y="288" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#14532d">新分裂右兄 P'（原子阶段①已落位）</text>
+  <rect x="652" y="298" width="136" height="34" rx="5" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+  <text x="720" y="320" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#14532d">Keys: 31</text>
+  <rect x="798" y="298" width="154" height="34" rx="5" fill="#16a34a"/>
+  <text x="875" y="320" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">High Key = 35</text>
+
+  <!-- Concurrent Reader Path annotation -->
+  <rect x="46" y="358" width="1028" height="40" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="62" y="383" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" fill="#1e3a8a">
+    <tspan font-weight="700">并发读者 T_read（Find 31）轨迹：</tspan>
+    读 C（放 C）→ 进 P 加 R(P) → 发现 <tspan font-weight="700">31 &gt; P.HighKey(25)</tspan> → 放 R(P)，顺 <tspan font-weight="700">right_link</tspan> 加 R(P') → 命中 31！全程零父子锁耦合！
+  </text>
+
+  <!-- Bottom 3 Comparison Cards -->
+  <rect x="24" y="430" width="342" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#sh3)"/>
+  <text x="42" y="456" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5b21b6">① 为什么免去父子蟹行锁？</text>
+  <text x="42" y="480" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">读线程看清父节点指针后可立刻释放父锁再</text>
+  <text x="42" y="500" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">锁子节点；即使间隙中子节点发生分裂，</text>
+  <text x="42" y="520" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">High Key 也能把读者无缝导向右兄 P'。</text>
+
+  <rect x="389" y="430" width="342" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#sh3)"/>
+  <text x="407" y="456" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#166534">② 为什么写分裂也不死锁？</text>
+  <text x="407" y="480" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">所有加锁严格遵守“自底向上 + 自左向右”</text>
+  <text x="407" y="500" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">单向偏序（PostgreSQL nbtree 协议）：</text>
+  <text x="407" y="520" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">从不出现反向互相等待的环路。</text>
+
+  <rect x="754" y="430" width="342" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#sh3)"/>
+  <text x="772" y="456" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#b45309">③ 工程代价与删除处理</text>
+  <text x="772" y="480" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">每页额外存一个 High Key + right_link；</text>
+  <text x="772" y="500" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">且物理合并空页常延迟到后台 VACUUM，</text>
+  <text x="772" y="520" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.3" fill="#334155">避免在线删除反向锁左兄引发死锁。</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <marker id="arr2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#16a34a"/>
+    </marker>
+    <filter id="sh2" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="620" fill="#f8fafc" rx="12"/>
+  <text x="560" y="38" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#0f172a">
+    叶子横向扫描 ABBA 死锁危机与 No-Wait（try_lock）自杀重试协议
+  </text>
+  <text x="560" y="61" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13.5" fill="#475569">
+    据 CMU 15-445 第 10 讲 Leaf Node Scan Example #3 重绘 · 打破纯自顶向下偏序后，跨兄弟加锁必现环路等待
+  </text>
+
+  <!-- TOP BOX: ABBA Deadlock Timeline -->
+  <rect x="24" y="80" width="1072" height="252" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="2" filter="url(#sh2)"/>
+  <rect x="24" y="80" width="1072" height="40" rx="12" fill="#fef2f2"/>
+  <rect x="24" y="106" width="1072" height="14" fill="#fef2f2"/>
+  <text x="44" y="106" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#991b1b">
+    ① 阻塞加锁下的 ABBA 死锁形成（T1 右向左重平衡 vs T2 左向右范围扫描）
+  </text>
+
+  <!-- Leaf B and Leaf C in middle of top box with generous 224px center gap -->
+  <rect x="304" y="152" width="144" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="376" y="176" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">叶子 B [ 1 | 2 ]</text>
+  <text x="376" y="198" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.8" font-weight="600" fill="#1d4ed8">当前持有: T2 (R 闩锁)</text>
+
+  <rect x="672" y="152" width="144" height="58" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="744" y="176" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#7f1d1d">叶子 C [ 3 | 4 ]</text>
+  <text x="744" y="198" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.8" font-weight="600" fill="#b91c1c">当前持有: T1 (W 闩锁)</text>
+
+  <!-- Bidirectional sibling pointers in 224px gap -->
+  <line x1="450" y1="170" x2="666" y2="170" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr2-blue)"/>
+  <text x="560" y="161" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">T2 向右请求 R(C) → 阻塞</text>
+
+  <line x1="670" y1="194" x2="454" y2="194" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr2-red)"/>
+  <text x="560" y="214" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">← T1 删 4 后借键，向左求 W(B) 阻塞</text>
+
+  <!-- T2 Card on Left -->
+  <rect x="44" y="140" width="224" height="104" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="56" y="164" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#1e40af">T2: Find Keys &gt; 1 (扫描)</text>
+  <text x="56" y="187" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.8" fill="#334155">t1: 沿树下行取得 R(B)，放父锁</text>
+  <text x="56" y="208" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.8" fill="#334155">t2: 读完 B，顺 next 指针求 R(C)</text>
+  <text x="56" y="229" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.8" font-weight="700" fill="#dc2626">t3: 因 C 被 W 锁占，T2 永久阻塞</text>
+  <line x1="268" y1="181" x2="298" y2="181" stroke="#2563eb" stroke-width="2" marker-end="url(#arr2-blue)"/>
+
+  <!-- T1 Card on Right -->
+  <rect x="852" y="140" width="224" height="104" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="864" y="164" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#991b1b">T1: Delete 4 (删除重平衡)</text>
+  <text x="864" y="187" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.8" fill="#334155">t1: 沿树下行取得 W(C)，删掉 4</text>
+  <text x="864" y="208" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.8" fill="#334155">t2: 需向左兄 B 借键/合并求 W(B)</text>
+  <text x="864" y="229" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.8" font-weight="700" fill="#dc2626">t3: 因 B 被 R 锁占，T1 永久阻塞</text>
+  <line x1="852" y1="181" x2="822" y2="181" stroke="#dc2626" stroke-width="2" marker-end="url(#arr2-red)"/>
+
+  <!-- Deadlock explanation bar -->
+  <rect x="46" y="262" width="1028" height="54" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="62" y="284" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.8" font-weight="700" fill="#9f1239">为什么不能靠锁管理器检测死锁或“杀掉对方”？</text>
+  <text x="62" y="305" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" fill="#334155">
+    闩锁（Latch）没有集中式等待图（Waits-for Graph），T2 根本不知道谁拿着 C、对方正在做什么，也无权回滚 T1 的内存修改 → 只能采用“自杀重试”。
+  </text>
+
+  <!-- BOTTOM BOX: No-Wait / Try-Lock Resolution -->
+  <rect x="24" y="352" width="1072" height="244" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="2" filter="url(#sh2)"/>
+  <rect x="24" y="352" width="1072" height="40" rx="12" fill="#f0fdf4"/>
+  <rect x="24" y="378" width="1072" height="14" fill="#f0fdf4"/>
+  <text x="44" y="378" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#166534">
+    ② 工程破局：横向跨兄弟一律使用 No-Wait（try_lock）非阻塞尝试 + 自杀重试
+  </text>
+
+  <!-- 4 Steps horizontal flow -->
+  <rect x="46" y="414" width="232" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="46" y="414" width="232" height="28" rx="8" fill="#e2e8f0"/>
+  <text x="162" y="433" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0f172a">步骤 1 · 非阻塞探测</text>
+  <text x="60" y="462" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#1e40af">if (!C.try_rlatch())</text>
+  <text x="60" y="484" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#334155">T2 绝不在持 B 锁时死等 C，</text>
+  <text x="60" y="504" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#334155">而是立即获知“锁被占用”。</text>
+
+  <line x1="278" y1="467" x2="306" y2="467" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr2-green)"/>
+
+  <rect x="312" y="414" width="232" height="106" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.6"/>
+  <rect x="312" y="414" width="232" height="28" rx="8" fill="#fef08a"/>
+  <text x="428" y="433" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#854d0e">步骤 2 · 立刻全放（Kill Self）</text>
+  <text x="326" y="462" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12" fill="#854d0e">B.runlatch(); // 放全部锁</text>
+  <text x="326" y="484" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#334155">T2 释放手头持有的 R(B)；</text>
+  <text x="326" y="504" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#334155">若系写线程则先按日志回退。</text>
+
+  <line x1="544" y1="467" x2="572" y2="467" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr2-green)"/>
+
+  <rect x="578" y="414" width="232" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+  <rect x="578" y="414" width="232" height="28" rx="8" fill="#bbf7d0"/>
+  <text x="694" y="433" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#166534">步骤 3 · 对方解锁并推进</text>
+  <text x="592" y="462" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#166534">T1 立刻抢到 W(B) 完成重平衡</text>
+  <text x="592" y="484" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#334155">删除 4、调整 B/C 及父键，</text>
+  <text x="592" y="504" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#334155">随后释放全部写闩锁离开。</text>
+
+  <line x1="810" y1="467" x2="838" y2="467" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr2-green)"/>
+
+  <rect x="844" y="414" width="230" height="106" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <rect x="844" y="414" width="230" height="28" rx="8" fill="#bfdbfe"/>
+  <text x="959" y="433" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1e40af">步骤 4 · 退避并透明重试</text>
+  <text x="858" y="462" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#1e40af">短退避（Backoff）避免活锁</text>
+  <text x="858" y="484" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#334155">T2 按上次读到的最后键自根</text>
+  <text x="858" y="504" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" fill="#334155">重新定位，对上层 SQL 透明。</text>
+
+  <rect x="46" y="536" width="1028" height="44" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="62" y="563" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" fill="#14532d">
+    <tspan font-weight="700">关键区分：</tspan>纯双向读扫描（Scan Example #2：两线程均持 R 闩锁）因 R-R 兼容不会死锁；一旦混入写者或反向借键/合并，No-Wait 就是保命底线。
+  </text>
+</svg>
