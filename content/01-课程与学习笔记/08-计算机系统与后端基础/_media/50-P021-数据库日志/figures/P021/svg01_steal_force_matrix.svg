@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <style>
+      .font-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .axis-title { font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .axis-sub { font-size: 12px; fill: #475569; }
+      .cell-title { font-size: 16px; font-weight: 700; }
+      .cell-tag { font-size: 12px; font-weight: 700; }
+      .cell-body { font-size: 13px; fill: #334155; }
+      .cell-ex { font-size: 12px; fill: #475569; }
+      .footer-text { font-size: 13px; fill: #1e293b; }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="560" rx="12" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="480" y="38" text-anchor="middle" class="font-sans title">缓冲池刷盘四大策略矩阵：STEAL / NO-STEAL × FORCE / NO-FORCE</text>
+  <text x="480" y="60" text-anchor="middle" class="font-sans subtitle">据 CMU 15-445 第 20 讲 Slide 11–12、21、27 核心权衡重绘</text>
+
+  <!-- Column Headers -->
+  <rect x="200" y="80" width="355" height="52" rx="8" fill="#e2e8f0"/>
+  <text x="377" y="102" text-anchor="middle" class="font-sans axis-title">NO-STEAL（禁止偷写）</text>
+  <text x="377" y="122" text-anchor="middle" class="font-sans axis-sub">未提交事务修改的脏页，绝不允许提前刷入磁盘</text>
+
+  <rect x="570" y="80" width="365" height="52" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="752" y="102" text-anchor="middle" class="font-sans axis-title" fill="#1d4ed8">STEAL（允许偷写）</text>
+  <text x="752" y="122" text-anchor="middle" class="font-sans axis-sub" fill="#1e40af">内存紧缺时，允许将活跃未提交事务的脏页刷盘换出</text>
+
+  <!-- Row Headers -->
+  <rect x="24" y="146" width="162" height="162" rx="8" fill="#e2e8f0"/>
+  <text x="105" y="205" text-anchor="middle" class="font-sans axis-title">FORCE</text>
+  <text x="105" y="226" text-anchor="middle" class="font-sans axis-title">（强制提交刷盘）</text>
+  <text x="105" y="252" text-anchor="middle" class="font-sans axis-sub">事务 COMMIT 前，</text>
+  <text x="105" y="270" text-anchor="middle" class="font-sans axis-sub">必须把所有改脏的</text>
+  <text x="105" y="288" text-anchor="middle" class="font-sans axis-sub">数据页同步刷盘</text>
+
+  <rect x="24" y="322" width="162" height="162" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="105" y="381" text-anchor="middle" class="font-sans axis-title" fill="#1d4ed8">NO-FORCE</text>
+  <text x="105" y="402" text-anchor="middle" class="font-sans axis-title" fill="#1d4ed8">（提交不强刷）</text>
+  <text x="105" y="428" text-anchor="middle" class="font-sans axis-sub" fill="#1e40af">事务 COMMIT 时，</text>
+  <text x="105" y="446" text-anchor="middle" class="font-sans axis-sub" fill="#1e40af">允许脏页暂留内存，</text>
+  <text x="105" y="464" text-anchor="middle" class="font-sans axis-sub" fill="#1e40af">异步延迟刷盘</text>
+
+  <!-- Cell 1: NO-STEAL + FORCE -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="146" width="355" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+  <rect x="214" y="158" width="154" height="24" rx="12" fill="#dcfce7"/>
+  <text x="291" y="175" text-anchor="middle" class="font-sans cell-tag" fill="#166534">无需 UNDO · 无需 REDO</text>
+  <text x="382" y="175" class="font-sans cell-tag" fill="#b91c1c">运行时最慢 / 恢复瞬时</text>
+  <text x="216" y="206" class="font-sans cell-title" fill="#0f172a">NO-STEAL + FORCE（Trivial）</text>
+  <text x="216" y="230" class="font-sans cell-body">• 磁盘只含已提交数据，重启几乎零恢复开销</text>
+  <text x="216" y="252" class="font-sans cell-body">• 痛点：写集不能超内存；提交触发随机刷盘；</text>
+  <text x="216" y="272" class="font-sans cell-body">  同页并发须拷贝剥离未提交修改</text>
+  <text x="216" y="295" class="font-sans cell-ex">代表机制：Shadow Paging（影子分页 / LMDB）</text>
+
+  <!-- Cell 2: STEAL + FORCE -->
+  <g filter="url(#shadow)">
+    <rect x="570" y="146" width="365" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>
+  <rect x="584" y="158" width="156" height="24" rx="12" fill="#fef3c7"/>
+  <text x="662" y="175" text-anchor="middle" class="font-sans cell-tag" fill="#92400e">需要 UNDO · 无需 REDO</text>
+  <text x="752" y="175" class="font-sans cell-tag" fill="#64748b">少见中间态</text>
+  <text x="586" y="206" class="font-sans cell-title" fill="#0f172a">STEAL + FORCE</text>
+  <text x="586" y="230" class="font-sans cell-body">• 支持超大事务（未提交脏页可先落盘释放内存）</text>
+  <text x="586" y="252" class="font-sans cell-body">• 崩溃后须用 Before-Image 撤销偷写的未提交页</text>
+  <text x="586" y="274" class="font-sans cell-body">• 痛点：每次 COMMIT 仍被迫同步随机刷全部脏页</text>
+  <text x="586" y="295" class="font-sans cell-ex">工程取舍：已付出 UNDO 日志复杂度，却未享提交加速</text>
+
+  <!-- Cell 3: NO-STEAL + NO-FORCE -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="322" width="355" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>
+  <rect x="214" y="334" width="156" height="24" rx="12" fill="#fef3c7"/>
+  <text x="292" y="351" text-anchor="middle" class="font-sans cell-tag" fill="#92400e">无需 UNDO · 需要 REDO</text>
+  <text x="382" y="351" class="font-sans cell-tag" fill="#64748b">特定场景适用</text>
+  <text x="216" y="382" class="font-sans cell-title" fill="#0f172a">NO-STEAL + NO-FORCE</text>
+  <text x="216" y="406" class="font-sans cell-body">• 提交时只需顺序刷日志，写延迟低</text>
+  <text x="216" y="428" class="font-sans cell-body">• 崩溃后仅需重放已提交事务的 REDO 日志</text>
+  <text x="216" y="450" class="font-sans cell-body">• 痛点：单个大事务若写满缓冲池会直接卡死或 OOM</text>
+  <text x="216" y="471" class="font-sans cell-ex">适用场景：纯内存数据库或 Append-Only MVCC 变体</text>
+
+  <!-- Cell 4: STEAL + NO-FORCE (HIGHLIGHTED) -->
+  <g filter="url(#shadow)">
+    <rect x="570" y="322" width="365" height="162" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  </g>
+  <rect x="584" y="334" width="160" height="24" rx="12" fill="#fee2e2"/>
+  <text x="664" y="351" text-anchor="middle" class="font-sans cell-tag" fill="#991b1b">必须 UNDO + REDO</text>
+  <rect x="756" y="334" width="164" height="24" rx="12" fill="#2563eb"/>
+  <text x="838" y="351" text-anchor="middle" class="font-sans cell-tag" fill="#ffffff">工业界绝对主流 (Desired)</text>
+  <text x="586" y="382" class="font-sans cell-title" fill="#1e3a8a">STEAL + NO-FORCE（WAL 预写日志）</text>
+  <text x="586" y="406" class="font-sans cell-body" fill="#1e293b">• 运行时最快：大事务可换出，提交仅顺序刷 WAL</text>
+  <text x="586" y="428" class="font-sans cell-body" fill="#1e293b">• 恢复最复杂：重启须重放 REDO 并回滚 UNDO</text>
+  <text x="586" y="450" class="font-sans cell-body" fill="#1e293b">• 核心保障：WAL 双铁律 + Checkpoint + ARIES</text>
+  <text x="586" y="471" class="font-sans" font-size="11.5" fill="#1e40af">代表：PostgreSQL / MySQL InnoDB / SQLite WAL / Oracle</text>
+
+  <!-- Bottom takeaway bar -->
+  <rect x="24" y="502" width="911" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="480" y="528" text-anchor="middle" class="font-sans footer-text">
+    <tspan font-weight="700" fill="#1d4ed8">因果映射：</tspan>STEAL（提前偷写未提交脏页）→ 催生 <tspan font-weight="700" fill="#b91c1c">UNDO</tspan>；NO-FORCE（延迟刷已提交脏页）→ 催生 <tspan font-weight="700" fill="#15803d">REDO</tspan>；现代 DBMS 用恢复复杂度换取极致运行吞吐。
+  </text>
+</svg>

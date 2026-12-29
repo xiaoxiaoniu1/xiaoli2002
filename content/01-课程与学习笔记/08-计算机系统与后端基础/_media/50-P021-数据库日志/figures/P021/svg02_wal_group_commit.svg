@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <defs>
+    <style>
+      .font-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .font-mono { font-family: "SFMono-Regular", "Menlo", "Monaco", "Consolas", monospace; }
+      .title { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .panel-title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .box-title { font-size: 14px; font-weight: 700; }
+      .body { font-size: 12.5px; fill: #334155; }
+      .mono { font-size: 11.5px; fill: #0f172a; }
+      .badge { font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="580" rx="12" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="480" y="36" text-anchor="middle" class="font-sans title">WAL 预写式日志双铁律与 Group Commit 双缓冲组提交机制</text>
+  <text x="480" y="58" text-anchor="middle" class="font-sans subtitle">结合 CMU 15-445 第 20 讲 Slide 23–26 机制补充示意</text>
+
+  <!-- LEFT PANEL: WAL Two Laws -->
+  <rect x="22" y="76" width="446" height="482" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="22" y="76" width="446" height="40" rx="12" fill="#e2e8f0"/>
+  <rect x="22" y="102" width="446" height="14" fill="#e2e8f0"/>
+  <text x="245" y="102" text-anchor="middle" class="font-sans panel-title">左：WAL 双铁律（写盘因果红线）</text>
+
+  <!-- Law 1 -->
+  <rect x="38" y="132" width="414" height="196" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="52" y="144" width="212" height="22" rx="11" fill="#dc2626"/>
+  <text x="158" y="159" text-anchor="middle" class="font-sans badge" fill="#ffffff">铁律 ①：保原子性（配合 STEAL）</text>
+  <text x="52" y="186" class="font-sans body">任何未提交脏页被缓冲池换出落盘前，修改该页的全部日志</text>
+  <text x="52" y="204" class="font-sans body">（含 Before-Value UNDO）必须先完成持久化：</text>
+
+  <!-- Step boxes Law 1 -->
+  <rect x="48" y="218" width="136" height="54" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="116" y="238" text-anchor="middle" class="font-sans badge" fill="#991b1b">步骤 1：先刷 WAL</text>
+  <text x="116" y="258" text-anchor="middle" class="font-mono" font-size="11" fill="#0f172a">&lt;T2, C, 7→99&gt;</text>
+
+  <line x1="186" y1="245" x2="296" y2="245" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="241" y="235" text-anchor="middle" class="font-sans badge" fill="#dc2626">严格先于</text>
+  <text x="241" y="263" text-anchor="middle" class="font-mono" font-size="9.5" fill="#991b1b">flushedLSN≥pageLSN</text>
+
+  <rect x="304" y="218" width="136" height="54" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="372" y="238" text-anchor="middle" class="font-sans badge" fill="#334155">步骤 2：再刷脏页</text>
+  <text x="372" y="258" text-anchor="middle" class="font-mono" font-size="11" fill="#0f172a">Disk Page C = 99</text>
+
+  <text x="52" y="294" class="font-sans body" fill="#991b1b">✗ 若顺序颠倒后断电：磁盘残留未提交脏值 C=99 且无</text>
+  <text x="52" y="312" class="font-sans body" fill="#991b1b">  Undo 日志可回滚，数据库原子性（Atomicity）永久破坏！</text>
+
+  <!-- Law 2 -->
+  <rect x="38" y="344" width="414" height="196" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="52" y="356" width="234" height="22" rx="11" fill="#16a34a"/>
+  <text x="169" y="371" text-anchor="middle" class="font-sans badge" fill="#ffffff">铁律 ②：保持久性（配合 NO-FORCE）</text>
+  <text x="52" y="398" class="font-sans body">事务向外部客户端返回 COMMIT 成功前，其全部变更日志</text>
+  <text x="52" y="416" class="font-sans body">与 &lt;COMMIT&gt; 记录必须先 fsync 落盘（脏页可留内存）：</text>
+
+  <!-- Step boxes Law 2 -->
+  <rect x="52" y="430" width="164" height="54" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="134" y="449" text-anchor="middle" class="font-sans badge" fill="#166534">步骤 1：刷全量日志</text>
+  <text x="134" y="469" text-anchor="middle" class="font-mono mono">&lt;T1,A,1→8&gt; &lt;T1 COMMIT&gt;</text>
+
+  <line x1="216" y1="457" x2="278" y2="457" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="247" y="448" text-anchor="middle" class="font-sans badge" fill="#16a34a">顺序 fsync</text>
+
+  <rect x="286" y="430" width="150" height="54" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="361" y="449" text-anchor="middle" class="font-sans badge" fill="#166534">步骤 2：回复客户端</text>
+  <text x="361" y="469" text-anchor="middle" class="font-mono mono">COMMIT ACK ✓</text>
+
+  <text x="52" y="506" class="font-sans body" fill="#166534">✓ 即使 A=8 脏页尚在内存就断电，重启后也可凭磁盘 WAL</text>
+  <text x="52" y="524" class="font-sans body" fill="#166534">  完整重放 REDO 恢复已提交事务，严守 Durability。</text>
+
+  <!-- RIGHT PANEL: Group Commit Double Buffering -->
+  <rect x="492" y="76" width="446" height="482" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="492" y="76" width="446" height="40" rx="12" fill="#dbeafe"/>
+  <rect x="492" y="102" width="446" height="14" fill="#dbeafe"/>
+  <text x="715" y="102" text-anchor="middle" class="font-sans panel-title" fill="#1e3a8a">右：Group Commit 双缓冲组提交优化</text>
+
+  <!-- Concurrent Txns -->
+  <rect x="508" y="132" width="110" height="114" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="563" y="152" text-anchor="middle" class="font-sans box-title" fill="#1d4ed8">并发事务 T1</text>
+  <text x="520" y="174" class="font-mono mono">BEGIN</text>
+  <text x="520" y="192" class="font-mono mono">W(A: 1→8)</text>
+  <text x="520" y="210" class="font-mono mono">W(B: 5→9)</text>
+  <text x="520" y="232" class="font-mono mono" fill="#16a34a" font-weight="700">COMMIT ⏳</text>
+
+  <rect x="508" y="260" width="110" height="114" rx="8" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="563" y="280" text-anchor="middle" class="font-sans box-title" fill="#6d28d9">并发事务 T2</text>
+  <text x="520" y="302" class="font-mono mono">BEGIN</text>
+  <text x="520" y="320" class="font-mono mono">W(C: 1→2)</text>
+  <text x="520" y="338" class="font-mono mono">W(D: 3→4)</text>
+  <text x="520" y="360" class="font-mono mono" fill="#16a34a" font-weight="700">COMMIT ⏳</text>
+
+  <!-- Arrows from Txns to WAL Buffers -->
+  <line x1="618" y1="188" x2="658" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="618" y1="305" x2="658" y2="215" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="618" y1="335" x2="658" y2="335" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-slate)"/>
+
+  <!-- Double WAL Buffers Box -->
+  <rect x="664" y="132" width="258" height="258" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="793" y="152" text-anchor="middle" class="font-sans box-title" fill="#0f172a">内存双缓冲 WAL Buffers</text>
+
+  <!-- Buffer #1 (Flushing) -->
+  <rect x="676" y="164" width="234" height="106" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="793" y="182" text-anchor="middle" class="font-sans badge" fill="#b45309">Buffer #1（已满或超时 → 刷盘中）</text>
+  <text x="688" y="200" class="font-mono mono">&lt;T1 BEGIN&gt;  &lt;T1, A, 1, 8&gt;</text>
+  <text x="688" y="217" class="font-mono mono">&lt;T1, B, 5, 9&gt;  &lt;T2 BEGIN&gt;</text>
+  <text x="688" y="234" class="font-mono mono">&lt;T2, C, 1, 2&gt;  &lt;T1 COMMIT&gt;</text>
+  <text x="793" y="256" text-anchor="middle" class="font-sans" font-size="10.5" fill="#b45309">交错追加无妨：并发控制已保证可串行化</text>
+
+  <!-- Buffer #2 (Active for new writes) -->
+  <rect x="676" y="282" width="234" height="94" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="793" y="301" text-anchor="middle" class="font-sans badge" fill="#1d4ed8">Buffer #2（无缝接管新日志写入）</text>
+  <text x="688" y="323" class="font-mono mono">&lt;T2, D, 3, 4&gt;</text>
+  <text x="688" y="342" class="font-mono mono">&lt;T2 COMMIT&gt;</text>
+  <text x="793" y="364" text-anchor="middle" class="font-sans" font-size="10.5" fill="#1e40af">不阻塞新事务：Buffer #1 刷盘时继续追加</text>
+
+  <!-- Flush trigger & Disk WAL -->
+  <line x1="715" y1="390" x2="715" y2="434" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <rect x="508" y="399" width="414" height="25" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="715" y="416" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#92400e">触发条件：缓冲区满 OR 超时（如 5–10 ms）→ 单次顺序 fsync</text>
+
+  <!-- Disk WAL -->
+  <rect x="508" y="442" width="414" height="98" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text x="715" y="464" text-anchor="middle" class="font-sans box-title" fill="#166534">非易失存储（SSD / 磁盘）顺序追加 WAL 文件</text>
+  <text x="522" y="486" class="font-sans" font-size="12" fill="#334155">• <tspan font-weight="700">摊薄刷盘代价</tspan>：SSD 单次 fsync 约 1–5 ms（S3 100–300 ms），</text>
+  <text x="522" y="505" class="font-sans" font-size="12" fill="#334155">  将数十个事务合并为一次连续顺序写，批量返回 COMMIT ACK。</text>
+  <text x="522" y="524" class="font-sans" font-size="12" fill="#334155">• <tspan font-weight="700">双缓冲切换</tspan>：Buffer #1 落盘完毕即释放复用，避免全系统停顿。</text>
+</svg>

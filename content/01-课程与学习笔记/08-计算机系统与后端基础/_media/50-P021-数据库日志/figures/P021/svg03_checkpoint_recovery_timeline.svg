@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <style>
+      .font-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .font-mono { font-family: "SFMono-Regular", "Menlo", "Monaco", "Consolas", monospace; }
+      .title { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .txn-label { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .op-text { font-size: 11.5px; fill: #1e293b; }
+      .badge { font-size: 12px; font-weight: 700; }
+      .note { font-size: 12.5px; fill: #334155; }
+    </style>
+    <marker id="arr-time" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" rx="12" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="480" y="36" text-anchor="middle" class="font-sans title">Blocking Checkpoint 截断边界与崩溃恢复四类事务判定轴</text>
+  <text x="480" y="58" text-anchor="middle" class="font-sans subtitle">据 CMU 15-445 第 20 讲 Slide 34（T1–T3）重绘，并补充 T4 边界情形及 ARIES 演进方向</text>
+
+  <!-- Timeline axis -->
+  <text x="54" y="96" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#475569">时间 t →</text>
+  <line x1="94" y1="92" x2="732" y2="92" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-time)"/>
+
+  <!-- Vertical dashed line: CHECKPOINT -->
+  <line x1="380" y1="84" x2="380" y2="416" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7,5"/>
+  <rect x="280" y="74" width="200" height="34" rx="8" fill="#2563eb"/>
+  <text x="380" y="90" text-anchor="middle" class="font-sans badge" fill="#ffffff">&lt;CHECKPOINT&gt; 同步检查点</text>
+  <text x="380" y="103" text-anchor="middle" class="font-sans" font-size="10.5" fill="#dbeafe">停写 + 刷全量 WAL 与脏页</text>
+
+  <!-- Vertical dashed line: CRASH -->
+  <line x1="655" y1="84" x2="655" y2="416" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7,5"/>
+  <rect x="592" y="74" width="126" height="34" rx="8" fill="#dc2626"/>
+  <text x="655" y="90" text-anchor="middle" class="font-sans badge" fill="#ffffff">⚡ 突然断电崩溃</text>
+  <text x="655" y="103" text-anchor="middle" class="font-sans" font-size="10.5" fill="#fee2e2">内存缓冲池全失</text>
+
+  <!-- Verdict column header -->
+  <rect x="752" y="74" width="184" height="34" rx="8" fill="#e2e8f0"/>
+  <text x="844" y="96" text-anchor="middle" class="font-sans badge" fill="#0f172a">重启后恢复策略与原因</text>
+
+  <!-- Row 1: T1 -->
+  <rect x="24" y="124" width="912" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="160" text-anchor="middle" class="font-sans txn-label" fill="#64748b">T1</text>
+  <line x1="110" y1="155" x2="345" y2="155" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="110" cy="155" r="6" fill="#64748b"/>
+  <text x="110" y="142" text-anchor="middle" class="font-mono op-text">BEGIN</text>
+  <circle cx="225" cy="155" r="6" fill="#64748b"/>
+  <text x="225" y="142" text-anchor="middle" class="font-mono op-text">A: 1→2</text>
+  <circle cx="345" cy="155" r="7" fill="#16a34a"/>
+  <text x="345" y="142" text-anchor="middle" class="font-mono op-text" fill="#166534" font-weight="700">COMMIT</text>
+  <rect x="760" y="133" width="168" height="44" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="844" y="151" text-anchor="middle" class="font-sans badge" fill="#475569">忽略（Ignore）</text>
+  <text x="844" y="168" text-anchor="middle" class="font-sans" font-size="11" fill="#64748b">CP 已强制刷出其全部脏页</text>
+
+  <!-- Row 2: T2 -->
+  <rect x="24" y="196" width="912" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="232" text-anchor="middle" class="font-sans txn-label" fill="#166534">T2</text>
+  <line x1="180" y1="227" x2="585" y2="227" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="180" cy="227" r="6" fill="#16a34a"/>
+  <text x="180" y="214" text-anchor="middle" class="font-mono op-text">BEGIN</text>
+  <circle cx="295" cy="227" r="6" fill="#16a34a"/>
+  <text x="295" y="214" text-anchor="middle" class="font-mono op-text">A: 2→3</text>
+  <circle cx="482" cy="227" r="6" fill="#16a34a"/>
+  <text x="482" y="214" text-anchor="middle" class="font-mono op-text">B: 4→5</text>
+  <circle cx="585" cy="227" r="7" fill="#16a34a"/>
+  <text x="585" y="214" text-anchor="middle" class="font-mono op-text" fill="#166534" font-weight="700">COMMIT</text>
+  <rect x="760" y="205" width="168" height="44" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="844" y="223" text-anchor="middle" class="font-sans badge" fill="#166534">重做（REDO）</text>
+  <text x="844" y="240" text-anchor="middle" class="font-sans" font-size="11" fill="#166534">CP 后提交，B=5 可能未落盘</text>
+
+  <!-- Row 3: T3 -->
+  <rect x="24" y="268" width="912" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="304" text-anchor="middle" class="font-sans txn-label" fill="#dc2626">T3</text>
+  <line x1="305" y1="299" x2="655" y2="299" stroke="#ef4444" stroke-width="5" stroke-dasharray="8,4"/>
+  <circle cx="305" cy="299" r="6" fill="#dc2626"/>
+  <text x="305" y="286" text-anchor="middle" class="font-mono op-text">BEGIN</text>
+  <circle cx="505" cy="299" r="6" fill="#dc2626"/>
+  <text x="505" y="286" text-anchor="middle" class="font-mono op-text">A: 3→4 (未提交)</text>
+  <text x="646" y="286" text-anchor="end" class="font-sans" font-size="11" fill="#dc2626" font-weight="700">无 COMMIT</text>
+  <rect x="760" y="277" width="168" height="44" rx="6" fill="#fee2e2" stroke="#f87171"/>
+  <text x="844" y="295" text-anchor="middle" class="font-sans badge" fill="#991b1b">撤销（UNDO）</text>
+  <text x="844" y="312" text-anchor="middle" class="font-sans" font-size="11" fill="#991b1b">消除 STEAL 偷写，A 还原为 3</text>
+
+  <!-- Row 4: T4 (Supplementary case) -->
+  <rect x="24" y="340" width="912" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="368" text-anchor="middle" class="font-sans txn-label" fill="#b45309">T4</text>
+  <text x="54" y="384" text-anchor="middle" class="font-sans" font-size="10.5" fill="#b45309">（补充）</text>
+  <line x1="425" y1="371" x2="655" y2="371" stroke="#f59e0b" stroke-width="5" stroke-dasharray="8,4"/>
+  <circle cx="425" cy="371" r="6" fill="#d97706"/>
+  <text x="425" y="358" text-anchor="middle" class="font-mono op-text">BEGIN</text>
+  <circle cx="525" cy="371" r="6" fill="#d97706"/>
+  <text x="525" y="358" text-anchor="middle" class="font-mono op-text">C: 7→9 (未提交)</text>
+  <text x="646" y="358" text-anchor="end" class="font-sans" font-size="11" fill="#b45309" font-weight="700">无 COMMIT</text>
+  <rect x="760" y="349" width="168" height="44" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="844" y="367" text-anchor="middle" class="font-sans badge" fill="#92400e">撤销（UNDO）</text>
+  <text x="844" y="384" text-anchor="middle" class="font-sans" font-size="11" fill="#92400e">CP 后启动但未提交，C 还原 7</text>
+
+  <!-- Bottom Evolution Box: Blocking -> Non-Fuzzy / ARIES Fuzzy -->
+  <rect x="24" y="422" width="448" height="118" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="42" y="446" class="font-sans badge" fill="#9f1239">Blocking Checkpoint 的两大工程痛点（Slide 35）</text>
+  <text x="42" y="470" class="font-sans note">1. <tspan font-weight="700">全局停写（STW）</tspan>：检查点期间暂停所有新事务与更新，</text>
+  <text x="42" y="489" class="font-sans note">   避免同一事务跨两页更新出现“只刷一半”的不一致。</text>
+  <text x="42" y="512" class="font-sans note">2. <tspan font-weight="700">向前扫描找活跃事务</tspan>：遇到 &lt;CHECKPOINT&gt; 后仍需倒推日志</text>
+  <text x="42" y="531" class="font-sans note">   才能找出当时正在运行的 T2、T3（若长事务跨时极久开销巨大）。</text>
+
+  <rect x="488" y="422" width="448" height="118" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="506" y="446" class="font-sans badge" fill="#1e40af">演进方向 → 下一讲 ARIES（Non-Fuzzy / Fuzzy Checkpoint）</text>
+  <text x="506" y="470" class="font-sans note">1. <tspan font-weight="700">记录 ATT（活跃事务表）</tspan>：在检查点记录中直接列出活跃事务</text>
+  <text x="506" y="489" class="font-sans note">   集合（如 &lt;CHECKPOINT, ATT={T2, T3}&gt;），消除盲目向前搜索。</text>
+  <text x="506" y="512" class="font-sans note">2. <tspan font-weight="700">Fuzzy Checkpoint（模糊检查点）</tspan>：无需停写，允许事务并发修改</text>
+  <text x="506" y="531" class="font-sans note">   缓冲池，通过附加 DPT（脏页表）与 LSN 在重启后精确重建状态。</text>
+</svg>
