@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 720" width="1220" height="720">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 23px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13.5px; fill: #475569; }
+      .box-title { font-size: 15.5px; font-weight: 700; fill: #ffffff; }
+      .sub-title { font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 13px; fill: #334155; }
+      .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="720" fill="#f8fafc" rx="12"/>
+  <text x="610" y="40" text-anchor="middle" class="font title">CAP 分区抉择与 PACELC / Spanner TrueTime 一致性-延迟边界图</text>
+  <text x="610" y="64" text-anchor="middle" class="font subtitle">纠偏：CAP 不是“平时三选二”，网络分区（P）必然发生；PACELC 进一步刻画了无分区时的延迟（L）与一致性（C）权衡</text>
+
+  <!-- Root Node -->
+  <rect x="330" y="84" width="560" height="54" rx="10" fill="#0f172a"/>
+  <text x="610" y="108" text-anchor="middle" class="font" font-size="15.5" font-weight="700" fill="#ffffff">当前集群是否发生网络分区（Network Partition, P）？</text>
+  <text x="610" y="128" text-anchor="middle" class="font" font-size="12" fill="#cbd5e1">光缆中断 / 交换机故障 / 跨机房丢包导致节点间通信失联</text>
+
+  <!-- Branch Arrows from Root -->
+  <path d="M 460 138 L 460 164 L 305 164 L 305 190" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <rect x="315" y="150" width="140" height="24" rx="12" fill="#dc2626"/>
+  <text x="385" y="166" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#ffffff">YES · 分区发生 (P)</text>
+
+  <path d="M 760 138 L 760 164 L 915 164 L 915 190" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+  <rect x="768" y="150" width="150" height="24" rx="12" fill="#0d9488"/>
+  <text x="843" y="166" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#ffffff">NO · 正常运行 (Else)</text>
+
+  <!-- LEFT BRANCH CONTAINER: CAP (If P) -->
+  <rect x="26" y="196" width="568" height="304" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8"/>
+  <rect x="26" y="196" width="568" height="36" rx="10" fill="#b91c1c"/>
+  <rect x="26" y="220" width="568" height="12" fill="#b91c1c"/>
+  <text x="44" y="220" class="font box-title">CAP 抉择（分区期间必须在 A 与 C 之间二选一）</text>
+
+  <!-- CP Card -->
+  <rect x="42" y="248" width="260" height="236" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="54" y="258" width="110" height="24" rx="4" fill="#1d4ed8"/>
+  <text x="109" y="275" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#ffffff">CP · 停机保一致</text>
+  <text x="54" y="303" class="font sub-title">Choice #1：少数派停止写入</text>
+  <text x="54" y="325" class="font body">• 仅持有多数派（Quorum）的分区</text>
+  <text x="54" y="344" class="font body">  可继续提交更新，少数派拒绝写</text>
+  <text x="54" y="366" class="font body">• 彻底杜绝脑裂（A=2 与 A=3 冲突）</text>
+  <text x="54" y="388" class="font body">• 代价：牺牲少数派分区可用性</text>
+  <rect x="54" y="408" width="236" height="62" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="64" y="428" class="font" font-size="12" font-weight="700" fill="#1e40af">典型系统：</text>
+  <text x="64" y="447" class="font" font-size="12" fill="#334155">Google Spanner、CockroachDB、</text>
+  <text x="64" y="463" class="font" font-size="12" fill="#334155">TiDB、传统强一致关系型分布式库</text>
+
+  <!-- AP Card -->
+  <rect x="318" y="248" width="260" height="236" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <rect x="330" y="258" width="118" height="24" rx="4" fill="#c2410c"/>
+  <text x="389" y="275" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#ffffff">AP · 分裂后调和</text>
+  <text x="330" y="303" class="font sub-title">Choice #2：双侧继续写，事后合并</text>
+  <text x="330" y="325" class="font body">• 分区两侧各自宣称主节点并 ACK</text>
+  <text x="330" y="344" class="font body">• 网络恢复后必须解决版本冲突：</text>
+  <text x="330" y="366" class="font body">  ① 服务端 LWW（按时间戳覆盖）</text>
+  <text x="330" y="388" class="font body">  ② 客户端向量时钟（业务层极难写）</text>
+  <rect x="330" y="408" width="236" height="62" rx="6" fill="#ffffff" stroke="#fdba74"/>
+  <text x="340" y="428" class="font" font-size="12" font-weight="700" fill="#9a3412">典型系统：</text>
+  <text x="340" y="447" class="font" font-size="12" fill="#334155">Cassandra（LWW）、Riak（向量</text>
+  <text x="340" y="463" class="font" font-size="12" fill="#334155">时钟）、Dynamo 最终一致系 NoSQL</text>
+
+  <!-- RIGHT BRANCH CONTAINER: PACELC (Else) -->
+  <rect x="626" y="196" width="568" height="304" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="1.8"/>
+  <rect x="626" y="196" width="568" height="36" rx="10" fill="#0f766e"/>
+  <rect x="626" y="220" width="568" height="12" fill="#0f766e"/>
+  <text x="644" y="220" class="font box-title">PACELC 延伸（无分区正常态：延迟 L vs 一致性 C 权衡）</text>
+
+  <!-- EC Card -->
+  <rect x="642" y="248" width="260" height="236" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+  <rect x="654" y="258" width="128" height="24" rx="4" fill="#0f766e"/>
+  <text x="718" y="275" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#ffffff">EC · 优先线性一致</text>
+  <text x="654" y="303" class="font sub-title">同步跨地域复制，拒绝陈旧读</text>
+  <text x="654" y="325" class="font body">• Primary (us-east) 必须等待跨区</text>
+  <text x="654" y="344" class="font body">  副本 (us-west / eu-west) 刷盘 ACK</text>
+  <text x="654" y="366" class="font body">• 任何节点读到的都是最新已提交值</text>
+  <text x="654" y="388" class="font body">• 代价：写入延迟受限于跨洲光速 RTT</text>
+  <rect x="654" y="408" width="236" height="62" rx="6" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="664" y="428" class="font" font-size="12" font-weight="700" fill="#115e59">延迟量级参考：</text>
+  <text x="664" y="447" class="font" font-size="12" fill="#334155">同机房 &lt; 1 ms vs 跨洲 70–150 ms</text>
+  <text x="664" y="463" class="font" font-size="12" fill="#334155">（PAC/EC：Spanner / VoltDB）</text>
+
+  <!-- EL Card -->
+  <rect x="918" y="248" width="260" height="236" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <rect x="930" y="258" width="118" height="24" rx="4" fill="#a16207"/>
+  <text x="989" y="275" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#ffffff">EL · 优先低延迟</text>
+  <text x="930" y="303" class="font sub-title">异步或仅等就近副本即返回</text>
+  <text x="930" y="325" class="font body">• 本地节点写入成功立即回复客户端</text>
+  <text x="930" y="344" class="font body">• 后台异步将变更推送到远端副本</text>
+  <text x="930" y="366" class="font body">• 客户端读远端副本可能读到旧值</text>
+  <text x="930" y="388" class="font body">• 适合对延迟极敏感、可容忍弱一致</text>
+  <rect x="930" y="408" width="236" height="62" rx="6" fill="#ffffff" stroke="#fde047"/>
+  <text x="940" y="428" class="font" font-size="12" font-weight="700" fill="#854d0e">常见组合：</text>
+  <text x="940" y="447" class="font" font-size="12" fill="#334155">PA/EL：Cassandra、DynamoDB 默认</text>
+  <text x="940" y="463" class="font" font-size="12" fill="#334155">PC/EL：MongoDB（默认主写异从读）</text>
+
+  <!-- BOTTOM PANEL: Spanner TrueTime Commit Wait (Supplementary) -->
+  <rect x="26" y="518" width="1168" height="182" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.8"/>
+  <rect x="26" y="518" width="1168" height="34" rx="10" fill="#312e81"/>
+  <rect x="26" y="540" width="1168" height="12" fill="#312e81"/>
+  <text x="44" y="541" class="font box-title">补充示意 · Google Spanner 如何用 TrueTime Commit Wait 在全球多地实现外部一致性（External Consistency）</text>
+
+  <!-- Timeline axis (stops cleanly before right explanation box) -->
+  <line x1="56" y1="628" x2="808" y2="628" stroke="#334155" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+  <text x="764" y="684" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#475569">真实物理时间 t →</text>
+
+  <!-- T1 Interval [e1, l1] -->
+  <rect x="76" y="582" width="176" height="32" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="164" y="603" text-anchor="middle" class="mono" fill="#312e81">T1: [earliest, latest]</text>
+  <line x1="76" y1="614" x2="76" y2="636" stroke="#4f46e5" stroke-width="2"/>
+  <line x1="252" y1="614" x2="252" y2="636" stroke="#4f46e5" stroke-width="2"/>
+  <text x="252" y="656" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#4f46e5">选定 s1 = latest</text>
+  <text x="164" y="678" text-anchor="middle" class="font" font-size="11.5" fill="#475569">误差宽度 2ε（约 1~7 ms）</text>
+
+  <!-- Commit Wait Highlight -->
+  <rect x="252" y="574" width="246" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="375" y="594" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#92400e">Commit Wait（阻塞等待 ≤ 2ε）</text>
+  <text x="375" y="611" text-anchor="middle" class="font" font-size="11" fill="#92400e">等到 TT.now().earliest &gt; s1 才放锁回复</text>
+
+  <!-- T1 Ack & T2 start -->
+  <line x1="498" y1="566" x2="498" y2="638" stroke="#059669" stroke-width="2.5"/>
+  <text x="498" y="656" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#047857">T1 回复客户端成功</text>
+
+  <!-- T2 Interval -->
+  <rect x="556" y="582" width="186" height="32" rx="5" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+  <text x="649" y="603" text-anchor="middle" class="mono" fill="#065f46">T2: [earliest &gt; s1, s2]</text>
+  <line x1="556" y1="614" x2="556" y2="636" stroke="#059669" stroke-width="2"/>
+  <line x1="742" y1="614" x2="742" y2="636" stroke="#059669" stroke-width="2"/>
+  <text x="742" y="656" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#065f46">必有 s2 &gt; s1</text>
+
+  <!-- Explanation Box on Right -->
+  <rect x="832" y="564" width="342" height="122" rx="7" fill="#f8fafc" stroke="#c7d2fe"/>
+  <text x="846" y="586" class="font" font-size="13" font-weight="700" fill="#312e81">物理时钟不确定性 → 用“等待”换序：</text>
+  <text x="846" y="607" class="font" font-size="12" fill="#334155">• 硬件：GPS + 原子钟将全球时钟漂移</text>
+  <text x="846" y="625" class="font" font-size="12" fill="#334155">  上界 ε 压到毫秒级（无需中心授时器）</text>
+  <text x="846" y="646" class="font" font-size="12" fill="#334155">• 只要 T2 在 T1 返回后才开始，必满足</text>
+  <text x="846" y="664" class="font" font-size="12" font-weight="700" fill="#047857">  s2 &gt; s1，实现全球无锁快照强一致读！</text>
+</svg>

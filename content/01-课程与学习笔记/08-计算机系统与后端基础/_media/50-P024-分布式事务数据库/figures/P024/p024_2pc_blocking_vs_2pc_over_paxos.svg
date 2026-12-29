@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 740" width="1240" height="740">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 23px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13.5px; fill: #475569; }
+      .panel-title { font-size: 16.5px; font-weight: 700; fill: #ffffff; }
+      .node-label { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .small { font-size: 12px; fill: #334155; }
+      .small-bold { font-size: 12.5px; font-weight: 700; }
+      .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="740" fill="#f8fafc" rx="12"/>
+  <text x="620" y="40" text-anchor="middle" class="font title">2PC 单点协调者致命阻塞窗口 vs 2PC-over-Paxos/Raft 高可用架构</text>
+  <text x="620" y="64" text-anchor="middle" class="font subtitle">左：传统 2PC 在参与者投 OK 后协调者宕机将引发死锁阻塞；右：现代分布式库将协调者与各分片均用共识组复制</text>
+
+  <!-- LEFT PANEL: 2PC Blocking Window -->
+  <rect x="24" y="84" width="582" height="632" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8"/>
+  <rect x="24" y="84" width="582" height="38" rx="10" fill="#991b1b"/>
+  <rect x="24" y="110" width="582" height="12" fill="#991b1b"/>
+  <text x="42" y="109" class="font panel-title">左侧：传统 2PC 协调者宕机阻塞窗口（Single Point of Failure）</text>
+
+  <!-- Swimlane Headers -->
+  <rect x="40" y="138" width="102" height="38" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="91" y="162" text-anchor="middle" class="font node-label">Client</text>
+
+  <rect x="166" y="138" width="132" height="38" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="232" y="155" text-anchor="middle" class="font node-label">Coordinator</text>
+  <text x="232" y="170" text-anchor="middle" class="font" font-size="11" fill="#1d4ed8">（单节点无副本）</text>
+
+  <rect x="326" y="138" width="122" height="38" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="387" y="155" text-anchor="middle" class="font node-label">Participant A</text>
+  <text x="387" y="170" text-anchor="middle" class="font" font-size="11" fill="#475569">分片 A</text>
+
+  <rect x="468" y="138" width="122" height="38" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="529" y="155" text-anchor="middle" class="font node-label">Participant B</text>
+  <text x="529" y="170" text-anchor="middle" class="font" font-size="11" fill="#475569">分片 B</text>
+
+  <!-- Lifelines -->
+  <line x1="91" y1="176" x2="91" y2="632" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="232" y1="176" x2="232" y2="352" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="232" y1="352" x2="232" y2="632" stroke="#fca5a5" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="387" y1="176" x2="387" y2="632" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="529" y1="176" x2="529" y2="632" stroke="#94a3b8" stroke-width="2"/>
+
+  <!-- Messages Phase 1 -->
+  <line x1="91" y1="204" x2="226" y2="204" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="158" y="197" text-anchor="middle" class="font small-bold" fill="#0f172a">1. Commit 请求</text>
+
+  <line x1="232" y1="232" x2="380" y2="232" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="232" y1="242" x2="522" y2="242" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="308" y="225" text-anchor="middle" class="font small-bold" fill="#1d4ed8">2. Phase 1: Prepare</text>
+
+  <!-- Local WAL Flush boxes -->
+  <rect x="330" y="256" width="114" height="36" rx="5" fill="#fef9c3" stroke="#eab308"/>
+  <text x="387" y="272" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#854d0e">WAL 刷盘 PREPARED</text>
+  <text x="387" y="286" text-anchor="middle" class="font" font-size="11" fill="#854d0e">持有行锁不释放</text>
+
+  <rect x="472" y="256" width="114" height="36" rx="5" fill="#fef9c3" stroke="#eab308"/>
+  <text x="529" y="272" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#854d0e">WAL 刷盘 PREPARED</text>
+  <text x="529" y="286" text-anchor="middle" class="font" font-size="11" fill="#854d0e">持有行锁不释放</text>
+
+  <!-- OK votes back -->
+  <line x1="387" y1="312" x2="239" y2="312" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="529" y1="326" x2="239" y2="326" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="312" y="306" text-anchor="middle" class="font small-bold" fill="#047857">3. 投票 OK (YES)</text>
+
+  <!-- Red Uncertain Blocking Band -->
+  <rect x="36" y="346" width="558" height="270" rx="8" fill="#fef2f2" fill-opacity="0.88" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="46" y="356" width="286" height="24" rx="4" fill="#dc2626"/>
+  <text x="189" y="373" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#ffffff">致命不确定阻塞窗口（Uncertain Window）</text>
+
+  <!-- Coordinator Crash X -->
+  <circle cx="192" cy="414" r="20" fill="#dc2626"/>
+  <line x1="182" y1="404" x2="202" y2="424" stroke="#ffffff" stroke-width="4"/>
+  <line x1="202" y1="404" x2="182" y2="424" stroke="#ffffff" stroke-width="4"/>
+  <text x="192" y="452" text-anchor="middle" class="font small-bold" fill="#991b1b">协调者突然宕机！</text>
+  <text x="192" y="469" text-anchor="middle" class="font" font-size="11.5" fill="#991b1b">未发出 Phase 2 决议</text>
+
+  <!-- Stuck Participants -->
+  <rect x="292" y="394" width="292" height="110" rx="7" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="304" y="416" class="font" font-size="12" font-weight="700" fill="#b91c1c">参与者 A &amp; B 陷入两难死锁（PREPARED）：</text>
+  <text x="304" y="438" class="font" font-size="11.5" fill="#334155">• 擅自提交：若协调者已判 ABORT → 脏提交</text>
+  <text x="304" y="458" class="font" font-size="11.5" fill="#334155">• 擅自回滚：若协调者已判 COMMIT → 丢数据</text>
+  <text x="304" y="478" class="font" font-size="11.5" fill="#334155">• 心跳超时也无法推断决议，必须继续持锁</text>
+  <text x="304" y="496" class="font" font-size="11.5" font-weight="700" fill="#b91c1c">→ 后续读写同一行的新事务全部被阻塞卡死！</text>
+
+  <!-- Client Hanging -->
+  <rect x="46" y="498" width="150" height="58" rx="6" fill="#fff7ed" stroke="#f97316"/>
+  <text x="121" y="520" text-anchor="middle" class="font small-bold" fill="#c2410c">客户端请求挂起</text>
+  <text x="121" y="540" text-anchor="middle" class="font" font-size="11.5" fill="#9a3412">无法得知成功或失败</text>
+
+  <!-- Recovery condition note -->
+  <rect x="46" y="568" width="538" height="38" rx="6" fill="#fee2e2" stroke="#f87171"/>
+  <text x="315" y="592" text-anchor="middle" class="font small-bold" fill="#991b1b">阻塞解除唯一条件：单点协调者重启并读取本地 WAL 广播 Phase 2 最终决议</text>
+
+  <!-- Left Bottom Takeaway -->
+  <rect x="36" y="644" width="558" height="56" rx="8" fill="#7f1d1d"/>
+  <text x="315" y="668" text-anchor="middle" class="font" font-size="13.5" font-weight="700" fill="#ffffff">根因：2PC 要求 100% 节点存活且协调者是单点决策大脑</text>
+  <text x="315" y="688" text-anchor="middle" class="font" font-size="12.5" fill="#fecaca">任一关键时刻协调者宕机，整个事务涉及的数据行陷入不可用</text>
+
+  <!-- RIGHT PANEL: 2PC over Paxos/Raft -->
+  <rect x="634" y="84" width="582" height="632" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+  <rect x="634" y="84" width="582" height="38" rx="10" fill="#065f46"/>
+  <rect x="634" y="110" width="582" height="12" fill="#065f46"/>
+  <text x="652" y="109" class="font panel-title">右侧：2PC + Paxos/Raft 协同架构（Spanner / CockroachDB / TiKV）</text>
+
+  <!-- Top Box: Replicated Coordinator Group -->
+  <rect x="664" y="142" width="522" height="152" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <rect x="676" y="152" width="336" height="24" rx="4" fill="#047857"/>
+  <text x="844" y="169" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#ffffff">协调者共识组（Coordinator Paxos/Raft Group，N=3）</text>
+  <text x="1028" y="169" class="font small-bold" fill="#065f46">Quorum = 2 / 3</text>
+
+  <!-- 3 Coordinator Nodes -->
+  <rect x="686" y="190" width="140" height="58" rx="7" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="756" y="213" text-anchor="middle" class="font node-label" fill="#065f46">Coord-1 (Leader)</text>
+  <text x="756" y="233" text-anchor="middle" class="font" font-size="11.5" fill="#047857">写决议到共识日志</text>
+
+  <rect x="855" y="190" width="140" height="58" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="925" y="213" text-anchor="middle" class="font node-label">Coord-2 (Follower)</text>
+  <text x="925" y="233" text-anchor="middle" class="font" font-size="11.5" fill="#047857">✓ 已同步决议日志</text>
+
+  <rect x="1024" y="190" width="140" height="58" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="1094" y="213" text-anchor="middle" class="font node-label" fill="#b91c1c">Coord-3 (宕机 ✗)</text>
+  <text x="1094" y="233" text-anchor="middle" class="font" font-size="11.5" fill="#dc2626">多数派仍存活！</text>
+
+  <text x="925" y="276" text-anchor="middle" class="font small-bold" fill="#065f46">即便 Leader 宕机 → 存活多数派秒级选出新 Leader，读取共识日志继续完成 Phase 2！</text>
+
+  <!-- Cross-Shard 2PC Arrows -->
+  <line x1="810" y1="294" x2="770" y2="384" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+  <line x1="1040" y1="294" x2="1080" y2="384" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+
+  <rect x="802" y="318" width="246" height="48" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="925" y="338" text-anchor="middle" class="font small-bold" fill="#1d4ed8">跨分片执行 2PC 原子提交</text>
+  <text x="925" y="356" text-anchor="middle" class="font" font-size="11.5" fill="#1e40af">Phase 1 Prepare ↔ Phase 2 Commit</text>
+
+  <!-- Bottom Left: Shard A Raft Group -->
+  <rect x="654" y="392" width="260" height="226" rx="10" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="654" y="392" width="260" height="32" rx="10" fill="#1d4ed8"/>
+  <rect x="654" y="412" width="260" height="12" fill="#1d4ed8"/>
+  <text x="784" y="413" text-anchor="middle" class="font" font-size="13.5" font-weight="700" fill="#ffffff">分片 A（Paxos/Raft 副本组）</text>
+
+  <rect x="670" y="438" width="228" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="784" y="461" text-anchor="middle" class="font small-bold" fill="#1e3a8a">Replica A1 (Leader) · 承接 2PC</text>
+
+  <rect x="670" y="484" width="228" height="36" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="784" y="507" text-anchor="middle" class="font" font-size="11.5" fill="#334155">Replica A2 (Follower) · 同步 WAL ✓</text>
+
+  <rect x="670" y="530" width="228" height="36" rx="6" fill="#fef2f2" stroke="#f87171" stroke-dasharray="4,3"/>
+  <text x="784" y="553" text-anchor="middle" class="font small" fill="#b91c1c">Replica A3 (宕机 ✗) · 容忍 F=1</text>
+
+  <text x="784" y="592" text-anchor="middle" class="font small-bold" fill="#1d4ed8">分片 A 内部：2/3 多数派高可用</text>
+  <text x="784" y="609" text-anchor="middle" class="font" font-size="11.5" fill="#475569">单副本故障不触发跨分片事务回滚</text>
+
+  <!-- Bottom Right: Shard B Raft Group -->
+  <rect x="936" y="392" width="260" height="226" rx="10" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="936" y="392" width="260" height="32" rx="10" fill="#1d4ed8"/>
+  <rect x="936" y="412" width="260" height="12" fill="#1d4ed8"/>
+  <text x="1066" y="413" text-anchor="middle" class="font" font-size="13.5" font-weight="700" fill="#ffffff">分片 B（Paxos/Raft 副本组）</text>
+
+  <rect x="952" y="438" width="228" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="1066" y="461" text-anchor="middle" class="font small-bold" fill="#1e3a8a">Replica B1 (Leader) · 承接 2PC</text>
+
+  <rect x="952" y="484" width="228" height="36" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="1066" y="507" text-anchor="middle" class="font" font-size="11.5" fill="#334155">Replica B2 (Follower) · 同步 WAL ✓</text>
+
+  <rect x="952" y="530" width="228" height="36" rx="6" fill="#fef2f2" stroke="#f87171" stroke-dasharray="4,3"/>
+  <text x="1066" y="553" text-anchor="middle" class="font small" fill="#b91c1c">Replica B3 (宕机 ✗) · 容忍 F=1</text>
+
+  <text x="1066" y="592" text-anchor="middle" class="font small-bold" fill="#1d4ed8">分片 B 内部：2/3 多数派高可用</text>
+  <text x="1066" y="609" text-anchor="middle" class="font" font-size="11.5" fill="#475569">恢复后自动从日志追赶缺漏提交</text>
+
+  <!-- Right Bottom Takeaway -->
+  <rect x="654" y="644" width="542" height="56" rx="8" fill="#064e3b"/>
+  <text x="925" y="668" text-anchor="middle" class="font" font-size="13.5" font-weight="700" fill="#ffffff">核心分工：Paxos/Raft 保“同分片高可用”，2PC 保“跨分片原子性”</text>
+  <text x="925" y="688" text-anchor="middle" class="font" font-size="12.5" fill="#a7f3d0">Spanner 原话：Running two-phase commit over Paxos mitigates the availability problems</text>
+</svg>
