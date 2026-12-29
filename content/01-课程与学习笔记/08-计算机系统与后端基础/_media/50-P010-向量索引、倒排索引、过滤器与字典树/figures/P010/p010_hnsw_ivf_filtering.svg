@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 590" width="700" height="350">
+  <defs>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <filter id="sh2" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="590" fill="#f8fafc" rx="12"/>
+  <text x="590" y="36" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#0f172a">
+    HNSW 分层导航图（跳表思想泛化）与混合查询过滤陷阱对比
+  </text>
+
+  <!-- LEFT PANEL: HNSW Multi-Layer Architecture -->
+  <g transform="translate(22, 56)" filter="url(#sh2)">
+    <rect width="556" height="510" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="556" height="38" rx="10" fill="#eff6ff"/>
+    <rect y="28" width="556" height="10" fill="#eff6ff"/>
+    <text x="278" y="25" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">
+      (a) HNSW 多层近邻图：高层长跳粗定位 → 底层密图精搜
+    </text>
+
+    <!-- Layer 2 -->
+    <polygon points="74,122 478,122 454,72 98,72" fill="#fef3c7" fill-opacity="0.65" stroke="#d97706" stroke-width="1.2"/>
+    <text x="14" y="101" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#b45309">Layer 2</text>
+    <text x="486" y="101" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#92400e">稀疏长程边</text>
+
+    <!-- Layer 1 -->
+    <polygon points="74,248 478,248 454,182 98,182" fill="#dcfce7" fill-opacity="0.6" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="14" y="220" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#15803d">Layer 1</text>
+    <text x="486" y="220" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">中程跳板</text>
+
+    <!-- Layer 0 -->
+    <polygon points="72,398 480,398 456,308 96,308" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="14" y="357" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Layer 0</text>
+    <text x="486" y="357" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af">全量节点</text>
+
+    <!-- Layer 2 edges & nodes -->
+    <line x1="142" y1="98" x2="294" y2="98" stroke="#dc2626" stroke-width="2.4" marker-end="url(#aRed)"/>
+    <line x1="294" y1="98" x2="424" y2="92" stroke="#94a3b8" stroke-width="1.2"/>
+    <circle cx="142" cy="98" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="294" cy="98" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="424" cy="92" r="6" fill="#64748b"/>
+    <text x="142" y="84" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#b91c1c">Entry Point</text>
+    <text x="294" y="84" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d">L2 局部最优</text>
+
+    <!-- Vertical drop L2 -> L1 -->
+    <line x1="294" y1="106" x2="294" y2="207" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#aRed)"/>
+
+    <!-- Layer 1 edges & nodes -->
+    <line x1="142" y1="216" x2="220" y2="202" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="220" y1="202" x2="294" y2="215" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="294" y1="215" x2="368" y2="224" stroke="#dc2626" stroke-width="2.4" marker-end="url(#aRed)"/>
+    <line x1="368" y1="224" x2="424" y2="206" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="220" y1="202" x2="368" y2="224" stroke="#94a3b8" stroke-width="1.1"/>
+    <circle cx="142" cy="216" r="5.5" fill="#64748b"/>
+    <circle cx="220" cy="202" r="5.5" fill="#64748b"/>
+    <circle cx="294" cy="215" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="368" cy="224" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="424" cy="206" r="5.5" fill="#64748b"/>
+    <text x="368" y="210" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d">L1 局部最优</text>
+
+    <!-- Vertical drop L1 -> L0 -->
+    <line x1="368" y1="232" x2="368" y2="339" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#aRed)"/>
+
+    <!-- Layer 0 edges & nodes -->
+    <line x1="114" y1="358" x2="176" y2="332" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="176" y1="332" x2="236" y2="370" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="236" y1="370" x2="294" y2="336" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="294" y1="336" x2="368" y2="346" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="368" y1="346" x2="404" y2="366" stroke="#dc2626" stroke-width="2.4" marker-end="url(#aRed)"/>
+    <line x1="404" y1="366" x2="448" y2="340" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="368" y1="346" x2="424" y2="324" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="404" y1="366" x2="338" y2="378" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="294" y1="336" x2="338" y2="378" stroke="#94a3b8" stroke-width="1"/>
+
+    <circle cx="114" cy="358" r="5" fill="#64748b"/>
+    <circle cx="176" cy="332" r="5" fill="#64748b"/>
+    <circle cx="236" cy="370" r="5" fill="#64748b"/>
+    <circle cx="294" cy="336" r="5" fill="#64748b"/>
+    <circle cx="338" cy="378" r="5.5" fill="#16a34a"/>
+    <circle cx="368" cy="346" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="404" cy="366" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="424" cy="324" r="5.5" fill="#16a34a"/>
+    <circle cx="448" cy="340" r="5" fill="#64748b"/>
+
+    <!-- Query dot -->
+    <circle cx="394" cy="350" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="436" y="387" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">查询向量 q</text>
+    <text x="328" y="393" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" fill="#15803d">efSearch 候选集</text>
+
+    <!-- Key parameters callout -->
+    <rect x="18" y="416" width="520" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="32" y="438" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">核心旋钮（召回率 / 延迟 / 内存三角权衡）：</text>
+    <text x="32" y="460" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• <tspan font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-weight="700" fill="#1e40af">M</tspan>：每节点最大邻居边数（越大连通性越强、内存开销线性增长）</text>
+    <text x="32" y="481" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• <tspan font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-weight="700" fill="#15803d">efConstruction / efSearch</tspan>：建图与底层搜索的动态候选队列宽度</text>
+  </g>
+
+  <!-- RIGHT PANEL: Hybrid Query Filtering Trap -->
+  <g transform="translate(600, 56)" filter="url(#sh2)">
+    <rect width="558" height="510" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="558" height="38" rx="10" fill="#fef2f2"/>
+    <rect y="28" width="558" height="10" fill="#fef2f2"/>
+    <text x="279" y="25" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#991b1b">
+      (b) 标量过滤 + 向量检索混合查询（选择率 = 5%，目标 Top-10）
+    </text>
+
+    <!-- Strategy 1: Post-filtering (BAD) -->
+    <g transform="translate(18, 54)">
+      <rect width="522" height="138" rx="8" fill="#fff1f2" stroke="#fca5a5" stroke-width="1.5"/>
+      <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#991b1b">方案 1：后过滤（Post-filtering）→ 召回崩塌陷阱！</text>
+
+      <rect x="14" y="38" width="142" height="44" rx="6" fill="#ffffff" stroke="#f87171"/>
+      <text x="85" y="57" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0f172a">① 查向量索引</text>
+      <text x="85" y="73" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" fill="#475569">先取 Top-K = 10</text>
+
+      <line x1="156" y1="60" x2="184" y2="60" stroke="#dc2626" stroke-width="2" marker-end="url(#aRed)"/>
+
+      <rect x="188" y="38" width="150" height="44" rx="6" fill="#ffffff" stroke="#f87171"/>
+      <text x="263" y="57" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0f172a">② 再套标量条件</text>
+      <text x="263" y="73" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.5" fill="#b91c1c">WHERE tag='X' (5%)</text>
+
+      <line x1="338" y1="60" x2="366" y2="60" stroke="#dc2626" stroke-width="2" marker-end="url(#aRed)"/>
+
+      <rect x="370" y="38" width="138" height="44" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="439" y="57" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#991b1b">仅剩 0~1 条！</text>
+      <text x="439" y="73" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b91c1c">远不够 Top-10</text>
+
+      <text x="14" y="106" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#7f1d1d">• 即使向量检索 100% 精确，95% 候选也会被步骤 ② 筛掉，结果不足且召回率暴跌。</text>
+      <text x="14" y="125" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#7f1d1d">• 盲目过采样（如拉取 K=100）在极低选择率（0.1%）下仍会崩塌并推高延迟。</text>
+    </g>
+
+    <!-- Strategy 2: Pre-filtering -->
+    <g transform="translate(18, 206)">
+      <rect width="522" height="138" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+      <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#166534">方案 2：前过滤（Pre-filtering）→ 强过滤下保 100% 召回</text>
+
+      <rect x="14" y="38" width="146" height="44" rx="6" fill="#ffffff" stroke="#4ade80"/>
+      <text x="87" y="57" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0f172a">① B+树/位图先过滤</text>
+      <text x="87" y="73" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#15803d">得 5% 合法集合 S</text>
+
+      <line x1="160" y1="60" x2="186" y2="60" stroke="#16a34a" stroke-width="2" marker-end="url(#aGreen)"/>
+
+      <rect x="190" y="38" width="152" height="44" rx="6" fill="#ffffff" stroke="#4ade80"/>
+      <text x="266" y="57" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0f172a">② 仅在 S 内算距离</text>
+      <text x="266" y="73" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#166534">子集小 → 暴力精扫</text>
+
+      <line x1="342" y1="60" x2="368" y2="60" stroke="#16a34a" stroke-width="2" marker-end="url(#aGreen)"/>
+
+      <rect x="372" y="38" width="136" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="440" y="57" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#14532d">完整 10 条</text>
+      <text x="440" y="73" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" fill="#166534">Recall@10 = 100%</text>
+
+      <text x="14" y="106" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#14532d">• 优点：高选择率过滤（仅剩 1%~5%）时子集极小，直接精确扫描又快又准。</text>
+      <text x="14" y="125" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#b45309">• 隐患：若过滤后仍剩 50% 数据（百万行），暴力扫描慢且无法直接复用原图索引。</text>
+    </g>
+
+    <!-- Strategy 3: In-index Iterative / Filtered Traversal -->
+    <g transform="translate(18, 358)">
+      <rect width="522" height="136" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1e40af">方案 3：索引内迭代过滤（Iterative Scan / Filtered-HNSW）</text>
+      <text x="14" y="50" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e293b">现代向量引擎（pgvector 0.8+、Milvus、Qdrant 等）在中等选择率下的解法：</text>
+      <text x="14" y="75" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#334155">• <tspan font-weight="700" fill="#1d4ed8">图遍历保留“桥接节点”</tspan>：不满足标量条件的节点仍可作跳转中继维持图连通，</text>
+      <text x="26" y="95" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#334155">但只把满足标量条件的节点收入最终 Top-K 结果集；</text>
+      <text x="14" y="118" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#334155">• <tspan font-weight="700" fill="#1d4ed8">迭代扩容扫描</tspan>：首轮未凑齐 K 条时自动扩大 IVF 探测簇或 HNSW 搜索队列。</text>
+    </g>
+  </g>
+</svg>

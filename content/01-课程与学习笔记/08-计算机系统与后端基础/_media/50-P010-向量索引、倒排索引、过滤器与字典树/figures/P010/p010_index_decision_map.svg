@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 550" width="700" height="326">
+  <defs>
+    <marker id="aSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="sh3" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="550" fill="#f8fafc" rx="12"/>
+  <text x="590" y="36" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#0f172a">
+    全讲因果主线：B+ 树在哪些边界失效？如何选择专用过滤器与索引？
+  </text>
+
+  <!-- Root box on left -->
+  <g transform="translate(20, 190)" filter="url(#sh3)">
+    <rect width="204" height="175" rx="10" fill="#1e293b"/>
+    <text x="102" y="34" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#ffffff">B+ 树索引</text>
+    <text x="102" y="56" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#93c5fd">关系型 DBMS 默认主力</text>
+    <line x1="18" y1="70" x2="186" y2="70" stroke="#475569" stroke-width="1"/>
+    <text x="16" y="94" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#e2e8f0">✓ 磁盘页友好（高扇出）</text>
+    <text x="16" y="116" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#e2e8f0">✓ 精确点查 &amp; 范围扫描</text>
+    <text x="16" y="138" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#fde68a">✗ 内存占用大、锁竞争</text>
+    <text x="16" y="160" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#fde68a">✗ 不擅全文 / 高维语义</text>
+  </g>
+
+  <!-- Row 1: Filters -->
+  <path d="M 224 220 C 256 220, 248 96, 282 96" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(286, 58)" filter="url(#sh3)">
+    <rect width="314" height="78" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="1.4"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="700" fill="#9a3412">痛点 1：高频查“不存在的键”触发随机盘 IO</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#431407">B+ 树须一路读到叶子页才能确认键不存在</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#c2410c">（LSM-Tree 多层 SSTable 场景尤为致命）</text>
+  </g>
+  <line x1="600" y1="96" x2="632" y2="96" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(636, 58)" filter="url(#sh3)">
+    <rect width="522" height="78" rx="8" fill="#ffffff" stroke="#f97316" stroke-width="1.6"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#c2410c">过滤器：Bloom / Counting / Cuckoo / SuRF</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">核心：允许可控假阳性、零假阴性；极小内存拦截无效盘 IO</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#475569">局限：非索引（无记录指针）；普通 Bloom 不可删；SuRF 兼顾范围裁剪</text>
+  </g>
+
+  <!-- Row 2: Skip Lists -->
+  <path d="M 224 250 C 256 250, 248 192, 282 192" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(286, 154)" filter="url(#sh3)">
+    <rect width="314" height="78" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.4"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="700" fill="#166534">痛点 2：内存写密集场景下的全局再平衡锁</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#14532d">B+ 树节点分裂/合并级联上推，并发加锁复杂</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#15803d">（如 LSM-Tree 内存 MemTable 高频写入）</text>
+  </g>
+  <line x1="600" y1="192" x2="632" y2="192" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(636, 154)" filter="url(#sh3)">
+    <rect width="522" height="78" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#15803d">跳表（Skip List）· RocksDB / SingleStore / WiredTiger</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">核心：多层概率链表 + 底层向上 CAS 插入、顶层向下两步删，免全局平衡</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#475569">局限：指针跳转破坏 CPU Cache 局部性；单向指针使逆序扫描困难</text>
+  </g>
+
+  <!-- Row 3: Tries / Radix Trees -->
+  <line x1="224" y1="288" x2="282" y2="288" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(286, 250)" filter="url(#sh3)">
+    <rect width="314" height="78" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="700" fill="#1e40af">痛点 3：树高随键数 N 增长 &amp; 重复比完整长键</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e3a8a">B+ 树每层都对比完整键，内部节点难辨有无</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1d4ed8">（内存库追求免再平衡且压缩公共长前缀）</text>
+  </g>
+  <line x1="600" y1="288" x2="632" y2="288" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(636, 250)" filter="url(#sh3)">
+    <rect width="522" height="78" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#1d4ed8">字典树 / 基数树（Radix Tree / ART）· HyPer / DuckDB</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">核心：按位/字节路由，树高仅取决于键长 k（O(k)）；路径压缩 + 自适应节点</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#475569">局限：截断后缀产生假阳性，命中后必回表核验完整键；偏向内存型结构</text>
+  </g>
+
+  <!-- Row 4: Inverted Indexes -->
+  <path d="M 224 312 C 256 312, 248 384, 282 384" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(286, 346)" filter="url(#sh3)">
+    <rect width="314" height="78" rx="8" fill="#faf5ff" stroke="#c084fc" stroke-width="1.4"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="700" fill="#6b21a8">痛点 4：任意位置子串 / 全文关键词检索</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#581c87">LIKE '%Pavlo%' 无完整前缀，B+ 树退化全表扫</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#7e22ce">（需要按词项反向定位文档 ID 集合）</text>
+  </g>
+  <line x1="600" y1="384" x2="632" y2="384" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(636, 346)" filter="url(#sh3)">
+    <rect width="522" height="78" rx="8" fill="#ffffff" stroke="#9333ea" stroke-width="1.6"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#7e22ce">倒排索引（Inverted Index）· Lucene / Elasticsearch / PG GIN</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">核心：词项词典（FST / B+ 树）→ 倒排列表（Posting List / Tree）</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#475569">工程解法：Lucene 不可变段后台合并；PG GIN 用 Pending List 批量吸收更新</text>
+  </g>
+
+  <!-- Row 5: Vector Indexes -->
+  <path d="M 224 342 C 256 342, 248 480, 282 480" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(286, 442)" filter="url(#sh3)">
+    <rect width="314" height="78" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.4"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="700" fill="#991b1b">痛点 5：高维语义相似检索（无词面重合）</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#7f1d1d">768–4096 维 Embedding 遭遇维度灾难</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#b91c1c">（传统空间树失效，RAG 需近似最近邻 ANN）</text>
+  </g>
+  <line x1="600" y1="480" x2="632" y2="480" stroke="#475569" stroke-width="1.8" marker-end="url(#aSlate)"/>
+  <g transform="translate(636, 442)" filter="url(#sh3)">
+    <rect width="522" height="78" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="14" y="24" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#dc2626">向量索引（ANN）· IVFFlat / PQ / HNSW（pgvector / Faiss）</text>
+    <text x="14" y="46" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">核心：放弃绝对精确，用聚类分区（IVF）或分层近邻图（HNSW）换取低延迟</text>
+    <text x="14" y="65" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#475569">关键陷阱：混合标量过滤时 Post-filtering 易召回崩塌，须结合选择率选型</text>
+  </g>
+</svg>
