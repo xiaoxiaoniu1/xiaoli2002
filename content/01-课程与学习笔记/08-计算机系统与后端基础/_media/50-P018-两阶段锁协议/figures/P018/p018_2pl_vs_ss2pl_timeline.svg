@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .card-hdr-red { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.2; }
+      .card-hdr-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.2; }
+      .card-hdr-green { fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 1.2; }
+      .hdr-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; }
+      .hdr-sub { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .col-lbl { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .op { font-family: "Menlo", "SF Mono", "Consolas", monospace; font-size: 12.5px; fill: #1e293b; }
+      .op-lock { font-family: "Menlo", "SF Mono", "Consolas", monospace; font-size: 12px; font-weight: 700; fill: #1d4ed8; }
+      .op-unlock { font-family: "Menlo", "SF Mono", "Consolas", monospace; font-size: 12px; font-weight: 700; fill: #b45309; }
+      .op-err { font-family: "Menlo", "SF Mono", "Consolas", monospace; font-size: 12px; font-weight: 700; fill: #dc2626; }
+      .op-ok { font-family: "Menlo", "SF Mono", "Consolas", monospace; font-size: 12px; font-weight: 700; fill: #047857; }
+      .note { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .badge-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1; rx: 6; }
+      .badge-amber { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1; rx: 6; }
+      .badge-green { fill: #d1fae5; stroke: #10b981; stroke-width: 1; rx: 6; }
+      .badge-blue { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; rx: 6; }
+      .badge-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; }
+      .div-line { stroke: #e2e8f0; stroke-width: 1.2; }
+      .phase-line { stroke: #f59e0b; stroke-width: 1.5; stroke-dasharray: 5,4; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="660" class="bg"/>
+
+  <!-- Main Header -->
+  <text x="580" y="38" text-anchor="middle" class="title">三代锁协议演进对照：Non-2PL → 普通 2PL → Strong Strict 2PL (SS2PL)</text>
+  <text x="580" y="60" text-anchor="middle" class="subtitle">初始状态：A = $1000, B = $1000（总和 $2000）｜ T1 执行转账 A-=100, B+=100 ｜ T2 读取并汇总或更新</text>
+
+  <!-- ==================== PANEL 1: Non-2PL ==================== -->
+  <g transform="translate(24, 80)">
+    <rect x="0" y="0" width="356" height="552" class="card"/>
+    <path d="M 12 0 H 344 Q 356 0 356 12 V 64 H 0 V 12 Q 0 0 12 0 Z" class="card-hdr-red"/>
+    <text x="178" y="28" text-anchor="middle" class="hdr-txt" fill="#991b1b">① 朴素加锁 (Non-2PL)</text>
+    <text x="178" y="49" text-anchor="middle" class="hdr-sub">用完即放锁 → 破坏冲突可串行化</text>
+
+    <!-- Columns -->
+    <text x="90" y="90" text-anchor="middle" class="col-lbl">T1（转账）</text>
+    <text x="266" y="90" text-anchor="middle" class="col-lbl">T2（汇总 A+B）</text>
+    <line x1="16" y1="100" x2="340" y2="100" class="div-line"/>
+    <line x1="178" y1="74" x2="178" y2="430" class="div-line"/>
+
+    <!-- T1 ops -->
+    <text x="24" y="124" class="op-lock">X-LOCK(A)</text>
+    <text x="24" y="148" class="op">R(A)=1000; A=900</text>
+    <text x="24" y="170" class="op">W(A=900)</text>
+    <rect x="18" y="182" width="144" height="24" class="badge-red"/>
+    <text x="90" y="198" text-anchor="middle" class="op-err">UNLOCK(A) 过早放锁!</text>
+
+    <!-- T2 sneaks in -->
+    <text x="190" y="226" class="op-lock">S-LOCK(A)</text>
+    <text x="190" y="248" class="op">R(A) = 900  (新值)</text>
+    <text x="190" y="270" class="op-unlock">UNLOCK(A)</text>
+    <text x="190" y="294" class="op-lock">S-LOCK(B)</text>
+    <text x="190" y="316" class="op">R(B) = 1000 (旧值)</text>
+    <text x="190" y="338" class="op-unlock">UNLOCK(B)</text>
+    <text x="190" y="362" class="op-err">ECHO A+B = 1900 !</text>
+
+    <!-- T1 resumes -->
+    <text x="24" y="388" class="op-lock">X-LOCK(B)</text>
+    <text x="24" y="410" class="op">W(B=1100); UNLOCK(B)</text>
+
+    <!-- Arrow highlighting sneak-in -->
+    <path d="M 162 194 Q 180 202 186 218" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+    <!-- Diagnosis box -->
+    <rect x="16" y="444" width="324" height="92" class="badge-red"/>
+    <text x="28" y="466" class="badge-txt" fill="#991b1b">核心缺陷：依赖图出现双向环 T1 ↔ T2</text>
+    <text x="28" y="488" class="note">• T1 在 A 上先于 T2（W(A)→R(A)）</text>
+    <text x="28" y="508" class="note">• T2 在 B 上先于 T1（R(B)→W(B)）</text>
+    <text x="28" y="528" class="note">• 结果 $1900 违背守恒不变量，非可串行化</text>
+  </g>
+
+  <!-- ==================== PANEL 2: Ordinary 2PL ==================== -->
+  <g transform="translate(402, 80)">
+    <rect x="0" y="0" width="356" height="552" class="card"/>
+    <path d="M 12 0 H 344 Q 356 0 356 12 V 64 H 0 V 12 Q 0 0 12 0 Z" class="card-hdr-amber"/>
+    <text x="178" y="28" text-anchor="middle" class="hdr-txt" fill="#92400e">② 普通两阶段锁 (Basic 2PL)</text>
+    <text x="178" y="49" text-anchor="middle" class="hdr-sub">保证可串行化，但提前放锁引发级联回滚</text>
+
+    <text x="90" y="90" text-anchor="middle" class="col-lbl">T1（中途 ABORT）</text>
+    <text x="266" y="90" text-anchor="middle" class="col-lbl">T2（读脏数据）</text>
+    <line x1="16" y1="100" x2="340" y2="100" class="div-line"/>
+    <line x1="178" y1="74" x2="178" y2="430" class="div-line"/>
+
+    <!-- Growing phase -->
+    <rect x="18" y="108" width="146" height="20" class="badge-blue"/>
+    <text x="91" y="122" text-anchor="middle" class="badge-txt" fill="#1e40af">Growing（只加不放）</text>
+    <text x="24" y="146" class="op-lock">X-LOCK(A)</text>
+    <text x="24" y="168" class="op-lock">X-LOCK(B)</text>
+    <text x="24" y="190" class="op">R(A); W(A=900)</text>
+
+    <!-- Lock point divider -->
+    <line x1="16" y1="204" x2="170" y2="204" class="phase-line"/>
+    <rect x="18" y="210" width="146" height="20" class="badge-amber"/>
+    <text x="91" y="224" text-anchor="middle" class="badge-txt" fill="#92400e">Shrinking（只放不加）</text>
+    <text x="20" y="248" class="op-unlock">UNLOCK(A) 未提交即放</text>
+
+    <!-- T2 reads uncommitted A -->
+    <text x="190" y="274" class="op-lock">X-LOCK(A) 获批!</text>
+    <text x="190" y="296" class="op-err">R(A)=900 (脏读!)</text>
+    <text x="190" y="318" class="op">W(A=...); 继续计算</text>
+
+    <!-- T1 aborts -->
+    <rect x="18" y="340" width="144" height="26" class="badge-red"/>
+    <text x="90" y="357" text-anchor="middle" class="op-err">T1 ABORT! 回滚 A</text>
+
+    <!-- T2 forced abort -->
+    <rect x="188" y="376" width="152" height="42" class="badge-red"/>
+    <text x="264" y="394" text-anchor="middle" class="op-err">T2 被迫级联回滚!</text>
+    <text x="264" y="411" text-anchor="middle" class="note">Cascading Abort</text>
+
+    <path d="M 162 244 Q 180 250 186 266" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+    <path d="M 162 356 Q 178 368 186 384" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+    <!-- Diagnosis box -->
+    <rect x="16" y="444" width="324" height="92" class="badge-amber"/>
+    <text x="28" y="466" class="badge-txt" fill="#92400e">成功之处与残余隐患</text>
+    <text x="28" y="488" class="note">• 锁点(Lock Point)决定唯一串行化顺序</text>
+    <text x="28" y="508" class="note">• 若无回滚，转账例中 T2 在 B 阻塞，输出 $2000</text>
+    <text x="28" y="528" class="note">• 但 Shrinking 提前放 X 锁 → 脏读与级联回滚</text>
+  </g>
+
+  <!-- ==================== PANEL 3: Strong Strict 2PL ==================== -->
+  <g transform="translate(780, 80)">
+    <rect x="0" y="0" width="356" height="552" class="card"/>
+    <path d="M 12 0 H 344 Q 356 0 356 12 V 64 H 0 V 12 Q 0 0 12 0 Z" class="card-hdr-green"/>
+    <text x="178" y="28" text-anchor="middle" class="hdr-txt" fill="#065f46">③ 强严格两阶段锁 (SS2PL / Rigorous)</text>
+    <text x="178" y="49" text-anchor="middle" class="hdr-sub">全部 S/X 锁持至 COMMIT/ABORT 统一释放</text>
+
+    <text x="90" y="90" text-anchor="middle" class="col-lbl">T1（转账）</text>
+    <text x="266" y="90" text-anchor="middle" class="col-lbl">T2（汇总 A+B）</text>
+    <line x1="16" y1="100" x2="340" y2="100" class="div-line"/>
+    <line x1="178" y1="74" x2="178" y2="430" class="div-line"/>
+
+    <!-- T1 holds all locks -->
+    <text x="24" y="126" class="op-lock">X-LOCK(A)</text>
+    <text x="24" y="148" class="op">R(A)=1000; W(A=900)</text>
+    <text x="24" y="172" class="op-lock">X-LOCK(B)</text>
+    <text x="24" y="194" class="op">R(B)=1000; W(B=1100)</text>
+
+    <!-- T2 blocked -->
+    <rect x="188" y="160" width="152" height="44" class="badge-amber"/>
+    <text x="264" y="178" text-anchor="middle" class="op-unlock">S-LOCK(A) 阻塞!</text>
+    <text x="264" y="196" text-anchor="middle" class="note">无法读未提交修改</text>
+
+    <!-- T1 commits and releases all -->
+    <rect x="18" y="220" width="146" height="44" class="badge-green"/>
+    <text x="91" y="238" text-anchor="middle" class="op-ok">T1 COMMIT / ABORT</text>
+    <text x="91" y="256" text-anchor="middle" class="op-ok">统一 UNLOCK(A, B)</text>
+
+    <!-- T2 unblocks -->
+    <path d="M 164 244 Q 178 256 186 276" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+    <text x="190" y="286" class="op-lock">S-LOCK(A) 唤醒获批</text>
+    <text x="190" y="308" class="op">R(A) = 900</text>
+    <text x="190" y="330" class="op-lock">S-LOCK(B) 获批</text>
+    <text x="190" y="352" class="op">R(B) = 1100</text>
+    <text x="190" y="376" class="op-ok">ECHO A+B = 2000 ✓</text>
+    <text x="190" y="400" class="op-ok">COMMIT; UNLOCK(A,B)</text>
+
+    <!-- Diagnosis box -->
+    <rect x="16" y="444" width="324" height="92" class="badge-green"/>
+    <text x="28" y="466" class="badge-txt" fill="#065f46">工业界标准：可串行化 + 严格调度</text>
+    <text x="28" y="488" class="note">• 零脏读、零级联回滚（Strict Schedule）</text>
+    <text x="28" y="508" class="note">• 回滚只需覆盖恢复原值，且无需 SQL 写 UNLOCK</text>
+    <text x="28" y="528" class="note">• 代价：并发度受限 + 仍可能产生死锁（需另解）</text>
+  </g>
+</svg>
