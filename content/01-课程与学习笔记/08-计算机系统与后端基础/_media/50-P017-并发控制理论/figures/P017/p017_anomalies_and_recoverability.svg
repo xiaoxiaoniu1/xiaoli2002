@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 20px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .card-hdr-rw { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .card-hdr-wr { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.2; }
+      .card-hdr-ww { fill: #faf5ff; stroke: #d8b4fe; stroke-width: 1.2; }
+      .chdr-text { font: 700 15px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .chdr-sub { font: 600 12px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .lane-lbl { font: 700 13px "SF Mono", "Menlo", monospace; fill: #1e293b; }
+      .op-box-t1 { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.3; rx: 6; }
+      .op-box-t2 { fill: #fef3c7; stroke: #d97706; stroke-width: 1.3; rx: 6; }
+      .op-box-err { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.6; rx: 6; }
+      .op-box-ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.3; rx: 6; }
+      .op-txt { font: 600 12px "SF Mono", "Menlo", "PingFang SC", monospace; fill: #0f172a; }
+      .op-txt-err { font: 700 12px "SF Mono", "Menlo", "PingFang SC", monospace; fill: #991b1b; }
+      .conflict-lbl { font: 700 11px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #dc2626; }
+      .verdict-box { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.2; rx: 8; }
+      .verdict-txt { font: 600 12px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #991b1b; }
+      .verdict-sub { font: 400 11.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #7f1d1d; }
+      .time-axis { stroke: #94a3b8; stroke-width: 1.4; stroke-dasharray: 4 3; }
+      .arrow-red { stroke: #dc2626; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="490" rx="14"/>
+  <text class="title" x="28" y="36">三类核心读写并发异常与可恢复性危机（据课堂数值精确重绘）</text>
+  <text class="subtitle" x="28" y="57">横轴区分并发事务 T1 / T2，纵轴为时间向下推进；红色箭头标出跨事务冲突方向与异常触发点</text>
+
+  <!-- ==================== CARD 1: RW Unrepeatable Read ==================== -->
+  <rect class="card" x="24" y="74" width="344" height="396"/>
+  <rect class="card-hdr-rw" x="24" y="74" width="344" height="52" rx="12"/>
+  <rect x="24" y="114" width="344" height="12" fill="#eff6ff"/>
+  <line x1="24" y1="126" x2="368" y2="126" stroke="#93c5fd" stroke-width="1"/>
+  <text class="chdr-text" x="40" y="97">1. 读-写冲突 (R-W)：不可重复读</text>
+  <text class="chdr-sub" x="40" y="116">Unrepeatable Read · 初态 A = $10</text>
+
+  <!-- Time arrow -->
+  <line class="time-axis" x1="42" y1="146" x2="42" y2="380" marker-end="url(#arrGray)"/>
+  <text class="lane-lbl" x="108" y="148">T1</text>
+  <text class="lane-lbl" x="256" y="148">T2</text>
+
+  <!-- T1 R(A)=$10 -->
+  <rect class="op-box-t1" x="62" y="160" width="126" height="30"/>
+  <text class="op-txt" x="125" y="180" text-anchor="middle">R(A) → $10</text>
+
+  <!-- T2 R(A), W(A)=$19, COMMIT -->
+  <rect class="op-box-t2" x="212" y="200" width="136" height="30"/>
+  <text class="op-txt" x="280" y="220" text-anchor="middle">R(A) → $10</text>
+
+  <rect class="op-box-t2" x="212" y="240" width="136" height="30"/>
+  <text class="op-txt" x="280" y="260" text-anchor="middle">W(A) ← $19</text>
+
+  <rect class="op-box-ok" x="212" y="280" width="136" height="28"/>
+  <text class="op-txt" x="280" y="299" text-anchor="middle">COMMIT</text>
+
+  <!-- T1 R(A)=$19, COMMIT -->
+  <rect class="op-box-err" x="62" y="318" width="126" height="30"/>
+  <text class="op-txt-err" x="125" y="338" text-anchor="middle">R(A) → $19 !</text>
+
+  <rect class="op-box-ok" x="62" y="356" width="126" height="26"/>
+  <text class="op-txt" x="125" y="373" text-anchor="middle">COMMIT</text>
+
+  <!-- Conflict Arrows -->
+  <path class="arrow-red" d="M 188 175 C 204 185, 200 232, 210 250" marker-end="url(#arrRed)"/>
+  <text class="conflict-lbl" x="155" y="218">R-W</text>
+  <path class="arrow-red" d="M 212 262 C 192 276, 198 312, 188 330" marker-end="url(#arrRed)"/>
+  <text class="conflict-lbl" x="155" y="302">W-R</text>
+
+  <!-- Verdict -->
+  <rect class="verdict-box" x="38" y="396" width="316" height="60"/>
+  <text class="verdict-txt" x="50" y="416">后果：同一事务 T1 两次读 A 得到 $10 ≠ $19</text>
+  <text class="verdict-sub" x="50" y="435">依赖图形成双向环 T1 ↔ T2，违反隔离性；</text>
+  <text class="verdict-sub" x="50" y="450">在任何串行调度中都不可能出现同一值突变。</text>
+
+  <!-- ==================== CARD 2: WR Dirty Read & Cascading Abort ==================== -->
+  <rect class="card" x="388" y="74" width="344" height="396"/>
+  <rect class="card-hdr-wr" x="388" y="74" width="344" height="52" rx="12"/>
+  <rect x="388" y="114" width="344" height="12" fill="#fef2f2"/>
+  <line x1="388" y1="126" x2="732" y2="126" stroke="#fca5a5" stroke-width="1"/>
+  <text class="chdr-text" x="404" y="97">2. 写-读冲突 (W-R)：脏读与不可恢复</text>
+  <text class="chdr-sub" x="404" y="116">Dirty Read · 初态 A = $10</text>
+
+  <line class="time-axis" x1="406" y1="146" x2="406" y2="380" marker-end="url(#arrGray)"/>
+  <text class="lane-lbl" x="472" y="148">T1</text>
+  <text class="lane-lbl" x="620" y="148">T2</text>
+
+  <rect class="op-box-t1" x="426" y="160" width="126" height="30"/>
+  <text class="op-txt" x="489" y="180" text-anchor="middle">R(A) → $10</text>
+
+  <rect class="op-box-t1" x="426" y="198" width="126" height="30"/>
+  <text class="op-txt" x="489" y="218" text-anchor="middle">W(A) ← $12</text>
+
+  <rect class="op-box-err" x="576" y="238" width="136" height="30"/>
+  <text class="op-txt-err" x="644" y="258" text-anchor="middle">R(A) → $12 脏!</text>
+
+  <rect class="op-box-t2" x="576" y="276" width="136" height="30"/>
+  <text class="op-txt" x="644" y="296" text-anchor="middle">W(A) ← $14</text>
+
+  <rect class="op-box-ok" x="576" y="314" width="136" height="28"/>
+  <text class="op-txt" x="644" y="333" text-anchor="middle">COMMIT (已对外)</text>
+
+  <rect class="op-box-err" x="426" y="352" width="126" height="30"/>
+  <text class="op-txt-err" x="489" y="372" text-anchor="middle">ROLLBACK !</text>
+
+  <path class="arrow-red" d="M 552 213 C 566 218, 566 244, 574 252" marker-end="url(#arrRed)"/>
+  <text class="conflict-lbl" x="526" y="249">W-R</text>
+  <text class="conflict-lbl" x="434" y="344">已撤销 $12 写入</text>
+
+  <rect class="verdict-box" x="402" y="396" width="316" height="60"/>
+  <text class="verdict-txt" x="414" y="416">后果：T2 基于不存在的 $12 算出 $14 并提交</text>
+  <text class="verdict-sub" x="414" y="435">① 若 T2 已 COMMIT：调度不可恢复 (Unrecoverable)；</text>
+  <text class="verdict-sub" x="414" y="450">② 若 T2 尚未提交：被迫级联回滚 (Cascading Abort)。</text>
+
+  <!-- ==================== CARD 3: WW Lost Update ==================== -->
+  <rect class="card" x="752" y="74" width="344" height="396"/>
+  <rect class="card-hdr-ww" x="752" y="74" width="344" height="52" rx="12"/>
+  <rect x="752" y="114" width="344" height="12" fill="#faf5ff"/>
+  <line x1="752" y1="126" x2="1096" y2="126" stroke="#d8b4fe" stroke-width="1"/>
+  <text class="chdr-text" x="768" y="97">3. 写-写冲突 (W-W)：丢失更新</text>
+  <text class="chdr-sub" x="768" y="116">Lost Update · 覆盖未提交事务数据</text>
+
+  <line class="time-axis" x1="770" y1="146" x2="770" y2="380" marker-end="url(#arrGray)"/>
+  <text class="lane-lbl" x="836" y="148">T1</text>
+  <text class="lane-lbl" x="984" y="148">T2</text>
+
+  <rect class="op-box-t1" x="790" y="162" width="126" height="30"/>
+  <text class="op-txt" x="853" y="182" text-anchor="middle">W(A) ← $10</text>
+
+  <rect class="op-box-err" x="940" y="204" width="136" height="30"/>
+  <text class="op-txt-err" x="1008" y="224" text-anchor="middle">W(A) ← $19</text>
+
+  <rect class="op-box-t2" x="940" y="244" width="136" height="30"/>
+  <text class="op-txt" x="1008" y="264" text-anchor="middle">W(B) ← Bob</text>
+
+  <rect class="op-box-ok" x="940" y="284" width="136" height="28"/>
+  <text class="op-txt" x="1008" y="303" text-anchor="middle">COMMIT</text>
+
+  <rect class="op-box-err" x="790" y="320" width="126" height="30"/>
+  <text class="op-txt-err" x="853" y="340" text-anchor="middle">W(B) ← Alice</text>
+
+  <rect class="op-box-ok" x="790" y="356" width="126" height="26"/>
+  <text class="op-txt" x="853" y="373" text-anchor="middle">COMMIT</text>
+
+  <path class="arrow-red" d="M 916 177 C 930 185, 928 206, 938 216" marker-end="url(#arrRed)"/>
+  <text class="conflict-lbl" x="875" y="218">W-W(A)</text>
+
+  <path class="arrow-red" d="M 940 262 C 924 278, 928 316, 918 332" marker-end="url(#arrRed)"/>
+  <text class="conflict-lbl" x="875" y="308">W-W(B)</text>
+
+  <rect class="verdict-box" x="766" y="396" width="316" height="60"/>
+  <text class="verdict-txt" x="778" y="416">后果：终态拼凑出 A = $19, B = Alice</text>
+  <text class="verdict-sub" x="778" y="435">合法串行终态只能是 ($10, Alice) 或 ($19, Bob)；</text>
+  <text class="verdict-sub" x="778" y="450">T1 与 T2 的写操作交叉覆盖，破坏了数据一致性。</text>
+</svg>

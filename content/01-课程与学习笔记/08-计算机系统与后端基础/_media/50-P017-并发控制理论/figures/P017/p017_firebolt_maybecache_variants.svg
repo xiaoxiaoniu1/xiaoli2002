@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 20px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .chdr { font: 700 14.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .csub { font: 500 12px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .op-normal { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; rx: 6; }
+      .op-cache { fill: #dcfce7; stroke: #16a34a; stroke-width: 2; rx: 6; }
+      .op-miss { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.8; stroke-dasharray: 4 2; rx: 6; }
+      .op-skip { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 4 3; rx: 6; }
+      .op-filter { fill: #fef3c7; stroke: #d97706; stroke-width: 1.6; rx: 6; }
+      .op-txt { font: 600 11.5px "SF Mono", "PingFang SC", monospace; fill: #0f172a; }
+      .op-txt-skip { font: 500 11px "SF Mono", "PingFang SC", monospace; fill: #94a3b8; text-decoration: line-through; }
+      .op-txt-hit { font: 700 11.5px "SF Mono", "PingFang SC", monospace; fill: #166534; }
+      .op-txt-miss { font: 700 11.5px "SF Mono", "PingFang SC", monospace; fill: #991b1b; }
+      .line-flow { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .line-skip { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .badge-hit { fill: #16a34a; rx: 5; }
+      .badge-miss { fill: #dc2626; rx: 5; }
+      .badge-txt { font: 700 10.5px "PingFang SC", sans-serif; fill: #ffffff; }
+      .note-box { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.2; rx: 8; }
+      .note-txt { font: 500 11.5px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #14532d; }
+    </style>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrLight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cbd5e1"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="460" rx="14"/>
+  <text class="title" x="28" y="36">Firebolt MaybeCache 跨查询子结果复用机制（据嘉宾分享三阶段查询重绘）</text>
+  <text class="subtitle" x="28" y="57">不仅缓存顶层最终结果，还缓存算子输出与 Hash Join 内部哈希表；向量化块流转发时顺手留存，几乎零额外计算开销</text>
+
+  <!-- ==================== PANEL 1: Run 2 Exact Hit ==================== -->
+  <rect class="card" x="24" y="74" width="344" height="366"/>
+  <text class="chdr" x="40" y="99">场景一：重复查询（Run 2）</text>
+  <text class="csub" x="40" y="118">顶层 MaybeCache 直接命中，整棵执行树跳过</text>
+
+  <!-- Nodes top to bottom -->
+  <rect class="op-cache" x="116" y="136" width="160" height="32"/>
+  <text class="op-txt-hit" x="196" y="157" text-anchor="middle">MaybeCache (Top)</text>
+  <rect class="badge-hit" x="282" y="142" width="54" height="20"/>
+  <text class="badge-txt" x="309" y="156" text-anchor="middle">HIT!</text>
+
+  <rect class="op-skip" x="116" y="184" width="160" height="28"/>
+  <text class="op-txt-skip" x="196" y="202" text-anchor="middle">Projection (AVG)</text>
+
+  <rect class="op-skip" x="116" y="226" width="160" height="28"/>
+  <text class="op-txt-skip" x="196" y="244" text-anchor="middle">Aggregate (SUM, CNT)</text>
+
+  <rect class="op-skip" x="116" y="268" width="160" height="28"/>
+  <text class="op-txt-skip" x="196" y="286" text-anchor="middle">HashJoin (orders ⋈ rhs)</text>
+
+  <rect class="op-skip" x="44" y="314" width="114" height="28"/>
+  <text class="op-txt-skip" x="101" y="332" text-anchor="middle">Scan orders</text>
+
+  <rect class="op-skip" x="196" y="314" width="154" height="28"/>
+  <text class="op-txt-skip" x="273" y="332" text-anchor="middle">HT(nation ⋈ customer)</text>
+
+  <path class="line-skip" d="M 196 184 L 196 170" marker-end="url(#arrLight)"/>
+  <path class="line-skip" d="M 196 226 L 196 214" marker-end="url(#arrLight)"/>
+  <path class="line-skip" d="M 196 268 L 196 256" marker-end="url(#arrLight)"/>
+  <path class="line-skip" d="M 101 314 L 160 298" marker-end="url(#arrLight)"/>
+  <path class="line-skip" d="M 273 314 L 232 298" marker-end="url(#arrLight)"/>
+
+  <rect class="note-box" x="40" y="362" width="312" height="62"/>
+  <text class="note-txt" x="52" y="382">• Run 1 首次执行时顺带缓存顶层结果 + 两张哈希表</text>
+  <text class="note-txt" x="52" y="400">• Run 2 相同查询直接由顶层 MaybeCache 零计算返回</text>
+  <text class="note-txt" x="52" y="416">• 等价于传统 Result Cache，仅限完全相同的查询</text>
+
+  <!-- ==================== PANEL 2: Run 3 Filter Pushdown ==================== -->
+  <rect class="card" x="388" y="74" width="344" height="366"/>
+  <text class="chdr" x="404" y="99">场景二：新增订单日期过滤（Run 3）</text>
+  <text class="csub" x="404" y="118">顶层未命中，但右子树哈希表局部命中 → ~5× 加速</text>
+
+  <rect class="op-miss" x="480" y="136" width="160" height="32"/>
+  <text class="op-txt-miss" x="560" y="157" text-anchor="middle">MaybeCache (Top)</text>
+  <rect class="badge-miss" x="646" y="142" width="54" height="20"/>
+  <text class="badge-txt" x="673" y="156" text-anchor="middle">MISS</text>
+
+  <rect class="op-normal" x="480" y="184" width="160" height="28"/>
+  <text class="op-txt" x="560" y="202" text-anchor="middle">Projection + Aggregate</text>
+
+  <rect class="op-normal" x="480" y="228" width="160" height="28"/>
+  <text class="op-txt" x="560" y="246" text-anchor="middle">HashJoin (Probe)</text>
+
+  <!-- Left branch: new filter on orders -->
+  <rect class="op-filter" x="402" y="276" width="130" height="30"/>
+  <text class="op-txt" x="467" y="295" text-anchor="middle">Filter(o_date)</text>
+  <rect class="op-normal" x="402" y="318" width="130" height="26"/>
+  <text class="op-txt" x="467" y="335" text-anchor="middle">Scan orders</text>
+
+  <!-- Right branch: CACHED HashTable! -->
+  <rect class="op-cache" x="556" y="276" width="160" height="30"/>
+  <text class="op-txt-hit" x="636" y="295" text-anchor="middle">Cached HashTable</text>
+  <rect class="badge-hit" x="662" y="256" width="54" height="18"/>
+  <text class="badge-txt" x="689" y="269" text-anchor="middle">HIT!</text>
+
+  <rect class="op-skip" x="556" y="318" width="160" height="26"/>
+  <text class="op-txt-skip" x="636" y="335" text-anchor="middle">Scan nation / customer</text>
+
+  <path class="line-flow" d="M 560 184 L 560 170" marker-end="url(#arrDark)"/>
+  <path class="line-flow" d="M 560 228 L 560 214" marker-end="url(#arrDark)"/>
+  <path class="line-flow" d="M 467 276 L 524 258" marker-end="url(#arrDark)"/>
+  <path class="line-flow" d="M 467 318 L 467 308" marker-end="url(#arrDark)"/>
+  <path class="line-flow" d="M 636 276 L 596 258" marker-end="url(#arrDark)"/>
+  <path class="line-skip" d="M 636 318 L 636 308" marker-end="url(#arrLight)"/>
+
+  <rect class="note-box" x="404" y="362" width="312" height="62"/>
+  <text class="note-txt" x="416" y="382">• 仅左支 Scan orders 需按新条件重扫并探测哈希表</text>
+  <text class="note-txt" x="416" y="400">• 右支 nation ⋈ customer 扫描与建表全部省略</text>
+  <text class="note-txt" x="416" y="416">• 体现“缓存算子内部结构 (HashTable)”的巨大威力</text>
+
+  <!-- ==================== PANEL 3: Run 4 Projection Pushdown ==================== -->
+  <rect class="card" x="752" y="74" width="344" height="366"/>
+  <text class="chdr" x="768" y="99">场景三：改写顶层投影（Run 4）</text>
+  <text class="csub" x="768" y="118">AVG 改为 SUM/COUNT → MaybeCache 自动下推复用</text>
+
+  <rect class="op-filter" x="844" y="136" width="164" height="30"/>
+  <text class="op-txt" x="926" y="155" text-anchor="middle">Proj (SUM / COUNT)</text>
+
+  <rect class="op-cache" x="836" y="184" width="180" height="32"/>
+  <text class="op-txt-hit" x="926" y="205" text-anchor="middle">MaybeCache (下推至此)</text>
+  <rect class="badge-hit" x="1022" y="190" width="54" height="20"/>
+  <text class="badge-txt" x="1049" y="204" text-anchor="middle">HIT!</text>
+
+  <rect class="op-skip" x="844" y="234" width="164" height="28"/>
+  <text class="op-txt-skip" x="926" y="252" text-anchor="middle">Aggregate (SUM, CNT)</text>
+
+  <rect class="op-skip" x="844" y="274" width="164" height="28"/>
+  <text class="op-txt-skip" x="926" y="292" text-anchor="middle">HashJoin (orders ⋈ rhs)</text>
+
+  <rect class="op-skip" x="844" y="314" width="164" height="28"/>
+  <text class="op-txt-skip" x="926" y="332" text-anchor="middle">Scans &amp; HashTables</text>
+
+  <path class="line-flow" d="M 926 184 L 926 168" marker-end="url(#arrDark)"/>
+  <path class="line-skip" d="M 926 234 L 926 218" marker-end="url(#arrLight)"/>
+  <path class="line-skip" d="M 926 274 L 926 264" marker-end="url(#arrLight)"/>
+  <path class="line-skip" d="M 926 314 L 926 304" marker-end="url(#arrLight)"/>
+
+  <rect class="note-box" x="768" y="362" width="312" height="62"/>
+  <text class="note-txt" x="780" y="382">• 优化器识别 Projection 保持基数不变，将缓存下推</text>
+  <text class="note-txt" x="780" y="400">• 整棵聚合与三表连接子树全部命中并跳过重算</text>
+  <text class="note-txt" x="780" y="416">• 仅需对缓存的聚合行执行一次轻量的除法投影</text>
+</svg>

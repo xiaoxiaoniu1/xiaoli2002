@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 20px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .hdr1 { fill: #fef2f2; stroke: #fca5a5; }
+      .hdr2 { fill: #ecfdf5; stroke: #6ee7b7; }
+      .hdr3 { fill: #eff6ff; stroke: #93c5fd; }
+      .chdr { font: 700 15px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .csub { font: 600 12px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .seq-box { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; rx: 8; }
+      .seq-txt { font: 500 12px "SF Mono", "Menlo", "PingFang SC", monospace; fill: #1e293b; }
+      .node-blue { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; }
+      .node-amber { fill: #fef3c7; stroke: #d97706; stroke-width: 2; }
+      .node-purple { fill: #f3e8ff; stroke: #7c3aed; stroke-width: 2; }
+      .node-txt { font: 700 15px "SF Mono", "Menlo", monospace; fill: #0f172a; }
+      .edge-red { stroke: #dc2626; stroke-width: 2.2; fill: none; }
+      .edge-green { stroke: #16a34a; stroke-width: 2.2; fill: none; }
+      .edge-gray { stroke: #64748b; stroke-width: 1.8; fill: none; }
+      .elbl-red { font: 700 11.5px "SF Mono", "PingFang SC", monospace; fill: #b91c1c; }
+      .elbl-green { font: 700 11.5px "SF Mono", "PingFang SC", monospace; fill: #15803d; }
+      .elbl-gray { font: 600 11px "SF Mono", "PingFang SC", monospace; fill: #475569; }
+      .box-no { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.2; rx: 8; }
+      .box-yes { fill: #f0fdf4; stroke: #22c55e; stroke-width: 1.2; rx: 8; }
+      .box-view { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; rx: 8; }
+      .v-title-no { font: 700 12.5px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #991b1b; }
+      .v-title-yes { font: 700 12.5px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #166534; }
+      .v-title-view { font: 700 12.5px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #1e40af; }
+      .v-txt { font: 400 11.5px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #334155; }
+    </style>
+    <marker id="mRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="mGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="mGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="520" rx="14"/>
+  <text class="title" x="28" y="36">依赖图判环与“冲突可串行 vs 视图可串行”核心对照（据课堂三例重绘）</text>
+  <text class="subtitle" x="28" y="57">建图规则：事务 Ti 的操作 Oi 与 Tj 的 Oj 冲突且 Oi 在前，则连有向边 Ti → Tj；无环 (DAG) 当且仅当冲突可串行化</text>
+
+  <!-- ==================== PANEL 1: Example #1 Cycle ==================== -->
+  <rect class="card" x="24" y="74" width="344" height="424"/>
+  <rect class="hdr1" x="24" y="74" width="344" height="52" rx="12"/>
+  <rect x="24" y="114" width="344" height="12" fill="#fef2f2"/>
+  <line x1="24" y1="126" x2="368" y2="126" stroke="#fca5a5" stroke-width="1"/>
+  <text class="chdr" x="40" y="97">案例一：依赖图存在有向环</text>
+  <text class="csub" x="40" y="116">Example #1 · 恶性交错（总额少 $6）</text>
+
+  <rect class="seq-box" x="40" y="140" width="312" height="72"/>
+  <text class="seq-txt" x="52" y="160">1. T1: R(A), W(A)</text>
+  <text class="seq-txt" x="52" y="180">2. T2: R(A), W(A), R(B), W(B), COMMIT</text>
+  <text class="seq-txt" x="52" y="200">3. T1: R(B), W(B), COMMIT</text>
+
+  <!-- Dependency Graph: T1 <-> T2 -->
+  <circle class="node-blue" cx="116" cy="296" r="28"/>
+  <text class="node-txt" x="116" y="302" text-anchor="middle">T1</text>
+
+  <circle class="node-amber" cx="276" cy="296" r="28"/>
+  <text class="node-txt" x="276" y="302" text-anchor="middle">T2</text>
+
+  <path class="edge-red" d="M 140 278 Q 196 242 250 276" marker-end="url(#mRed)"/>
+  <text class="elbl-red" x="196" y="250" text-anchor="middle">A (R-W / W-R / W-W)</text>
+
+  <path class="edge-red" d="M 252 314 Q 196 350 142 316" marker-end="url(#mRed)"/>
+  <text class="elbl-red" x="196" y="352" text-anchor="middle">B (R-W / W-R / W-W)</text>
+
+  <rect class="box-no" x="40" y="382" width="312" height="100"/>
+  <text class="v-title-no" x="54" y="404">判定结果：非冲突可串行（亦非视图可串行）</text>
+  <text class="v-txt" x="54" y="425">• 环路：T1 → T2 → T1，互相依赖对方输出</text>
+  <text class="v-txt" x="54" y="444">• T1 必须在 T2 前改 A，又必须在 T2 后改 B</text>
+  <text class="v-txt" x="54" y="463">• 无法通过交换相邻非冲突操作化为任何串行序</text>
+
+  <!-- ==================== PANEL 2: Example #2 Acyclic DAG ==================== -->
+  <rect class="card" x="388" y="74" width="344" height="424"/>
+  <rect class="hdr2" x="388" y="74" width="344" height="52" rx="12"/>
+  <rect x="388" y="114" width="344" height="12" fill="#ecfdf5"/>
+  <line x1="388" y1="126" x2="732" y2="126" stroke="#6ee7b7" stroke-width="1"/>
+  <text class="chdr" x="404" y="97">案例二：三事务无环 DAG</text>
+  <text class="csub" x="404" y="116">Example #2 · 启动顺序 ≠ 等价串行序</text>
+
+  <rect class="seq-box" x="404" y="140" width="312" height="86"/>
+  <text class="seq-txt" x="416" y="159">1. T1: BEGIN, R(A), W(A)</text>
+  <text class="seq-txt" x="416" y="177">2. T3: BEGIN, R(A), W(A), COMMIT</text>
+  <text class="seq-txt" x="416" y="195">3. T2: BEGIN, R(B), W(B), COMMIT</text>
+  <text class="seq-txt" x="416" y="213">4. T1: R(B), W(B), COMMIT</text>
+
+  <!-- DAG: T2 -> T1 -> T3 -->
+  <circle class="node-amber" cx="446" cy="300" r="26"/>
+  <text class="node-txt" x="446" y="306" text-anchor="middle">T2</text>
+
+  <circle class="node-blue" cx="560" cy="300" r="26"/>
+  <text class="node-txt" x="560" y="306" text-anchor="middle">T1</text>
+
+  <circle class="node-purple" cx="674" cy="300" r="26"/>
+  <text class="node-txt" x="674" y="306" text-anchor="middle">T3</text>
+
+  <path class="edge-green" d="M 474 300 L 530 300" marker-end="url(#mGreen)"/>
+  <text class="elbl-green" x="502" y="288" text-anchor="middle">对象 B</text>
+
+  <path class="edge-green" d="M 588 300 L 644 300" marker-end="url(#mGreen)"/>
+  <text class="elbl-green" x="616" y="288" text-anchor="middle">对象 A</text>
+
+  <text class="csub" x="560" y="346" text-anchor="middle">拓扑排序唯一：T2 → T1 → T3</text>
+
+  <rect class="box-yes" x="404" y="382" width="312" height="100"/>
+  <text class="v-title-yes" x="418" y="404">判定结果：冲突可串行化 (Conflict Serializable)</text>
+  <text class="v-txt" x="418" y="425">• 依赖图无环 (DAG)，拓扑序即等价串行序</text>
+  <text class="v-txt" x="418" y="444">• 易错点：T3 在现实时间中早于 T2 启动并提交，</text>
+  <text class="v-txt" x="418" y="463">  但逻辑串行序里 T3 必须排在 T2 之后！</text>
+
+  <!-- ==================== PANEL 3: Blind Write Counterexample ==================== -->
+  <rect class="card" x="752" y="74" width="344" height="424"/>
+  <rect class="hdr3" x="752" y="74" width="344" height="52" rx="12"/>
+  <rect x="752" y="114" width="344" height="12" fill="#eff6ff"/>
+  <line x1="752" y1="126" x2="1096" y2="126" stroke="#93c5fd" stroke-width="1"/>
+  <text class="chdr" x="768" y="97">案例三：盲写反例 (Blind Write)</text>
+  <text class="csub" x="768" y="116">冲突图有环，但严格视图可串行化！</text>
+
+  <rect class="seq-box" x="768" y="140" width="312" height="72"/>
+  <text class="seq-txt" x="780" y="159">调度 S：T1: R(A) → T2: W(A) (盲写)</text>
+  <text class="seq-txt" x="822" y="179">→ T1: W(A) → T3: W(A) (盲写)</text>
+  <text class="seq-txt" x="822" y="199">→ T1, T2, T3 全部 COMMIT</text>
+
+  <!-- Conflict graph showing T1 <-> T2 and both -> T3 -->
+  <circle class="node-blue" cx="816" cy="300" r="24"/>
+  <text class="node-txt" x="816" y="306" text-anchor="middle">T1</text>
+
+  <circle class="node-amber" cx="932" cy="300" r="24"/>
+  <text class="node-txt" x="932" y="306" text-anchor="middle">T2</text>
+
+  <circle class="node-purple" cx="1044" cy="300" r="24"/>
+  <text class="node-txt" x="1044" y="306" text-anchor="middle">T3</text>
+
+  <!-- T1 <-> T2 red cycle -->
+  <path class="edge-red" d="M 838 286 Q 874 264 910 286" marker-end="url(#mRed)"/>
+  <text class="elbl-red" x="874" y="268" text-anchor="middle">R-W(A)</text>
+
+  <path class="edge-red" d="M 910 314 Q 874 338 838 314" marker-end="url(#mRed)"/>
+  <text class="elbl-red" x="874" y="344" text-anchor="middle">W-W(A)</text>
+
+  <!-- T2 -> T3 and T1 -> T3 -->
+  <path class="edge-gray" d="M 958 300 L 1016 300" marker-end="url(#mGray)"/>
+  <text class="elbl-gray" x="987" y="292" text-anchor="middle">W-W</text>
+  <path class="edge-gray" d="M 824 276 Q 930 196 1036 276" marker-end="url(#mGray)"/>
+  <text class="elbl-gray" x="930" y="229" text-anchor="middle">R-W / W-W(A)</text>
+
+  <rect class="box-view" x="768" y="366" width="312" height="116"/>
+  <text class="v-title-view" x="782" y="388">冲突可串行 = NO，但视图等价于 T1 → T2 → T3</text>
+  <text class="v-txt" x="782" y="408">核对视图等价三大条件（S 与串行 T1→T2→T3）：</text>
+  <text class="v-txt" x="782" y="427">① 初读 A：均为 T1 读初值</text>
+  <text class="v-txt" x="782" y="445">② 中间读：T2/T3 皆未读 A（无 read-from 差异）</text>
+  <text class="v-txt" x="782" y="463">③ 终写 A：均为 T3 覆盖最终值（判定为 NP-Complete）</text>
+</svg>
