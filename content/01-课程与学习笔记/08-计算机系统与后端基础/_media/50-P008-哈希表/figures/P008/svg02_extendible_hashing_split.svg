@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="700" viewBox="0 0 1220 700">
+
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #1a2332; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #526075; }
+    .panel-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1a2332; }
+    .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #243247; }
+    .label-bold { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #1a2332; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #4a5a70; }
+    .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; font-weight: 600; fill: #1a2332; }
+    .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #243247; }
+    .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    .red-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #c0392b; }
+    .green-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #1e7e4f; }
+    .blue-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #1d5fa7; }
+    .orange-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #b85d00; }
+  </style>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+<rect width="1220" height="700" fill="#f8fafc" rx="12"/>
+<text x="28" y="38" class="title">可扩展哈希（Extendible Hashing）完整三阶段状态追踪（MSB 前缀匹配，桶容量 = 3）</text>
+<text x="28" y="61" class="subtitle">阶段 1–2 据课堂原例重绘（并补齐原片遗漏的 000 槽指针）；阶段 3 为补充推演，完整对照 local == global 与 local &lt; global 两种分裂路径</text>
+<rect x="20" y="82" width="356" height="596" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="34" y="96" width="66" height="24" rx="5" fill="#2563eb"/>
+<text x="67" y="112" text-anchor="middle" class="badge">阶段 1</text>
+<text x="110" y="113" class="panel-title">Put B (10111) 后：桶 10 写满</text>
+<text x="36" y="138" class="small">global = 2（目录 4 槽）；桶 B2 (local=2) 达上限 3/3</text>
+<text x="76" y="187" text-anchor="middle" class="label-bold">目录(g=2)</text>
+<rect x="42" y="197" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="76" y="219" text-anchor="middle" class="mono">00</text>
+<rect x="42" y="231" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="76" y="253" text-anchor="middle" class="mono">01</text>
+<rect x="42" y="265" width="68" height="34" fill="#fef3c7" stroke="#64748b" stroke-width="1.3"/>
+<text x="76" y="287" text-anchor="middle" class="mono">10</text>
+<rect x="42" y="299" width="68" height="34" fill="#f3e8ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="76" y="321" text-anchor="middle" class="mono">11</text>
+<rect x="188" y="174" width="166" height="100" rx="7" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.8"/>
+<rect x="188" y="174" width="166" height="24" rx="6" fill="#2563eb"/>
+<text x="271.0" y="190" text-anchor="middle" class="badge">local = 1</text>
+<text x="198" y="214" class="mono-sm">K0: 00010...</text>
+<text x="198" y="236" class="mono-sm">A : 01110...</text>
+<text x="198" y="258" class="small">[空槽]</text>
+<rect x="188" y="306" width="166" height="100" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="188" y="306" width="166" height="24" rx="6" fill="#dc2626"/>
+<text x="271.0" y="322" text-anchor="middle" class="badge">local = 2</text>
+<text x="198" y="346" class="mono-sm">K1: 10101...</text>
+<text x="198" y="368" class="mono-sm">K2: 10011...</text>
+<text x="198" y="390" class="mono-sm">B : 10111...</text>
+<text x="271.0" y="421" text-anchor="middle" class="red-txt">已满！local==global</text>
+<rect x="188" y="454" width="166" height="100" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="188" y="454" width="166" height="24" rx="6" fill="#7c3aed"/>
+<text x="271.0" y="470" text-anchor="middle" class="badge">local = 2</text>
+<text x="198" y="494" class="mono-sm">K3: 11010...</text>
+<text x="198" y="516" class="small">[空槽]</text>
+<text x="198" y="538" class="small">[空槽]</text>
+<line x1="110" y1="214.0" x2="184" y2="224.0" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+<line x1="110" y1="248.0" x2="184" y2="224.0" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+<line x1="110" y1="282.0" x2="184" y2="356.0" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+<line x1="110" y1="316.0" x2="184" y2="504.0" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+<rect x="36" y="580" width="324" height="82" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="48" y="602" class="label-bold">关键不变量（目录共享）</text>
+<text x="48" y="624" class="small">每桶被 2^(global - local) 个目录槽共享：</text>
+<text x="48" y="644" class="small">• 桶 0* (ld=1)：2^(2-1)=2 个槽（00、01）共享</text>
+<rect x="396" y="82" width="396" height="596" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8"/>
+<rect x="410" y="96" width="66" height="24" rx="5" fill="#dc2626"/>
+<text x="443" y="112" text-anchor="middle" class="badge">阶段 2</text>
+<text x="486" y="113" class="panel-title">Put C (10100)：local==global → 目录翻倍</text>
+<text x="412" y="138" class="small">global 2→3（8 槽）；仅分裂满桶 10*，其余桶原地共享</text>
+<text x="450" y="172" text-anchor="middle" class="label-bold">目录(g=3)</text>
+<rect x="416" y="182" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="450" y="204" text-anchor="middle" class="mono">000</text>
+<rect x="416" y="216" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="450" y="238" text-anchor="middle" class="mono">001</text>
+<rect x="416" y="250" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="450" y="272" text-anchor="middle" class="mono">010</text>
+<rect x="416" y="284" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="450" y="306" text-anchor="middle" class="mono">011</text>
+<rect x="416" y="318" width="68" height="34" fill="#fef3c7" stroke="#64748b" stroke-width="1.3"/>
+<text x="450" y="340" text-anchor="middle" class="mono">100</text>
+<rect x="416" y="352" width="68" height="34" fill="#fef3c7" stroke="#64748b" stroke-width="1.3"/>
+<text x="450" y="374" text-anchor="middle" class="mono">101</text>
+<rect x="416" y="386" width="68" height="34" fill="#f3e8ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="450" y="408" text-anchor="middle" class="mono">110</text>
+<rect x="416" y="420" width="68" height="34" fill="#f3e8ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="450" y="442" text-anchor="middle" class="mono">111</text>
+<rect x="592" y="174" width="180" height="100" rx="7" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.8"/>
+<rect x="592" y="174" width="180" height="24" rx="6" fill="#2563eb"/>
+<text x="682.0" y="190" text-anchor="middle" class="badge">local = 1</text>
+<text x="602" y="214" class="mono-sm">K0: 00010...</text>
+<text x="602" y="236" class="mono-sm">A : 01110...</text>
+<text x="602" y="258" class="small">[空槽]</text>
+<rect x="592" y="288" width="180" height="100" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+<rect x="592" y="288" width="180" height="24" rx="6" fill="#16a34a"/>
+<text x="682.0" y="304" text-anchor="middle" class="badge">local = 3</text>
+<text x="602" y="328" class="mono-sm">K2: 10011...</text>
+<text x="602" y="350" class="small">[空槽]</text>
+<text x="602" y="372" class="small">[空槽]</text>
+<rect x="592" y="402" width="180" height="100" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+<rect x="592" y="402" width="180" height="24" rx="6" fill="#16a34a"/>
+<text x="682.0" y="418" text-anchor="middle" class="badge">local = 3</text>
+<text x="602" y="442" class="mono-sm">K1: 10101...</text>
+<text x="602" y="464" class="mono-sm">B : 10111...</text>
+<text x="602" y="486" class="mono-sm">C : 10100...</text>
+<rect x="592" y="516" width="180" height="100" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="592" y="516" width="180" height="24" rx="6" fill="#7c3aed"/>
+<text x="682.0" y="532" text-anchor="middle" class="badge">local = 2</text>
+<text x="602" y="556" class="mono-sm">K3: 11010...</text>
+<text x="602" y="578" class="small">[空槽]</text>
+<text x="602" y="600" class="small">[空槽]</text>
+<line x1="484" y1="199.0" x2="588" y2="224.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="484" y1="233.0" x2="588" y2="224.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="484" y1="267.0" x2="588" y2="224.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="484" y1="301.0" x2="588" y2="224.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="484" y1="335.0" x2="588" y2="338.0" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="484" y1="369.0" x2="588" y2="452.0" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="484" y1="403.0" x2="588" y2="566.0" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="484" y1="437.0" x2="588" y2="566.0" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<rect x="412" y="624" width="364" height="44" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="424" y="643" class="red-txt">只动 1 个桶的页数据！000~011 共 4 槽指向原 0* 桶</text>
+<text x="424" y="660" class="small">（原片 01:00:25 画面漏画了 000 箭头，此处已据原声补齐）</text>
+<rect x="812" y="82" width="388" height="596" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+<rect x="826" y="96" width="66" height="24" rx="5" fill="#16a34a"/>
+<text x="859" y="112" text-anchor="middle" class="badge">阶段 3</text>
+<text x="902" y="113" class="panel-title">补充：Put D, E → local &lt; global</text>
+<text x="828" y="138" class="small">D(00111) 填满 0*，E(01001) 溢出：ld=1 &lt; g=3 目录不翻倍！</text>
+<text x="864" y="172" text-anchor="middle" class="label-bold">目录(仍g=3)</text>
+<rect x="830" y="182" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="864" y="204" text-anchor="middle" class="mono">000</text>
+<rect x="830" y="216" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="864" y="238" text-anchor="middle" class="mono">001</text>
+<rect x="830" y="250" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="864" y="272" text-anchor="middle" class="mono">010</text>
+<rect x="830" y="284" width="68" height="34" fill="#eff6ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="864" y="306" text-anchor="middle" class="mono">011</text>
+<rect x="830" y="318" width="68" height="34" fill="#fef3c7" stroke="#64748b" stroke-width="1.3"/>
+<text x="864" y="340" text-anchor="middle" class="mono">100</text>
+<rect x="830" y="352" width="68" height="34" fill="#fef3c7" stroke="#64748b" stroke-width="1.3"/>
+<text x="864" y="374" text-anchor="middle" class="mono">101</text>
+<rect x="830" y="386" width="68" height="34" fill="#f3e8ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="864" y="408" text-anchor="middle" class="mono">110</text>
+<rect x="830" y="420" width="68" height="34" fill="#f3e8ff" stroke="#64748b" stroke-width="1.3"/>
+<text x="864" y="442" text-anchor="middle" class="mono">111</text>
+<rect x="1000" y="590" width="182" height="44" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="1091" y="608" text-anchor="middle" class="small" style="fill:#6d28d9;font-weight:700">local=2 | K3: 11010...</text>
+<text x="1091" y="626" text-anchor="middle" class="small">（110、111 仍共享此桶）</text>
+<rect x="1000" y="166" width="182" height="100" rx="7" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+<rect x="1000" y="166" width="182" height="24" rx="6" fill="#0284c7"/>
+<text x="1091.0" y="182" text-anchor="middle" class="badge">local = 2</text>
+<text x="1010" y="206" class="mono-sm">K0: 00010...</text>
+<text x="1010" y="228" class="mono-sm">D : 00111...</text>
+<text x="1010" y="250" class="small">[空槽]</text>
+<rect x="1000" y="272" width="182" height="100" rx="7" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+<rect x="1000" y="272" width="182" height="24" rx="6" fill="#0284c7"/>
+<text x="1091.0" y="288" text-anchor="middle" class="badge">local = 2</text>
+<text x="1010" y="312" class="mono-sm">A : 01110...</text>
+<text x="1010" y="334" class="mono-sm">E : 01001...</text>
+<text x="1010" y="356" class="small">[空槽]</text>
+<rect x="1000" y="378" width="182" height="100" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+<rect x="1000" y="378" width="182" height="24" rx="6" fill="#64748b"/>
+<text x="1091.0" y="394" text-anchor="middle" class="badge">local = 3</text>
+<text x="1010" y="418" class="mono-sm">K2: 10011...</text>
+<text x="1010" y="440" class="small">[空槽]</text>
+<text x="1010" y="462" class="small">[空槽]</text>
+<rect x="1000" y="484" width="182" height="100" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+<rect x="1000" y="484" width="182" height="24" rx="6" fill="#64748b"/>
+<text x="1091.0" y="500" text-anchor="middle" class="badge">local = 3</text>
+<text x="1010" y="524" class="mono-sm">K1: 10101...</text>
+<text x="1010" y="546" class="mono-sm">B : 10111...</text>
+<text x="1010" y="568" class="mono-sm">C : 10100...</text>
+<line x1="898" y1="199.0" x2="996" y2="216.0" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="898" y1="233.0" x2="996" y2="216.0" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="898" y1="267.0" x2="996" y2="322.0" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="898" y1="301.0" x2="996" y2="322.0" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="898" y1="335.0" x2="996" y2="428.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="898" y1="369.0" x2="996" y2="534.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="898" y1="403.0" x2="996" y2="612" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<line x1="898" y1="437.0" x2="996" y2="612" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-gray)"/>
+<rect x="828" y="640" width="356" height="30" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+<text x="1006" y="660" text-anchor="middle" class="green-txt">仅改写 000~011 指针，目录零扩容、其余桶零触碰！</text>
+</svg>

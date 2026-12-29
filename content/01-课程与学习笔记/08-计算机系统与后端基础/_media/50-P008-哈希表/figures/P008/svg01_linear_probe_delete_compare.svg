@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="620" viewBox="0 0 1140 620">
+
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #1a2332; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #526075; }
+    .panel-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 15px; font-weight: 700; fill: #1a2332; }
+    .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #243247; }
+    .label-bold { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #1a2332; }
+    .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 11.5px; fill: #4a5a70; }
+    .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12.5px; font-weight: 600; fill: #1a2332; }
+    .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #243247; }
+    .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    .red-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #c0392b; }
+    .green-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #1e7e4f; }
+    .blue-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #1d5fa7; }
+    .orange-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; font-size: 12.5px; font-weight: 700; fill: #b85d00; }
+  </style>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+<rect width="1140" height="620" fill="#f8fafc" rx="12"/>
+<text x="32" y="40" class="title">线性探测哈希表删除对比：删除 C 后查找 D 与插入 G（据课堂例子重绘）</text>
+<text x="32" y="64" class="subtitle">初始探测链：hash(A)=hash(C)=hash(D)=槽 1，A 占槽 1，C 顺延占槽 2，D 顺延占槽 3；hash(B)=槽 4，hash(E)=槽 5</text>
+<rect x="24" y="88" width="1092" height="156" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.8"/>
+<rect x="38" y="102" width="84" height="24" rx="5" fill="#dc2626"/>
+<text x="80" y="119" text-anchor="middle" class="badge">错误做法</text>
+<text x="134" y="119" class="panel-title">方案 0：直接清空槽 2（打断探测链，造成假阴性）</text>
+<text x="94.0" y="146" text-anchor="middle" class="small">槽 0</text>
+<rect x="42" y="154" width="104" height="48" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<text x="94.0" y="184" text-anchor="middle" class="small">空</text>
+<text x="206.0" y="146" text-anchor="middle" class="small">槽 1</text>
+<rect x="154" y="154" width="104" height="48" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<text x="206.0" y="184" text-anchor="middle" class="mono">A (h=1)</text>
+<text x="318.0" y="146" text-anchor="middle" class="small">槽 2</text>
+<rect x="266" y="154" width="104" height="48" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="318.0" y="184" text-anchor="middle" class="red-txt">空（刚删 C）</text>
+<text x="430.0" y="146" text-anchor="middle" class="small">槽 3</text>
+<rect x="378" y="154" width="104" height="48" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="430.0" y="184" text-anchor="middle" class="mono">D (h=1)</text>
+<text x="542.0" y="146" text-anchor="middle" class="small">槽 4</text>
+<rect x="490" y="154" width="104" height="48" rx="7" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+<text x="542.0" y="184" text-anchor="middle" class="mono">B (h=4)</text>
+<text x="654.0" y="146" text-anchor="middle" class="small">槽 5</text>
+<rect x="602" y="154" width="104" height="48" rx="7" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+<text x="654.0" y="184" text-anchor="middle" class="mono">E (h=5)</text>
+<path d="M 206 210 C 206 232, 318 232, 318 208" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<text x="262" y="237" text-anchor="middle" class="red-txt">Get D：槽 1(A) → 槽 2(空) 提前终止！</text>
+<rect x="742" y="136" width="356" height="88" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+<text x="758" y="160" class="red-txt">致命 Bug：误报「D 不存在」</text>
+<text x="758" y="183" class="small">线性探测遇到空槽即判定查找失败；</text>
+<text x="758" y="203" class="small">槽 3 的 D 永远无法通过 hash(D)=1 触达。</text>
+<rect x="24" y="262" width="1092" height="158" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.8"/>
+<rect x="38" y="276" width="84" height="24" rx="5" fill="#d97706"/>
+<text x="80" y="293" text-anchor="middle" class="badge">方案 1</text>
+<text x="134" y="293" class="panel-title">前移重排（Movement）：逐槽重算哈希并前移，直到首个空槽</text>
+<text x="94.0" y="320" text-anchor="middle" class="small">槽 0</text>
+<rect x="42" y="328" width="104" height="48" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<text x="94.0" y="358" text-anchor="middle" class="small">空</text>
+<text x="206.0" y="320" text-anchor="middle" class="small">槽 1</text>
+<rect x="154" y="328" width="104" height="48" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<text x="206.0" y="358" text-anchor="middle" class="mono">A (h=1)</text>
+<text x="318.0" y="320" text-anchor="middle" class="small">槽 2</text>
+<rect x="266" y="328" width="104" height="48" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="318.0" y="358" text-anchor="middle" class="orange-txt">D (前移至此)</text>
+<text x="430.0" y="320" text-anchor="middle" class="small">槽 3</text>
+<rect x="378" y="328" width="104" height="48" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<text x="430.0" y="358" text-anchor="middle" class="small">空</text>
+<text x="542.0" y="320" text-anchor="middle" class="small">槽 4</text>
+<rect x="490" y="328" width="104" height="48" rx="7" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+<text x="542.0" y="358" text-anchor="middle" class="mono">B (h=4 原位)</text>
+<text x="654.0" y="320" text-anchor="middle" class="small">槽 5</text>
+<rect x="602" y="328" width="104" height="48" rx="7" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+<text x="654.0" y="358" text-anchor="middle" class="mono">E (h=5 原位)</text>
+<path d="M 430 384 C 430 406, 318 406, 318 382" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+<text x="374" y="411" text-anchor="middle" class="orange-txt">D (h=1) 补位至槽 2；继续验槽 4、5</text>
+<rect x="742" y="310" width="356" height="90" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="758" y="334" class="orange-txt">工程结论：几乎没有 DBMS 采用</text>
+<text x="758" y="357" class="small">必须向后扫描到空槽并逐个重哈希判断归属，</text>
+<text x="758" y="377" class="small">高负载下波及半径大、写锁争用严重。</text>
+<rect x="24" y="438" width="1092" height="162" rx="10" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.8"/>
+<rect x="38" y="452" width="102" height="24" rx="5" fill="#16a34a"/>
+<text x="89" y="469" text-anchor="middle" class="badge">方案 2 (主流)</text>
+<text x="150" y="469" class="panel-title">墓碑标记（Tombstone）：逻辑删除，查找穿透墓碑，新插入复用墓碑槽</text>
+<text x="94.0" y="496" text-anchor="middle" class="small">槽 0</text>
+<rect x="42" y="504" width="104" height="48" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<text x="94.0" y="534" text-anchor="middle" class="small">空</text>
+<text x="206.0" y="496" text-anchor="middle" class="small">槽 1</text>
+<rect x="154" y="504" width="104" height="48" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<text x="206.0" y="534" text-anchor="middle" class="mono">A (h=1)</text>
+<text x="318.0" y="496" text-anchor="middle" class="small">槽 2</text>
+<rect x="266" y="504" width="104" height="48" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="318.0" y="534" text-anchor="middle" class="green-txt">✕ 墓碑 → G</text>
+<text x="430.0" y="496" text-anchor="middle" class="small">槽 3</text>
+<rect x="378" y="504" width="104" height="48" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="430.0" y="534" text-anchor="middle" class="mono">D (h=1)</text>
+<text x="542.0" y="496" text-anchor="middle" class="small">槽 4</text>
+<rect x="490" y="504" width="104" height="48" rx="7" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+<text x="542.0" y="534" text-anchor="middle" class="mono">B (h=4)</text>
+<text x="654.0" y="496" text-anchor="middle" class="small">槽 5</text>
+<rect x="602" y="504" width="104" height="48" rx="7" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+<text x="654.0" y="534" text-anchor="middle" class="mono">E (h=5)</text>
+<path d="M 206 560 C 240 588, 396 588, 430 558" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+<text x="318" y="592" text-anchor="middle" class="green-txt">Get D 穿透槽 2 墓碑命中槽 3；Put G (h=1) 复用槽 2</text>
+<rect x="742" y="484" width="356" height="98" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="758" y="506" class="green-txt">工业实现要点（课堂 Q&amp;A）</text>
+<text x="758" y="528" class="small">1. 墓碑记在独立位图，不塞进元组破坏内存对齐；</text>
+<text x="758" y="548" class="small">2. 墓碑计入负载因子（探测仍需跳过它）；</text>
+<text x="758" y="568" class="small">3. 长期表需定期 GC / 重建清理累积墓碑。</text>
+</svg>
