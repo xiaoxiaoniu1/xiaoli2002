@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <style>
+      .bg { fill: #FAFBFC; }
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .sub { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .col-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 15.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .col-tag { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 11px; fill: #E2E8F0; text-anchor: middle; }
+      .row-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
+      .box-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F172A; text-anchor: middle; }
+      .box-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 11.5px; fill: #334155; text-anchor: middle; }
+      .foot { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; fill: #64748B; }
+    </style>
+    <marker id="down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" rx="12" class="bg"/>
+  <rect x="14" y="14" width="1172" height="692" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="38" y="50" class="title">五大现代分析型数据库核心架构分层对照图</text>
+  <text x="38" y="74" class="sub">沿「控制/优化层 → 执行引擎与缓存 → 交换/加速层 → 底层存储」四条主轴对照存算分离与单机反击路线</text>
+
+  <!-- Left Layer Guide Column (x=30..130) -->
+  <rect x="30" y="160" width="96" height="104" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="78" y="205" class="row-hdr">控制与</text>
+  <text x="78" y="225" class="row-hdr">优化/元数据</text>
+
+  <rect x="30" y="284" width="96" height="120" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="78" y="336" class="row-hdr">执行引擎</text>
+  <text x="78" y="356" class="row-hdr">与计算节点</text>
+
+  <rect x="30" y="424" width="96" height="114" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="78" y="473" class="row-hdr">数据交换 /</text>
+  <text x="78" y="493" class="row-hdr">缓存与加速</text>
+
+  <rect x="30" y="558" width="96" height="100" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="78" y="601" class="row-hdr">底层存储与</text>
+  <text x="78" y="621" class="row-hdr">文件格式</text>
+
+  <!-- 5 Columns: widths=194, gap=14 -> x starts: 142, 350, 558, 766, 974 -->
+
+  <!-- Column 1: BigQuery -->
+  <g transform="translate(142, 94)">
+    <rect width="194" height="54" rx="8" fill="#1D4ED8"/>
+    <text x="97" y="24" class="col-title">Google BigQuery</text>
+    <text x="97" y="43" class="col-tag">Serverless · 多租户计算池</text>
+
+    <rect x="0" y="66" width="194" height="104" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="97" y="90" class="box-hdr">启发式 + 自适应优化</text>
+    <text x="97" y="112" class="box-txt">无静态集群规模配置</text>
+    <text x="97" y="130" class="box-txt">Coordinator 实时监控</text>
+    <text x="97" y="148" class="box-txt">Shuffle 统计动态扩缩</text>
+
+    <line x1="97" y1="170" x2="97" y2="188" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="190" width="194" height="120" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="97" y="214" class="box-hdr">无服务器计算槽（Slots）</text>
+    <text x="97" y="236" class="box-txt">向量化执行 · 仅支持哈希连接</text>
+    <text x="97" y="254" class="box-txt">Stage 间显式物化断点</text>
+    <text x="97" y="272" class="box-txt">长尾慢节点可随时重跑</text>
+    <text x="97" y="290" class="box-txt">（不阻塞上游生产者）</text>
+
+    <line x1="97" y1="310" x2="97" y2="328" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="330" width="194" height="114" rx="8" fill="#DBEAFE" stroke="#3B82F6"/>
+    <text x="97" y="354" class="box-hdr">独立内存 Shuffle 层</text>
+    <text x="97" y="376" class="box-txt">专用硬件 + Jupiter 网络</text>
+    <text x="97" y="394" class="box-txt">动态重分区（hash2 拆倾斜）</text>
+    <text x="97" y="412" class="box-txt">溢出时平滑降级落盘</text>
+    <text x="97" y="430" class="box-txt">（检查点容错核心）</text>
+
+    <line x1="97" y1="444" x2="97" y2="462" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="464" width="194" height="100" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="97" y="488" class="box-hdr">Colossus 分布式存储</text>
+    <text x="97" y="510" class="box-txt">Capacitor PAX 列存格式</text>
+    <text x="97" y="528" class="box-txt">Zone Maps + 字典/RLE</text>
+    <text x="97" y="546" class="box-txt">仅支持倒排搜索索引</text>
+  </g>
+
+  <!-- Column 2: Snowflake -->
+  <g transform="translate(350, 94)">
+    <rect width="194" height="54" rx="8" fill="#0284C7"/>
+    <text x="97" y="24" class="col-title">Snowflake</text>
+    <text x="97" y="43" class="col-tag">三层存算分离 · 零拷贝克隆</text>
+
+    <rect x="0" y="66" width="194" height="104" rx="8" fill="#F0F9FF" stroke="#7DD3FC"/>
+    <text x="97" y="90" class="box-hdr">Cloud Services 云服务层</text>
+    <text x="97" y="112" class="box-txt">FoundationDB 管元数据</text>
+    <text x="97" y="130" class="box-txt">微分区 Min/Max 裁剪</text>
+    <text x="97" y="148" class="box-txt">自适应聚合下推 · 零拷贝克隆</text>
+
+    <line x1="97" y1="170" x2="97" y2="188" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="190" width="194" height="120" rx="8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="97" y="214" class="box-hdr">Virtual Warehouse（C++）</text>
+    <text x="97" y="236" class="box-txt">推送式向量化 + 预编译原语</text>
+    <text x="97" y="254" class="box-txt">无缓冲池（Cache Hit/Miss）</text>
+    <text x="97" y="272" class="box-txt">LLVM 仅用于序列化/反序列化</text>
+    <text x="97" y="290" class="box-txt">流水线无部分重跑（整句重试）</text>
+
+    <line x1="97" y1="310" x2="97" y2="328" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="330" width="194" height="114" rx="8" fill="#E0F2FE" stroke="#0EA5E9"/>
+    <text x="97" y="354" class="box-hdr">本地 SSD 缓存 + 弹性借调</text>
+    <text x="97" y="376" class="box-txt">一致性哈希路由冷热文件</text>
+    <text x="97" y="394" class="box-txt">省 S3 访问费 + 降延迟</text>
+    <text x="97" y="412" class="box-txt">Flexible Compute 借空闲节点</text>
+    <text x="97" y="430" class="box-txt">物化结果经对象存储合流</text>
+
+    <line x1="97" y1="444" x2="97" y2="462" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="464" width="194" height="100" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="97" y="488" class="box-hdr">S3 / GCS / Blob 对象存储</text>
+    <text x="97" y="510" class="box-txt">不可变 PAX 微分区文件</text>
+    <text x="97" y="528" class="box-txt">写时复制（CoW）支撑</text>
+    <text x="97" y="546" class="box-txt">Time Travel 与零拷贝克隆</text>
+  </g>
+
+  <!-- Column 3: Amazon Redshift -->
+  <g transform="translate(558, 94)">
+    <rect width="194" height="54" rx="8" fill="#B91C1C"/>
+    <text x="97" y="24" class="col-title">Amazon Redshift</text>
+    <text x="97" y="43" class="col-tag">ParAccel 演进 · 全局编译缓存</text>
+
+    <rect x="0" y="66" width="194" height="104" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+    <text x="97" y="90" class="box-hdr">分层优化器 + 编译服务</text>
+    <text x="97" y="112" class="box-txt">独立 GCC 编译节点集群</text>
+    <text x="97" y="130" class="box-txt">本地缓存命中率 99.95%</text>
+    <text x="97" y="148" class="box-txt">全网舰队缓存再命中 87–89%</text>
+
+    <line x1="97" y1="170" x2="97" y2="188" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="190" width="194" height="120" rx="8" fill="#FFFFFF" stroke="#F87171" stroke-width="1.5"/>
+    <text x="97" y="214" class="box-hdr">RA3 / Serverless 计算节点</text>
+    <text x="97" y="236" class="box-txt">C++ 转译代码生成 + 预编译原语</text>
+    <text x="97" y="254" class="box-txt">推送式向量化（两者兼备）</text>
+    <text x="97" y="272" class="box-txt">支持排序归并 + 哈希连接</text>
+    <text x="97" y="290" class="box-txt">尽量自动化减少手动调优</text>
+
+    <line x1="97" y1="310" x2="97" y2="328" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="330" width="194" height="114" rx="8" fill="#FEE2E2" stroke="#EF4444"/>
+    <text x="97" y="354" class="box-hdr">硬件卸载演进：AQUA→Nitro</text>
+    <text x="97" y="376" class="box-txt">早期 AQUA：FPGA+SSD 缓存</text>
+    <text x="97" y="394" class="box-txt">下推 LIKE '%abc%' 扫描</text>
+    <text x="97" y="412" class="box-txt">现已退役：由计算节点侧</text>
+    <text x="97" y="430" class="box-txt">AWS Nitro 卡直接承担加速</text>
+
+    <line x1="97" y1="444" x2="97" y2="462" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="464" width="194" height="100" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="97" y="488" class="box-hdr">Redshift Managed Storage</text>
+    <text x="97" y="510" class="box-txt">从 Shared-Nothing 切片演进</text>
+    <text x="97" y="528" class="box-txt">至 S3 托管存算分离 + 本地缓存</text>
+    <text x="97" y="546" class="box-txt">PAX 列存 · Zone Maps/SortKey</text>
+  </g>
+
+  <!-- Column 4: Databricks Photon -->
+  <g transform="translate(766, 94)">
+    <rect width="194" height="54" rx="8" fill="#C2410C"/>
+    <text x="97" y="24" class="col-title">Databricks Photon</text>
+    <text x="97" y="43" class="col-tag">湖仓一体 · JNI+C++ 向量化</text>
+
+    <rect x="0" y="66" width="194" height="104" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+    <text x="97" y="90" class="box-hdr">Spark Catalyst / AQE</text>
+    <text x="97" y="112" class="box-txt">JVM 侧做 SQL 解析与计划重写</text>
+    <text x="97" y="130" class="box-txt">将支持的子树下放 Photon</text>
+    <text x="97" y="148" class="box-txt">Unity Catalog 管权限与治理</text>
+
+    <line x1="97" y1="170" x2="97" y2="188" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="190" width="194" height="120" rx="8" fill="#FFFFFF" stroke="#FB923C" stroke-width="1.5"/>
+    <text x="97" y="214" class="box-hdr">Photon 原生 C++ 引擎</text>
+    <text x="97" y="236" class="box-txt">单线程嵌入 JVM（通过 JNI）</text>
+    <text x="97" y="254" class="box-txt">拉取式（Pull）向量化原语</text>
+    <text x="97" y="272" class="box-txt">放弃 JVM Whole-Stage JIT：</text>
+    <text x="97" y="290" class="box-txt">调试可观测性极差且人才稀缺</text>
+
+    <line x1="97" y1="310" x2="97" y2="328" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="330" width="194" height="114" rx="8" fill="#FFEDD5" stroke="#F97316"/>
+    <text x="97" y="354" class="box-hdr">水平表达式融合 + 分区合并</text>
+    <text x="97" y="376" class="box-txt">多条件合并为单一原语</text>
+    <text x="97" y="394" class="box-txt">（如 sel_between_dates）</text>
+    <text x="97" y="412" class="box-txt">Partition Coalescing：合并</text>
+    <text x="97" y="430" class="box-txt">过细空转分区降调度开销</text>
+
+    <line x1="97" y1="444" x2="97" y2="462" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="464" width="194" height="100" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="97" y="488" class="box-hdr">Delta Lake 开放对象存储</text>
+    <text x="97" y="510" class="box-txt">开放 Parquet + Delta Log 事务</text>
+    <text x="97" y="528" class="box-txt">脱离厂商锁定，支持多引擎</text>
+    <text x="97" y="546" class="box-txt">共享同一份数据湖资产</text>
+  </g>
+
+  <!-- Column 5: DuckDB -->
+  <g transform="translate(974, 94)">
+    <rect width="194" height="54" rx="8" fill="#0F766E"/>
+    <text x="97" y="24" class="col-title">DuckDB</text>
+    <text x="97" y="43" class="col-tag">进程内共享一切 · Scale-Up 反击</text>
+
+    <rect x="0" y="66" width="194" height="104" rx="8" fill="#F0FDFA" stroke="#5EEAD4"/>
+    <text x="97" y="90" class="box-hdr">分层优化器 + 友好 SQL</text>
+    <text x="97" y="112" class="box-txt">兼容 Postgres 方言与扩展语法</text>
+    <text x="97" y="130" class="box-txt">零外部进程、零三方依赖</text>
+    <text x="97" y="148" class="box-txt">可编译为 Wasm 在浏览器运行</text>
+
+    <line x1="97" y1="170" x2="97" y2="188" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="190" width="194" height="120" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.5"/>
+    <text x="97" y="214" class="box-hdr">嵌入式多线程 C++ 引擎</text>
+    <text x="97" y="236" class="box-txt">推送式向量化 + 预编译原语</text>
+    <text x="97" y="254" class="box-txt">2021 年 Pull→Push 重构：</text>
+    <text x="97" y="272" class="box-txt">Morsel 集中调度化解 S3 阻塞</text>
+    <text x="97" y="290" class="box-txt">支持 MVCC、哈希与归并连接</text>
+
+    <line x1="97" y1="310" x2="97" y2="328" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="330" width="194" height="114" rx="8" fill="#CCFBF1" stroke="#0D9488"/>
+    <text x="97" y="354" class="box-hdr">零拷贝 Arrow + 压缩向量</text>
+    <text x="97" y="376" class="box-txt">与 Python/Pandas/R 零拷贝互通</text>
+    <text x="97" y="394" class="box-txt">统一向量格式（兼容 Velox）</text>
+    <text x="97" y="412" class="box-txt">支持 Flat/Const/Dict/Seq</text>
+    <text x="97" y="430" class="box-txt">算子间免解压直接运算</text>
+
+    <line x1="97" y1="444" x2="97" y2="462" stroke="#64748B" stroke-width="1.5" marker-end="url(#down)"/>
+
+    <rect x="0" y="464" width="194" height="100" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="97" y="488" class="box-hdr">单机文件 / 直读多数据源</text>
+    <text x="97" y="510" class="box-txt">自研 PAX 列存（单文件）</text>
+    <text x="97" y="528" class="box-txt">直读 Parquet / CSV / SQLite / S3</text>
+    <text x="97" y="546" class="box-txt">覆盖绝大多数 &lt;1GB 真实分析</text>
+  </g>
+
+  <text x="38" y="688" class="foot">补充示意：综合 CMU 15-445 第 25 讲课堂架构剖析与工业界落地背景（其中 BigQuery 内存 Shuffle、Snowflake 元数据/微分区与 Delta Lake 等细节已按课堂与补充边界在正文区分）。</text>
+</svg>

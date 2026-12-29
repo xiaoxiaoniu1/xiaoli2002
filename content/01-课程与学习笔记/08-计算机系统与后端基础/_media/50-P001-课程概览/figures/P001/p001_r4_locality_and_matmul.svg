@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" height="640">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .panel-title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .label-bold { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: "SF Mono", "Menlo", "Monaco", Consolas, monospace; font-size: 11.5px; fill: #0f172a; }
+      .mono-bold { font-family: "SF Mono", "Menlo", "Monaco", Consolas, monospace; font-size: 12px; font-weight: 700; fill: #0f172a; }
+    </style>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="640" class="bg"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="title">现实 #3 &amp; #4：行优先内存布局、缓存行命中率与同复杂度性能悬殊</text>
+  <text x="28" y="60" class="subtitle">据课堂 2048×2048 拷贝例子重绘（00:25:23–00:28:11），并补充本机 Apple M5 标量/向量拷贝与 512×512 矩阵乘法实测</text>
+
+  <!-- Top Left: copyij (Stride-1) -->
+  <rect x="28" y="76" width="542" height="240" class="panel"/>
+  <text x="48" y="104" class="panel-title" fill="#15803d">copyij（外 i 内 j）：步长 1 = 4 B · 空间局部性极佳</text>
+  <text x="48" y="124" class="small">C 二维数组按行主序（Row-Major）连续排布，每条 64 B 缓存行一次载入 16 个 int：</text>
+
+  <!-- Cache line 0 box -->
+  <rect x="48" y="140" width="502" height="58" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5,3" rx="6"/>
+  <text x="58" y="156" class="small" fill="#166534">Cache Line #0（64 B = 16 个连续 int：src[0][0] .. src[0][15]）</text>
+  <rect x="58" y="164" width="66" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2" rx="3"/>
+  <text x="64" y="181" class="mono-bold">[0][0] M</text>
+  <rect x="130" y="164" width="66" height="26" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2" rx="3"/>
+  <text x="136" y="181" class="mono">[0][1] H</text>
+  <rect x="202" y="164" width="66" height="26" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2" rx="3"/>
+  <text x="208" y="181" class="mono">[0][2] H</text>
+  <rect x="274" y="164" width="66" height="26" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2" rx="3"/>
+  <text x="280" y="181" class="mono">[0][3] H</text>
+  <text x="358" y="181" class="small" fill="#15803d">... 连续命中 ...</text>
+  <rect x="460" y="164" width="78" height="26" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2" rx="3"/>
+  <text x="465" y="181" class="mono">[0][15] H</text>
+
+  <!-- Sequential arrows -->
+  <line x1="92" y1="210" x2="498" y2="210" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="148" y="228" class="label-bold" fill="#15803d">访问顺序：步长 +4 B（顺序流，触发硬件预取 + SIMD）</text>
+
+  <!-- Summary pills -->
+  <rect x="48" y="246" width="244" height="54" fill="#dcfce7" stroke="#86efac" rx="6"/>
+  <text x="60" y="268" class="label-bold" fill="#166534">缓存行命中率：15 / 16 = 93.75%</text>
+  <text x="60" y="288" class="small" fill="#166534">第 0 个 Miss(M)，后 15 个全 Hit(H)</text>
+
+  <rect x="306" y="246" width="244" height="54" fill="#ecfeff" stroke="#67e8f9" rx="6"/>
+  <text x="318" y="268" class="label-bold" fill="#155e75">带宽利用率：64 B / 64 B = 100%</text>
+  <text x="318" y="288" class="small" fill="#155e75">载入的每个字节均在驱逐前被消费</text>
+
+  <!-- Top Right: copyji (Stride-2048) -->
+  <rect x="590" y="76" width="542" height="240" class="panel"/>
+  <text x="610" y="104" class="panel-title" fill="#b91c1c">copyji（外 j 内 i）：步长 2048 = 8192 B · 缓存抖动</text>
+  <text x="610" y="124" class="small">相邻两次访存跨越一整行（8192 B = 128 条 64 B 缓存行），无法复用刚载入的行：</text>
+
+  <!-- Three jumping cache lines -->
+  <rect x="610" y="140" width="152" height="58" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3" rx="6"/>
+  <text x="618" y="156" class="small" fill="#991b1b">Line #0 (行 0)</text>
+  <rect x="618" y="164" width="66" height="26" fill="#fecaca" stroke="#dc2626" stroke-width="1.2" rx="3"/>
+  <text x="624" y="181" class="mono-bold">[0][0] M</text>
+  <rect x="690" y="164" width="64" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" rx="3"/>
+  <text x="698" y="181" class="small">15个弃用</text>
+
+  <rect x="784" y="140" width="152" height="58" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3" rx="6"/>
+  <text x="792" y="156" class="small" fill="#991b1b">Line #128 (行 1)</text>
+  <rect x="792" y="164" width="66" height="26" fill="#fecaca" stroke="#dc2626" stroke-width="1.2" rx="3"/>
+  <text x="798" y="181" class="mono-bold">[1][0] M</text>
+  <rect x="864" y="164" width="64" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" rx="3"/>
+  <text x="872" y="181" class="small">15个弃用</text>
+
+  <rect x="958" y="140" width="152" height="58" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3" rx="6"/>
+  <text x="966" y="156" class="small" fill="#991b1b">Line #256 (行 2)</text>
+  <rect x="966" y="164" width="66" height="26" fill="#fecaca" stroke="#dc2626" stroke-width="1.2" rx="3"/>
+  <text x="972" y="181" class="mono-bold">[2][0] M</text>
+  <rect x="1038" y="164" width="64" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" rx="3"/>
+  <text x="1046" y="181" class="small">15个弃用</text>
+
+  <!-- Jump arcs -->
+  <path d="M 652 202 Q 740 226 824 202" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <path d="M 826 202 Q 914 226 998 202" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="716" y="230" class="label-bold" fill="#b91c1c">每次跳跃 +8192 B（2 的幂步长还触发缓存组冲突！）</text>
+
+  <!-- Summary pills right -->
+  <rect x="610" y="246" width="244" height="54" fill="#fee2e2" stroke="#fca5a5" rx="6"/>
+  <text x="622" y="268" class="label-bold" fill="#991b1b">缓存行不命中率：≈ 100%</text>
+  <text x="622" y="288" class="small" fill="#991b1b">等回到行 0 的 [0][1] 时旧行早被挤出</text>
+
+  <rect x="868" y="246" width="244" height="54" fill="#fff7ed" stroke="#fdba74" rx="6"/>
+  <text x="880" y="268" class="label-bold" fill="#9a3412">有效带宽：4 B / 64 B = 6.25%</text>
+  <text x="880" y="288" class="small" fill="#9a3412">93.75% 载入字节浪费，且阻断 SIMD</text>
+
+  <!-- Bottom Left: Copy Benchmark Chart -->
+  <rect x="28" y="334" width="542" height="282" class="panel"/>
+  <text x="48" y="362" class="panel-title">实测对比 A：2048×2048 int 矩阵拷贝（同为 O(N^2)）</text>
+  <text x="48" y="382" class="small">时间越短越快；数组总容量 32 MB（远超 L1/L2，暴露主存与缓存带宽落差）</text>
+
+  <!-- Group 1: CMU Haswell -->
+  <text x="48" y="414" class="label-bold">1. CMU 原片（Intel Core i7 Haswell 2.0 GHz）</text>
+  <text x="58" y="436" class="mono">copyij</text>
+  <rect x="122" y="422" width="16" height="18" fill="#16a34a" rx="3"/>
+  <text x="146" y="436" class="mono-bold" fill="#15803d">4.3 ms</text>
+  <text x="58" y="460" class="mono">copyji</text>
+  <rect x="122" y="446" width="286" height="18" fill="#dc2626" rx="3"/>
+  <text x="416" y="460" class="mono-bold" fill="#b91c1c">81.8 ms (19.0×)</text>
+
+  <!-- Group 2: Local M5 Scalar -->
+  <text x="48" y="492" class="label-bold">2. 本机实测（Apple M5，禁用向量化纯标量循环）</text>
+  <text x="58" y="514" class="mono">copyij</text>
+  <rect x="122" y="500" width="9" height="18" fill="#16a34a" rx="3"/>
+  <text x="139" y="514" class="mono-bold" fill="#15803d">1.02 ms</text>
+  <text x="58" y="538" class="mono">copyji</text>
+  <rect x="122" y="524" width="276" height="18" fill="#dc2626" rx="3"/>
+  <text x="406" y="538" class="mono-bold" fill="#b91c1c">32.72 ms (32.2×)</text>
+
+  <!-- Group 3: Local M5 -O2 -->
+  <text x="48" y="570" class="label-bold">3. 本机实测（Apple M5，clang -O2 允许自动向量化）</text>
+  <text x="58" y="592" class="mono">copyij</text>
+  <rect x="122" y="578" width="5" height="18" fill="#0284c7" rx="2"/>
+  <text x="135" y="592" class="mono-bold" fill="#0369a1">0.31 ms vs copyji 31.44 ms（差距扩大至 103.1×）</text>
+
+  <!-- Bottom Right: Matmul Benchmark Chart -->
+  <rect x="590" y="334" width="542" height="282" class="panel"/>
+  <text x="610" y="362" class="panel-title">实测对比 B：512×512 double 矩阵乘法（补充实测）</text>
+  <text x="610" y="382" class="small">三种写法执行完全相同的 2N^3 ≈ 2.68×10^8 次浮点算术，仅调整循环嵌套顺序</text>
+
+  <!-- Bar 1: kij -->
+  <text x="610" y="420" class="label-bold" fill="#15803d">kij 循环（最内层 j：B[k][j] 与 C[i][j] 均为步长 1）</text>
+  <rect x="610" y="428" width="14" height="26" fill="#16a34a" rx="4"/>
+  <text x="632" y="446" class="mono-bold" fill="#15803d">17.55 ms（基准 1.0×，吞吐最高）</text>
+
+  <!-- Bar 2: ijk -->
+  <text x="610" y="484" class="label-bold" fill="#b45309">ijk 循环（最内层 k：A[i][k] 步长 1，B[k][j] 步长 N）</text>
+  <rect x="610" y="492" width="120" height="26" fill="#f59e0b" rx="4"/>
+  <text x="738" y="510" class="mono-bold" fill="#b45309">160.90 ms（慢 9.2×）</text>
+
+  <!-- Bar 3: jki -->
+  <text x="610" y="548" class="label-bold" fill="#b91c1c">jki 循环（最内层 i：A[i][k] 与 C[i][j] 均为步长 N）</text>
+  <rect x="610" y="556" width="388" height="26" fill="#dc2626" rx="4"/>
+  <text x="1006" y="574" class="mono-bold" fill="#b91c1c">554.30 ms</text>
+  <text x="610" y="602" class="small" fill="#991b1b">jki 比 kij 慢 31.6× —— 渐近复杂度与精确运算次数均不足以预测真实性能！</text>
+</svg>

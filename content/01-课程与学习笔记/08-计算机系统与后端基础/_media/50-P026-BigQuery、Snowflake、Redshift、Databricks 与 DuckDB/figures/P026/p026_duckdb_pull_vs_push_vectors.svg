@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 630" width="1160" height="630">
+  <defs>
+    <style>
+      .bg { fill: #FAFBFC; }
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .panel-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .sub { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; fill: #475569; }
+      .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
+      .lbl-white { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .lbl-red { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #991B1B; text-anchor: middle; }
+      .lbl-teal { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0F766E; text-anchor: middle; }
+      .lbl-blue { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #1E40AF; text-anchor: middle; }
+      .txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 11.5px; fill: #334155; text-anchor: middle; }
+      .txt-light { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 11.5px; fill: #CCFBF1; text-anchor: middle; }
+      .txt-muted { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 11.5px; fill: #64748B; text-anchor: middle; }
+      .mono { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 13px; font-weight: 700; fill: #0F172A; text-anchor: middle; }
+      .mono-sm { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 11.5px; font-weight: 600; fill: #334155; text-anchor: middle; }
+      .mono-red { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 11.5px; font-weight: 600; fill: #DC2626; text-anchor: middle; }
+      .mono-teal { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 11.5px; font-weight: 600; fill: #0F766E; text-anchor: middle; }
+      .foot { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; fill: #64748B; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="ar-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="ar-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="630" rx="12" class="bg"/>
+  <rect x="14" y="14" width="1132" height="602" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="38" y="48" class="title">DuckDB 执行引擎两大核心设计：Pull→Push 调度重构与统一压缩向量格式</text>
+
+  <!-- ==================== LEFT PANEL: Pull vs Push ==================== -->
+  <rect x="34" y="68" width="510" height="504" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="54" y="98" class="panel-title">左：从 Pull-Based 转向 Push-Based（2021 PR #2393）</text>
+  <text x="54" y="118" class="sub">核心痛点：远端对象存储（S3）阻塞时，调用栈无法优雅让出线程</text>
+
+  <!-- Sub-box A: Old Pull-Based -->
+  <rect x="52" y="134" width="224" height="340" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="164" y="158" class="lbl-red">旧架构：Pull（火山模型）</text>
+
+  <rect x="84" y="176" width="160" height="36" rx="6" fill="#FFFFFF" stroke="#F87171"/>
+  <text x="164" y="199" class="lbl">Agg / Join 算子</text>
+  <line x1="164" y1="212" x2="164" y2="242" stroke="#DC2626" stroke-width="1.8" marker-end="url(#ar-red)"/>
+  <text x="208" y="232" class="mono-red">GetNext()</text>
+
+  <rect x="84" y="246" width="160" height="36" rx="6" fill="#FFFFFF" stroke="#F87171"/>
+  <text x="164" y="269" class="lbl">Filter 算子</text>
+  <line x1="164" y1="282" x2="164" y2="312" stroke="#DC2626" stroke-width="1.8" marker-end="url(#ar-red)"/>
+  <text x="208" y="302" class="mono-red">GetNext()</text>
+
+  <rect x="84" y="316" width="160" height="38" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="164" y="339" class="lbl-red">TableScan（读 S3）</text>
+
+  <rect x="68" y="372" width="192" height="86" rx="6" fill="#FFFFFF" stroke="#FECACA"/>
+  <text x="164" y="394" class="lbl-red">✖ 整条调用栈被卡死</text>
+  <text x="164" y="414" class="txt">控制权藏在深层栈帧中</text>
+  <text x="164" y="432" class="txt">难以中断并切给其他流水线</text>
+  <text x="164" y="450" class="txt">多线程并行与负载平衡困难</text>
+
+  <!-- Sub-box B: New Push-Based -->
+  <rect x="296" y="134" width="230" height="340" rx="8" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="411" y="158" class="lbl-teal">新架构：Push + Morsel 调度</text>
+
+  <rect x="316" y="176" width="190" height="44" rx="6" fill="#0F766E"/>
+  <text x="411" y="196" class="lbl-white">中央任务调度器</text>
+  <text x="411" y="212" class="txt-light">全局掌控流水线与数据块</text>
+
+  <line x1="411" y1="220" x2="411" y2="246" stroke="#0D9488" stroke-width="1.8" marker-end="url(#ar-teal)"/>
+
+  <rect x="316" y="250" width="190" height="36" rx="6" fill="#FFFFFF" stroke="#14B8A6"/>
+  <text x="411" y="273" class="lbl">Source 切分 Morsel 块</text>
+
+  <line x1="411" y1="286" x2="411" y2="312" stroke="#0D9488" stroke-width="1.8" marker-end="url(#ar-teal)"/>
+  <text x="466" y="303" class="mono-teal">Execute()</text>
+
+  <rect x="316" y="316" width="190" height="38" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="411" y="339" class="lbl-teal">Filter → Sink（推送入栈）</text>
+
+  <rect x="312" y="372" width="198" height="86" rx="6" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="411" y="394" class="lbl-teal">✔ 异步让出 + 弹性并行</text>
+  <text x="411" y="414" class="txt">单任务遇 S3 阻塞立刻挂起</text>
+  <text x="411" y="432" class="txt">工作线程无缝切换执行其他</text>
+  <text x="411" y="450" class="txt">Morsel，CPU 利用率拉满</text>
+
+  <rect x="52" y="488" width="474" height="68" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="289" y="510" class="lbl">架构权衡结论</text>
+  <text x="289" y="530" class="txt">Pull 实现简单但控制流分散；Push 把控制流收归调度器，</text>
+  <text x="289" y="546" class="txt">使多核 Morsel 并行、异步远端 I/O 与算子复用成为可能。</text>
+
+  <!-- ==================== RIGHT PANEL: 4 Vector Encodings ==================== -->
+  <rect x="566" y="68" width="560" height="504" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="586" y="98" class="panel-title">右：四种算子间轻量压缩向量（兼容 Velox）</text>
+  <text x="586" y="118" class="sub">免解压直接流转；经统一视图（SelectionVector + Data + Validity）避免原语组合爆炸</text>
+
+  <!-- 2x2 grid for 4 vector types -->
+  <!-- Card 1: Flat -->
+  <rect x="586" y="136" width="252" height="162" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="586" y="136" width="252" height="30" rx="8" fill="#334155"/>
+  <text x="712" y="156" class="lbl-white">1. Flat（未压缩连续数组）</text>
+  <text x="712" y="184" class="txt">物理存储与逻辑视图完全一致</text>
+  <g transform="translate(612, 198)">
+    <rect x="0" y="0" width="36" height="34" rx="4" fill="#EFF6FF" stroke="#3B82F6"/><text x="18" y="22" class="mono">1</text>
+    <rect x="41" y="0" width="36" height="34" rx="4" fill="#EFF6FF" stroke="#3B82F6"/><text x="59" y="22" class="mono">2</text>
+    <rect x="82" y="0" width="36" height="34" rx="4" fill="#EFF6FF" stroke="#3B82F6"/><text x="100" y="22" class="mono">3</text>
+    <rect x="123" y="0" width="36" height="34" rx="4" fill="#EFF6FF" stroke="#3B82F6"/><text x="141" y="22" class="mono">4</text>
+    <rect x="164" y="0" width="36" height="34" rx="4" fill="#EFF6FF" stroke="#3B82F6"/><text x="182" y="22" class="mono">5</text>
+  </g>
+  <text x="712" y="256" class="txt">SelectionVector = [0, 1, 2, 3, 4]</text>
+  <text x="712" y="276" class="txt-muted">通用兜底格式，支持直接 SIMD 扫描</text>
+
+  <!-- Card 2: Constant -->
+  <rect x="854" y="136" width="252" height="162" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="854" y="136" width="252" height="30" rx="8" fill="#0284C7"/>
+  <text x="980" y="156" class="lbl-white">2. Constant（常量 / 类 RLE）</text>
+  <text x="980" y="184" class="txt">整批数据同值：只存 1 个标量</text>
+  <!-- Physical -->
+  <text x="900" y="206" class="mono-sm">物理</text>
+  <rect x="880" y="214" width="40" height="34" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="900" y="236" class="mono">1</text>
+  <line x1="928" y1="231" x2="958" y2="231" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <!-- Logical -->
+  <text x="1030" y="206" class="mono-sm">逻辑（5 行）</text>
+  <g transform="translate(966, 214)">
+    <rect x="0" y="0" width="24" height="34" rx="3" fill="#F1F5F9" stroke="#94A3B8"/><text x="12" y="22" class="mono-sm">1</text>
+    <rect x="26" y="0" width="24" height="34" rx="3" fill="#F1F5F9" stroke="#94A3B8"/><text x="38" y="22" class="mono-sm">1</text>
+    <rect x="52" y="0" width="24" height="34" rx="3" fill="#F1F5F9" stroke="#94A3B8"/><text x="64" y="22" class="mono-sm">1</text>
+    <rect x="78" y="0" width="24" height="34" rx="3" fill="#F1F5F9" stroke="#94A3B8"/><text x="90" y="22" class="mono-sm">1</text>
+    <rect x="104" y="0" width="24" height="34" rx="3" fill="#F1F5F9" stroke="#94A3B8"/><text x="116" y="22" class="mono-sm">1</text>
+  </g>
+  <text x="980" y="274" class="txt">SelectionVector = [0, 0, 0, 0, 0]</text>
+  <text x="980" y="290" class="txt-muted">如 WHERE 过滤后的分区键 / 常量列</text>
+
+  <!-- Card 3: Dictionary -->
+  <rect x="586" y="314" width="252" height="172" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="586" y="314" width="252" height="30" rx="8" fill="#7C3AED"/>
+  <text x="712" y="334" class="lbl-white">3. Dictionary（字典索引映射）</text>
+  <text x="712" y="362" class="txt">下标向量指向去重字典（修复原片印刷笔误）</text>
+  <!-- SelectionVector -->
+  <text x="630" y="384" class="mono-sm">编码下标</text>
+  <g transform="translate(604, 392)">
+    <rect x="0" y="0" width="22" height="26" rx="3" fill="#F3E8FF" stroke="#8B5CF6"/><text x="11" y="18" class="mono-sm">0</text>
+    <rect x="24" y="0" width="22" height="26" rx="3" fill="#F3E8FF" stroke="#8B5CF6"/><text x="35" y="18" class="mono-sm">1</text>
+    <rect x="0" y="30" width="22" height="26" rx="3" fill="#F3E8FF" stroke="#8B5CF6"/><text x="11" y="48" class="mono-sm">0</text>
+    <rect x="24" y="30" width="22" height="26" rx="3" fill="#F3E8FF" stroke="#8B5CF6"/><text x="35" y="48" class="mono-sm">0</text>
+    <rect x="48" y="30" width="22" height="26" rx="3" fill="#F3E8FF" stroke="#8B5CF6"/><text x="59" y="48" class="mono-sm">1</text>
+  </g>
+  <!-- Dict -->
+  <text x="712" y="384" class="mono-sm">字典</text>
+  <g transform="translate(692, 392)">
+    <rect x="0" y="0" width="40" height="26" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/><text x="20" y="18" class="mono">a</text>
+    <rect x="0" y="30" width="40" height="26" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/><text x="20" y="48" class="mono">b</text>
+  </g>
+  <line x1="736" y1="420" x2="758" y2="420" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <!-- Logical -->
+  <text x="796" y="384" class="mono-sm">逻辑值</text>
+  <rect x="764" y="392" width="64" height="56" rx="4" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="796" y="414" class="mono-sm">a, b, a</text>
+  <text x="796" y="436" class="mono-sm">a, b</text>
+  <text x="712" y="472" class="txt-muted">过滤后仅改下标数组，零字符串拷贝</text>
+
+  <!-- Card 4: Sequence -->
+  <rect x="854" y="314" width="252" height="172" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="854" y="314" width="252" height="30" rx="8" fill="#D97706"/>
+  <text x="980" y="334" class="lbl-white">4. Sequence（等差序列 / 类 Delta）</text>
+  <text x="980" y="362" class="txt">仅存基值 Base 与步长 Increment</text>
+  <g transform="translate(874, 386)">
+    <rect x="0" y="0" width="76" height="28" rx="4" fill="#FEF3C7" stroke="#D97706"/><text x="38" y="19" class="mono-sm">Base = 1</text>
+    <rect x="0" y="34" width="76" height="28" rx="4" fill="#FEF3C7" stroke="#D97706"/><text x="38" y="53" class="mono-sm">Inc = 1</text>
+  </g>
+  <line x1="956" y1="418" x2="982" y2="418" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <g transform="translate(988, 392)">
+    <rect x="0" y="0" width="106" height="52" rx="4" fill="#F1F5F9" stroke="#94A3B8"/>
+    <text x="53" y="22" class="mono-sm">逻辑还原</text>
+    <text x="53" y="42" class="mono">1, 2, 3, 4, 5</text>
+  </g>
+  <text x="980" y="472" class="txt-muted">典型场景：自增主键 / 行号列</text>
+
+  <!-- Unified takeaway box at bottom right -->
+  <rect x="586" y="502" width="520" height="54" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="846" y="523" class="lbl-blue">统一向量视图（Unified Vector Format）的价值</text>
+  <text x="846" y="543" class="txt">外部算子统一按 data[sel[i]] 访问，不必为 N×N 种编码组合写 N² 份预编译原语</text>
+
+  <text x="38" y="600" class="foot">据 CMU 15-445 第 25 讲 Slide 61–63（Mark Raasveldt）课堂例子重绘；Dictionary 卡片按逻辑语义修正原片底部的 “1, 2” 印刷笔误为 “a, b”。</text>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 650" width="1180" height="650">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .col-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; fill: #334155; }
+      .band-title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .band-text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .pill-text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .mono-sm { font-family: "SF Mono", "Menlo", "Monaco", Consolas, monospace; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="650" class="bg"/>
+
+  <!-- Header -->
+  <text x="30" y="38" class="title">CMU 15-213 / CSAPP 全课 26 讲、7 大实验与五大现实全景图</text>
+  <text x="30" y="60" class="subtitle">据课堂大纲与课程体系图重绘（00:28:58–00:32:09 &amp; 01:01:52–01:13:35）：从底层比特一路打通到网络并发</text>
+
+  <!-- Column Headers -->
+  <text x="90" y="92" class="col-hdr">课程模块与讲次（自底向上逐层抽象）</text>
+  <text x="488" y="92" class="col-hdr">核心实战实验（7 Labs · 占总评 50%）</text>
+  <text x="822" y="92" class="col-hdr">对应现实</text>
+  <text x="960" y="92" class="col-hdr">解锁后续系统课</text>
+
+  <!-- Vertical progression arrow on left -->
+  <line x1="48" y1="600" x2="48" y2="112" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-up)"/>
+  <text x="20" y="132" class="band-text" font-weight="700">应用</text>
+  <text x="20" y="150" class="band-text" font-weight="700">网络</text>
+  <text x="20" y="578" class="band-text" font-weight="700">硬件</text>
+  <text x="20" y="596" class="band-text" font-weight="700">比特</text>
+
+  <!-- Layer 6 (Top): I/O, Network & Concurrency -->
+  <rect x="76" y="106" width="1076" height="76" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" rx="8"/>
+  <text x="92" y="131" class="band-title" fill="#1d4ed8">6. 系统级 I/O、网络编程与并发（P021–P026）</text>
+  <text x="92" y="152" class="band-text">Unix I/O · 套接字 · Web 服务器 · 多线程同步 · 多路复用</text>
+  <text x="92" y="170" class="band-text" fill="#1e40af">打破孤立程序幻想：应对跨机通信、竞态与不可靠网络</text>
+
+  <rect x="484" y="118" width="310" height="52" fill="#ffffff" stroke="#93c5fd" rx="6"/>
+  <text x="496" y="139" class="mono-sm" fill="#1d4ed8">L7 · Proxy Lab</text>
+  <text x="496" y="159" class="band-text">手写多线程并发 Web 代理（缓存与线程同步）</text>
+
+  <rect x="810" y="128" width="124" height="32" fill="#dbeafe" stroke="#2563eb" rx="16"/>
+  <text x="872" y="149" class="pill-text" fill="#1e40af">现实 #5</text>
+
+  <rect x="950" y="118" width="188" height="52" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="962" y="139" class="band-text" font-weight="700">CS 441 计算机网络</text>
+  <text x="962" y="159" class="band-text">CS 440 分布式系统</text>
+
+  <!-- Layer 5: Virtual Memory -->
+  <rect x="76" y="194" width="1076" height="76" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.6" rx="8"/>
+  <text x="92" y="219" class="band-title" fill="#6d28d9">5. 虚拟内存与动态存储分配（P017–P020）</text>
+  <text x="92" y="240" class="band-text">页表与地址翻译 · TLB · 写时复制 · 空闲链表分配器</text>
+  <text x="92" y="258" class="band-text" fill="#5b21b6">软硬件协作将碎片物理内存包装为"线性字节数组"</text>
+
+  <rect x="484" y="206" width="310" height="52" fill="#ffffff" stroke="#c4b5fd" rx="6"/>
+  <text x="496" y="227" class="mono-sm" fill="#6d28d9">L6 · Malloc Lab</text>
+  <text x="496" y="247" class="band-text">纯指针重实现 malloc/free（吞吐与利用率权衡）</text>
+
+  <rect x="810" y="216" width="124" height="32" fill="#ede9fe" stroke="#7c3aed" rx="16"/>
+  <text x="872" y="237" class="pill-text" fill="#5b21b6">现实 #3</text>
+
+  <rect x="950" y="206" width="188" height="52" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="962" y="227" class="band-text" font-weight="700">CS 410 操作系统</text>
+  <text x="962" y="247" class="band-text">CS 415 数据库系统</text>
+
+  <!-- Layer 4: Linking & ECF -->
+  <rect x="76" y="282" width="1076" height="76" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" rx="8"/>
+  <text x="92" y="307" class="band-title" fill="#b45309">4. 链接与异常控制流 ECF（P013–P016）</text>
+  <text x="92" y="328" class="band-text">静态/动态链接 · 硬件中断与异常 · 上下文切换 · 信号</text>
+  <text x="92" y="346" class="band-text" fill="#92400e">全课核心转折点：从纯硬件平滑过渡到操作系统内核</text>
+
+  <rect x="484" y="294" width="310" height="52" fill="#ffffff" stroke="#fcd34d" rx="6"/>
+  <text x="496" y="315" class="mono-sm" fill="#b45309">L5 · Shell Lab (tshlab)</text>
+  <text x="496" y="335" class="band-text">手写 Linux Shell（首次直面信号并发竞态）</text>
+
+  <rect x="810" y="304" width="124" height="32" fill="#fef3c7" stroke="#d97706" rx="16"/>
+  <text x="872" y="325" class="pill-text" fill="#92400e">硬件 → OS 桥</text>
+
+  <rect x="950" y="294" width="188" height="52" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="962" y="315" class="band-text" font-weight="700">CS 410 / 412 OS</text>
+  <text x="962" y="335" class="band-text">ECE 349 嵌入式系统</text>
+
+  <!-- Layer 3: Memory Hierarchy & Optimization -->
+  <rect x="76" y="370" width="1076" height="76" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6" rx="8"/>
+  <text x="92" y="395" class="band-title" fill="#047857">3. 存储器层次结构与性能优化（P011–P012）</text>
+  <text x="92" y="416" class="band-text">SRAM/DRAM/磁盘 · 组相联缓存 · 局部性 · 存储器山</text>
+  <text x="92" y="434" class="band-text" fill="#065f46">揭示 copyij 快数十倍与常量因子优化的物理根源</text>
+
+  <rect x="484" y="382" width="310" height="52" fill="#ffffff" stroke="#6ee7b7" rx="6"/>
+  <text x="496" y="403" class="mono-sm" fill="#047857">L4 · Cache Lab</text>
+  <text x="496" y="423" class="band-text">编写缓存模拟器 + 分块矩阵转置减少不命中</text>
+
+  <rect x="810" y="392" width="124" height="32" fill="#d1fae5" stroke="#059669" rx="16"/>
+  <text x="872" y="413" class="pill-text" fill="#065f46">现实 #3 &amp; #4</text>
+
+  <rect x="950" y="382" width="188" height="52" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="962" y="403" class="band-text" font-weight="700">ECE 447 体系结构</text>
+  <text x="962" y="423" class="band-text">性能工程与存储系统</text>
+
+  <!-- Layer 2: Machine-Level Programming & Security -->
+  <rect x="76" y="458" width="1076" height="76" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6" rx="8"/>
+  <text x="92" y="483" class="band-title" fill="#b91c1c">2. 机器级编程、x86-64 汇编与安全（P005–P010）</text>
+  <text x="92" y="504" class="band-text">64 位指令集 · 控制流与栈帧 · 结构体对齐 · 栈溢出/ROP</text>
+  <text x="92" y="522" class="band-text" fill="#991b1b">专注读懂编译器生成的汇编，用 GDB 透视机器状态</text>
+
+  <rect x="484" y="470" width="310" height="52" fill="#ffffff" stroke="#fca5a5" rx="6"/>
+  <text x="496" y="491" class="mono-sm" fill="#b91c1c">L2 Bomb Lab &amp; L3 Attack Lab</text>
+  <text x="496" y="511" class="band-text">GDB 无源码拆 6 关炸弹；64 位代码注入与 ROP</text>
+
+  <rect x="810" y="480" width="124" height="32" fill="#fee2e2" stroke="#dc2626" rx="16"/>
+  <text x="872" y="501" class="pill-text" fill="#991b1b">现实 #2 &amp; #3</text>
+
+  <rect x="950" y="470" width="188" height="52" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="962" y="491" class="band-text" font-weight="700">CS 411 编译原理</text>
+  <text x="962" y="511" class="band-text">系统安全与逆向工程</text>
+
+  <!-- Layer 1 (Bottom): Bits, Integers, Floats -->
+  <rect x="76" y="546" width="1076" height="76" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" rx="8"/>
+  <text x="92" y="571" class="band-title" fill="#1e293b">1. 位、字节、整数与 IEEE 754 浮点（P002–P004）</text>
+  <text x="92" y="592" class="band-text">字节序 · 补码与模算术环性质 · 浮点舍入与非结合性</text>
+  <text x="92" y="610" class="band-text" fill="#475569">认清有限位宽表示的数学边界，防溢出漏洞与数值崩坏</text>
+
+  <rect x="484" y="558" width="310" height="52" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="496" y="579" class="mono-sm" fill="#334155">L1 · Data Lab</text>
+  <text x="496" y="599" class="band-text">禁用分支与循环，仅用有限位运算符解位级谜题</text>
+
+  <rect x="810" y="568" width="124" height="32" fill="#e2e8f0" stroke="#475569" rx="16"/>
+  <text x="872" y="589" class="pill-text" fill="#1e293b">现实 #1</text>
+
+  <rect x="950" y="558" width="188" height="52" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="962" y="579" class="band-text" font-weight="700">ECE 340 数字计算</text>
+  <text x="962" y="599" class="band-text">前置基础：CS 122 C语言</text>
+</svg>

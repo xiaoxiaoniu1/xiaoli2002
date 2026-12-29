@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="1080" height="640">
+  <defs>
+    <marker id="a-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="640" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="540" y="38" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#0F172A">补码除以 2ᵏ：为何负数算术右移必须先加条件偏置 (2ᵏ - 1)</text>
+  <text x="540" y="62" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" fill="#475569">算术右移恒做向下取整 ⌊x / 2ᵏ⌋（向 -∞ 舍入）；C 整数除法要求向零舍入（负数须 ⌈x / 2ᵏ⌉）</text>
+
+  <!-- Panel A: Number line comparison (generous spacing, two-line labels) -->
+  <rect x="28" y="82" width="1024" height="176" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="108" font-family="-apple-system, PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#0F172A">A. 数轴对比：正数与负数的舍入方向冲突（上行：课堂 -3/2；下行括号：教材 -15213/16）</text>
+
+  <!-- Left sub-axis: Negative -->
+  <line x1="60" y1="186" x2="510" y2="186" stroke="#475569" stroke-width="2.5" marker-end="url(#a-dark)"/>
+  <line x1="115" y1="178" x2="115" y2="194" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="115" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#DC2626">-2</text>
+  <text x="115" y="234" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#DC2626">(-951)</text>
+
+  <circle cx="240" cy="186" r="5" fill="#0F172A"/>
+  <text x="240" y="214" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">真实商 -1.5</text>
+  <text x="240" y="234" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#475569">(-950.81)</text>
+
+  <line x1="365" y1="178" x2="365" y2="194" stroke="#16A34A" stroke-width="2.5"/>
+  <text x="365" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#16A34A">-1</text>
+  <text x="365" y="234" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#16A34A">(-950)</text>
+
+  <line x1="470" y1="178" x2="470" y2="194" stroke="#64748B" stroke-width="2"/>
+  <text x="470" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">0</text>
+
+  <path d="M 234 176 Q 178 138 122 174" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#a-red)"/>
+  <text x="164" y="138" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#DC2626">直接 x &gt;&gt; k（偏小 1 ✗）</text>
+
+  <path d="M 246 176 Q 302 138 358 174" fill="none" stroke="#16A34A" stroke-width="2.5" marker-end="url(#a-green)"/>
+  <text x="320" y="138" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#16A34A">加偏置右移（向零 ✓）</text>
+
+  <!-- Divider -->
+  <line x1="540" y1="124" x2="540" y2="244" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Right sub-axis: Positive -->
+  <line x1="570" y1="186" x2="1025" y2="186" stroke="#475569" stroke-width="2.5" marker-end="url(#a-dark)"/>
+  <line x1="608" y1="178" x2="608" y2="194" stroke="#64748B" stroke-width="2"/>
+  <text x="608" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">0</text>
+
+  <line x1="710" y1="178" x2="710" y2="194" stroke="#16A34A" stroke-width="2.5"/>
+  <text x="710" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#16A34A">+1</text>
+  <text x="710" y="234" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#16A34A">(+950)</text>
+
+  <circle cx="835" cy="186" r="5" fill="#0F172A"/>
+  <text x="835" y="214" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">真实商 +1.5</text>
+  <text x="835" y="234" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#475569">(+950.81)</text>
+
+  <line x1="960" y1="178" x2="960" y2="194" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="960" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#DC2626">+2</text>
+  <text x="960" y="234" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#DC2626">(+951)</text>
+
+  <path d="M 829 176 Q 772 138 717 174" fill="none" stroke="#16A34A" stroke-width="2.5" marker-end="url(#a-green)"/>
+  <text x="756" y="138" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#16A34A">直接 x &gt;&gt; k（向零 ✓）</text>
+
+  <path d="M 841 176 Q 898 138 953 174" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#a-red)"/>
+  <text x="920" y="138" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#DC2626">误加偏置会偏大 1 ✗</text>
+
+  <!-- Panel B: Bit-level carry mechanism -->
+  <rect x="28" y="274" width="600" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="302" font-family="-apple-system, PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#0F172A">B. 位级原理：加偏置 2ᵏ - 1（低 k 位全 1）为何恰如其分</text>
+  <text x="48" y="324" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" fill="#475569">将任意负数写为 x = q·2ᵏ + r，其中低 k 位 r ∈ {0, 1, ..., 2ᵏ-1}（q = ⌊x/2ᵏ⌋）</text>
+
+  <rect x="48" y="342" width="560" height="114" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="64" y="366" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#166534">情形 1：整除（r = 0，低 k 位全为 0）—— 例：-6 / 2（k=1）</text>
+  <text x="64" y="392" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">x      = [ 高 w-k 位: q ] | [ 0 0 ... 0 ]   (1010 = -6)</text>
+  <text x="64" y="414" font-family="ui-monospace, monospace" font-size="12.5" fill="#1D4ED8">+ bias = [ 0 0 ... 0   ] | [ 1 1 ... 1 ]   (+0001 = +1)</text>
+  <text x="64" y="438" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#15803D">和     = [ 高 w-k 位: q ] | [ 1 1 ... 1 ] → 无进位！右移仍得 q (1101=-3)</text>
+
+  <rect x="48" y="472" width="560" height="124" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="64" y="496" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1E40AF">情形 2：非整除（1 ≤ r ≤ 2ᵏ-1，低 k 位至少一个 1）—— 例：-3 / 2（k=1）</text>
+  <text x="64" y="522" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">x      = [ 高 w-k 位: q ] | [ r ≠ 0     ]   (1101 = -3, q=-2, r=1)</text>
+  <text x="64" y="544" font-family="ui-monospace, monospace" font-size="12.5" fill="#1D4ED8">+ bias = [ 0 0 ... 0   ] | [ 1 1 ... 1 ]   (+0001 = +1)</text>
+  <text x="64" y="566" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1D4ED8">和     = [   q + 1     ] | [ r - 1     ] → 必向第 k 位进 1！右移得 q + 1</text>
+  <text x="64" y="586" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" fill="#334155">因为 2ᵏ ≤ r + (2ᵏ - 1) ≤ 2ᵏ⁺¹ - 2，进位恒为 1 且绝不会进位 2！(-3+1)&gt;&gt;1 = 1111 = -1</text>
+
+  <!-- Panel C: Compiler Conditional Biasing Flow -->
+  <rect x="648" y="274" width="404" height="340" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="668" y="302" font-family="-apple-system, PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#92400E">C. 编译器实测：clang -O2 条件偏置数据流</text>
+  <text x="668" y="324" font-family="ui-monospace, monospace" font-size="12.5" fill="#78350F">int div16(int x) { return x / 16; }  (x86-64)</text>
+
+  <rect x="780" y="340" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="850" y="362" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F172A">输入 x (%edi)</text>
+
+  <path d="M 820 374 L 740 410" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M 880 374 L 955 410" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#a-green)"/>
+
+  <rect x="670" y="414" width="152" height="48" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="746" y="434" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.8" font-weight="700" fill="#1E40AF">leal 15(%rdi),%eax</text>
+  <text x="746" y="453" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#1D4ED8">预计算 x + 15（负路径）</text>
+
+  <rect x="880" y="414" width="152" height="48" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="956" y="434" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.8" font-weight="700" fill="#166534">保留原值 %edi</text>
+  <text x="956" y="453" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#15803D">不加偏置（非负路径）</text>
+
+  <path d="M 746 462 L 820 494" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M 956 462 L 880 494" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#a-green)"/>
+
+  <rect x="702" y="498" width="296" height="44" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="850" y="517" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#92400E">testl %edi,%edi; cmovnsl %edi,%eax</text>
+  <text x="850" y="534" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#B45309">无分支条件传送：x ≥ 0 选原值，x &lt; 0 选 x+15</text>
+
+  <path d="M 850 542 L 850 564" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a-dark)"/>
+
+  <rect x="730" y="568" width="240" height="34" rx="6" fill="#0F172A"/>
+  <text x="850" y="590" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#FFFFFF">sarl $4, %eax  → 向零商</text>
+</svg>

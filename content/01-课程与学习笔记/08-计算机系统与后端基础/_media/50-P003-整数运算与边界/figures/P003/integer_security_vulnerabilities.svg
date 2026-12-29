@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 590" width="1080" height="590">
+  <defs>
+    <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="590" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="540" y="38" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#0F172A">工业界真实整数安全漏洞对比：隐式无符号转换 vs 乘法截断溢出</text>
+  <text x="540" y="62" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" fill="#475569">CSAPP 教材经典案例（原片 00:43:28 提及）：两起看似无害的 C 边界代码如何演变为高危系统漏洞</text>
+
+  <!-- Left Column: FreeBSD getpeername -->
+  <rect x="28" y="84" width="504" height="480" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+  <rect x="28" y="84" width="504" height="42" rx="12" fill="#DC2626"/>
+  <rect x="28" y="110" width="504" height="16" fill="#DC2626"/>
+  <text x="280" y="111" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">漏洞一：FreeBSD getpeername（2002）内核信息泄漏</text>
+
+  <rect x="46" y="140" width="468" height="114" rx="8" fill="#1E293B"/>
+  <text x="60" y="162" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">/* 简化内核代码（KSIZE = 1024） */</text>
+  <text x="60" y="182" font-family="ui-monospace, monospace" font-size="12" fill="#F8FAFC">int copy_from_kernel(void *user_dest, int maxlen) {</text>
+  <text x="60" y="202" font-family="ui-monospace, monospace" font-size="12" fill="#FDE047">  int len = KSIZE &lt; maxlen ? KSIZE : maxlen;</text>
+  <text x="60" y="222" font-family="ui-monospace, monospace" font-size="12" fill="#FCA5A5">  memcpy(user_dest, kbuf, len); // 第3参实为 size_t!</text>
+  <text x="60" y="242" font-family="ui-monospace, monospace" font-size="12" fill="#F8FAFC">  return len; }</text>
+
+  <rect x="46" y="270" width="468" height="54" rx="8" fill="#FFFFFF" stroke="#F87171" stroke-width="1.5"/>
+  <text x="62" y="292" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">① 攻击者传入负数：maxlen = -1（或任意负整数）</text>
+  <text x="62" y="313" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.2" fill="#334155">有符号比较 KSIZE &lt; maxlen（1024 &lt; -1）为假 → 绕过上限截断，len = -1</text>
+
+  <line x1="280" y1="324" x2="280" y2="348" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ar-r)"/>
+
+  <rect x="46" y="352" width="468" height="56" rx="8" fill="#FFFFFF" stroke="#F87171" stroke-width="1.5"/>
+  <text x="62" y="374" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">② 传参触发静默强转：int(-1) → size_t(UMax)</text>
+  <text x="62" y="395" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.2" fill="#334155">memcpy 第 3 参为无符号 size_t，0xFFFFFFFF 被解为 4,294,967,295 字节</text>
+
+  <line x1="280" y1="408" x2="280" y2="432" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ar-r)"/>
+
+  <rect x="46" y="436" width="468" height="54" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="62" y="458" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">③ 后果：越界读取内核态敏感内存至用户态缓冲区</text>
+  <text x="62" y="479" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.2" fill="#7F1D1D">远超 kbuf 的 1024B 边界，密码/密钥等内核内存被拷贝直到触发页错误</text>
+
+  <rect x="46" y="504" width="468" height="44" rx="8" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="62" y="531" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#166534">✓ 修复：参数与长度变量统一声明为 size_t（或校验 maxlen &lt; 0 即拒绝）</text>
+
+  <!-- Right Column: Sun XDR malloc overflow -->
+  <rect x="548" y="84" width="504" height="480" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+  <rect x="548" y="84" width="504" height="42" rx="12" fill="#1D4ED8"/>
+  <rect x="548" y="110" width="504" height="16" fill="#1D4ED8"/>
+  <text x="800" y="111" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">漏洞二：Sun XDR 库（2002）乘法溢出导致堆溢出</text>
+
+  <rect x="566" y="140" width="468" height="114" rx="8" fill="#1E293B"/>
+  <text x="580" y="160" font-family="ui-monospace, monospace" font-size="11.8" fill="#94A3B8">/* 简化 XDR copy_elements（32-bit size_t 环境） */</text>
+  <text x="580" y="179" font-family="ui-monospace, monospace" font-size="11.5" fill="#F8FAFC">void *copy_elements(void *src[], int ele_cnt,</text>
+  <text x="580" y="196" font-family="ui-monospace, monospace" font-size="11.5" fill="#F8FAFC">                    size_t ele_size) {</text>
+  <text x="580" y="215" font-family="ui-monospace, monospace" font-size="11.8" fill="#FCA5A5">  void *res = malloc(ele_cnt * ele_size); // 32位截断!</text>
+  <text x="580" y="234" font-family="ui-monospace, monospace" font-size="11.8" fill="#FDE047">  for (int i = 0; i &lt; ele_cnt; i++) memcpy(...);</text>
+  <text x="580" y="249" font-family="ui-monospace, monospace" font-size="11.8" fill="#F8FAFC">  return res; }</text>
+
+  <rect x="566" y="270" width="468" height="54" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="582" y="292" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1E40AF">① 构造超大元素个数：ele_cnt = 2²⁰ + 1, ele_size = 4096</text>
+  <text x="582" y="313" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.2" fill="#334155">数学真实总字节数 = (2²⁰ + 1) × 2¹² = 2³² + 4096（需 33 位表示）</text>
+
+  <line x1="800" y1="324" x2="800" y2="348" stroke="#2563EB" stroke-width="2.5" marker-end="url(#ar-b)"/>
+
+  <rect x="566" y="352" width="468" height="56" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="582" y="374" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1E40AF">② 32 位乘法静默回绕：截断低 32 位仅剩 4096</text>
+  <text x="582" y="395" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.2" fill="#334155">(2³² + 4096) mod 2³² = 4096 → malloc(4096) 正常返回非空指针！</text>
+
+  <line x1="800" y1="408" x2="800" y2="432" stroke="#2563EB" stroke-width="2.5" marker-end="url(#ar-b)"/>
+
+  <rect x="566" y="436" width="468" height="54" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="582" y="458" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">③ 后果：向 4 KB 堆块疯狂写入 1,048,577 项数据</text>
+  <text x="582" y="479" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.2" fill="#1E3A8A">严重堆缓冲区溢出，破坏堆元数据与其他对象，触发崩溃或代码执行</text>
+
+  <rect x="566" y="504" width="468" height="44" rx="8" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="582" y="531" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#166534">✓ 修复：改用 calloc(cnt, sz) 或先验 cnt &gt; SIZE_MAX / sz（或 64 位乘法）</text>
+</svg>

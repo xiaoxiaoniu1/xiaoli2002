@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <style>
+      .bg { fill: #FAFBFC; }
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #1A2332; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; fill: #4E5D78; }
+      .code { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 14px; font-weight: 600; fill: #1E3A8A; }
+      .sec-label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1A2332; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; fill: #526071; }
+      .cell-txt { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 15px; font-weight: 700; fill: #1A2332; text-anchor: middle; }
+      .cell-hit { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 15px; font-weight: 700; fill: #0F5132; text-anchor: middle; }
+      .cell-zero { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 15px; font-weight: 600; fill: #8B95A5; text-anchor: middle; }
+      .op-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .op-sub { font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace; font-size: 11.5px; fill: #E2E8F0; text-anchor: middle; }
+      .note-txt { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" rx="12" class="bg"/>
+  <rect x="16" y="16" width="1088" height="588" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="42" y="54" class="title">SIMD 向量化选择扫描完整数据流（无分支、按位掩码与压缩提取）</text>
+  <rect x="42" y="68" width="520" height="32" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="56" y="89" class="code">SELECT tuple_id FROM T WHERE key &gt;= 'N' AND key &lt;= 'U';</text>
+  <text x="580" y="89" class="subtitle">单条指令并行比较 7 个通道（Lane），规避分支预测失败</text>
+
+  <!-- Step 1: Input Key Vector & Offset Vector -->
+  <text x="42" y="126" class="sec-label">① 输入列向量（Key Vector）与行偏移</text>
+  <text x="42" y="160" class="small">逻辑下标（Offset）</text>
+  <!-- Offset cells 0..6 -->
+  <g transform="translate(185, 138)">
+    <rect x="0" y="0" width="56" height="30" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="28" y="20" class="cell-zero">0</text>
+    <rect x="62" y="0" width="56" height="30" rx="4" fill="#DCFCE7" stroke="#86EFAC"/>
+    <text x="90" y="20" class="cell-hit">1</text>
+    <rect x="124" y="0" width="56" height="30" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="152" y="20" class="cell-zero">2</text>
+    <rect x="186" y="0" width="56" height="30" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="214" y="20" class="cell-zero">3</text>
+    <rect x="248" y="0" width="56" height="30" rx="4" fill="#DCFCE7" stroke="#86EFAC"/>
+    <text x="276" y="20" class="cell-hit">4</text>
+    <rect x="310" y="0" width="56" height="30" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="338" y="20" class="cell-zero">5</text>
+    <rect x="372" y="0" width="56" height="30" rx="4" fill="#DCFCE7" stroke="#86EFAC"/>
+    <text x="400" y="20" class="cell-hit">6</text>
+  </g>
+
+  <text x="42" y="202" class="small">Key 向量（连续内存）</text>
+  <g transform="translate(185, 178)">
+    <rect x="0" y="0" width="56" height="36" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="28" y="24" class="cell-txt">A</text>
+    <rect x="62" y="0" width="56" height="36" rx="5" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.8"/>
+    <text x="90" y="24" class="cell-hit">N</text>
+    <rect x="124" y="0" width="56" height="36" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="152" y="24" class="cell-txt">D</text>
+    <rect x="186" y="0" width="56" height="36" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="214" y="24" class="cell-txt">Y</text>
+    <rect x="248" y="0" width="56" height="36" rx="5" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.8"/>
+    <text x="276" y="24" class="cell-hit">P</text>
+    <rect x="310" y="0" width="56" height="36" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="338" y="24" class="cell-txt">I</text>
+    <rect x="372" y="0" width="56" height="36" rx="5" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.8"/>
+    <text x="400" y="24" class="cell-hit">S</text>
+  </g>
+
+  <!-- Step 2: Two parallel SIMD Comparisons -->
+  <!-- Branch down from Key Vector -->
+  <path d="M 399 214 L 399 238 L 210 238 L 210 256" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <path d="M 399 238 L 535 238 L 535 256" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Left Compare Box -->
+  <rect x="90" y="260" width="240" height="48" rx="8" fill="#1D4ED8"/>
+  <text x="210" y="281" class="op-txt">② SIMD 向量比较 #1</text>
+  <text x="210" y="299" class="op-sub">key &gt;= 'N'  (广播常数 N)</text>
+
+  <!-- Right Compare Box -->
+  <rect x="415" y="260" width="240" height="48" rx="8" fill="#1D4ED8"/>
+  <text x="535" y="281" class="op-txt">② SIMD 向量比较 #2</text>
+  <text x="535" y="299" class="op-sub">key &lt;= 'U'  (广播常数 U)</text>
+
+  <!-- Arrows to Mask #1 and Mask #2 -->
+  <line x1="210" y1="308" x2="210" y2="338" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="535" y1="308" x2="535" y2="338" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Mask #1: A(0), N(1), D(0), Y(1), P(1), I(0), S(1) -->
+  <text x="44" y="362" class="small" font-weight="700">掩码 #1</text>
+  <g transform="translate(96, 342)">
+    <rect x="0" y="0" width="32" height="30" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="16" y="20" class="cell-zero">0</text>
+    <rect x="35" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="51" y="20" class="cell-txt">1</text>
+    <rect x="70" y="0" width="32" height="30" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="86" y="20" class="cell-zero">0</text>
+    <rect x="105" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="121" y="20" class="cell-txt">1</text>
+    <rect x="140" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="156" y="20" class="cell-txt">1</text>
+    <rect x="175" y="0" width="32" height="30" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="191" y="20" class="cell-zero">0</text>
+    <rect x="210" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="226" y="20" class="cell-txt">1</text>
+  </g>
+
+  <!-- Mask #2: A(1), N(1), D(1), Y(0), P(1), I(1), S(1) -->
+  <text x="366" y="362" class="small" font-weight="700">掩码 #2</text>
+  <g transform="translate(418, 342)">
+    <rect x="0" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="16" y="20" class="cell-txt">1</text>
+    <rect x="35" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="51" y="20" class="cell-txt">1</text>
+    <rect x="70" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="86" y="20" class="cell-txt">1</text>
+    <rect x="105" y="0" width="32" height="30" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="121" y="20" class="cell-zero">0</text>
+    <rect x="140" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="156" y="20" class="cell-txt">1</text>
+    <rect x="175" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="191" y="20" class="cell-txt">1</text>
+    <rect x="210" y="0" width="32" height="30" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="226" y="20" class="cell-txt">1</text>
+  </g>
+
+  <!-- Step 3: SIMD AND -->
+  <path d="M 217 372 L 217 402 L 325 402 L 325 416" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <path d="M 539 372 L 539 402 L 425 402 L 425 416" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <rect x="260" y="420" width="230" height="44" rx="8" fill="#0F766E"/>
+  <text x="375" y="440" class="op-txt">③ SIMD 按位与（AND）</text>
+  <text x="375" y="456" class="op-sub">Mask #1 &amp; Mask #2</text>
+
+  <!-- Arrow to Mask #3 -->
+  <line x1="375" y1="464" x2="375" y2="492" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Mask #3: [0, 1, 0, 0, 1, 0, 1] -->
+  <text x="115" y="516" class="sec-label">合并掩码 #3</text>
+  <g transform="translate(216, 496)">
+    <rect x="0" y="0" width="42" height="32" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="21" y="21" class="cell-zero">0</text>
+    <rect x="46" y="0" width="42" height="32" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/><text x="67" y="21" class="cell-hit">1</text>
+    <rect x="92" y="0" width="42" height="32" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="113" y="21" class="cell-zero">0</text>
+    <rect x="138" y="0" width="42" height="32" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="159" y="21" class="cell-zero">0</text>
+    <rect x="184" y="0" width="42" height="32" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/><text x="205" y="21" class="cell-hit">1</text>
+    <rect x="230" y="0" width="42" height="32" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="251" y="21" class="cell-zero">0</text>
+    <rect x="276" y="0" width="42" height="32" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/><text x="297" y="21" class="cell-hit">1</text>
+  </g>
+
+  <!-- Right Column: Step 4 SIMD Compress & Final Matched Offsets -->
+  <rect x="735" y="130" width="335" height="430" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="758" y="162" class="sec-label">④ SIMD 压缩提取（Compress）</text>
+  <text x="758" y="184" class="small">构造连续下标向量 [0..6]，按掩码 #3 紧缩</text>
+
+  <!-- Input Index Vector inside right panel -->
+  <text x="758" y="218" class="small" font-weight="700">偏移候选向量（0 ~ 6）</text>
+  <g transform="translate(758, 228)">
+    <rect x="0" y="0" width="38" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8"/><text x="19" y="20" class="cell-zero">0</text>
+    <rect x="42" y="0" width="38" height="30" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/><text x="61" y="20" class="cell-hit">1</text>
+    <rect x="84" y="0" width="38" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8"/><text x="103" y="20" class="cell-zero">2</text>
+    <rect x="126" y="0" width="38" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8"/><text x="145" y="20" class="cell-zero">3</text>
+    <rect x="168" y="0" width="38" height="30" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/><text x="187" y="20" class="cell-hit">4</text>
+    <rect x="210" y="0" width="38" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8"/><text x="229" y="20" class="cell-zero">5</text>
+    <rect x="252" y="0" width="38" height="30" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/><text x="271" y="20" class="cell-hit">6</text>
+  </g>
+
+  <!-- Arrow from Mask #3 into SIMD Compress (clean routing at x=695, clear of Mask #2 ending at x=660) -->
+  <path d="M 540 512 L 695 512 L 695 330 L 766 330" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arr-green)"/>
+  <rect x="572" y="497" width="102" height="24" rx="4" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="623" y="513" class="small" style="fill:#15803D; font-weight:700; text-anchor:middle;">掩码 #3 输入</text>
+
+  <!-- Arrow from Offset Candidate Vector down to SIMD Compress -->
+  <line x1="903" y1="258" x2="903" y2="296" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- SIMD Compress Op Box -->
+  <rect x="772" y="302" width="262" height="54" rx="8" fill="#15803D"/>
+  <text x="903" y="325" class="op-txt">SIMD Compress（紧缩指令）</text>
+  <text x="903" y="344" class="op-sub">保留 Mask=1 对应通道，消除空洞</text>
+
+  <!-- Arrow down to Output -->
+  <line x1="903" y1="356" x2="903" y2="394" stroke="#15803D" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Output Matched Offsets -->
+  <text x="758" y="416" class="sec-label" fill="#0F5132">输出：命中偏移数组（Selection Vector）</text>
+  <g transform="translate(808, 428)">
+    <rect x="0" y="0" width="58" height="40" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+    <text x="29" y="26" class="cell-hit">1</text>
+    <rect x="66" y="0" width="58" height="40" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+    <text x="95" y="26" class="cell-hit">4</text>
+    <rect x="132" y="0" width="58" height="40" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+    <text x="161" y="26" class="cell-hit">6</text>
+  </g>
+  <text x="903" y="492" class="small" text-anchor="middle">对应命中键：Key[1]='N'、Key[4]='P'、Key[6]='S'</text>
+
+  <!-- Takeaway note inside right box -->
+  <rect x="756" y="508" width="294" height="38" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="768" y="531" class="note-txt" font-size="11.5">下游算子只需按 [1,4,6] 读取，无需拷贝整行</text>
+
+  <!-- Footer legend -->
+  <text x="42" y="582" class="small">据 CMU 15-445 第 25 讲 Slide 22 课堂例子重绘（完整还原原片右下角人像遮挡的 SIMD Compress 与偏移 6）。</text>
+</svg>
