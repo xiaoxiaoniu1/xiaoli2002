@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 740" width="100%">
+  <defs>
+    <marker id="arrIso" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="740" fill="#f8fafc" rx="12"/>
+  <rect x="16" y="16" width="1188" height="708" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <text x="610" y="50" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0f172a">补充示意：经典冯·诺依曼操作系统与现代 Agentic AI Harness 五层同构映射</text>
+  <text x="610" y="75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" fill="#475569">Agent Runtime 并非推翻经典 OS，而是像 Android 构建于 Linux 之上一样，围绕“概率处理器 LLM”重构状态管理、I/O 工具与隔离验证</text>
+
+  <!-- Column Headers -->
+  <rect x="44" y="96" width="460" height="44" fill="#1e3a8a" rx="8"/>
+  <text x="274" y="124" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff">经典计算机与操作系统体系结构 (确定性状态机)</text>
+
+  <rect x="524" y="96" width="172" height="44" fill="#ccfbf1" stroke="#14b8a6" rx="8"/>
+  <text x="610" y="124" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#115e59">第一性原理同构核</text>
+
+  <rect x="716" y="96" width="460" height="44" fill="#581c87" rx="8"/>
+  <text x="946" y="124" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff">现代 Agentic AI Harness 体系结构 (概率+验证闭环)</text>
+
+  <!-- Row helper layout: 5 rows starting at y=156, step=110 -->
+  <!-- Row 1: Compute Core -->
+  <rect x="44" y="156" width="460" height="92" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" rx="8"/>
+  <text x="64" y="180" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">1. 硬件执行核心：CPU (Fetch → Decode → Execute)</text>
+  <text x="64" y="202" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 严格遵循 ISA Spec：给定 (R_t, M_t) 下一状态唯一确定</text>
+  <text x="64" y="222" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 擅长十亿次/秒精确算术与指针跳转，无语义泛化能力</text>
+  <text x="64" y="240" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1d4ed8">δ_cpu : (R, M) → (R', M')</text>
+
+  <line x1="510" y1="202" x2="710" y2="202" stroke="#0f766e" stroke-width="2" marker-start="url(#arrIso)" marker-end="url(#arrIso)"/>
+  <rect x="536" y="178" width="148" height="48" fill="#f0fdfa" stroke="#14b8a6" rx="6"/>
+  <text x="610" y="199" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">状态转移计算引擎</text>
+  <text x="610" y="217" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#115e59">算力消耗换取状态推进</text>
+
+  <rect x="716" y="156" width="460" height="92" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5" rx="8"/>
+  <text x="736" y="180" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#581c87">1. 概率推理核心：LLM (Pre/Post/Test-time Scaling)</text>
+  <text x="736" y="202" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 自回归采样生成思维链与动作提案，具备跨领域语义规划力</text>
+  <text x="736" y="222" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 天然存在随机幻觉与对齐偏差 (Alignment Gap)，需外部约束</text>
+  <text x="736" y="240" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#7e22ce">a_t ~ π_θ(· | Context_t)</text>
+
+  <!-- Row 2: Working Memory -->
+  <rect x="44" y="264" width="460" height="92" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" rx="8"/>
+  <text x="64" y="288" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">2. 高速工作存储：L1/L2 Cache 与物理 RAM 页框</text>
+  <text x="64" y="310" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 容量昂贵受限；工作集超限时引发缺页抖动 (Thrashing)</text>
+  <text x="64" y="330" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• OS 通过页表按需换入换出 (mmap / Page Eviction)</text>
+  <text x="64" y="348" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1d4ed8">Working Set ⊆ Physical Frames</text>
+
+  <line x1="510" y1="310" x2="710" y2="310" stroke="#0f766e" stroke-width="2" marker-start="url(#arrIso)" marker-end="url(#arrIso)"/>
+  <rect x="536" y="286" width="148" height="48" fill="#f0fdfa" stroke="#14b8a6" rx="6"/>
+  <text x="610" y="307" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">稀缺局部工作集</text>
+  <text x="610" y="325" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#115e59">过载即导致性能断崖</text>
+
+  <rect x="716" y="264" width="460" height="92" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5" rx="8"/>
+  <text x="736" y="288" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#581c87">2. 注意力工作集：Context Window 与 GPU KV Cache</text>
+  <text x="736" y="310" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 一次性塞入全学期课件会引发 Self-Attention 注意力稀释！</text>
+  <text x="736" y="330" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• Harness 按需检索加载片段、压缩历史并派发独立上下文子任务</text>
+  <text x="736" y="348" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#7e22ce">|Tokens_active| &lt;&lt; Window_max (防 Context Rot)</text>
+
+  <!-- Row 3: System Call / Tool Interface -->
+  <rect x="44" y="372" width="460" height="92" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" rx="8"/>
+  <text x="64" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">3. 内核服务原语：POSIX 系统调用与 UNIX 管道</text>
+  <text x="64" y="418" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• fork / execve / exit / open / read / write / pipe / mmap</text>
+  <text x="64" y="438" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 小工具通过字节流管道正交组合 (find | sort -V | grep | awk)</text>
+
+  <line x1="510" y1="418" x2="710" y2="418" stroke="#0f766e" stroke-width="2" marker-start="url(#arrIso)" marker-end="url(#arrIso)"/>
+  <rect x="536" y="394" width="148" height="48" fill="#f0fdfa" stroke="#14b8a6" rx="6"/>
+  <text x="610" y="415" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">特权边界交互 ABI</text>
+  <text x="610" y="433" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#115e59">突破纯计算的外部动作</text>
+
+  <rect x="716" y="372" width="460" height="92" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5" rx="8"/>
+  <text x="736" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#581c87">3. Agent 四大技能 + Bash：Tool Call 与 MCP 协议</text>
+  <text x="736" y="418" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• Read / Write / Grep / Glob + Bash 足以驱动整个经典 OS 生态</text>
+  <text x="736" y="438" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• CLI Agent (claude -p) 本身也成为 UNIX 管道中的新型过滤器节点</text>
+
+  <!-- Row 4: Persistence -->
+  <rect x="44" y="480" width="460" height="92" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" rx="8"/>
+  <text x="64" y="504" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">4. 持久化存储层：VFS、文件系统与 WAL 事务日志</text>
+  <text x="64" y="526" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 目录树与 inode 将易失内存状态固化至磁盘非易失介质</text>
+  <text x="64" y="546" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 借 fsync 与预写日志确保进程崩溃或断电后状态一致可恢复</text>
+
+  <line x1="510" y1="526" x2="710" y2="526" stroke="#0f766e" stroke-width="2" marker-start="url(#arrIso)" marker-end="url(#arrIso)"/>
+  <rect x="536" y="502" width="148" height="48" fill="#f0fdfa" stroke="#14b8a6" rx="6"/>
+  <text x="610" y="523" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">跨周期非易失记忆</text>
+  <text x="610" y="541" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#115e59">超越单次会话生命周期</text>
+
+  <rect x="716" y="480" width="460" height="92" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5" rx="8"/>
+  <text x="736" y="504" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#581c87">4. 外部状态与架构记忆：AGENTS.md、Todo 与 Git DAG</text>
+  <text x="736" y="526" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• CLAUDE.md / Plan Todo / 代码库文件充当跨轮次持久化外存</text>
+  <text x="736" y="546" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• Git 快照树与 git worktree 提供多 Agent 并行无冲突持久化分支</text>
+
+  <!-- Row 5: Isolation & Verification -->
+  <rect x="44" y="588" width="460" height="104" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" rx="8"/>
+  <text x="64" y="612" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">5. 保护隔离与正确性检查：Ring 0/3、容器与 Sanitizer</text>
+  <text x="64" y="634" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• MMU 页保护、Linux Namespace/cgroups/KVM 隔离故障爆炸半径</text>
+  <text x="64" y="654" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• TestKit、ASan、TSan、lockdep 与模型检查器捕获底层违规</text>
+  <text x="64" y="674" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">→ 为上层 Agent 提供不可伪造的“物理定律”与安全边界！</text>
+
+  <line x1="510" y1="640" x2="710" y2="640" stroke="#0f766e" stroke-width="2" marker-start="url(#arrIso)" marker-end="url(#arrIso)"/>
+  <rect x="536" y="616" width="148" height="48" fill="#f0fdfa" stroke="#14b8a6" rx="6"/>
+  <text x="610" y="637" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">沙箱隔离与不变量门禁</text>
+  <text x="610" y="655" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#115e59">驯服并发/幻觉的唯一手段</text>
+
+  <rect x="716" y="588" width="460" height="104" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5" rx="8"/>
+  <text x="736" y="612" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#581c87">5. 容器沙箱与确定性验证器：Sandbox + Oracle Loop</text>
+  <text x="736" y="634" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 不可信生成代码置于容器/OverlayFS/rlimit 超时沙箱中试运行</text>
+  <text x="736" y="654" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• 用编译器、测试套件与 strace 一致性断言将概率提议收敛为确定性交付</text>
+  <text x="736" y="674" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#7e22ce">→ 懂底层 OS 状态机的人，才能设计出兜住 AI 幻觉的 Harness！</text>
+</svg>

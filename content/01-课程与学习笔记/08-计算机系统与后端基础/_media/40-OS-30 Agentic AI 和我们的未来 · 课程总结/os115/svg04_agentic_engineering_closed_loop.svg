@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="100%">
+  <defs>
+    <marker id="arrAE" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrPass" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrFail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="540" fill="#f8fafc" rx="12"/>
+  <rect x="16" y="16" width="1168" height="508" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <text x="600" y="48" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="21" font-weight="700" fill="#0f172a">补充示意：Agentic Engineering 科学闭环 —— 用确定性系统不变量驯服概率生成模型</text>
+  <text x="600" y="72" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" fill="#475569">告别“盲信黑盒输出”的草台班子 Vibe Coding：人类工程师的核心竞争力转向定义规约 Spec、构建隔离沙箱与设计不可绕过的 Oracle</text>
+
+  <!-- Stage 1: Spec & Invariants -->
+  <rect x="42" y="128" width="240" height="190" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10"/>
+  <rect x="42" y="128" width="240" height="36" fill="#2563eb" rx="8"/>
+  <text x="162" y="151" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">1. 规约与不变量 (Spec)</text>
+  <text x="58" y="185" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">人类架构师核心职责：</text>
+  <text x="58" y="207" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 拆解子任务 (Plan Mode)</text>
+  <text x="58" y="227" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">  防止注意力稀释</text>
+  <text x="58" y="249" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 声明状态机不变量 I(S)：</text>
+  <text x="58" y="269" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#1d4ed8">  - 并发无竞争/无死锁</text>
+  <text x="58" y="287" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#1d4ed8">  - 掉电崩溃一致性 (fsync)</text>
+  <text x="58" y="305" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#1d4ed8">  - 延迟/内存资源上界</text>
+
+  <!-- Stage 2: Snapshot & Scoped Context -->
+  <rect x="322" y="128" width="240" height="190" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" rx="10"/>
+  <rect x="322" y="128" width="240" height="36" fill="#0d9488" rx="8"/>
+  <text x="442" y="151" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2. 快照与隔离沙箱初始化</text>
+  <text x="338" y="185" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#115e59">Harness 状态保护层：</text>
+  <text x="338" y="207" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 记录干净基线快照 S_base</text>
+  <text x="338" y="227" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#0f766e">  (Tree of Blobs / OverlayFS)</text>
+  <text x="338" y="249" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 施加 OS 资源围栏：</text>
+  <text x="338" y="269" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#334155">  - Namespace / 独立临时目录</text>
+  <text x="338" y="287" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#334155">  - setrlimit / cgroups 限额</text>
+  <text x="338" y="305" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#334155">  - 进程组硬超时 (SIGKILL)</text>
+
+  <!-- Stage 3: LLM Probabilistic Proposal -->
+  <rect x="602" y="128" width="240" height="190" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" rx="10"/>
+  <rect x="602" y="128" width="240" height="36" fill="#7c3aed" rx="8"/>
+  <text x="722" y="151" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">3. 概率提议与沙箱执行</text>
+  <text x="618" y="185" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#581c87">Test-time Scaling 探索：</text>
+  <text x="618" y="207" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 按需读取最小关联代码</text>
+  <text x="618" y="227" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 生成候选补丁 Δ_k 并写入</text>
+  <text x="618" y="247" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">  隔离工作树</text>
+  <text x="618" y="269" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 在受控子进程执行构建</text>
+  <text x="618" y="289" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#6d28d9">  采集退出码、stdout/stderr</text>
+  <text x="618" y="305" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#6d28d9">  与系统调用序列 Trace</text>
+
+  <!-- Stage 4: Deterministic Oracle Gate -->
+  <rect x="882" y="128" width="272" height="190" fill="#fefce8" stroke="#ca8a04" stroke-width="2" rx="10"/>
+  <rect x="882" y="128" width="272" height="36" fill="#ca8a04" rx="8"/>
+  <text x="1018" y="151" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">4. 确定性 Oracle 门禁校验</text>
+  <text x="898" y="185" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#713f12">机器永远是对的 (零妥协)：</text>
+  <text x="898" y="207" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 功能回归：TestKit 单元/系统测试</text>
+  <text x="898" y="229" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 内存与并发：ASan + TSan + lockdep</text>
+  <text x="898" y="251" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 持久化审计：断电前缀模拟验证每</text>
+  <text x="898" y="271" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">  一步 write/fsync/rename 均满足 I(S)</text>
+  <text x="898" y="297" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#854d0e">判定：Oracle(S_after, Trace) == PASS?</text>
+
+  <!-- Forward arrows -->
+  <line x1="282" y1="223" x2="318" y2="223" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrAE)"/>
+  <line x1="562" y1="223" x2="598" y2="223" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrAE)"/>
+  <line x1="842" y1="223" x2="878" y2="223" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrAE)"/>
+
+  <!-- PASS output box -->
+  <rect x="882" y="366" width="272" height="118" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="10"/>
+  <text x="1018" y="394" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#14532d">PASS：原子推进基线状态</text>
+  <text x="898" y="418" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#166534">• S_base ← S_after（固化 Git Commit）</text>
+  <text x="898" y="440" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#166534">• 将新增反例固化进回归测试集防退化</text>
+  <text x="898" y="462" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#166534">• 进入下一子任务模块</text>
+  <line x1="1018" y1="318" x2="1018" y2="362" stroke="#15803d" stroke-width="2.4" marker-end="url(#arrPass)"/>
+  <text x="1044" y="346" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#15803d">全项通过</text>
+
+  <!-- FAIL feedback loop box -->
+  <rect x="242" y="378" width="588" height="106" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="10"/>
+  <text x="536" y="405" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#991b1b">FAIL / TIMEOUT：原子回滚脏状态 + 提取最小可复现反例 (MRE)</text>
+  <text x="262" y="429" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7f1d1d">1. 立即丢弃沙箱脏改动，精确恢复至干净快照 S_base（杜绝错误补丁污染后续推理）</text>
+  <text x="262" y="451" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7f1d1d">2. 借助 Trace 定位首个违背不变量的状态步（如：write 后未 fsync 即 rename 导致断电损坏）</text>
+  <text x="262" y="471" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#991b1b">3. 仅把高信噪比诊断证据注入下一轮 Context，在重试预算 B_max 内驱动定向修复</text>
+
+  <!-- Arrow from Stage 4 bottom-left via clear corridor x=860 to FAIL box, then up to Stage 3 -->
+  <path d="M 922 318 L 922 344 L 858 344 L 858 431 L 834 431" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrFail)"/>
+  <text x="890" y="337" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">断言失败</text>
+
+  <path d="M 722 378 L 722 322" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrFail)"/>
+  <text x="776" y="355" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">注入 MRE 重试</text>
+</svg>

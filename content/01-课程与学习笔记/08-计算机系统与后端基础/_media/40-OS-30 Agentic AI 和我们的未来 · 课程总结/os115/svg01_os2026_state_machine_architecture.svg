@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 840" width="100%">
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="840" fill="#f8fafc" rx="12"/>
+  <rect x="16" y="16" width="1208" height="808" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Title -->
+  <text x="620" y="50" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0f172a">据课堂黑板总图与 30 讲主线重绘：Everything is a State Machine 全课架构</text>
+  <text x="620" y="75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" fill="#475569">上层用户态计算状态机 × 系统调用不可穿透优化屏障 × 内核三大支柱（虚拟化 / 并发与并行 / 持久化与安全隔离）× 底层硬件寄存器</text>
+
+  <!-- TOP LAYER: Application / User-Space State Machine (L01-L04, L09-L11) -->
+  <rect x="40" y="96" width="1160" height="150" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" rx="10"/>
+  <text x="60" y="122" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">第一层：应用视角的用户态状态机 S_app = (R_user, M_user)  [L01–L04 绪论与模型 · L09–L11 C 标准库与链接加载]</text>
+
+  <!-- State circles s0 -> s1 -> s2 -->
+  <circle cx="130" cy="182" r="34" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="130" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" font-weight="700" fill="#1e3a8a">s_0</text>
+  <text x="130" y="196" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#475569">(r,s,c)</text>
+
+  <circle cx="290" cy="182" r="34" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="290" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" font-weight="700" fill="#1e3a8a">s_1</text>
+  <text x="290" y="196" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#475569">x+1</text>
+
+  <circle cx="450" cy="182" r="34" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="450" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" font-weight="700" fill="#1e3a8a">s_2</text>
+  <text x="450" y="196" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#475569">x+2</text>
+
+  <line x1="166" y1="182" x2="252" y2="182" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <text x="209" y="173" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#1e40af">x++;</text>
+
+  <line x1="326" y1="182" x2="412" y2="182" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <text x="369" y="173" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#1e40af">x++;</text>
+
+  <!-- Curved compiler optimization arrow -->
+  <path d="M 158 160 Q 290 138 422 160" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrBlue)"/>
+  <text x="290" y="138" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0369a1">编译器合法合并优化：x += 2（纯计算无外部可观测副作用）</text>
+
+  <!-- User runtime wrapper box on right of top layer -->
+  <rect x="530" y="134" width="648" height="96" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" rx="8"/>
+  <text x="548" y="157" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">用户态运行时封装与“模拟 OS 层”：</text>
+  <text x="548" y="178" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• SimpleC / 非递归汉诺塔显式栈帧 (struct Frame) → 编译器遵循可观测等价性翻译为 ELF / FLE 指令流</text>
+  <text x="548" y="198" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#334155">• libc 缓冲 (stdout 行缓冲 vs 管道全缓冲) 与动态链接 LD_PRELOAD (变速齿轮/lockdep 拦截系统调用封装)</text>
+  <text x="548" y="218" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#1d4ed8">• 定理：纯图灵计算在进程地址空间内闭环完成；一旦需与外部世界交互，必须执行 syscall 陷入内核！</text>
+
+  <!-- SYSCALL BARRIER BAND -->
+  <rect x="40" y="262" width="1160" height="48" fill="#fef2f2" stroke="#ef4444" stroke-width="2" stroke-dasharray="8,4" rx="8"/>
+  <text x="620" y="283" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#991b1b">系统调用与中断边界（ecall / syscall / Trap / Interrupt）—— 编译器优化不可穿透的“全麻手术台”</text>
+  <text x="620" y="301" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#b91c1c">执行 syscall 瞬间用户态失去控制权：内核可任意读取/改造进程内存、复制状态机 (fork)、替换镜像 (execve) 或销毁状态机 (exit)</text>
+
+  <line x1="290" y1="222" x2="290" y2="324" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <line x1="950" y1="324" x2="950" y2="234" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrRed)"/>
+
+  <!-- MIDDLE LAYER: OS KERNEL STATE MACHINE (Three Pillars) -->
+  <rect x="40" y="326" width="1160" height="352" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" rx="10"/>
+  <text x="60" y="352" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#14532d">第二层：操作系统内核状态机（管理状态机的状态机，“最早的并发程序”）  S_os = (Procs, VMAs, FDs/Objects, Locks, PageCache)</text>
+
+  <!-- Pillar 1: Virtualization -->
+  <rect x="58" y="368" width="360" height="292" fill="#ffffff" stroke="#22c55e" stroke-width="1.6" rx="8"/>
+  <rect x="58" y="368" width="360" height="34" fill="#dcfce7" rx="8"/>
+  <text x="238" y="390" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#14532d">支柱 I：虚拟化 Virtualization [L05–L12, L29]</text>
+  <text x="74" y="422" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#166534">1. 进程树状态机 (init → 子孙进程)</text>
+  <text x="74" y="441" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• fork() 完整克隆状态机（含缓冲区与 fd 表）</text>
+  <text x="74" y="459" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• execve(path, argv, envp) 重置地址空间</text>
+  <text x="74" y="477" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• exit / exit_group 终止并留退出码待 wait</text>
+  <text x="74" y="503" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#166534">2. 虚拟地址空间 (mmap / mprotect)</text>
+  <text x="74" y="522" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 按需缺页分配 (Demand Paging) 与 COW</text>
+  <text x="74" y="540" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 共享动态库 (.so)、ASan Shadow Memory</text>
+  <text x="74" y="566" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#166534">3. Everything is a File 与隔离演进</text>
+  <text x="74" y="585" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• fd = 访问内核对象的句柄 (pipe/tty/procfs)</text>
+  <text x="74" y="603" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• UNIX Shell 管道组合：dup2 + fork + execve</text>
+  <text x="74" y="621" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• L29 硬件虚拟化 (/dev/kvm) 与容器</text>
+  <text x="74" y="639" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">  (Namespace 视图隔离 + cgroups + OverlayFS)</text>
+
+  <!-- Pillar 2: Concurrency -->
+  <rect x="440" y="368" width="360" height="292" fill="#ffffff" stroke="#eab308" stroke-width="1.6" rx="8"/>
+  <rect x="440" y="368" width="360" height="34" fill="#fef9c3" rx="8"/>
+  <text x="620" y="390" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#713f12">支柱 II：并发与并行 Concurrency [L13–L21]</text>
+  <text x="456" y="422" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#854d0e">1. 共享内存多执行流与潘多拉魔盒</text>
+  <text x="456" y="441" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 独立栈 + 共享地址空间 → 纳秒级跨核通信</text>
+  <text x="456" y="459" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 丧失原子性(山寨支付宝)、乱序与宽松内存模型</text>
+  <text x="456" y="485" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#854d0e">2. 互斥与同步三大原语</text>
+  <text x="456" y="504" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 硬件原子指令 (CAS/LL-SC) → 自旋锁与 Mutex</text>
+  <text x="456" y="522" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 万能同步：while (!cond) cond_wait(&amp;cv, &amp;lk)</text>
+  <text x="456" y="540" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 信号量 P/V：资源口袋计数与计算图入度同步</text>
+  <text x="456" y="566" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#854d0e">3. 并发防御与异构算力扩展</text>
+  <text x="456" y="585" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• AA/ABBA 死锁 → lockdep 锁序图环检测</text>
+  <text x="456" y="603" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 数据竞争 → ThreadSanitizer (Happens-Before)</text>
+  <text x="456" y="621" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 协程 / Goroutine + Channel → ILP / SIMD</text>
+  <text x="456" y="639" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• GPU CUDA 千万级线程 → L21 Token 推理旅程</text>
+
+  <!-- Pillar 3: Persistence & Security -->
+  <rect x="822" y="368" width="360" height="292" fill="#ffffff" stroke="#a855f7" stroke-width="1.6" rx="8"/>
+  <rect x="822" y="368" width="360" height="34" fill="#f3e8ff" rx="8"/>
+  <text x="1002" y="390" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#581c87">支柱 III：持久化与系统安全 [L22–L28]</text>
+  <text x="838" y="422" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#6b21a8">1. I/O 设备抽象与存储介质原理</text>
+  <text x="838" y="441" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• struct file_operations 把读写翻译为设备协议</text>
+  <text x="838" y="459" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 磁盘磁道扇区 vs Flash 异地更新与 FTL 磨损均衡</text>
+  <text x="838" y="485" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#6b21a8">2. 文件系统实现与崩溃一致性</text>
+  <text x="838" y="504" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 目录树/软硬链接/inode/FAT32 (mmap 解析)</text>
+  <text x="838" y="522" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• Page Cache 延迟写 → 掉电导致元数据/数据撕裂</text>
+  <text x="838" y="540" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• fsync 持久化屏障 + Journaling (WAL) 原子恢复</text>
+  <text x="838" y="566" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#6b21a8">3. 数据库与系统安全基石</text>
+  <text x="838" y="585" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• L27 数据库：B+ 树页布局与 ACID 事务并发控制</text>
+  <text x="838" y="603" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• L28 安全三元组：机密性 · 完整性 · 可用性 (CIA)</text>
+  <text x="838" y="621" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">• 权限最小化、信任链与跨层攻击面收敛</text>
+
+  <!-- Horizontal coupling arrows between pillars -->
+  <line x1="418" y1="514" x2="438" y2="514" stroke="#334155" stroke-width="1.8" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+  <line x1="800" y1="514" x2="820" y2="514" stroke="#334155" stroke-width="1.8" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+
+  <!-- BOTTOM LAYER: Hardware Perspective (L03, L20, L22-L23) -->
+  <rect x="40" y="700" width="1160" height="104" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" rx="10"/>
+  <text x="60" y="726" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">第三层：硬件视角的状态机（看不到操作系统，只按 ISA 手册无情执行指令）  [L03 硬件视角 · CPU Reset → Firmware (SeaBIOS/OpenSBI)]</text>
+
+  <rect x="60" y="740" width="255" height="48" fill="#ffffff" stroke="#94a3b8" rx="6"/>
+  <text x="187" y="760" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">多核乱序 CPU + MMU/TLB</text>
+  <text x="187" y="778" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#475569">Ring/Mode · Page Walk · Cache</text>
+
+  <rect x="345" y="740" width="255" height="48" fill="#ffffff" stroke="#94a3b8" rx="6"/>
+  <text x="472" y="760" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">GPU / TPU / NPU 算力阵列</text>
+  <text x="472" y="778" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#475569">SIMT Warp · Tensor Core · HBM</text>
+
+  <rect x="630" y="740" width="265" height="48" fill="#ffffff" stroke="#94a3b8" rx="6"/>
+  <text x="762" y="760" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">设备寄存器阵列 (MMIO / PIO)</text>
+  <text x="762" y="778" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#475569">[Status][Ctrl][Data][DMA Addr]</text>
+
+  <rect x="925" y="740" width="255" height="48" fill="#ffffff" stroke="#94a3b8" rx="6"/>
+  <text x="1052" y="760" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">非易失存储与网络介质</text>
+  <text x="1052" y="778" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#475569">NVMe NAND · HDD · NIC RDMA</text>
+
+  <line x1="238" y1="660" x2="238" y2="698" stroke="#334155" stroke-width="1.8" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+  <line x1="620" y1="660" x2="620" y2="698" stroke="#334155" stroke-width="1.8" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+  <line x1="1002" y1="660" x2="1002" y2="698" stroke="#334155" stroke-width="1.8" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+</svg>
