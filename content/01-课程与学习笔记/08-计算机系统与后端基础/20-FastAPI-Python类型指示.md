@@ -1,378 +1,172 @@
+# FastAPI · 一个请求怎样变成有类型的 Python 参数
 
-Python 支持可选的“类型提示”（也叫“类型注解”）。
+[[01-课程与知识笔记/01-编程基础与开发工具/01-Python/Python|先看 Python 类型注解]] · [[01-课程与知识笔记/03-计算机系统基础/03-计算机网络/HTTP：客户端服务端交互概述|查看原始 HTTP 报文]]
 
-这些 **“类型提示”** 或注解是一种特殊语法，用来声明变量的类型。
+从最小练习 `/hello/{name}` 开始。路由函数的 `name: str` 看起来像普通参数，调用点却藏在框架里。为了看清这件事，把它扩成一个文本分析接口，仍然只在内存中运行。
 
-通过为变量声明类型，编辑器和工具可以为你提供更好的支持。
-
-这只是一个关于 Python 类型提示的**快速入门/复习**。它只涵盖与 **FastAPI** 一起使用所需的最少部分...实际上非常少。
-
-**FastAPI** 完全基于这些类型提示构建，它们带来了许多优势和好处。
-
-但即使你从不使用 **FastAPI**，了解一些类型提示也会让你受益。
-
-# 动机
-
-让我们从一个简单的例子开始：
+## 一、普通 Python 的类型提示什么时候生效
 
 ```python
-def get_full_name(first_name, last_name):
-    full_name = first_name.title() + " " + last_name.title()
-    return full_name
+def repeat(text: str, n: int) -> str:
+    return text * n
 
-
-print(get_full_name("john", "doe"))
+assert repeat("a", 3) == "aaa"
+assert repeat(3, "a") == "aaa"  # 故意传反，静态检查器会提示
 ```
 
-这个函数做了下面这些事情：
+第二次也能成功，因为运行时实际执行的是 `3 * "a"`，Python 允许这个操作。注解描述了调用约定，普通函数调用并不会因此自动校验。FastAPI 在建立路由时读取函数签名，收到请求后才按声明解析和验证输入。
 
-- 接收 `first_name` 和 `last_name`。
-- 通过 `title()` 将每个参数的第一个字母转换为大写。
-- 用一个空格将它们拼接起来。
+| 写法 | 描述的约束 | 常见误读 |
+| --- | --- | --- |
+| `list[str]` | 列表里的各元素应是字符串 | 只写 `list` 不能说明元素类型 |
+| `dict[str, int]` | 键为字符串，值为整数 | 类型并不保证一定存在某个键 |
+| `tuple[int, int]` | 固定两个整数 | 任意长度要写 `tuple[int, ...]` |
+| `str \| None` | 值可以是字符串或 None | 能取空值和能省略参数是两件事 |
+| `Annotated[int, Path(gt=0)]` | 基础类型是整数，另附正数约束与参数来源 | 实际执行额外约束需要读取元数据的框架 |
 
-这是一个非常简单的程序。
+对于 Pydantic v2 模型，`note: str | None` 仍要求传入字段，可以显式传 JSON 的 `null`。写成 `note: str | None = None` 才允许省略并给出默认值。URL 查询串里的 `?note=null` 通常是四个字母，和 JSON 的空值不同。
 
-但现在想象你要从零开始写它。
+## 二、把一条 POST 拆成三份
 
-在某个时刻你开始定义函数，并且准备好了参数...
+```http
+POST /samples/123/analyze?detail=true HTTP/1.1
+Host: api.example.org
+Content-Type: application/json
+Content-Length: 23
 
-接下来你需要调用“那个把首字母变大写的方法”。
-
-是 `upper`？是 `uppercase`？`first_uppercase`？还是 `capitalize`？
-
-然后，你试试程序员的老朋友——编辑器的自动补全。
-
-你输入函数的第一个参数 `first_name`，再输入一个点（`.`），然后按下 `Ctrl+Space` 触发补全。
-
-但很遗憾，没有什么有用的提示：
-
-![[Pasted image 20261009104522.png]]
-
-## 添加类型
-
-我们来改前一个版本的一行代码。
-
-我们会把这个片段，也就是函数参数，从：
-
-    `first_name, last_name`
-
-改成：
-
-    `first_name: str, last_name: str`
-
-就是这样。
-
-这些就是“类型提示”：
-
-```python
-def get_full_name(first_name: str, last_name: str):
-    full_name = first_name.title() + " " + last_name.title()
-    return full_name
-
-
-print(get_full_name("john", "doe"))
+{"text":"hi","top_k":2}
 ```
 
-这和声明默认值不同，比如：
+| 接口参数 | 数据从哪里来 | 进入函数时的值 | 传错时先看 |
+| --- | --- | --- | --- |
+| `sample_id` | 路由模板里同名的路径段 | `123`，整数 | `path → sample_id` |
+| `detail` | 查询字符串，省略时使用默认值 | `True`，布尔值 | `query → detail` |
+| `sample` | JSON 正文映射到模型 | `Sample(text="hi", top_k=2)` | `body → text` 等字段 |
 
-    `first_name="john", last_name="doe"`
+路径决定处理哪条资源。查询参数控制这次展示方式。正文携带待处理的结构化数据。三者可以同时存在。单个普通标量未出现在路径里时通常按查询参数处理，需要放入正文可显式使用 `Body`。有多个正文参数时应核对生成的接口模式，外层可能多一层参数名。
 
-这是两码事。
+## 三、写一个能跑通的最小接口
 
-我们用的是冒号（`:`），不是等号（`=`）。
-
-而且添加类型提示通常不会改变代码本来的行为。
-
-现在，再想象你又在编写这个函数了，不过这次加上了类型提示。
-
-在同样的位置，你用 `Ctrl+Space` 触发自动补全，就能看到：
-
-![[Pasted image 20261009104744.png]]
-
-这样，你可以滚动查看选项，直到找到那个“看着眼熟”的：
-
-![[Pasted image 20261009104757.png]]
-
-## 更多动机
-
-看这个已经带有类型提示的函数：
-
-```python
-def get_name_with_age(name: str, age: int):
-    name_with_age = name + " is this old: " + age
-    return name_with_age
-```
-
-因为编辑器知道变量的类型，你不仅能得到补全，还能获得错误检查：
-
-![[Pasted image 20261009104937.png]]
-
-现在你知道需要修复它，用 `str(age)` 把 `age` 转成字符串：
-
-```python
-def get_name_with_age(name: str, age: int):
-    name_with_age = name + " is this old: " + str(age)
-    return name_with_age
-```
-
-# 声明类型
-
-你刚刚看到的是声明类型提示的主要位置：函数参数。
-
-这也是你在 **FastAPI** 中使用它们的主要场景。
-
-## 简单类型
-
-你不仅可以声明 `str`，还可以声明所有标准的 Python 类型。
-
-例如：
-
-- `int`
-- `float`
-- `bool`
-- `bytes`
-
-```python
-def get_items(item_a: str, item_b: int, item_c: float, item_d: bool, item_e: bytes):
-    return item_a, item_b, item_c, item_d, item_e
-```
-
-## typing 模块
-
-在一些额外的用例中，你可能需要从标准库的 `typing` 模块导入内容。比如当你想声明“任意类型”时，可以使用 `typing` 中的 `Any`：
-
-```python
-from typing import Any
-
-def some_function(data: Any):
-    print(data)
-```
-
-## 泛型类型
-
-有些类型可以在方括号中接收“类型参数”（type parameters），用于声明其内部值的类型。比如“字符串列表”可以写为 `list[str]`。
-
-这些能接收类型参数的类型称为**泛型类型**（Generic types）或**泛型**（Generics）。
-
-你可以把相同的内建类型作为泛型使用（带方括号和内部类型）：
-
-- `list`
-- `tuple`
-- `set`
-- `dict`
-
-### 列表
-
-例如，我们来定义一个由 `str` 组成的 `list` 变量。
-
-用同样的冒号（`:`）语法声明变量。
-
-类型写 `list`。
-
-因为 list 是一种包含内部类型的类型，把内部类型写在方括号里：
-
-```python
-def process_items(items: list[str]):
-    for item in items:
-        print(item)
-```
-
-方括号中的这些内部类型称为“类型参数”（type parameters）。
-
-在这个例子中，`str` 是传给 `list` 的类型参数。
-
-这表示：“变量 `items` 是一个 `list`，并且列表中的每一个元素都是 `str`”。
-
-这样，即使是在处理列表中的元素时，编辑器也能给你提供支持：
-
-![[Pasted image 20261009110140.png]]
-
-没有类型的话，这几乎是不可能做到的。
-
-注意，变量 `item` 是列表 `items` 中的一个元素。
-
-即便如此，编辑器仍然知道它是 `str`，并为此提供支持。
-
-### 元组和集合
-
-声明 `tuple` 和 `set` 的方式类似
-
-```python
-def process_items(items_t: tuple[int, int, str], items_s: set[bytes]):
-    return items_t, items_s
-```
-
-这表示：
-
-- 变量 `items_t` 是一个含有 3 个元素的 `tuple`，分别是一个 `int`、另一个 `int`，以及一个 `str`。
-- 变量 `items_s` 是一个 `set`，其中每个元素的类型是 `bytes`。
-
-### 字典
-
-定义 `dict` 时，需要传入 2 个类型参数，用逗号分隔。
-
-第一个类型参数用于字典的键。
-
-第二个类型参数用于字典的值：
-
-```python
-def process_items(prices: dict[str, float]):
-    for item_name, item_price in prices.items():
-        print(item_name)
-        print(item_price)
-```
-
-
-这表示：
-
-- 变量 `prices` 是一个 `dict`：
-    - 这个 `dict` 的键是 `str` 类型（比如，每个条目的名称）。
-    - 这个 `dict` 的值是 `float` 类型（比如，每个条目的价格）。
-
-### Union
-
-你可以声明一个变量可以是**若干种类型**中的任意一种，比如既可以是 `int` 也可以是 `str`。
-
-定义时使用竖线（`|`）把两种类型分开。
-
-这称为“联合类型”（union），因为变量可以是这两类类型集合的并集中的任意一个。
-
-```python
-def process_item(item: int | str):
-    print(item)
-```
-
-这表示 `item` 可以是 `int` 或 `str`。
-
-### 可能为 None
-
-你可以声明一个值的类型是某种类型（比如 `str`），但它也可能是 `None`。
-
-```python
-def say_hi(name: str | None = None):
-    if name is not None:
-        print(f"Hey {name}!")
-    else:
-        print("Hello World")
-```
-
-使用 `str | None` 而不是仅仅 `str`，可以让编辑器帮助你发现把值当成总是 `str` 的错误（实际上它也可能是 `None`）。
-
-## 类作为类型
-
-你也可以把类声明为变量的类型。
-
-假设你有一个名为 `Person` 的类，带有 name：
-
-```python
-class Person:
-    def __init__(self, name: str):
-        self.name = name
-
-
-def get_person_name(one_person: Person):
-    return one_person.name
-```
-
-接着，你会再次获得所有的编辑器支持：
-
-![[Pasted image 20261009110733.png]]
-
-注意，这表示“`one_person` 是类 `Person` 的一个**实例**（instance）”。
-
-它并不表示“`one_person` 是名为 `Person` 的**类**（class）”。
-
-# Pydantic模型
-
-[Pydantic](https://pydantic.dev/docs/) 是一个用于执行数据校验的 Python 库。
-
-你将数据的“结构”声明为带有属性的类。
-
-每个属性都有一个类型。
-
-然后你用一些值创建这个类的实例，它会校验这些值，并在需要时把它们转换为合适的类型，返回一个包含所有数据的对象。
-
-你还能对这个结果对象获得完整的编辑器支持。
-
-下面是来自 Pydantic 官方文档的一个示例：
-
-```python
-from datetime import datetime
-
-from pydantic import BaseModel
-
-
-class User(BaseModel):
-    id: int
-    name: str = "John Doe"
-    signup_ts: datetime | None = None
-    friends: list[int] = []
-
-
-external_data = {
-    "id": "123",
-    "signup_ts": "2017-06-01 12:22",
-    "friends": [1, "2", b"3"],
-}
-user = User(**external_data)
-print(user)
-# > User id=123 name='John Doe' signup_ts=datetime.datetime(2017, 6, 1, 12, 22) friends=[1, 2, 3]
-print(user.id)
-# > 123
-```
-
-**FastAPI** 完全建立在 Pydantic 之上。
-
-什么意思
-
->[!important]
-> FastAPI 的数据处理体系建立在 Pydantic 之上，而不是整个 FastAPI 都由 Pydantic 实现。
-> FastAPI 的数据解析、数据校验和数据模型定义等核心机制都高度依赖 Pydantic。
-
-![[Pasted image 20261009125235.png]]
-
-# 带元数据注解的类型提示
-
-Python 还提供了一个特性，可以使用 `Annotated` 在这些类型提示中放入**额外的元数据**。
-
-你可以从 `typing` 导入 `Annotated`。
+在含 FastAPI、Pydantic v2 和测试客户端依赖的 Python 3.10+ 环境中，把本节及下节代码按顺序放到同一文件。程序只返回文本的前几个字符，方便逐字段检查。它不调用模型，也不写数据库。
 
 ```python
 from typing import Annotated
 
+from fastapi import FastAPI, HTTPException, Path, Query
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, Field
 
-def say_hello(name: Annotated[str, "this is just metadata"]) -> str:
-    return f"Hello {name}"
+app = FastAPI()
+
+class Sample(BaseModel):
+    text: str = Field(min_length=1)
+    top_k: int = Field(default=2, ge=1, le=8)
+
+class Result(BaseModel):
+    sample_id: int
+    length: int
+    preview: str | None = None
+
+@app.post("/samples/{sample_id}/analyze", response_model=Result)
+def analyze(
+    sample_id: Annotated[int, Path(gt=0)],
+    sample: Sample,
+    detail: Annotated[bool, Query()] = False,
+):
+    if sample_id != 123:  # 用一个已知 ID 模拟资源查询
+        raise HTTPException(status_code=404, detail="sample not found")
+    return {
+        "sample_id": sample_id,
+        "length": len(sample.text),
+        "preview": sample.text[:sample.top_k] if detail else None,
+        "internal_counter": 17,
+    }
 ```
 
-Python 本身不会对这个 `Annotated` 做任何处理。对于编辑器和其他工具，类型仍然是 `str`。
+先推演再运行。路径字符串 `"123"` 转成整数，`detail=true` 转为真，正文中 `top_k` 通过范围检查。返回字典有四个字段，输出模型只有三个。正常响应不会带出内部计数。真实业务中仍应从源头筛选允许返回的字段，调试日志也需要单独控制。
 
-但你可以在 `Annotated` 中为 **FastAPI** 提供额外的元数据，来描述你希望应用如何行为。
+> [!tip] 为什么 `"false"` 没有变成真
+> `bool("false")` 是 Python 的非空字符串判断，结果为真。这里的校验器按布尔文本解析，接受的值包括 `true`、`1`、`yes` 及相应的假值。无效文本会产生校验错误。需要严格 JSON 类型时另行配置严格校验，并考虑 URL 参数本身是文本。
 
-重要的是要记住：传给 `Annotated` 的**第一个_类型参数_**才是**实际类型**。其余的只是给其他工具用的元数据。
+## 四、从失败样例看分层
 
-现在你只需要知道 `Annotated` 的存在，并且它是标准 Python。😎
+```python
+client = TestClient(app)
+path = "/samples/123/analyze"
+payload = {"text": "hi", "top_k": 2}
 
-稍后你会看到它有多么**强大**。
+for value in ["true", "1", "yes"]:
+    response = client.post(path, params={"detail": value}, json=payload)
+    assert response.status_code == 200
+    assert response.json() == {"sample_id": 123, "length": 2, "preview": "hi"}
 
-# FastAPI中的类型提示
+assert client.post(path, json=payload).json()["preview"] is None
+assert client.post(path + "?detail=false", json=payload).json()["preview"] is None
+assert client.get(path).status_code == 405
+assert client.post("/unknown", json=payload).status_code == 404
+missing = client.post("/samples/124/analyze", json=payload)
+assert missing.status_code == 404 and missing.json()["detail"] == "sample not found"
 
-**FastAPI** 利用这些类型提示来完成多件事情。
+cases = [
+    ("/samples/abc/analyze", payload, ["path", "sample_id"]),
+    ("/samples/0/analyze", payload, ["path", "sample_id"]),
+    (path + "?detail=maybe", payload, ["query", "detail"]),
+    (path, {"top_k": 3}, ["body", "text"]),
+    (path, {"text": "hi", "top_k": 9}, ["body", "top_k"]),
+]
+for url, data, location in cases:
+    result = client.post(url, json=data)
+    assert result.status_code == 422
+    assert result.json()["detail"][0]["loc"] == location
+    print(result.status_code, location)
+```
 
-在 **FastAPI** 中，用类型提示来声明参数，你将获得：
+本机复算使用 Python 3.13、FastAPI 0.143.0、Pydantic 2.10.3 与 httpx 0.28.1。该环境在导入测试客户端时提示当前 httpx 适配方式将弃用。练习保留框架提供的 TestClient 入口，不依赖警告文本。
 
-- **编辑器支持**。
-- **类型检查**。
+这段测试固定每次只改一项。`abc` 无法解析成整数，`0` 能解析却不满足正数约束。同一错误位置可能对应不同原因，继续读错误的 `type` 和 `msg`。生产代码可以有自定义异常处理器，测试应依据自己的接口契约。
 
-...并且 **FastAPI** 会使用相同的声明来：
+```mermaid
+flowchart TD
+    A[请求] --> B{路径匹配}
+    B -->|否| C[404 路由未找到]
+    B -->|是| D{方法匹配}
+    D -->|否| E[405]
+    D -->|是| F{输入合法}
+    F -->|否| G[422 定位输入]
+    F -->|是| H{样本存在}
+    H -->|否| I[404 业务资源不存在]
+    H -->|是| J[响应模型筛选字段]
+```
 
-- **定义要求**：从请求路径参数、查询参数、请求头、请求体、依赖等。
-- **转换数据**：把请求中的数据转换为所需类型。
-- **校验数据**：对于每个请求：
-    - 当数据无效时，自动生成返回给客户端的**错误**。
-- 使用 OpenAPI **记录** API：
-    - 然后用于自动生成交互式文档界面。
+## 五、把旧笔记里的两个疑问做成实验
 
-这些听起来可能有点抽象。别担心。你会在[教程 - 用户指南](https://fastapi.tiangolo.com/zh/tutorial/)中看到所有这些的实际效果。
+**路由次序。** 假设先注册 `/users/{user_id}`，其中函数参数声明为 `int`，后注册 `/users/me`。普通占位符可能先匹配 `me`，随后整数解析失败。把固定路径放前面，让它先有匹配机会。
 
-重要的是，通过使用标准的 Python 类型，而且只在一个地方声明（而不是添加更多类、装饰器等），**FastAPI** 会为你完成大量工作。
+**接口契约。** 从应用拿到 OpenAPI 描述，确认哪些字段属于 URL。即使前端和后端分开开发，也能以同一份契约为依据。
+
+```python
+op = app.openapi()["paths"]["/samples/{sample_id}/analyze"]["post"]
+sources = {p["name"]: p["in"] for p in op["parameters"]}
+assert sources == {"sample_id": "path", "detail": "query"}
+assert "application/json" in op["requestBody"]["content"]
+
+def order_status(fixed_first):
+    demo = FastAPI()
+    def me():
+        return {"user": "me"}
+    def numbered(user_id: int):
+        return {"user": user_id}
+    routes = [("/users/me", me), ("/users/{user_id}", numbered)]
+    for route, func in (routes if fixed_first else reversed(routes)):
+        demo.get(route)(func)
+    return TestClient(demo).get("/users/me").status_code
+
+assert order_status(True) == 200
+assert order_status(False) == 422
+```
+
+> [!question]- 自测 · 把 `top_k=8` 放进查询串，正文只传 `{"text":"hello"}`，会截取几个字符？
+> 当 `detail=true` 时只截两个。`top_k` 声明在正文模型内，这个接口没有声明对应的查询参数。把这条输入加入测试，再尝试把它改成一个显式的 Query 参数，比较两份 OpenAPI。
+
+延伸阅读 [请求体与参数来源](https://fastapi.tiangolo.com/tutorial/body/) · [查询参数转换](https://fastapi.tiangolo.com/tutorial/query-params/) · [TestClient 测试](https://fastapi.tiangolo.com/tutorial/testing/)
+

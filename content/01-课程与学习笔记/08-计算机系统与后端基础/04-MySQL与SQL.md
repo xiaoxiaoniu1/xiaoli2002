@@ -1,6 +1,6 @@
 # MySQL 与 SQL：面试问答
 
-[[01-课程与知识笔记/05-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读[小林 MySQL](https://xiaolincoding.com/mysql/)，涉及版本行为时查[MySQL 8.4 手册](https://dev.mysql.com/doc/refman/8.4/en/)。
+[[01-课程与知识笔记/07-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读[小林 MySQL](https://xiaolincoding.com/mysql/)，涉及版本行为时查[MySQL 8.4 手册](https://dev.mysql.com/doc/refman/8.4/en/)。
 
 ## 1. 索引为什么能加快查询？所有查询都该建索引吗？
 

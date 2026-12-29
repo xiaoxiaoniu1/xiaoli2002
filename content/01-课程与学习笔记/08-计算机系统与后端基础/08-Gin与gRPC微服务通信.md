@@ -1,6 +1,6 @@
 # Gin、gRPC 与跨语言微服务通信：面试问答
 
-[[01-课程与知识笔记/05-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读本地 [go-backend-questions.md](file://~/Developer/courses/interview-guides/JavaGuide/docs/go/go-backend-questions.md)、[Gin源码阅读.md](file://~/Developer/courses/interview-guides/golang-guide/golang/go-Interview/框架/Gin源码阅读.md) 与 `JavaGuide/docs/high-availability/`。
+[[01-课程与知识笔记/07-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读本地 [go-backend-questions.md](file://~/Developer/courses/interview-guides/JavaGuide/docs/go/go-backend-questions.md)、[Gin源码阅读.md](file://~/Developer/courses/interview-guides/golang-guide/golang/go-Interview/框架/Gin源码阅读.md) 与 `JavaGuide/docs/high-availability/`。
 
 ## 1. Gin 路由为什么快？在中间件或异步协程里用 `gin.Context` 有什么坑？
 

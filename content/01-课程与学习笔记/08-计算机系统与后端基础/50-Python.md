@@ -1,1872 +1,900 @@
+# Python 语言与工程实践
 
-# 函数
+[[01-课程与知识笔记/01-编程基础与开发工具/00-编程与工具导航|编程与工具导航]]　·　[[01-课程与知识笔记/02-后端开发与中间件/01-Web开发框架/FastAPI/FastAPI-Python类型提示|FastAPI 参数与类型校验]]　·　[[01-课程与知识笔记/04-大模型与Agent/01-数学与深度学习基础/01-数学基础|深度学习中的数学基础]]　·　[[01-课程与知识笔记/04-大模型与Agent/03-Agent原理与工程实践/01-Agent基础与经典范式/02-函数调用与工具注册|工具调用实验]]
 
-## 限制传参方式
+一个能调用工具的 Agent 里，工具函数被放进字典，消息被放进列表，模型的回答一小段一小段地传回来。要看懂它，先追三个问题。
 
+1. **谁在共享同一份数据？** 复制对话历史后，改一条消息为什么会影响原来的对话？
+2. **哪段代码何时执行？** 注册工具时要写 `search` 还是 `search()`？装饰器又在什么时候运行？
+3. **下一步由谁推进？** 读文件、拉取生成器、等待协程，都可能分多次得到结果。它们各自把进度保存在什么地方？
 
+用 Python 3.11 或更高版本。下面每个 Python 代码块都可以单独放进空文件执行，只用标准库。先猜 `assert` 左边会得到什么，再运行验证。没有输出且正常结束，表示示例中的断言通过。
 
-```Python
-#限制传参方式：/前面只能用位置参数，*后面只能用关键字参数，同时出现时/必须在*前面
-def greeting(name,/,gender,*,age,height):
-    print(f'{name},{gender},{age},{height}')
+**快速定位**　[[#数据类型与控制流|容器和循环]] · [[#赋值与复制|浅拷贝与深拷贝]] · [[#函数与参数|函数]] · [[#对象与方法|类]] · [[#作用域与闭包|闭包]] · [[#装饰器与工具注册|装饰器]] · [[#类型注解|类型]] · [[#异常处理|异常]] · [[#模块与环境|环境]] · [[#文件与目录|文件]] · [[#迭代器与生成器|迭代]] · [[#异步函数与并发|异步]] · [[#综合实验|日志实验]]
+
+## 数据类型与控制流
+
+### 把一条工具调用记录拆开
+
+```python
+event = {"name": "search", "ok": True, "latency_ms": 0, "tags": ["docs"]}
+assert event["name"] == "search"
+assert event.get("latency_ms") == 0
+assert event.get("tokens") is None
+assert event["tags"][0] == "docs"
 ```
 
-## 可变参数
+字典把字段名映射到值，一条记录可以同时包含字符串、布尔值、整数和列表。`list`、`tuple`、`str`、`set`、`dict` 是五种常见容器或序列。遇到计数、概率、开关、缺失值，还要用到 `int`、`float`、`bool`、`None`。
 
+| 想做什么 | 选择 | 容易忽略的约束 |
+| --- | --- | --- |
+| 按时间保存每条消息 | `list` | 有序、允许重复，尾部追加用 `append` |
+| 组合两个字段作索引 | `tuple` | 元组长度固定，内部元素都可哈希时才能充当字典键 |
+| 保存模型返回的文本 | `str` | 不可原地改字符。字节流需按约定编码解码 |
+| 判断某个调用 ID 是否已处理 | `set` | 元素可哈希，去重，不能依赖遍历顺序 |
+| 用工具名找到处理函数 | `dict` | 键唯一，重复赋值会覆盖旧值，迭代按插入顺序 |
 
-```Python
-#可变位置参数：定义函数时，在形参名前加*，可以接受任意数量的位置参数，并打包成一个元组
-#可变关键字参数：定义函数时，在形参名前加**，可以接受任意数量的关键字参数，并打包成一个字典
-#可变位置参数和可变关键字参数也能与其他类型的参数一起使用
+`event["tokens"]` 在字段缺失时抛出 `KeyError`。`event.get("tokens")` 适合缺失时允许返回 `None` 的字段。如果要区分“键缺失”和“这个键的值就是 `None`”，先检查 `"tokens" in event`。
 
-def test1(*args,**kwargs):
-    print(args)
-    print(kwargs)
+**一个容易高估失败率的例子。** 要计算“有耗时数据的请求中，失败占多少”。数据里有 0 毫秒的缓存命中，还有没上报耗时的请求。
 
-test1(18,19,name=18)
+```python
+rows = [
+    {"ok": True, "ms": 0},
+    {"ok": False, "ms": 36},
+    {"ok": True},
+]
+observed = [row for row in rows if row.get("ms") is not None]
+failed = sum(not row["ok"] for row in observed)
+rate = failed / len(observed) if observed else None
+assert rate == 0.5
+assert [row["ms"] for row in rows if row.get("ms")] == [36]
 ```
 
-# 数据类型
+最后一行故意用了真值判断。`0`、`None`、空容器都被过滤，分母从 2 变成 1。统计口径决定筛选条件。若没有观测值，用 `None` 表达无法计算，和失败率为 0 有明确区别。
 
-共五个数据类型
-列表、元组、字符串、集合、字典
+### 遍历、查找和排序
 
-![[2812e12f-3e95-4a57-9a97-a7ab3b287a8e.png]]
-![[aabc316a-1d74-4dea-aa68-a8ae9d5b5cef.png]]
-# 面向对象
+```python
+names = ["search", "read", "search", "save"]
+times = [8, 2, 5, 7]
+pairs = list(zip(names, times, strict=True))
+slow = sorted(pairs, key=lambda pair: pair[1], reverse=True)
+assert slow[:2] == [("search", 8), ("save", 7)]
+assert pairs[-1] == ("save", 7)
 
-python中常用的三种方法
-- 实例方法：第一个参数为self
-- 类方法：第一个参数是cls，用@classmethod
-- 静态方法：没有self和cls，用@staticmethod
--
-![[Pasted image 20260420154536.png]]
+for index, (name, ms) in enumerate(pairs, start=1):
+    if name != "search":
+        continue
+    if ms > 6:
+        break
+else:
+    raise LookupError("没有发现慢查询")
+assert index == 1
 
-```Python
+totals = {}
+for name, ms in pairs:
+    totals[name] = totals.get(name, 0) + ms
+assert totals == {"search": 13, "read": 2, "save": 7}
+```
+
+- `zip` 默认在较短的一侧结束。模型回答和评分必须逐项对齐时，加 `strict=True`，长度不同时迭代会报错。
+- `for ... else` 的 `else` 在循环正常耗尽时运行，空序列也会进入。上面的 `break` 让它跳过 `else`。
+- `slow[:2]` 取前两个元素，不含下标 2。`sorted` 返回新列表，`pairs.sort(...)` 会原地排序并返回 `None`。
+- `while` 适合事前不知道循环次数的场景，例如循环读取直到数据源结束。Agent 还需设轮数上限，避免模型持续发起工具请求。
+
+### 输入输出与常用内置函数
+
+| 写法 | 结果或含义 |
+| --- | --- |
+| `int("08")`、`float("0.25")` | 数值 8、0.25。`input()` 返回字符串，空输入和非法格式要单独处理 |
+| `bool("False")` | 得到 `True`，非空字符串为真。解析开关应先约定允许的文本值 |
+| `" a,b ".strip().split(",")` | 得到两个字段。若字段本身含逗号和引号，换用 `csv` 模块 |
+| `"".join(["你", "好"])` | 合并成 `"你好"`。可先收集输出片段，再一次拼接 |
+| `divmod(125, 60)` | 得到 `(2, 5)`，同时给出商和余数 |
+| `round(2.5)`、`round(3.5)` | 分别得到 2 和 4。恰好居中才用偶数规则，会受浮点表示影响 |
+| `all([])`、`any([])` | 分别为 `True`、`False`。要求至少有一项达标时要考虑空输入 |
+| `isinstance(True, int)` | 得到 `True`，`bool` 是 `int` 的子类。严格限制正整数时要考虑这一点 |
+
+终端进度条常写 `print(f"\r已完成 {i}/{n}", end="", flush=True)`。`\r` 让光标回到当前行开头，`\n` 换行。`flush=True` 请求立即刷新 Python 的输出缓冲，下一层管道或日志采集器仍可能缓冲。进度文本变短时还要覆盖旧字符。普通日志更适合每条记录独占一行。
+
+## 赋值与复制
+
+### 先画引用，再看程序
+
+原来的例子用 `[10, 20, 30, [40, 50]]` 说明浅拷贝和深拷贝。把最里面的列表换成对话消息，问题就很具体了。希望分两条分支尝试不同提示词，但又不想改动原始会话。
+
+```python
+from copy import deepcopy
+
+history = [{"role": "user", "content": "查订单"}]
+alias = history
+branch = history.copy()
+snapshot = deepcopy(history)
+
+assert alias is history
+assert branch is not history
+assert branch[0] is history[0]
+assert snapshot[0] is not history[0]
+
+branch.append({"role": "assistant", "content": "请给订单号"})
+branch[0]["content"] = "查物流"
+assert len(history) == 1
+assert history[0]["content"] == "查物流"
+assert snapshot[0]["content"] == "查订单"
+```
+
+```mermaid
+flowchart LR
+    h["history"] --> a["列表 A"]
+    n["alias"] --> a
+    b["branch"] --> c["列表 B"]
+    a --> m["消息 1 · 查物流"]
+    c --> m
+    c --> r["消息 2 · 请给订单号"]
+    s["snapshot"] --> d["列表 C"]
+    d --> t["消息副本 · 查订单"]
+```
+
+`append` 改的是列表 B。`branch[0]["content"] = ...` 先从 B 取出消息 1，再改消息 1 的字段。A 的第一项也指向消息 1，所以通过 A 读到的内容跟着变了。
+
+判断用哪种复制，先找到准备修改的对象。只向尾部追加消息，复制列表就够。只改一条消息的顶层字段，可以让 `branch[0] = {**branch[0], "content": "查物流"}` 创建并替换那一项。若另有嵌套字典要改，还得复制相应层级。`deepcopy` 适合需要隔离的普通嵌套数据，耗时与内存取决于可达对象，不适合拿来克隆网络连接等资源。
+
+`==` 比较值，`is` 比较对象身份。`n = 1` 后执行 `n += 1`，名称 `n` 改为指向值为 2 的整数。整数本身不能被改写。不要用小整数碰巧共享身份的现象推断数值相等。
+
+> [!question] 三行表格为什么改一行，另外两行也变了？
+> `row = [0, 0]` 后写 `rows = [row] * 3` 让三个位置共享同一行。写成 `rows = [list(row) for _ in range(3)]`，每次循环才会新建一行。判断时可以直接比较 `rows[0] is rows[1]`。
+
+[Python 文档对浅拷贝与深拷贝的说明](https://docs.python.org/zh-cn/3/library/copy.html)还解释了递归数据结构为什么需要记住已经复制过的对象。
+
+## 函数与参数
+
+### 斜杠、星号与多返回值
+
+把旧例子中的 `greeting(name, /, gender, *, age, height)` 换成一次工具请求。最左边放必须给出的工具名，最右边放需要明确含义的策略参数。
+
+```python
+def request(tool, /, query, *tags, timeout=5, **options):
+    return tool, query, tags, timeout, options
+
+args = ("search", "迭代器", "python", "docs")
+settings = {"timeout": 2, "limit": 3}
+tool, query, tags, timeout, options = request(*args, **settings)
+assert (tool, query) == ("search", "迭代器")
+assert tags == ("python", "docs")
+assert timeout == 2 and options == {"limit": 3}
+assert request("read", query="a.txt")[2] == ()
+```
+
+定义时，从左向右看。
+
+1. `/` 前的 `tool` 只能按位置传入。
+2. `query` 可以用位置，也可以写 `query=...`。
+3. `*tags` 把剩余位置参数打包成元组。若不需要收集它们，可写一个单独的 `*`。
+4. 星号后的 `timeout` 只能用关键字传入。`request("search", "abc", 2)` 会把 2 收进 `tags`，超时仍为 5。
+5. `**options` 收集未被其他关键字形参接收的键值对。这样能扩展配置，也可能默默接受 `timout` 等拼写错误。对外入口要校验允许的字段。
+
+调用时方向反过来，`*args` 展开位置参数，`**settings` 展开关键字参数。逗号把返回的五项打包成一个元组，调用方再按位置解包。下游只需要头尾两项时，可以用 `first, *middle, last = result` 接住中间若干项，`middle` 是列表。
+
+### 默认值会保存多久
+
+```python
+def record_bad(item, history=[]):
+    history.append(item)
+    return history
+
+def record(item, history=None):
+    if history is None:
+        history = []
+    history.append(item)
+    return history
+
+assert record_bad("A") == ["A"]
+assert record_bad("B") == ["A", "B"]
+assert record("A") == ["A"]
+assert record("B") == ["B"]
+
+shared = []
+assert record("C", shared) is shared
+assert shared == ["C"]
+```
+
+`def` 执行时就会计算默认表达式，第一次调用之后这个默认列表仍由函数对象引用。改成 `None` 后，只有调用方没提供列表时才新建。若写成 `history = history or []`，调用方传来的空列表也会被替换，最后两个断言就会失败。
+
+调用函数时，形参获得指向实参对象的局部绑定。`history.append(...)` 能改变外部看到的列表，函数内写 `history = []` 只改变当前名称的指向。这与上一节的引用图是同一条规则。可查[特殊形参和默认参数](https://docs.python.org/zh-cn/3/tutorial/controlflow.html)。
+
+## 对象与方法
+
+### 同一段方法代码如何服务不同实例
+
+```python
 class User:
     count = 0
 
     def __init__(self, name):
-        self.name = name
+        if not self.is_valid_name(name):
+            raise ValueError("名字不能为空")
+        self.name = name.strip()
+        self.history = []
         User.count += 1
-        
-    # 实例方法
+
     def show_name(self):
         return self.name
 
-    # 类方法
     @classmethod
-    def get_count(cls):
-        return cls.count
+    def from_row(cls, row):
+        return cls(row["name"])
 
-    # 静态方法
     @staticmethod
     def is_valid_name(name):
-        return isinstance(name, str) and len(name) > 0
-        
+        return isinstance(name, str) and bool(name.strip())
+
+    def __str__(self):
+        return self.name
+
+    def __len__(self):
+        return len(self.history)
+
+u = User("Tom")
+v = User.from_row({"name": "Li"})
+u.history.append("你好")
+assert u.show_name() == User.show_name(u) == "Tom"
+assert str(v) == "Li"
+assert len(u) == 1 and len(v) == 0
+assert User.count == 2
 ```
-调用方法
-```Python
-u = User("Tom")  
-  
-u.show_name() # 实例方法  
-User.get_count() # 类方法  
-User.is_valid_name("A") # 静态方法
-#注意调用类方法和静态方法的时候要通过类去调用，尽量不要通过实例调用
-```
-## 魔法方法
 
-![[Pasted image 20260424182522.png]]
-## 内存分析
-![[Pasted image 20260503180608.png]]
+`u` 和 `v` 各自保存 `name` 与 `history`。方法定义保存在类上。读取 `u.show_name` 得到绑定方法，其中带着实例 `u`，所以调用时不用再传一次 `self`。如果把 `history = []` 写进类体，实例默认会找到同一份列表，两位用户的对话就可能混在一起。
 
-![[Pasted image 20260503181029.png]]
+| 方法 | 自动得到什么 | 适合做什么 |
+| --- | --- | --- |
+| 实例方法 | 当前实例 `self` | 访问该用户的名字和历史 |
+| `@classmethod` | 调用它的类 `cls` | 通过另一个入口创建对象，子类可以沿用 |
+| `@staticmethod` | 不自动传实例或类 | 组织与类有关的纯函数 |
 
-![[Pasted image 20260503181105.png]]
+类方法和静态方法也能通过实例调用。用类名调用会把“这里不依赖特定用户”表达得更清楚。示例中的 `count` 统计累计成功初始化次数，销毁实例不会让它自动减一。
 
+### 魔法方法把对象接入语言协议
 
-# 高阶函数
-1.函数也是对象
-2.函数可以动态添加属性
-3.函数可以复制给变量
-![[Pasted image 20260504170827.png]]
+| 表达式 | 相关方法 | 什么时候需要留意 |
+| --- | --- | --- |
+| `str(u)`、`print(u)` | `__str__` | 面向阅读者输出摘要，避免把完整用户数据写进日志 |
+| `len(u)` | `__len__` | 要返回非负整数。没有 `__bool__` 时，长度为 0 还会让对象的真值为假 |
+| `a < b`、`a > b`、`a == b` | `__lt__`、`__gt__`、`__eq__` | 自定义比较遇到不支持的类型，可返回 `NotImplemented` 让解释器继续尝试 |
+| `u.missing` | `__getattr__` | 常规属性查找失败后才会调用，未知属性应抛出 `AttributeError` |
+| `tool("abc")` | `__call__` | 让带配置的实例可以像函数一样被调用 |
 
-4.可变参数 vs 不可变参数
-不可变参数
-![[Pasted image 20260504171008.png]]
-可变参数
-![[Pasted image 20260504171330.png]]
-int是不可变参数，地址是不能改变的
+上例里 `bool(v)` 为假，因此检查“有没有查到用户”时更适合写 `v is not None`。这和 `ms = 0` 被误筛是同一种错误。
 
-5.函数也可以作为参数
-![[Pasted image 20260504171628.png]]
-
-6.函数也可以作为返回值
-![[Pasted image 20260504171806.png]]
-## 多返回值-参数的打包与解包
-一.函数的多返回值
-
-## 常用函数
-### 输入与输出
-
-![[Pasted image 20260505215158.png]]
-
-![[Pasted image 20260505215627.png]]
-![[Pasted image 20260505215817.png]]
-![[Pasted image 20260505215851.png]]
-
-flush为False，此时会把输出放在缓冲区，不一定马上显示
-如果为True的情况下会强制把输出内容刷新到终端或文件中
-
-![[Pasted image 20260505220055.png]]
-
-![[Pasted image 20260505220207.png]]
-
-注意转移字符/r代表什么
-### 类型转换
-
-![[Pasted image 20260505220237.png]]
-### 数学相关
-![[Pasted image 20260505220317.png]]
-
-这里的奇入偶舍指的是整数位
-
-![[Pasted image 20260505220436.png]]
-
-![[Pasted image 20260505220501.png]]
-
-
-![[Pasted image 20260505220521.png]]
-
-![[Pasted image 20260505220531.png]]
-
-### 数据容器相关
-
-![[Pasted image 20260505220553.png]]
-
-![[Pasted image 20260505220657.png]]
-### 类型判断与对象相关
-![[Pasted image 20260505220742.png]]
-
-### 逻辑判断相关
-![[Pasted image 20260505220833.png]]
-
-### 字符串辅助相关
-![[Pasted image 20260505220844.png]]
-
-## 浅拷贝与深拷贝
-### 浅拷贝
-
-![[Pasted image 20260505222421.png]]
-![[Pasted image 20260505222906.png]]
-### 深拷贝
-![[Pasted image 20260505223430.png]]
-
-![[Pasted image 20260505223501.png]]
-
-![[Pasted image 20260505223623.png]]
-
-## 四种作用域
-![[Pasted image 20260505223851.png]]
-
-![[Pasted image 20260505224535.png]]
-![[Pasted image 20260505224802.png]]
-![[Pasted image 20260505225020.png]]
-
-![[Pasted image 20260505225035.png]]
-![[Pasted image 20260505225208.png]]
-![[Pasted image 20260505225226.png]]
-![[Pasted image 20260505225242.png]]
-
-## 闭包
-
-闭包=内层函数+被内层函数所引用的外层变量
-闭包产生的条件：
-1、要有函数嵌套
-2、在内层函数中要访问外层函数的变量
-3、并且外层函数要返回内层函数，因为只有返回了内层函数，闭包才会活下来
-
-前置知识一
-1.每次调用函数时，python都会为函数创建一个新的局部作用域
-2.函数执行完毕后，这个局部作用域会被销毁
-
-前置知识二
-1.在python中，内层函数可以访问外层函数作用域中的变量
-2.访问外层函数变量无需使用nonlocal；但修改外层变量时需要使用nonlocal
+### 让不同工具共享调用方式
 
 ```python
-def outer():
-	num=10
-	def inner():
-		print(num)
-	return inner
-	
-# 不是把outer函数本身赋值给了f，而是调用了outer（），然后把outer的返回值赋值给了f
-# 而outer（）里面返回的是return inner，所以f=outer()等价于f=inner
-# 所以此时f和inner的地址相同
-f=outer()
+from abc import ABC, abstractmethod
 
+class Tool(ABC):
+    @abstractmethod
+    def run(self, text: str) -> str:
+        ...
 
-```
-![[Pasted image 20260506132142.png]]
+    def __call__(self, text: str) -> str:
+        return self.run(text.strip())
 
-outer函数中，被inner所使用的变量，会被封存到闭包单元（cell）中
-这些cell会组成一个__closure__元组，最终放到了inner函数上
+class Preview(Tool):
+    def __init__(self, limit: int):
+        self.limit = limit
 
-注意点
-1、调用n次外层函数，就会得到n个不同的闭包，并且这些闭包之前互不影响
-2、内层函数中用到的外层变量是可变对象，对个闭包之间依然互不影响
+    def run(self, text: str) -> str:
+        return text[:self.limit]
 
-闭包的优点
-1、可以记住状态：不用全局变量，也不用写类，就能在多次调用之间保存数据
-2、可以做‘配置过的函数’：先传一部分参数，把环境固定住，得到一个定制版函数
-```python
-def beauty(char,n):
-	def show_msg();
-		print(char*n+msg+char*n)
-	return show_msg
-	
-show1=beauty('*',3)
-
-```
-3、可以实现简单的数据隐藏：外层变量对外不可见，只能通过内层函数访问
-4、是装饰器等高级用法的基础
-
-闭包的缺点：
-1、理解成本较高
-2、如果闭包里引用了很大的对象，又长期不释放，可能会增加内存占用
-3、很多场景下，用类+实例属性会更清晰
-![[Pasted image 20260506133751.png]]
-## 装饰器
-
-### 什么是python装饰器
-
-假设你有一个普通函数：
-
-```python
-def hello():
-    print("Hello World")
+tools = {"preview": Preview(3)}
+assert tools["preview"]("  abcdef ") == "abc"
 ```
 
-现在你希望在执行 `hello()` 之前，先打印一句 `"开始执行"`。
+`Tool` 集中处理输入清理，`Preview` 决定如何处理清理后的文本。缺少抽象方法实现的子类无法实例化。若只需把若干函数按名称分发，直接用字典就够了。遇到实例配置、共享流程、明确的实现约束时，再选择类。参见 [Python 类与作用域](https://docs.python.org/zh-cn/3/tutorial/classes.html)。
 
-可以使用装饰器：
+## 作用域与闭包
+
+### 函数名和函数调用差一个括号
 
 ```python
-def log(func):
-    def wrapper():
-        print("开始执行")
-        return func()
+def beauty(char, n):
+    border = char * n
 
+    def show_msg(msg):
+        return border + msg + border
+
+    return show_msg
+
+show = beauty("*", 3)
+assert callable(show)
+assert show("完成") == "***完成***"
+assert show.__code__.co_freevars == ("border",)
+assert show.__closure__[0].cell_contents == "***"
+```
+
+这就是 `f = outer()` 的关键。外层函数先执行，`return show_msg` 把内层函数交给调用方。稍后执行 `show("完成")`，才计算拼接表达式。若写 `return show_msg("完成")`，`show` 得到的就是一段字符串，再调用会抛出 `TypeError`。
+
+普通函数内读一个名字时，可以按 **LEGB** 理解查找顺序。以 `show_msg` 为例，`msg` 在本次调用的局部作用域 L，`border` 在外层函数作用域 E，模块里定义的名字属于 G，`len`、`print` 等内置名来自 B。若函数体给某个名字赋值，通常整段函数都会把它当作局部名字。于是 `count = count + 1` 可能还没赋值就先读到了局部的 `count`，触发 `UnboundLocalError`。
+
+闭包让函数保留对外层绑定的访问。例子中可以通过 `__closure__` 检查捕获的单元。函数只要还被引用，单元里的对象也可能继续存活。返回内层函数是一种保留方式，直接注册到外部工具表也能做到这一点。
+
+### 两个闭包到底共享什么
+
+```python
+def make_counter():
+    count = 0
+    calls = []
+
+    def hit(name):
+        nonlocal count
+        count += 1
+        calls.append(name)
+        return count
+
+    def report():
+        return count, tuple(calls)
+
+    return hit, report
+
+hit_a, report_a = make_counter()
+hit_b, report_b = make_counter()
+assert hit_a("search") == 1
+assert hit_a("read") == 2
+assert report_a() == (2, ("search", "read"))
+assert report_b() == (0, ())
+```
+
+同一次 `make_counter()` 返回的两条函数共享 `count` 和 `calls`。下一次调用重新创建这两个局部绑定。`count += 1` 会重新绑定外层名字，需写 `nonlocal count`。`calls.append(...)` 只修改列表内容，无需重新绑定。若把 `calls` 改成由外部传入，两次调用传入同一个列表，两个计数器仍会共享那份列表。
+
+还有一种常见的共享。`handlers = [lambda: i for i in range(3)]` 中，函数被调用时才读 `i`，最后三个函数都返回 2。写成 `lambda i=i: i` 会在每次创建函数时把当前值放到默认参数中。若捕获的是可变对象，保存的依然是对该对象的引用。
+
+## 装饰器与工具注册
+
+### 为什么直接调用有日志，工具表调用却没有
+
+```python
+from functools import wraps
+
+registry = {}
+events = []
+
+def register(func):
+    registry[func.__name__] = func
+    return func
+
+def logged(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        events.append(func.__name__)
+        return func(*args, **kwargs)
     return wrapper
 
+@register
+@logged
+def search(query, *, limit=2):
+    return query[:limit]
 
-@log
-def hello():
-    print("Hello World")
-
-
-hello()
+assert events == []
+assert registry["search"]("abc", limit=1) == "a"
+assert events == ["search"]
+assert registry["search"] is search
 ```
 
-输出：
+读到定义时，Python 会把两个装饰器由下而上应用到函数上。这里近似等于 `search = register(logged(search))`。`logged` 返回包装函数，`register` 保存这层包装，真正执行工具时才记日志。`@wraps(func)` 保留原函数的名称和文档等元数据，否则按名称注册时可能多个工具都叫 `wrapper`。
+
+交换顺序，得到 `search = logged(register(search))`。此时注册表已经拿到了原函数，之后再包的一层只影响名字 `search`。通过字典调工具会绕过日志。遇到“函数能跑，装饰器没生效”，检查二者是否指向同一个可调用对象。
+
+```mermaid
+flowchart TD
+    A["定义时 · 原函数"] --> B["logged 创建 wrapper"]
+    B --> C["register 把 wrapper 存入字典"]
+    C --> D["调用时 · 按名称查表"]
+    D --> E["记录函数名"]
+    E --> F["调用原函数并传回结果"]
+```
+
+`*args` 和 `**kwargs` 负责透传两种参数，`return` 负责透传结果。若省去 `return`，副作用仍然发生，但调用者收到 `None`。对异步函数计时，要在异步包装器里等待原协程完成，否则可能只量到创建协程对象的开销。
+
+### 带配置的装饰器
 
 ```python
-开始执行
-Hello World
+from functools import wraps
+
+class Limit:
+    def __init__(self, n):
+        self.n = n
+
+    def __call__(self, func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            return func(*args, **kwargs)[:self.n]
+        return wrapper
+
+@Limit(2)
+def top_hits():
+    return ["A", "B", "C"]
+
+assert top_hits() == ["A", "B"]
 ```
 
-这里发生了什么？
-
-`@log` 相当于：
-
-```python
-def hello():
-    print("Hello World")
-
-hello = log(hello)
-```
-
-也就是说，装饰器接收一个函数，并返回一个函数或其他对象，从而改变或扩展原函数的使用方式。
-
-这是 Python 装饰器最基本的原理。
-### 函数装饰器
-
-函数装饰器
-1、接收被装饰的函数，同时返回新函数（wrapper）
-2、装饰漆吐出来的是wrapper函数，以后别人调用的也是wrapper函数
-3、为了保证参数的兼容性，wrapper函数要通过 \*args 和 \*kwargs接收参数
-4、wrapper函数中主要做的是；调用原函数、执行其他逻辑，但要记得将原函数的值return出去
-
-装饰器：在不改变原函数的前提下，给函数统一加上：日志、计时、校验、缓存等功能
-
-
-### 类装饰器
-
-类装饰器
-1、包含__call__方法的类，就是类装饰器
-2、像调用函数一样，去调用类装饰器的实例对象，就会触发__call__方法的调用
-3、call__方法通常接收一个函数作为参数，并且会返回一个新函数
+`Limit(2)` 先构造实例，Python 再用实例的 `__call__` 处理函数。这里展示了**用类的实例装饰函数**。另一个常见说法“类装饰器”也可能指被装饰的对象本身是类。读代码时先找 `@` 下面究竟是 `def` 还是 `class`。可查 [functools.wraps](https://docs.python.org/zh-cn/3/library/functools.html#functools.wraps)。
 
 ## 类型注解
 
-### 变量类型注解
-### 函数类型注解
-
-# 错误与异常
-
-错误：代码本身有语法错误，解释器无法执行代码
-异常：代码在语法中没有问题，但执行过程中出现了问题
-
-开发中常见的错误
-![[Pasted image 20260506151941.png]]
-![[Pasted image 20260506151959.png]]
-![[Pasted image 20260506152014.png]]
-![[Pasted image 20260506152043.png]]
-![[Pasted image 20260506152058.png]]
-![[Pasted image 20260506152129.png]]
-![[Pasted image 20260506152152.png]]
-
-异常处理
-
-![[Pasted image 20260506153012.png]]
-![[Pasted image 20260506153214.png]]
-这里的except太过宽泛，这样会捕获到所有的异常
-
-![[Pasted image 20260506153441.png]]
-
-![[Pasted image 20260506153738.png]]
-![[Pasted image 20260506153809.png]]
-应该放在最下面用来兜底
-
-![[Pasted image 20260506154019.png]]
-![[Pasted image 20260506154208.png]]
-
-![[Pasted image 20260506154300.png]]
-![[Pasted image 20260506154406.png]]
-
-
+### 从参数类型读出调用契约
 
 ```python
-except Exception as e:
+from collections.abc import Callable, Iterable
 
+Handler = Callable[[str], str]
+registry: dict[str, Handler] = {"lower": str.lower}
+
+def lookup(name: str) -> Handler | None:
+    return registry.get(name)
+
+def batch(texts: Iterable[str], handler: Handler) -> list[str]:
+    return [handler(text) for text in texts]
+
+tool = lookup("lower")
+if tool is not None:
+    assert batch(("AI", "Agent"), tool) == ["ai", "agent"]
+assert lookup("unknown") is None
 ```
 
-![[Pasted image 20260506154535.png]]
-
-![[Pasted image 20260506154708.png]]
-![[Pasted image 20260506154744.png]]
-![[Pasted image 20260506154858.png]]
-## 手动抛出异常
-## 异常传递机制
-![[Pasted image 20260506160020.png]]
-![[Pasted image 20260506160049.png]]
-![[Pasted image 20260506160335.png]]
-
-![[Pasted image 20260506160458.png]]
-## 自定义异常类
-![[Pasted image 20260506160701.png]]
-![[Pasted image 20260507095043.png]]
-![[aabc316a-1d74-4dea-aa68-a8ae9d5b5cef.png]]
-
-![[Pasted image 20260420154536.png]]
-
-![[Pasted image 20260424182522.png]]
-
-![[Pasted image 20260503180608.png]]
-
-![[Pasted image 20260503181029.png]]
-
-![[Pasted image 20260503181105.png]]
-
-![[Pasted image 20260504170827.png]]
-
-![[Pasted image 20260504171008.png]]
-
-![[Pasted image 20260504171330.png]]
-
-![[Pasted image 20260504171628.png]]
-
-![[Pasted image 20260504171806.png]]
-
-![[Pasted image 20260505215121.png]]
-
-![[Pasted image 20260505215158.png]]
-
-![[Pasted image 20260505215627.png]]
-
-![[Pasted image 20260505215817.png]]
-
-![[Pasted image 20260505215851.png]]
-
-![[Pasted image 20260505220055.png]]
-
-![[Pasted image 20260505220207.png]]
-
-![[Pasted image 20260505220237.png]]
-
-![[Pasted image 20260505220317.png]]
-
-![[Pasted image 20260505220436.png]]
-
-![[Pasted image 20260505220501.png]]
-
-![[Pasted image 20260505220521.png]]
-
-![[Pasted image 20260505220531.png]]
-
-![[Pasted image 20260505220553.png]]
-
-![[Pasted image 20260505220657.png]]
-
-![[Pasted image 20260505220742.png]]
-
-![[Pasted image 20260505220833.png]]
-
-![[Pasted image 20260505220844.png]]
-
-![[Pasted image 20260505222421.png]]
-
-![[Pasted image 20260505222906.png]]
-
-![[Pasted image 20260505223430.png]]
-
-![[Pasted image 20260505223501.png]]
-
-![[Pasted image 20260505223623.png]]
-
-![[Pasted image 20260505223851.png]]
-
-![[Pasted image 20260505224535.png]]
-
-![[Pasted image 20260505224802.png]]
-
-![[Pasted image 20260505224908.png]]
-
-![[Pasted image 20260505225020.png]]
-
-![[Pasted image 20260505225035.png]]
-
-![[Pasted image 20260505225208.png]]
-
-![[Pasted image 20260505225226.png]]
-
-![[Pasted image 20260505225242.png]]
-
-![[Pasted image 20260506132142.png]]
-
-![[Pasted image 20260506133751.png]]
-
-![[Pasted image 20260506151941.png]]
-
-![[Pasted image 20260506151959.png]]
-
-![[Pasted image 20260506152014.png]]
-
-![[Pasted image 20260506152043.png]]
-
-![[Pasted image 20260506152058.png]]
-
-![[Pasted image 20260506152129.png]]
-
-![[Pasted image 20260506152152.png]]
-
-![[Pasted image 20260506153012.png]]
-
-![[Pasted image 20260506153214.png]]
-
-![[Pasted image 20260506153441.png]]
-
-![[Pasted image 20260506153738.png]]
-
-![[Pasted image 20260506153809.png]]
-
-![[Pasted image 20260506154019.png]]
-
-![[Pasted image 20260506154208.png]]
-
-![[Pasted image 20260506154300.png]]
-
-![[Pasted image 20260506154350.png]]
-
-![[Pasted image 20260506154406.png]]
-
-![[Pasted image 20260506154535.png]]
-
-![[Pasted image 20260506154708.png]]
-
-![[Pasted image 20260506154744.png]]
-
-![[Pasted image 20260506154858.png]]
-
-![[Pasted image 20260506160020.png]]
-
-![[Pasted image 20260506160049.png]]
-
-![[Pasted image 20260506160335.png]]
-
-![[Pasted image 20260506160458.png]]
-
-![[Pasted image 20260506160701.png]]
-
-# 模块
-## 全局环境——虚拟环境
-![[Pasted image 20260508153314.png]]
-虚拟环境可以引用全局环境的标准库包
-## 常见pip命令
-![[Pasted image 20260508153910.png]]
-
-# 文件操作
-
-![[Pasted image 20260509155904.png]]
-
-![[Pasted image 20260509160010.png]]
-
-## 读取文件
-![[Pasted image 20260509160628.png]]
-
-## read方法说明
-![[Pasted image 20260509161828.png]]
-## readline方法
-
-![[Pasted image 20260509162800.png]]
-
-## readlines方法
-
-![[Pasted image 20260509163229.png]]
-
-## 关于with方法
-
-![[Pasted image 20260509163649.png]]
-
-![[Pasted image 20260509163750.png]]
-![[Pasted image 20260509163852.png]]
-
-![[Pasted image 20260509164815.png]]
-
-![[Pasted image 20260509164910.png]]
-
-## 写入文件
-
-![[Pasted image 20260509170004.png]]
-
-![[Pasted image 20260509170234.png]]
-## 目录操作
-
-多数是os操作，所以要引入import os
-![[Pasted image 20260509171621.png]]
-
-![[Pasted image 20260509171849.png]]
-![[Pasted image 20260509172005.png]]
-![[Pasted image 20260509172049.png]]
-
-import shutil
-![[Pasted image 20260509172125.png]]
-
-# 迭代器与生成器
-
-Python 里的**迭代器**和**生成器**，本质上都是为了解决一个问题：
-
-> 不一次性把所有数据都放进内存，而是“用到一个，取一个”。
-
-这对处理大数据、文件读取、训练数据加载都很重要。
-## 可迭代对象
-
-在python中，能被for循环遍历的东西，都叫做可迭代对象
-比如列表、字符串、元组、字典、集合，都是可迭代对象。
-
-可迭代对象的特点是
-```python
-iter(可迭代对象)
-
-```
-```python
-lst = [1, 2, 3]
-
-it = iter(lst)
-
-print(next(it))  # 1
-print(next(it))  # 2
-print(next(it))  # 3
-print(next(it))  # 报错 StopIteration
-```
-## 迭代器
-迭代器就是可以被next()一次次取值的对象，有两个核心能力
-```python
-iter(obj)
-iter(obj)
-```
-也就是说，一个迭代器通常满足：
-```python
-iter(it) is it
-```
-![[Pasted image 20260515152346.png]]
-![[Pasted image 20260515152359.png]]
-## 可迭代对象 vs 迭代器
-![[Pasted image 20260515152536.png]]
-## 生成器
-
-![[Pasted image 20260515152634.png]]
-### yield到底怎么理解
-![[Pasted image 20260515152805.png]]
-![[Pasted image 20260515152841.png]]
-### 生成器的好处：省内存
-![[Pasted image 20260515153131.png]]
-### 生成器函数的例子
-![[Pasted image 20260515153200.png]]
-
-### 生成器表达式
-![[Pasted image 20260515153508.png]]
-![[Pasted image 20260515153525.png]]
-### 生成器的两种写法
-![[Pasted image 20260515153819.png]]
-
-# 异步函数
-
-可以。Python 中的**异步函数（asynchronous function）**，你后面学 Agent、AutoGen、网络请求、并发调用多个 LLM/工具时会频繁遇到。你之前代码里出现过：
+- 变量注解 `dict[str, Handler]` 说明每个名字应映射到一个接收字符串、返回字符串的函数。
+- `Handler | None` 明确了查找失败。先判断返回值，后面才可以调用它。允许 `None` 和能省略参数是两件事，后者还要看有没有默认值。
+- `batch` 只遍历一次输入，所以用 `Iterable[str]` 接受列表、元组或生成器。若内部还要调用 `len` 或取下标，契约就要收紧。
+- 注解给编辑器、静态检查器和运行时框架提供信息。只写 `limit: int`，普通函数不会自动把 `"3"` 变成整数，也不会自动拒绝负数。
+
+### Annotated 的附加信息是谁在用
 
 ```python
-asyncio.run(run_software_development_team())
+from typing import Annotated, get_args, get_type_hints
+
+def request(limit: Annotated[int, "结果条数", "正整数"]) -> int:
+    if type(limit) is not int or limit < 1:
+        raise ValueError("limit 必须是正整数")
+    return limit
+
+assert get_type_hints(request)["limit"] is int
+info = get_type_hints(request, include_extras=True)["limit"]
+assert get_args(info) == (int, "结果条数", "正整数")
+assert request(3) == 3
 ```
 
-这里的 `asyncio.run()` 就是在启动一个异步程序。
+去掉中间的 `if`，即使附加信息写着“正整数”，传入负数也不会由注解自动拦截。`include_extras=True` 才让示例中的读取者保留额外信息。只对可信代码解析注解。
 
-先抓住一句话：
+在 LangGraph 的状态定义里，读到 `messages: Annotated[list, add_messages]` 可以分成两层。基础类型是列表，额外放了一个可调用对象。状态管理框架读取声明时，可以把它用作合并函数。例如旧状态有用户问题，新状态只返回回答，直接给字段赋值会把旧列表替换掉。若读取者调用合并函数，就能保留旧问题，还可按消息 ID 决定追加或更新。**决定合并结果的是读取者调用的函数。** 单看 `Annotated` 无法推断两个列表一定相加。
 
-> **异步的核心目的：当程序正在“等待”某件事情时，不要傻等，而是先去干别的事情。**
+[Python 类型注解文档](https://docs.python.org/zh-cn/3/library/typing.html#typing.Annotated)给出了元数据的读取方式。
 
----
+## 异常处理
 
-## 1. 先看普通同步函数
-
-比如：
-
-```python
-import time
-
-def task():
-    print("开始")
-    time.sleep(3)
-    print("结束")
-
-task()
-```
-
-执行过程：
-
-```
-开始
-↓
-等待 3 秒
-↓
-结束
-```
-
-这里：
-
-```
-time.sleep(3)
-```
-
-会把当前线程**堵住 3 秒**。
-
-也就是说，这 3 秒程序基本什么都不能做。
-
-这叫：
-
-> **同步（synchronous）阻塞执行**
-
----
-
-## 2. 什么是异步函数
-
-Python 使用：
+### 调用栈如何传递错误
 
 ```python
-async def
-```
-
-定义异步函数。
-
-例如：
-
-```python
-import asyncio
-
-async def task():
-    print("开始")
-    await asyncio.sleep(3)
-    print("结束")
-
-asyncio.run(task())
-```
-
-注意两个关键词：
-
-```
-async
-await
-```
-
-这是 Python 异步编程最核心的两个关键字。
-
----
-
-## 3. `async def` 是什么意思？
-
-普通函数：
-
-```python
-def hello():
-    print("hello")
-```
-
-异步函数：
-
-```python
-async def hello():
-    print("hello")
-```
-
-`async def` 的含义可以暂时理解成：
-
-> 这个函数里面可能会发生等待，并且在等待期间允许程序去执行其他任务。
-
-更加准确地说：
-
-```python
-async def
-```
-
-定义的是一个：
-
-> **协程函数（coroutine function）**
-
-调用它以后产生的是：
-
-> **协程对象（coroutine object）**
-
-例如：
-
-```python
-async def hello():
-    print("hello")
-
-result = hello()
-
-print(result)
-```
-
-你可能会看到类似：
-
-```
-<coroutine object hello at 0x...>
-```
-
-而不是：
-
-```
-hello
-```
-
-因为：
-
-```
-hello()
-```
-
-并没有立即真正执行函数。
-
-它只是创建了一个**协程对象**。
-
----
-
-## 4. 那怎么真正运行它？
-
-最简单的方法：
-
-```
-asyncio.run()
-```
-
-例如：
-
-```python
-import asyncio
-
-async def hello():
-    print("hello")
-
-asyncio.run(hello())
-```
-
-可以理解成：
-
-```python
-asyncio.run()
-    ↓
-创建事件循环
-    ↓
-运行 hello()
-    ↓
-等待 hello() 完成
-    ↓
-关闭事件循环
-```
-
-这里又出现了一个非常重要的概念：
-
-> **Event Loop（事件循环）**
-
-后面再详细解释。
-
----
-
-## 5. `await` 又是什么意思？
-
-看：
-
-```python
-async def task():
-    print("开始")
-
-    await asyncio.sleep(3)
-
-    print("结束")
-```
-
-这里：
-
-```
-await
-```
-
-大致可以理解成：
-
-> “这个操作需要等，我先暂停这个协程；如果还有其他任务，就让事件循环先运行其他任务。等这个操作完成以后，再回来继续执行。”
-
-所以：
-
-```python
-await asyncio.sleep(3)
-```
-
-不是单纯地：
-
-> 卡住程序 3 秒。
-
-而是：
-
-> 当前 task 暂停 3 秒，但其他异步任务仍然可以运行。
-
-这个差别就是异步编程的核心。
-
----
-
-## 6. 最关键的例子：同步 vs 异步
-
-假设现在有三个任务：
-
-```
-任务 A：等待 3 秒
-任务 B：等待 2 秒
-任务 C：等待 1 秒
-```
-
-### 同步版本
-
-```python
-import time
-
-def task(name, seconds):
-    print(f"{name} 开始")
-    time.sleep(seconds)
-    print(f"{name} 完成")
-
-task("A", 3)
-task("B", 2)
-task("C", 1)
-```
-
-执行顺序：
-
-```
-A 开始
-等待 3 秒
-A 完成
-
-B 开始
-等待 2 秒
-B 完成
-
-C 开始
-等待 1 秒
-C 完成
-```
-
-总时间大概：
-
-```
-3 + 2 + 1 = 6 秒
-```
-
----
-
-## 7. 改成异步
-
-```
-import asyncio
-
-async def task(name, seconds):
-    print(f"{name} 开始")
-
-    await asyncio.sleep(seconds)
-
-    print(f"{name} 完成")
-
-
-async def main():
-
-    await asyncio.gather(
-        task("A", 3),
-        task("B", 2),
-        task("C", 1)
-    )
-
-
-asyncio.run(main())
-```
-
-执行效果类似：
-
-```
-A 开始
-B 开始
-C 开始
-
-C 完成
-B 完成
-A 完成
-```
-
-总时间：
-
-```
-≈ 3 秒
-```
-
-而不是：
-
-```
-6 秒
-```
-
-为什么？
-
-因为大概是这样的：
-
-```
-时间 0s
-A ─────────────等待───────────────→
-B ─────────等待────────→
-C ────等待────→
-
-时间 1s：C 完成
-时间 2s：B 完成
-时间 3s：A 完成
-```
-
-三个任务的等待时间**重叠了**。
-
----
-
-## 8. 这就是异步最重要的用途
-
-特别适合：
-
-```
-网络请求
-数据库查询
-文件 IO
-LLM API 调用
-工具调用
-网页请求
-MCP 请求
-```
-
-它们共同的特点是：
-
-> CPU 实际上没在忙，大量时间是在“等别人返回结果”。
-
----
-
-## 9. 用你现在学 Agent 的场景举例
-
-比如一个 Agent 同时调用：
-
-```
-天气 API
-搜索 API
-数据库
-LLM
-```
-
-假设：
-
-```
-天气 API      2 秒
-搜索 API      3 秒
-数据库        1 秒
-```
-
-如果同步：
-
-```
-weather = get_weather()
-search = web_search()
-data = query_database()
-```
-
-耗时大概：
-
-```
-2 + 3 + 1 = 6 秒
-```
-
-但如果它们互相不依赖，可以：
-
-```python
-weather, search, data = await asyncio.gather(
-    get_weather(),
-    web_search(),
-    query_database()
-)
-```
-
-那么大概：
-
-```
-max(2, 3, 1) = 3 秒
-```
-
-这也是现在 Agent 系统大量使用 async 的原因。
-
----
-
-## 10. 一个更真实的例子
-
-假设：
-
-```python
-async def call_llm(prompt):
-    ...
-```
-
-调用一次 LLM 需要几秒钟。
-
-现在我们要同时调用三个 Agent：
-
-```python
-import asyncio
-
-async def call_agent(name):
-    print(f"{name} 开始思考")
-
-    await asyncio.sleep(2)
-
-    print(f"{name} 完成")
-
-    return f"{name} 的结果"
-
-
-async def main():
-
-    results = await asyncio.gather(
-        call_agent("产品经理"),
-        call_agent("程序员"),
-        call_agent("测试工程师")
-    )
-
-    print(results)
-
-
-asyncio.run(main())
-```
-
-结果类似：
-
-```
-产品经理 开始思考
-程序员 开始思考
-测试工程师 开始思考
-
-产品经理 完成
-程序员 完成
-测试工程师 完成
-
-['产品经理 的结果',
- '程序员 的结果',
- '测试工程师 的结果']
-```
-
-这就非常接近 Multi-Agent 系统里的情况。
-
----
-
-## 11. `await` 到底在干什么？
-
-你可以把：
-
-```
-await something()
-```
-
-理解成一句话：
-
-> 执行这个异步操作，如果需要等待，就暂时把执行权交回事件循环。
-
-例如：
-
-```python
-async def main():
-
-    print("1")
-
-    await asyncio.sleep(2)
-
-    print("2")
-```
-
-执行到：
-
-```python
-await asyncio.sleep(2)
-```
-
-时：
-
-```
-main
- ↓
-我现在需要等 2 秒
- ↓
-把控制权交给 Event Loop
- ↓
-Event Loop 看看有没有其他任务
- ↓
-有 → 去执行
- ↓
-2 秒过去
- ↓
-重新回来运行 main
- ↓
-print("2")
-```
-
-所以 `await` 可以粗略理解为：
-
-> **异步版本的“等待”。**
-
-但这里“等待”的时候，不一定阻塞整个程序。
-
----
-
-## 12. Event Loop 是什么？
-
-这是理解 async 最重要的概念之一。
-
-可以把 Event Loop 想象成一个：
-
-> **任务调度员**
-
-例如现在：
-
-```
-Agent A
-Agent B
-Agent C
-```
-
-Event Loop：
-
-```
-执行 A
-↓
-A：我要等 API
-
-那先放一边
-
-执行 B
-↓
-B：我要等数据库
-
-那先放一边
-
-执行 C
-↓
-C：可以继续运行
-
-继续 C
-
-↓
-
-A 的 API 返回了
-
-继续执行 A
-```
-
-所以整个模型类似：
-
-```
-                  Event Loop
-                      │
-        ┌─────────────┼─────────────┐
-        ↓             ↓             ↓
-      Task A        Task B        Task C
-        │             │             │
-      await         await         await
-        │             │             │
-        └────── 回到 Event Loop ─────┘
-```
-
-这也是 `asyncio` 名字的来源：
-
-```
-async + IO
-
-异步 IO
-```
-
----
-
-## 13. `asyncio.create_task()` 又是什么？
-
-另一个你以后非常常见的写法：
-
-```python
-asyncio.create_task()
-```
-
-例如：
-
-```python
-import asyncio
-
-async def task(name):
-    print(f"{name} 开始")
-
-    await asyncio.sleep(2)
-
-    print(f"{name} 完成")
-
-
-async def main():
-
-    task1 = asyncio.create_task(task("A"))
-    task2 = asyncio.create_task(task("B"))
-
-    await task1
-    await task2
-
-
-asyncio.run(main())
-```
-
-这里：
-
-```python
-asyncio.create_task(...)
-```
-
-相当于告诉事件循环：
-
-> 帮我把这个协程注册成一个可以调度执行的任务。
-
-于是：
-
-```
-coroutine
-    ↓
-create_task
-    ↓
-Task
-    ↓
-Event Loop 调度
-```
-
----
-
-## 14. 为什么直接连续 `await` 不一定并发？
-
-这是初学者特别容易犯的错误。
-
-例如：
-
-```python
-async def main():
-
-    await task("A", 3)
-    await task("B", 2)
-```
-
-虽然使用了：
-
-```
-async
-await
-```
-
-但是依旧是：
-
-```
-A
-↓
-等待 A 完成
-↓
-B
-↓
-等待 B 完成
-```
-
-所以仍然大约：
-
-```
-3 + 2 = 5 秒
-```
-
----
-
-如果想并发：
-
-```
-async def main():
-
-    task1 = asyncio.create_task(task("A", 3))
-    task2 = asyncio.create_task(task("B", 2))
-
-    await task1
-    await task2
-```
-
-或者更常见：
-
-```python
-await asyncio.gather(
-    task("A", 3),
-    task("B", 2)
-)
-```
-
-此时大约：
-
-```
-3 秒
-```
-
----
-
-## 15. `asyncio.gather()` 可以重点记住
-
-它的作用：
-
-> **同时执行多个协程，并等待所有协程完成。**
-
-格式：
-
-```python
-results = await asyncio.gather(
-    func1(),
-    func2(),
-    func3()
-)
-```
-
-返回：
-
-```
-results
-```
-
-里面就是每个函数的返回值。
-
-比如：
-
-```
-import asyncio
-
-async def get_user():
-    await asyncio.sleep(1)
-    return "用户数据"
-
-
-async def get_weather():
-    await asyncio.sleep(2)
-    return "北京晴天"
-
-
-async def main():
-
-    user, weather = await asyncio.gather(
-        get_user(),
-        get_weather()
-    )
-
-    print(user)
-    print(weather)
-
-
-asyncio.run(main())
-```
-
-输出：
-
-```
-用户数据
-北京晴天
-```
-
-耗时：
-
-```
-≈ 2 秒
-```
-
----
-
-## 16. 为什么 Agent 框架特别喜欢异步？
-
-你之前学习 AutoGen 时看到了：
-
-```python
-async def run_software_development_team():
-    ...
-```
-
-以及：
-
-```python
-result = asyncio.run(
-    run_software_development_team()
-)
-```
-
-现在就可以理解了。
-
-Multi-Agent 系统经常是：
-
-```
-用户
- │
- ↓
-Manager Agent
- │
- ├──→ Search Agent ─────→ 搜索 API
- │
- ├──→ Code Agent ───────→ LLM API
- │
- └──→ Data Agent ───────→ Database
-```
-
-如果全部同步：
-
-```
-Search 完成
-↓
-Code 开始
-↓
-Code 完成
-↓
-Data 开始
-```
-
-效率非常低。
-
-如果没有数据依赖，就可以并发：
-
-```
-              ┌ Search
-Manager ──────┼ Code
-              └ Data
-```
-
-这就是为什么你会在：
-
-```python
-AutoGen
-LangGraph
-AgentScope
-MCP Client
-FastAPI
-LLM SDK
-```
-
-里不断看到：
-
-```
-async def
-await
-asyncio
-```
-
----
-
-## 17. 一个完整小例子
-
-你可以自己直接运行：
-
-```python
-import asyncio
-
-
-async def search_web():
-    print("开始搜索网页")
-
-    await asyncio.sleep(3)
-
-    print("网页搜索完成")
-
-    return "搜索结果"
-
-
-async def query_database():
-    print("开始查询数据库")
-
-    await asyncio.sleep(2)
-
-    print("数据库查询完成")
-
-    return "数据库结果"
-
-
-async def call_llm():
-    print("开始调用 LLM")
-
-    await asyncio.sleep(4)
-
-    print("LLM 调用完成")
-
-    return "LLM 结果"
-
-
-async def main():
-
-    results = await asyncio.gather(
-        search_web(),
-        query_database(),
-        call_llm()
-    )
-
-    print(results)
-
-
-asyncio.run(main())
-```
-
-执行：
-
-```
-开始搜索网页
-开始查询数据库
-开始调用 LLM
-
-数据库查询完成
-网页搜索完成
-LLM 调用完成
-
-['搜索结果', '数据库结果', 'LLM 结果']
-```
-
-总时间：
-
-```
-≈ 4 秒
-```
-
-如果是同步：
-
-```
-3 + 2 + 4 = 9 秒
-```
-
-异步：
-
-```
-max(3, 2, 4) = 4 秒
-```
-
-这就是异步最直观的价值。
-
----
-
-## 18. 但是异步 ≠ 多线程
-
-这一点一定别混。
-
-三个概念：
-
-```
-同步
-异步
-多线程/多进程
-```
-
-不是一回事。
-
-异步通常还是：
-
-```
-一个线程
-```
-
-只是不断切换任务：
-
-```
-线程：
-
-A → 等待
-     ↓
-     B → 等待
-          ↓
-          C
-          ↓
-     B
-     ↓
-A
-```
-
-它不是：
-
-```
-CPU1 → A
-CPU2 → B
-CPU3 → C
-```
-
-后者更接近多线程/多进程并行。
-
----
-
-## 19. 所以 async 特别适合 IO，不适合纯计算
-
-比如：
-
-### 非常适合
-
-```
-请求 LLM API
-HTTP 请求
-数据库
-文件读写
-Socket
-MCP
-网页爬取
-```
-
-因为大量时间：
-
-```
-CPU：没事干，在等
-```
-
-### 不一定适合
-
-比如：
-
-```
-for i in range(100000000000):
-    x = i ** 2
-```
-
-这种纯 CPU 计算。
-
-因为：
-
-```
-CPU 一直在计算
-```
-
-没有什么“等待时间”可以拿来切换。
-
-这种一般考虑：
-
-```
-multiprocessing
-ProcessPoolExecutor
-GPU
-```
-
-而不是单纯 `asyncio`。
-
----
-
-## 20. 你目前先记住这 5 个东西
-
-你现在学习 Agent 阶段，不需要立刻把 Python 异步底层全部研究透，先掌握：
-
-```
-# ① 定义异步函数
-async def func():
+class InvalidLimit(ValueError):
     pass
+
+def parse_limit(text):
+    try:
+        limit = int(text)
+    except ValueError as exc:
+        raise InvalidLimit("条数应写成整数") from exc
+    if not 1 <= limit <= 10:
+        raise InvalidLimit("条数应在 1 到 10 之间")
+    return limit
+
+def handle(text):
+    try:
+        limit = parse_limit(text)
+    except InvalidLimit as exc:
+        return {"ok": False, "reason": str(exc)}
+    else:
+        return {"ok": True, "limit": limit}
+
+assert handle("3") == {"ok": True, "limit": 3}
+assert handle("0")["reason"] == "条数应在 1 到 10 之间"
+assert handle("x")["reason"] == "条数应写成整数"
 ```
 
-```
-# ② 等待一个异步操作
-await func()
+`handle("x")` 调用 `parse_limit`，底层 `int` 抛出 `ValueError`。解析函数把它转换成业务能读懂的 `InvalidLimit`，用 `from exc` 保留原始原因。上层知道如何向调用者解释输入错误，就在这一层接住。若程序误传了列表，`int([])` 产生 `TypeError`，它会继续向上抛，提醒开发者查看调用代码。
+
+| 语句 | 职责 | 典型误用 |
+| --- | --- | --- |
+| `try` | 只包住预期可能失败的动作 | 把解析、保存和响应全部放入，分不清谁失败 |
+| `except` | 捕获能恢复或能解释的错误 | 把 `except Exception` 放在最前面，遮住更具体的分支 |
+| `else` | 仅在 `try` 正常走完后执行 | 把成功后的新错误也当成解析错误处理 |
+| `finally` | 退出时清理资源，包括异常传播或返回时 | 在里面写 `return`，可能覆盖前一个返回值或压掉错误 |
+
+语法错误常在代码被解析时就暴露。同一份脚本中写坏的 `def` 不能靠下面的 `try` 补救。运行过程中，找不到文件、键不存在、网络超时又各有不同应对。需要补上下文后继续抛出原异常时，在 `except` 内直接 `raise`。不要对参数错误反复重试，涉及写操作的超时还要先判断服务端是否已经执行。[异常处理与异常链](https://docs.python.org/zh-cn/3/tutorial/errors.html)
+
+## 模块与环境
+
+### 导入为什么会触发一次执行
+
+模块第一次被导入时，解释器会执行其顶层代码，之后通常按模块名从缓存中取得同一个模块。把命令行入口放在保护条件下，其他文件就能安全地导入函数而不会自动开始读日志或请求模型。
+
+```python
+def parse(line):
+    return line.strip().split(maxsplit=1)
+
+def main():
+    assert parse("INFO ready\n") == ["INFO", "ready"]
+
+if __name__ == "__main__":
+    main()
 ```
 
+保存为 `log_reader.py` 并直接运行时，`__name__` 为 `"__main__"`。其他文件执行 `from log_reader import parse` 时，定义会被加载，`main()` 不会自动运行。不要把自己的脚本命名为 `json.py` 或 `asyncio.py`，否则可能优先导入同名的本地文件。
+
+### 安装成功，运行时却说找不到包
+
+先确认运行代码的解释器，再看 pip 对应哪个环境。以下命令适用于 macOS 和 Linux 的常用 shell。在新的练习目录里操作，已存在的项目优先沿用本来的环境管理方式。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -c "import sys; print(sys.executable); print(sys.prefix != sys.base_prefix)"
+python -m pip --version
+python -m pip list
+python -m pip check
+deactivate
 ```
-# ③ 启动异步程序
+
+第二个打印值在常规 venv 里应为 `True`。激活脚本主要调整当前 shell 的搜索路径，也可以直接运行 `.venv/bin/python`。虚拟环境复用基础解释器的标准库，默认隔离全局安装的第三方包。命令行和 Notebook 各打印一次 `sys.executable`，通常很快能发现安装环境与内核不一致。
+
+在有可信依赖清单的项目里，用 `python -m pip install -r requirements.txt` 安装，用 `python -m pip show 包名` 查安装位置。`pip list` 描述当前环境，`pip check` 检查已装依赖的兼容性，两者都无法证明业务代码可运行。虚拟环境目录留在本机，版本管理里保存项目的依赖声明。详见 [venv](https://docs.python.org/zh-cn/3/library/venv.html)。
+
+## 文件与目录
+
+### 一行空白、一条空字符串、文件结尾有什么区别
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as tmp:
+    folder = Path(tmp) / "runs"
+    folder.mkdir()
+    log = folder / "demo.log"
+    log.write_text("开始\n\n结束", encoding="utf-8")
+
+    with log.open("r", encoding="utf-8") as f:
+        assert f.read(1) == "开"
+        assert f.readline() == "始\n"
+        assert f.readline() == "\n"
+        assert f.readlines() == ["结束"]
+        assert f.readline() == ""
+    assert f.closed
+
+    with log.open("a", encoding="utf-8") as f:
+        f.write("\n归档\n")
+    assert [p.name for p in folder.glob("*.log")] == ["demo.log"]
+    assert log.read_text(encoding="utf-8").splitlines()[-1] == "归档"
+```
+
+所有读取方法都从**当前读取位置**继续。`read(1)` 在这个文本文件里读一个字符，`readline()` 读到换行或结尾，`readlines()` 收集剩余的行。空白行是 `"\n"`，到达结尾再读才是空字符串。若先 `strip()` 再判断是否读到结尾，就可能在第一条空白行中断。
+
+`with` 进入时获取资源，退出时执行清理，即使处理中出错也会尝试关闭文件。`TemporaryDirectory` 在外层退出时清理练习目录，因此这个示例不改动现有日志。真实项目处理大文件时，直接 `for line in f`，避免同时构造全部行的列表。
+
+| 模式 | 打开时的效果 | 适用场景 |
+| --- | --- | --- |
+| `r` | 已存在的文件从头读，缺失会报错 | 分析原始日志 |
+| `x` | 仅创建新文件，已存在会报错 | 保存不可覆盖的实验结果 |
+| `w` | 创建文件，或在打开时截断已有内容 | 明确允许重建的输出 |
+| `a` | 写入位置在末尾，缺失时创建 | 追加记录，要自己处理行尾 |
+| `rb` | 读取原始字节 | 图片、权重或还没解码的输入 |
+
+路径对象的 `/` 组合父目录与文件名。`path.parent` 取父目录，`path.name` 取文件名，`path.is_file()` 检查是否为文件。`Path.cwd()` 反映进程的工作目录，和脚本所在目录可能不同。将目录作为参数传入函数更便于测试。可对照 [文件读写](https://docs.python.org/zh-cn/3/tutorial/inputoutput.html) 与 [pathlib](https://docs.python.org/zh-cn/3/library/pathlib.html)。
+
+## 迭代器与生成器
+
+### 到底是谁记住读到第几项
+
+```python
+data = ["A", "B", "C"]
+left = iter(data)
+right = iter(data)
+assert left is not right
+assert iter(left) is left
+assert next(left) == "A"
+assert next(left) == "B"
+assert next(right) == "A"
+assert list(left) == ["C"]
+assert next(left, None) is None
+assert list(left) == []
+assert list(data) == ["A", "B", "C"]
+```
+
+列表提供数据。每次 `iter(data)` 都会创建一个带独立进度的列表迭代器。对这个迭代器再执行 `iter(left)`，得到它自己。`next(left)` 请求下一项，耗尽后抛出 `StopIteration`，给 `next` 第二个参数则改为返回那个默认值。
+
+`for item in data` 会先取迭代器，接下来反复取下一项，直到耗尽。对同一个耗尽的迭代器再执行一次 `for`，循环体一次也不会运行。统计脚本若先执行 `sum(1 for _ in rows)`，之后又尝试遍历一次 `rows` 做明细，就要先看 `rows` 到底是哪种对象。
+
+### yield 在哪一刻停下
+
+```python
+trace = []
+
+def chunks():
+    trace.append("进入")
+    yield "我"
+    trace.append("恢复")
+    yield "懂了"
+    trace.append("结束")
+
+stream = chunks()
+assert trace == []
+assert next(stream) == "我"
+assert trace == ["进入"]
+assert next(stream) == "懂了"
+assert trace == ["进入", "恢复"]
+assert next(stream, None) is None
+assert trace == ["进入", "恢复", "结束"]
+```
+
+```mermaid
+sequenceDiagram
+    participant C as 调用方
+    participant G as 生成器
+    C->>G: 第一次 next
+    G-->>C: 交出「我」，暂停
+    C->>G: 第二次 next
+    G-->>C: 从暂停处继续，交出「懂了」
+    C->>G: 第三次 next
+    G-->>C: 运行尾部代码，迭代结束
+```
+
+生成器函数调用后返回生成器对象，第一次拉取时才进入函数体。每次 `yield` 都保留局部变量和执行位置。最后一个值交出之后，函数末尾的清理逻辑还不一定执行过。若调用方提前停止，资源最好由调用方外层的 `with` 清楚地管理。
+
+另一种写法是生成器表达式 `squares = (x * x for x in range(5))`。只需求和可以直接 `sum(squares)`，中间不用保留五个平方值。若输入早已是装着全部数据的大列表，换成生成器也不会释放原列表。若下游再执行 `list(squares)`，所有结果又会一次性进入内存。
+
+## 异步函数与并发
+
+### 从调用到完成，中间发生了什么
+
+假设要查两个互不依赖的数据源，资料库要等 80 毫秒，日志库要等 30 毫秒。服务端工作时，当前 Python 线程能做什么？关键看等待期间，其他任务有没有机会继续运行。
+
+| 写法 | 当前拿到什么 | 下一步 |
+| --- | --- | --- |
+| 调用普通函数 `read()` | 函数执行后的返回值 | 同步调用期间，当前线程要等它返回 |
+| 调用不含 `yield` 的 `async def read()` | 协程对象 | 用 `await` 等它，或交给事件循环调度 |
+| `asyncio.create_task(read())` | 已安排运行的 Task | 保留任务引用，稍后取结果或处理异常 |
+| `await task` | 成功时拿到返回值 | 失败时异常传回这里。等待未完成的任务时可以让出执行权 |
+| `asyncio.run(main())` | 顶层协程完成后的结果 | 适合普通脚本入口。已有事件循环的 Notebook 通常直接 `await main()` |
+
+生成器靠调用方主动拉取，协程可以在等结果时暂停，事件循环负责安排能继续运行的任务。`await` 的对象如果已经完成，当前协程可能立即继续执行。只是在函数名之前加上 `async`，也不会使其中的同步文件读取自动让出线程。
+
+### 两次 await 为什么仍然是串行
+
+```python
+import asyncio
+from time import perf_counter
+
+async def query(name, delay, trace):
+    trace.append("开始 " + name)
+    await asyncio.sleep(delay)
+    trace.append("完成 " + name)
+    return name
+
+async def main():
+    trace = []
+    start = perf_counter()
+    a = await query("资料", 0.08, trace)
+    b = await query("日志", 0.03, trace)
+    print("依次等待", round(perf_counter() - start, 3), trace)
+    assert trace == ["开始 资料", "完成 资料", "开始 日志", "完成 日志"]
+
+    trace.clear()
+    start = perf_counter()
+    result = await asyncio.gather(
+        query("资料", 0.08, trace),
+        query("日志", 0.03, trace),
+    )
+    print("并发等待", round(perf_counter() - start, 3), trace)
+    assert result == [a, b] == ["资料", "日志"]
+
 asyncio.run(main())
 ```
 
-```
-# ④ 创建并发任务
-asyncio.create_task(func())
+```text
+理想时间      0 ms       30 ms                80 ms       110 ms
+依次等待      |------------ 资料等待 ------------|--- 日志等 ---|
+并发等待      |------------ 资料等待 ------------|
+              |--- 日志等 ---|
 ```
 
+第一段等 A 返回之后才创建 B。第二段 `gather` 会将传入的协程安排成任务，两个等待区间能够重叠。即便日志先完成，返回列表仍按**传入顺序**排列。这里用 `asyncio.sleep` 模拟 I/O，约 110 和 80 毫秒是忽略调度开销的估计，判断代码是否正确要看事件顺序和结果，不能只看跑分。
+
+单独使用 `create_task` 也能达到同样的安排。先各创建一个任务，之后再分别 `await` 它们。若刚创建第一个就等它结束，第二个还没有创建，依然串行。若第二步需要第一步返回的订单号，则本来就该按依赖顺序执行。
+
+### create_task 与直接 await 差在哪一步
+
+下面的资料查询要等日志查询发出通知才会结束。如果先直接 `await query_docs()`，这个例子会一直等待，无法执行到 `read_log()`。先把两项工作都交给事件循环，即使按“先资料，后日志”的顺序取结果，也能顺利完成。
+
+```python
+import asyncio
+
+async def main():
+    ready = asyncio.Event()
+    steps = []
+
+    async def query_docs():
+        await ready.wait()
+        steps.append("资料收到通知")
+        return "docs"
+
+    async def read_log():
+        steps.append("日志发出通知")
+        ready.set()
+        return "logs"
+
+    docs = asyncio.create_task(query_docs())
+    logs = asyncio.create_task(read_log())
+    first = await docs
+    second = await logs
+    assert (first, second) == ("docs", "logs")
+    assert steps == ["日志发出通知", "资料收到通知"]
+
+asyncio.run(main())
 ```
-# ⑤ 同时等待多个任务
-await asyncio.gather(
-    func1(),
-    func2()
+
+两个 Task 由调用方保留引用并负责等待。`ready` 只传递“条件已经成立”这个信号，结果仍从各自的任务取回。这里把顺序依赖写成条件，避免靠猜测哪一边先完成来安排延时。
+
+### 如何防止一口气发出几百个请求
+
+```python
+import asyncio
+
+async def main():
+    gate = asyncio.Semaphore(2)
+    active = 0
+    peak = 0
+
+    async def run_one(i):
+        nonlocal active, peak
+        async with gate:
+            active += 1
+            peak = max(peak, active)
+            try:
+                await asyncio.sleep(0.01)
+                return i * 10
+            finally:
+                active -= 1
+
+    async with asyncio.TaskGroup() as group:
+        tasks = [group.create_task(run_one(i)) for i in range(5)]
+    assert [task.result() for task in tasks] == [0, 10, 20, 30, 40]
+    assert peak == 2 and active == 0
+
+asyncio.run(main())
+```
+
+一共安排了 5 个任务，只有进入 `gate` 的任务才算占用外部资源。两个许可都被占用时，其余任务等待。`finally` 在结束或取消时归还计数，`async with gate` 负责释放许可。若有百万条输入，这种写法仍然会创建百万个 Task，需要改用有界队列和固定数量的消费者。限制同时执行的请求数与限制每秒请求数也需要分别设计。
+
+### 任意一个工具失败，其他工具怎么办
+
+- **一起成功才有用。** `TaskGroup` 中一个子任务出现普通未处理异常时，组会取消其余未结束的任务，等它们退出，再以异常组报告失败。适合一次完整计算中的相关子任务。
+- **允许部分结果。** `gather` 默认会把首个异常传给等待方，其他已安排的任务通常仍可继续。`return_exceptions=True` 时，结果列表中可能直接包含异常对象，应逐项辨别。另一种做法是让每个任务只捕获预期的可恢复异常并返回清晰的失败记录。
+- **到期必须收尾。** 取消是协作式的。让任务在 `finally` 内释放资源，不要吞掉 `CancelledError`。本地停止等待也不能证明远端取消了已经收到的操作。
+
+```python
+import asyncio
+
+async def main():
+    events = []
+    never_set = asyncio.Event()
+    try:
+        async with asyncio.timeout(0.01):
+            try:
+                await never_set.wait()
+            finally:
+                events.append("释放资源")
+    except TimeoutError:
+        events.append("调用方收到超时")
+    assert events == ["释放资源", "调用方收到超时"]
+
+asyncio.run(main())
+```
+
+超时上下文在内部取消正在等待的任务，离开上下文时把由它触发的取消转换成 `TimeoutError`。所以在 `async with` 外部捕获它。若内部调用 `time.sleep` 长时间阻塞事件循环，超时信号本身也可能延后。同步阻塞 I/O 可以考虑 `await asyncio.to_thread(...)`。大段纯 Python 计算要另评估多进程或底层数值库，增加 `await` 的数量不会减少计算量。
+
+### 异步流式输出如何消费
+
+```python
+import asyncio
+
+async def tokens():
+    for part in ["天", "气", "好"]:
+        await asyncio.sleep(0)
+        yield part
+
+async def main():
+    parts = []
+    async for part in tokens():
+        parts.append(part)
+        print(part, end="", flush=True)
+    print()
+    assert "".join(parts) == "天气好"
+
+asyncio.run(main())
+```
+
+这里的 `async def` 含有 `yield`，调用后拿到异步生成器，要用 `async for` 获取各段。真实模型流的每段可能是若干字符，也可能是工具调用参数的一部分。只有协议表明该段结构已完整时，才能按完整对象处理。例子中收集了全部分片供最后校验，若只需转发，可以不保留 `parts`。
+
+可查 [asyncio 协程与任务](https://docs.python.org/zh-cn/3/library/asyncio-task.html)，重点关注任务组、取消与等待超时三部分。
+
+## 综合实验
+
+### 从一批 JSON Lines 日志计算每种工具的失败率
+
+每一行代表一次工具尝试，字段 `tool` 是非空字符串，`ok` 必须是真正的布尔值。坏行保留行号，不计入任何工具的分母。实验故意混入了一条损坏的 JSON 和一条把布尔值写成字符串的记录。
+
+```python
+import json
+from collections import Counter
+from io import StringIO
+
+def parse_events(lines, bad_lines):
+    for lineno, line in enumerate(lines, start=1):
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            bad_lines.append((lineno, "JSON 格式"))
+            continue
+        if not isinstance(row, dict):
+            bad_lines.append((lineno, "缺少对象"))
+            continue
+        name, ok = row.get("tool"), row.get("ok")
+        if not isinstance(name, str) or not name.strip() or type(ok) is not bool:
+            bad_lines.append((lineno, "字段类型或取值"))
+            continue
+        yield name.strip(), ok
+
+def summarize(lines):
+    counts = Counter()
+    failures = Counter()
+    bad = []
+    for name, ok in parse_events(lines, bad):
+        counts[name] += 1
+        if not ok:
+            failures[name] += 1
+    return {
+        name: (failures[name], total, failures[name] / total)
+        for name, total in counts.items()
+    }, bad
+
+log = StringIO(
+    '{"tool":"search","ok":true}\n'
+    '{"tool":"read","ok":true}\n'
+    'broken\n'
+    '{"tool":"search","ok":false}\n'
+    '{"tool":"read","ok":"false"}\n'
 )
+stats, bad = summarize(log)
+assert stats == {"search": (1, 2, 0.5), "read": (0, 1, 0.0)}
+assert bad == [(3, "JSON 格式"), (5, "字段类型或取值")]
+assert summarize([]) == ({}, [])
 ```
 
-把它们放到一张图里：
+按事件追一下计数变化。
 
-```
-async def
-│
-│ 定义
-↓
-Coroutine 协程
-│
-├──────── await ────────→ 等待协程完成
-│
-├── create_task() ──────→ Task
-│                           │
-│                           ↓
-│                      Event Loop
-│
-└── gather() ───────────→ 同时调度多个协程
+| 行号 | 读取结果 | 累积计数 |
+| --- | --- | --- |
+| 1 | search 成功 | search 失败 0 / 总数 1 |
+| 2 | read 成功 | read 失败 0 / 总数 1 |
+| 3 | 无法解析 | 坏行 1 条，两组计数不变 |
+| 4 | search 失败 | search 失败 1 / 总数 2 |
+| 5 | `"false"` 是字符串 | 坏行 2 条，read 仍然只有 1 次有效调用 |
 
+`StringIO` 在内存里提供文件式接口。换成真实日志时，把 `with open(...) as f` 得到的 `f` 交给 `summarize` 即可。解析器每次产出一条有效记录，统计函数无需知道文件大小。[Counter](https://docs.python.org/zh-cn/3/library/collections.html#collections.Counter) 读取不存在的键会返回 0，正好覆盖“某工具没有失败”的情况。
 
-最外层：
+设总输入字节数为 $B$，不同工具数为 $K$，坏行数为 $E$，最长一行长度为 $L$。对这里的短字段、扁平记录，平均处理时间随 $B$ 线性增长。真实文件流的额外空间包括 $K$ 组计数、$E$ 条诊断和当前一行。若输入可能持续损坏，给坏行样本设上限，并单独记录坏行总数。
 
-asyncio.run(main())
-        │
-        ↓
-启动 Event Loop
-```
+### 合上笔记后做三处修改
 
-如果你后面继续看 Agent 代码，我建议你把 **“协程 Coroutine → Task → Event Loop → await → gather”** 这一条链真正搞懂。之后看到 AutoGen 里大量 `async def` / `await`，基本就不会再觉得陌生了。
-# 其他
-## 函数
+1. **一次用户请求重试了三次，统计出来几次？** 当前统计四次尝试。要算最终请求的失败率，需要请求 ID、尝试顺序和最终状态。只靠现有两个字段无法还原。
+2. **如果解析器直接传回 `row.get("ok")`，移除布尔类型校验会怎样？** 缺失字段会被算作失败，字符串 `"false"` 反而会被当成成功。保留第 5 行作回归测试。
+3. **把同步文件替换成网络流时，哪里需要变化？** 网络层先拼出完整的行，再交给同一套单行解析规则。异步分片不保证恰好落在换行或 UTF-8 字符边界上。统计过程只要收到合法的 `(name, ok)` 就能继续。
 
-### Annotated
-给类型附加额外说明
-`Annotated` 的基本语法是：
-
-```
-Annotated[原始类型, 额外信息]
-```
-
-例如：
-
-```
-age: Annotated[int, "用户年龄"]
-```
-
-这表示：
-
-- `age` 的基本类型是 `int`
-- `"用户年龄"` 是附加说明
-
-对于普通 Python 来说，`age` 仍然是整数。附加信息具体有什么作用，取决于哪个框架读取它。
-
-例如：
-
-- FastAPI 可以读取附加信息进行参数校验
-- Pydantic 可以读取附加信息生成数据规则
-- LangGraph 可以读取附加信息决定怎样更新 State
-
-所以 `Annotated` 自己不会主动完成什么工作，它只是把额外信息附着在类型上，等待其他框架读取。
-
-message：Annotated[list,add_messages]
-拆开看：
-
-```
-Annotated[
-    list,          # messages 的数据类型
-    add_messages   # LangGraph 更新这个字段的方法
-]
-```
-
-它告诉 LangGraph 两件事：
-
-1. `messages` 应该是一个列表。
-2. 节点返回新消息时，使用 `add_messages` 合并新旧消息。
-
-### 如果没有 `add_messages`
-
-假设原状态是：
-
-```
-state = {
-    "messages": [
-        HumanMessage(content="LangGraph 是什么？")
-    ]
-}
-```
-
-某个节点返回：
-
-```
-{
-    "messages": [
-        AIMessage(content="LangGraph 是一个工作流框架")
-    ]
-}
-```
-
-普通字段的更新方式通常是覆盖，所以可能变成：
-
-```
-{
-    "messages": [
-        AIMessage(content="LangGraph 是一个工作流框架")
-    ]
-}
-```
-
-之前的用户消息消失了。
-
-### 使用 `add_messages` 后
-
-定义：
-
-```
-messages: Annotated[list, add_messages]
-```
-
-LangGraph 会把新消息合并进去：
-
-```
-{
-    "messages": [
-        HumanMessage(content="LangGraph 是什么？"),
-        AIMessage(content="LangGraph 是一个工作流框架")
-    ]
-}
-```
-
-可以把它简单理解为：
-
-```
-旧 messages + 新 messages
-```
-
-不过 `add_messages` 比普通列表相加更智能，它还会根据消息 ID 处理消息更新等情况。
-
- 
 

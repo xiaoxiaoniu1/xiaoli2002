@@ -1,6 +1,6 @@
 # Go 并发、GMP 调度与内存 GC：面试问答
 
-[[01-课程与知识笔记/05-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读本地 [go-concurrency-questions.md](file://~/Developer/courses/interview-guides/JavaGuide/docs/go/go-concurrency-questions.md)、[go-runtime-questions.md](file://~/Developer/courses/interview-guides/JavaGuide/docs/go/go-runtime-questions.md) 与 [go-gpm.md](file://~/Developer/courses/interview-guides/interview-go/base/go-gpm.md)。
+[[01-课程与知识笔记/07-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读本地 [go-concurrency-questions.md](file://~/Developer/courses/interview-guides/JavaGuide/docs/go/go-concurrency-questions.md)、[go-runtime-questions.md](file://~/Developer/courses/interview-guides/JavaGuide/docs/go/go-runtime-questions.md) 与 [go-gpm.md](file://~/Developer/courses/interview-guides/interview-go/base/go-gpm.md)。
 
 ## 1. Goroutine 和操作系统线程差在哪？讲清 GMP 模型与抢占调度。
 

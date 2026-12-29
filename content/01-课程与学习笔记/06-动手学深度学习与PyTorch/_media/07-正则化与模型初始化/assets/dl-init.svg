@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="524" viewBox="0 0 1080 524" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif"><title>同样八层 ReLU，初始化改变了什么？</title><desc>每层取 128 × 64 个激活的平均平方。纵轴按 10 的幂次等距排列，越低表示信号越弱。</desc>
+<rect x="0" y="0" width="1080" height="524" fill="#f8fafc" stroke="none" rx="16"/>
+<text x="38" y="48" fill="#162f43" font-size="31" font-weight="650" text-anchor="start">同样八层 ReLU，初始化改变了什么？</text>
+<text x="38" y="84" fill="#486071" font-size="21" font-weight="500" text-anchor="start">每层取 128 × 64 个激活的平均平方。纵轴按 10 的幂次等距排列，越低表示信号越弱。</text>
+<line x1="110" y1="152" x2="935" y2="152" stroke="#d5e0ea" stroke-width="1"/>
+<text x="91" y="159" fill="#486071" font-size="20" font-weight="500" text-anchor="end">10⁰</text>
+<line x1="110" y1="220" x2="935" y2="220" stroke="#d5e0ea" stroke-width="1"/>
+<text x="91" y="227" fill="#486071" font-size="20" font-weight="500" text-anchor="end">10⁻⁵</text>
+<line x1="110" y1="288" x2="935" y2="288" stroke="#d5e0ea" stroke-width="1"/>
+<text x="91" y="295" fill="#486071" font-size="20" font-weight="500" text-anchor="end">10⁻¹⁰</text>
+<line x1="110" y1="356" x2="935" y2="356" stroke="#d5e0ea" stroke-width="1"/>
+<text x="91" y="363" fill="#486071" font-size="20" font-weight="500" text-anchor="end">10⁻¹⁵</text>
+<line x1="110" y1="424" x2="935" y2="424" stroke="#d5e0ea" stroke-width="1"/>
+<text x="91" y="431" fill="#486071" font-size="20" font-weight="500" text-anchor="end">10⁻²⁰</text>
+<text x="132" y="467" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">1</text>
+<text x="242" y="467" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<text x="352" y="467" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">3</text>
+<text x="462" y="467" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">4</text>
+<text x="572" y="467" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">5</text>
+<text x="682" y="467" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">6</text>
+<text x="792" y="467" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">7</text>
+<text x="902" y="467" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">8</text>
+<line x1="132" y1="185.74821041766074" x2="242" y2="219.43705948184814" stroke="#ad471c" stroke-width="4"/>
+<line x1="242" y1="219.43705948184814" x2="352" y2="253.07245655268886" stroke="#ad471c" stroke-width="4"/>
+<line x1="352" y1="253.07245655268886" x2="462" y2="287.4370594818481" stroke="#ad471c" stroke-width="4"/>
+<line x1="462" y1="287.4370594818481" x2="572" y2="323.38801588206024" stroke="#ad471c" stroke-width="4"/>
+<line x1="572" y1="323.38801588206024" x2="682" y2="357.4675134034095" stroke="#ad471c" stroke-width="4"/>
+<line x1="682" y1="357.4675134034095" x2="792" y2="392.4178175916187" stroke="#ad471c" stroke-width="4"/>
+<line x1="792" y1="392.4178175916187" x2="902" y2="429.7149430860114" stroke="#ad471c" stroke-width="4"/>
+<circle cx="132" cy="185.74821041766074" r="5" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="242" cy="219.43705948184814" r="5" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="352" cy="253.07245655268886" r="5" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="462" cy="287.4370594818481" r="5" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="572" cy="323.38801588206024" r="5" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="682" cy="357.4675134034095" r="5" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="792" cy="392.4178175916187" r="5" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="902" cy="429.7149430860114" r="5" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<line x1="132" y1="152.42863189966647" x2="242" y2="152.0" stroke="#05695e" stroke-width="4"/>
+<line x1="242" y1="152.0" x2="352" y2="154.19165236597334" stroke="#05695e" stroke-width="4"/>
+<line x1="352" y1="154.19165236597334" x2="462" y2="152.9599026102856" stroke="#05695e" stroke-width="4"/>
+<line x1="462" y1="152.9599026102856" x2="572" y2="154.4542024766306" stroke="#05695e" stroke-width="4"/>
+<line x1="572" y1="154.4542024766306" x2="682" y2="154.02288645742058" stroke="#05695e" stroke-width="4"/>
+<line x1="682" y1="154.02288645742058" x2="792" y2="155.42464283271568" stroke="#05695e" stroke-width="4"/>
+<line x1="792" y1="155.42464283271568" x2="902" y2="157.2661395486116" stroke="#05695e" stroke-width="4"/>
+<circle cx="132" cy="152.42863189966647" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="242" cy="152.0" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="352" cy="154.19165236597334" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="462" cy="152.9599026102856" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="572" cy="154.4542024766306" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="682" cy="154.02288645742058" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="792" cy="155.42464283271568" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="902" cy="157.2661395486116" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<text x="935" y="163" fill="#05695e" font-size="20" font-weight="650" text-anchor="start">0.41</text>
+<text x="930" y="435" fill="#ad471c" font-size="20" font-weight="650" text-anchor="start">3.8 × 10⁻²¹</text>
+<text x="132" y="130" fill="#05695e" font-size="21" font-weight="650" text-anchor="start">Kaiming 初始化</text>
+<text x="254" y="316" fill="#ad471c" font-size="21" font-weight="650" text-anchor="start">固定标准差 0.01</text>
+<text x="540" y="504" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">层号 · CPU 单次实验，种子 17</text>
+</svg>

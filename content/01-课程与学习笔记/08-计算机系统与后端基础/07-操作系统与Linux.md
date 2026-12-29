@@ -1,6 +1,6 @@
 # 操作系统与 Linux：面试问答
 
-[[01-课程与知识笔记/05-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读[小林 OS](https://xiaolincoding.com/os/)，Linux 行为查[man-pages](https://man7.org/linux/man-pages/)。
+[[01-课程与知识笔记/07-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读[小林 OS](https://xiaolincoding.com/os/)，Linux 行为查[man-pages](https://man7.org/linux/man-pages/)。
 
 ## 1. 进程和线程有什么区别？
 

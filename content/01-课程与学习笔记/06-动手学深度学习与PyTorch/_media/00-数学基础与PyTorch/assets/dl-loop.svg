@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="450" viewBox="0 0 1080 450" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif"><title>从一个批次到下一次预测</title><desc>先决定如何表示输入，输出与标签共同决定损失。反向传播算梯度，优化器改参数。</desc>
+<rect x="0" y="0" width="1080" height="450" fill="#f8fafc" stroke="none" rx="16"/>
+<text x="38" y="48" fill="#162f43" font-size="31" font-weight="650" text-anchor="start">从一个批次到下一次预测</text>
+<text x="38" y="84" fill="#486071" font-size="21" font-weight="500" text-anchor="start">先决定如何表示输入，输出与标签共同决定损失。反向传播算梯度，优化器改参数。</text>
+<rect x="38" y="131" width="180" height="93" fill="#e1ecff" stroke="none" rx="10"/>
+<text x="128" y="167" fill="#2754a9" font-size="24" font-weight="650" text-anchor="middle">图像</text>
+<text x="128" y="200" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">B × C × H × W</text>
+<line x1="220" y1="176" x2="262" y2="176" stroke="#2754a9" stroke-width="3"/>
+<polygon points="262,176 250.0,170.0 250.0,182.0" fill="#2754a9"/>
+<rect x="264" y="131" width="212" height="93" fill="#e1ecff" stroke="none" rx="10"/>
+<text x="370" y="168" fill="#2754a9" font-size="22" font-weight="650" text-anchor="middle">卷积与汇聚</text>
+<text x="370" y="199" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">提取局部模式</text>
+<line x1="477" y1="176" x2="555" y2="223" stroke="#2754a9" stroke-width="3"/>
+<polygon points="555,223 547.8183883674413,211.66754861651293 541.6250719136752,221.9458184759547" fill="#2754a9"/>
+<rect x="38" y="266" width="180" height="93" fill="#e1ecff" stroke="none" rx="10"/>
+<text x="128" y="302" fill="#2754a9" font-size="24" font-weight="650" text-anchor="middle">文本</text>
+<text x="128" y="335" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">B × T 个词元</text>
+<line x1="220" y1="311" x2="262" y2="311" stroke="#2754a9" stroke-width="3"/>
+<polygon points="262,311 250.0,305.0 250.0,317.0" fill="#2754a9"/>
+<rect x="264" y="266" width="212" height="93" fill="#e1ecff" stroke="none" rx="10"/>
+<text x="370" y="303" fill="#2754a9" font-size="22" font-weight="650" text-anchor="middle">词嵌入与注意力</text>
+<text x="370" y="334" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">结合上下文</text>
+<line x1="477" y1="311" x2="555" y2="260" stroke="#2754a9" stroke-width="3"/>
+<polygon points="555,260 541.6728684544212,261.54517467195114 548.2398608102137,271.5888100396337" fill="#2754a9"/>
+<rect x="556" y="197" width="152" height="92" fill="#d9f1e9" stroke="none" rx="10"/>
+<text x="632.0" y="233" fill="#05695e" font-size="23" font-weight="650" text-anchor="middle">分类层</text>
+<text x="632.0" y="265" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">B × 类别数</text>
+<rect x="763" y="197" width="122" height="92" fill="#d9f1e9" stroke="none" rx="10"/>
+<text x="824.0" y="233" fill="#05695e" font-size="23" font-weight="650" text-anchor="middle">损失</text>
+<text x="824.0" y="265" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">标量</text>
+<rect x="940" y="197" width="106" height="92" fill="#fae8da" stroke="none" rx="10"/>
+<text x="993.0" y="233" fill="#ad471c" font-size="23" font-weight="650" text-anchor="middle">梯度</text>
+<text x="993.0" y="265" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">参数同形</text>
+<line x1="708" y1="242" x2="761" y2="242" stroke="#05695e" stroke-width="3"/>
+<polygon points="761,242 749.0,236.0 749.0,248.0" fill="#05695e"/>
+<line x1="886" y1="242" x2="938" y2="242" stroke="#ad471c" stroke-width="3"/>
+<polygon points="938,242 926.0,236.0 926.0,248.0" fill="#ad471c"/>
+<text x="824" y="136" fill="#486071" font-size="20" font-weight="500" text-anchor="middle">真实类别</text>
+<line x1="824" y1="149" x2="824" y2="196" stroke="#486071" stroke-width="3"/>
+<polygon points="824,196 830.0,184.0 818.0,184.0" fill="#486071"/>
+<line x1="993" y1="290" x2="993" y2="381" stroke="#ad471c" stroke-width="3"/>
+<line x1="993" y1="381" x2="248" y2="381" stroke="#ad471c" stroke-width="3"/>
+<line x1="635" y1="381" x2="635" y2="291" stroke="#ad471c" stroke-width="3"/>
+<polygon points="635,291 629.0,303.0 641.0,303.0" fill="#ad471c"/>
+<line x1="248" y1="381" x2="248" y2="246" stroke="#ad471c" stroke-width="3"/>
+<line x1="248" y1="246" x2="372" y2="246" stroke="#ad471c" stroke-width="3"/>
+<line x1="372" y1="246" x2="372" y2="224" stroke="#ad471c" stroke-width="3"/>
+<polygon points="372,224 366.0,236.0 378.0,236.0" fill="#ad471c"/>
+<line x1="372" y1="381" x2="372" y2="359" stroke="#ad471c" stroke-width="3"/>
+<polygon points="372,359 366.0,371.0 378.0,371.0" fill="#ad471c"/>
+<text x="670" y="418" fill="#ad471c" font-size="20" font-weight="500" text-anchor="middle">更新训练中的参数，下一批再做前向计算</text>
+</svg>

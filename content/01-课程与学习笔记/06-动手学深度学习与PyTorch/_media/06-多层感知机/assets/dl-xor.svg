@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="498" viewBox="0 0 1080 498" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif"><title>异或的两种坐标</title><desc>左边用两个原始特征表示，右边把两项相加后经过两个 ReLU 单元。</desc>
+<rect x="0" y="0" width="1080" height="498" fill="#f8fafc" stroke="none" rx="16"/>
+<text x="38" y="48" fill="#162f43" font-size="31" font-weight="650" text-anchor="start">异或的两种坐标</text>
+<text x="38" y="84" fill="#486071" font-size="21" font-weight="500" text-anchor="start">左边用两个原始特征表示，右边把两项相加后经过两个 ReLU 单元。</text>
+<text x="268" y="136" fill="#162f43" font-size="23" font-weight="650" text-anchor="middle">输入空间</text>
+<line x1="80" y1="397" x2="466" y2="397" stroke="#486071" stroke-width="3"/>
+<polygon points="466,397 454.0,391.0 454.0,403.0" fill="#486071"/>
+<line x1="98" y1="414" x2="98" y2="160" stroke="#486071" stroke-width="3"/>
+<polygon points="98,160 92.0,172.0 104.0,172.0" fill="#486071"/>
+<text x="488" y="404" fill="#162f43" font-size="21" font-weight="500" text-anchor="middle">x₁</text>
+<text x="68" y="176" fill="#162f43" font-size="21" font-weight="500" text-anchor="middle">x₂</text>
+<text x="81" y="426" fill="#486071" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<text x="73" y="210" fill="#486071" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<text x="771" y="136" fill="#162f43" font-size="23" font-weight="650" text-anchor="middle">隐藏空间</text>
+<line x1="583" y1="397" x2="969" y2="397" stroke="#486071" stroke-width="3"/>
+<polygon points="969,397 957.0,391.0 957.0,403.0" fill="#486071"/>
+<line x1="601" y1="414" x2="601" y2="160" stroke="#486071" stroke-width="3"/>
+<polygon points="601,160 595.0,172.0 607.0,172.0" fill="#486071"/>
+<text x="991" y="404" fill="#162f43" font-size="21" font-weight="500" text-anchor="middle">h₁</text>
+<text x="571" y="176" fill="#162f43" font-size="21" font-weight="500" text-anchor="middle">h₂</text>
+<text x="584" y="426" fill="#486071" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<text x="576" y="210" fill="#486071" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<text x="415" y="426" fill="#486071" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<line x1="98" y1="397" x2="415" y2="203" stroke="#ad471c" stroke-width="3"/>
+<line x1="98" y1="203" x2="415" y2="397" stroke="#05695e" stroke-width="3"/>
+<circle cx="98" cy="397" r="11" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="98" cy="203" r="11" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="415" cy="397" r="11" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="415" cy="203" r="11" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="601" cy="397" r="11" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<circle cx="778" cy="397" r="11" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="955" cy="203" r="11" fill="#f8fafc" stroke="#ad471c" stroke-width="3"/>
+<text x="778" y="426" fill="#486071" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<text x="955" y="426" fill="#486071" font-size="18" font-weight="500" text-anchor="middle">2</text>
+<line x1="689.5" y1="397" x2="966" y2="245.47" stroke="#2754a9" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="737" y="262" fill="#2754a9" font-size="20" font-weight="500" text-anchor="middle">h₁ − 2h₂ = 0.5</text>
+<text x="813" y="383" fill="#05695e" font-size="19" font-weight="500" text-anchor="start">两点重合</text>
+<text x="263" y="469" fill="#486071" font-size="21" font-weight="500" text-anchor="middle">两组点的连线在中心相交</text>
+<text x="797" y="469" fill="#486071" font-size="21" font-weight="500" text-anchor="middle">虚线将实心正例与空心负例分开</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="519" viewBox="0 0 1080 519" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif"><title>学习率决定每一次离最优点还有多远</title><desc>曲线表示参数本身，横向虚线是目标 w = 3。三组实验都从 w = 0 出发。</desc>
+<rect x="0" y="0" width="1080" height="519" fill="#f8fafc" stroke="none" rx="16"/>
+<text x="38" y="48" fill="#162f43" font-size="31" font-weight="650" text-anchor="start">学习率决定每一次离最优点还有多远</text>
+<text x="38" y="84" fill="#486071" font-size="21" font-weight="500" text-anchor="start">曲线表示参数本身，横向虚线是目标 w = 3。三组实验都从 w = 0 出发。</text>
+<line x1="96" y1="419" x2="882" y2="419" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="425" fill="#486071" font-size="18" font-weight="500" text-anchor="end">-1</text>
+<line x1="96" y1="390" x2="882" y2="390" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="396" fill="#486071" font-size="18" font-weight="500" text-anchor="end">0</text>
+<line x1="96" y1="361" x2="882" y2="361" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="367" fill="#486071" font-size="18" font-weight="500" text-anchor="end">1</text>
+<line x1="96" y1="332" x2="882" y2="332" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="338" fill="#486071" font-size="18" font-weight="500" text-anchor="end">2</text>
+<line x1="96" y1="303" x2="882" y2="303" stroke="#2754a9" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="72" y="309" fill="#486071" font-size="18" font-weight="500" text-anchor="end">3</text>
+<line x1="96" y1="274" x2="882" y2="274" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="280" fill="#486071" font-size="18" font-weight="500" text-anchor="end">4</text>
+<line x1="96" y1="245" x2="882" y2="245" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="251" fill="#486071" font-size="18" font-weight="500" text-anchor="end">5</text>
+<line x1="96" y1="216" x2="882" y2="216" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="222" fill="#486071" font-size="18" font-weight="500" text-anchor="end">6</text>
+<line x1="96" y1="187" x2="882" y2="187" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="193" fill="#486071" font-size="18" font-weight="500" text-anchor="end">7</text>
+<line x1="96" y1="158" x2="882" y2="158" stroke="#d5e0ea" stroke-width="1"/>
+<text x="72" y="164" fill="#486071" font-size="18" font-weight="500" text-anchor="end">8</text>
+<text x="108" y="454" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">0</text>
+<text x="258" y="454" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">1</text>
+<text x="408" y="454" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<text x="558" y="454" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">3</text>
+<text x="708" y="454" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">4</text>
+<text x="858" y="454" fill="#486071" font-size="19" font-weight="500" text-anchor="middle">5</text>
+<line x1="108" y1="390.0" x2="258" y2="346.5" stroke="#05695e" stroke-width="4"/>
+<line x1="258" y1="346.5" x2="408" y2="324.75" stroke="#05695e" stroke-width="4"/>
+<line x1="408" y1="324.75" x2="558" y2="313.875" stroke="#05695e" stroke-width="4"/>
+<line x1="558" y1="313.875" x2="708" y2="308.4375" stroke="#05695e" stroke-width="4"/>
+<line x1="708" y1="308.4375" x2="858" y2="305.71875" stroke="#05695e" stroke-width="4"/>
+<circle cx="108" cy="390.0" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="258" cy="346.5" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="408" cy="324.75" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="558" cy="313.875" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="708" cy="308.4375" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<circle cx="858" cy="305.71875" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<line x1="108" y1="390.0" x2="258" y2="259.5" stroke="#2754a9" stroke-width="4"/>
+<line x1="258" y1="259.5" x2="408" y2="324.75" stroke="#2754a9" stroke-width="4"/>
+<line x1="408" y1="324.75" x2="558" y2="292.125" stroke="#2754a9" stroke-width="4"/>
+<line x1="558" y1="292.125" x2="708" y2="308.4375" stroke="#2754a9" stroke-width="4"/>
+<line x1="708" y1="308.4375" x2="858" y2="300.28125" stroke="#2754a9" stroke-width="4"/>
+<circle cx="108" cy="390.0" r="5" fill="#f8fafc" stroke="#2754a9" stroke-width="3"/>
+<circle cx="258" cy="259.5" r="5" fill="#f8fafc" stroke="#2754a9" stroke-width="3"/>
+<circle cx="408" cy="324.75" r="5" fill="#f8fafc" stroke="#2754a9" stroke-width="3"/>
+<circle cx="558" cy="292.125" r="5" fill="#f8fafc" stroke="#2754a9" stroke-width="3"/>
+<circle cx="708" cy="308.4375" r="5" fill="#f8fafc" stroke="#2754a9" stroke-width="3"/>
+<circle cx="858" cy="300.28125" r="5" fill="#f8fafc" stroke="#2754a9" stroke-width="3"/>
+<line x1="108" y1="390.0" x2="258" y2="207.29999999999998" stroke="#ad471c" stroke-width="4"/>
+<line x1="258" y1="207.29999999999998" x2="408" y2="408.27000000000004" stroke="#ad471c" stroke-width="4"/>
+<line x1="408" y1="408.27000000000004" x2="558" y2="187.20299999999997" stroke="#ad471c" stroke-width="4"/>
+<line x1="558" y1="187.20299999999997" x2="708" y2="430.3767" stroke="#ad471c" stroke-width="4"/>
+<line x1="708" y1="430.3767" x2="858" y2="162.88562999999996" stroke="#ad471c" stroke-width="4"/>
+<circle cx="108" cy="390.0" r="5" fill="#ad471c" stroke="#ad471c" stroke-width="3"/>
+<circle cx="258" cy="207.29999999999998" r="5" fill="#ad471c" stroke="#ad471c" stroke-width="3"/>
+<circle cx="408" cy="408.27000000000004" r="5" fill="#ad471c" stroke="#ad471c" stroke-width="3"/>
+<circle cx="558" cy="187.20299999999997" r="5" fill="#ad471c" stroke="#ad471c" stroke-width="3"/>
+<circle cx="708" cy="430.3767" r="5" fill="#ad471c" stroke="#ad471c" stroke-width="3"/>
+<circle cx="858" cy="162.88562999999996" r="5" fill="#ad471c" stroke="#ad471c" stroke-width="3"/>
+<line x1="80" y1="490" x2="121" y2="490" stroke="#05695e" stroke-width="4"/>
+<circle cx="101" cy="490" r="5" fill="#05695e" stroke="#05695e" stroke-width="3"/>
+<text x="138" y="497" fill="#05695e" font-size="20" font-weight="600" text-anchor="start">0.5  单侧靠近</text>
+<line x1="388" y1="490" x2="429" y2="490" stroke="#2754a9" stroke-width="4"/>
+<circle cx="409" cy="490" r="5" fill="#f8fafc" stroke="#2754a9" stroke-width="3"/>
+<text x="446" y="497" fill="#2754a9" font-size="20" font-weight="600" text-anchor="start">1.5  交替靠近</text>
+<line x1="702" y1="490" x2="743" y2="490" stroke="#ad471c" stroke-width="4"/>
+<circle cx="723" cy="490" r="5" fill="#ad471c" stroke="#ad471c" stroke-width="3"/>
+<text x="760" y="497" fill="#ad471c" font-size="20" font-weight="600" text-anchor="start">2.1  振幅增大</text>
+<text x="916" y="163" fill="#ad471c" font-size="20" font-weight="500" text-anchor="start">w = 7.83</text>
+<text x="910" y="309" fill="#2754a9" font-size="20" font-weight="500" text-anchor="start">目标 w = 3</text>
+<text x="885" y="454" fill="#486071" font-size="19" font-weight="500" text-anchor="start">更新次数</text>
+</svg>

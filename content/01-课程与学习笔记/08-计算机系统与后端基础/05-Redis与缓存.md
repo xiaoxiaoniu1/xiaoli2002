@@ -1,6 +1,6 @@
 # Redis 与缓存：面试问答
 
-[[01-课程与知识笔记/05-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读[小林 Redis](https://xiaolincoding.com/redis/)，命令行为查[Redis 文档](https://redis.io/docs/latest/)。
+[[01-课程与知识笔记/07-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读[小林 Redis](https://xiaolincoding.com/redis/)，命令行为查[Redis 文档](https://redis.io/docs/latest/)。
 
 ## 1. Redis 的常见数据类型怎样选？
 
