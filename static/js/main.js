@@ -4,6 +4,13 @@
 (function () {
   "use strict";
 
+  // Home Screen apps have no browser toolbar.
+  const appBack = document.getElementById("appBack");
+  if (appBack && (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches)) {
+    appBack.hidden = history.length < 2 || !document.referrer.startsWith(location.origin + document.body.dataset.base);
+    appBack.addEventListener("click", () => history.back());
+  }
+
   /* 1. Theme Toggle */
   const themeBtn = document.getElementById("themeToggle");
   const diagramSources = new Map();

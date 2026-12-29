@@ -163,7 +163,7 @@ kbd {
   letter-spacing: -.045em;
 }
 .home-wrap p { margin: 10px 0; color: var(--text-2); line-height: 1.95; }
-.home-intro p a, .archive header nav a {
+.home-intro p a, .about p a, .archive header nav a {
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
@@ -171,7 +171,14 @@ kbd {
   transition: text-decoration-color .2s, color .2s;
 }
 .home-intro p a { white-space: nowrap; }
-.home-intro p a:hover, .archive header nav a:hover { text-decoration-color: currentColor; color: var(--accent); }
+.home-intro p a:hover, .about p a:hover, .archive header nav a:hover { text-decoration-color: currentColor; color: var(--accent); }
+.about h1 span { color: var(--sun); }
+.about .home-intro { margin-bottom: 32px; }
+.about .home-intro p { font-size: 14px; color: var(--text-3); }
+.about .landscape { width: min(34vw, 220px); top: 0; }
+.about > p { margin: 16px 0; text-wrap: pretty; }
+.about > p a { white-space: nowrap; }
+.about h2 { font-size: 1.2em; font-weight: 600; margin: 32px 0 8px; }
 .landscape { color: var(--text-2); position: absolute; width: 232px; top: -10px; right: -7px; }
 .landscape svg { width: 100%; display: block; }
 .project-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 19px 0 0; align-items: center; }
@@ -1052,6 +1059,7 @@ details.callout > summary.callout-title::-webkit-details-marker {
   :root { --bar: 58px; scrollbar-gutter: auto; }
   .topbar-inner { padding: 0 18px; gap: 8px; }
   .mobile-menu-btn { display: inline-flex; margin: 0 7px 0 -8px; }
+  #appBack:not([hidden]) + .mobile-menu-btn { margin-left: 0; }
   .topnav, .reading-mode { display: none; }
   .drawer-links, .index-page.menu-open .topnav {
     display: flex;
@@ -1136,6 +1144,7 @@ details.callout > summary.callout-title::-webkit-details-marker {
   .lightbox { padding: 6px; }
 }
 @media (max-width: 370px) {
+  .about h1 { font-size: 27px; }
   .landscape { width: 33vw; }
   .topbar-inner { padding: 0 12px; }
   .home-wrap, .doc-content-wrap, .section-wrap { padding-inline: 16px; }

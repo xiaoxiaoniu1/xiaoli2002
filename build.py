@@ -995,6 +995,8 @@ def page_shell(
 
     current = ' class="is-active" aria-current="page"' if active_cat_slug == "posts" else ""
     nav_links = f'<a href="{root}posts/"{current}>归档</a>' + category_links(categories, active_cat_slug)
+    current = ' class="is-active" aria-current="page"' if active_cat_slug == "about" else ""
+    nav_links += f'<a href="{root}about/"{current}>关于</a>'
     menu_id = "docSidebar" if has_sidebar else "topNav"
     menu_btn = (
         f'<button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="导航菜单" aria-controls="{menu_id}" aria-expanded="false">'
@@ -1015,6 +1017,13 @@ def page_shell(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title_esc}</title>
   <meta name="description" content="{desc_esc}">
+  <link rel="manifest" href="{root}manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="{root}static/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="xli 笔记">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161719">
   <script>
     (function() {{
       var saved;
@@ -1023,8 +1032,8 @@ def page_shell(
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     }})();
   </script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='monospace' font-weight='700' font-size='26'%3Exli%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="{root}static/css/style.css?v=ink1">
+  <link rel="icon" type="image/png" href="{root}static/app-192.png">
+  <link rel="stylesheet" href="{root}static/css/style.css?v=ink2">
   <link rel="stylesheet" href="{root}static/css/search.css?v=1">
   {extra_css}
 </head>
@@ -1033,6 +1042,9 @@ def page_shell(
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
+        <button type="button" class="icon-btn" id="appBack" aria-label="返回上一页" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
         {menu_btn}
         <a class="brand" href="{root}" aria-label="xiaoli2002 首页">
           <svg viewBox="0 0 82 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1084,7 +1096,7 @@ def page_shell(
     <img id="lightboxImg" alt="">
   </div>
 
-  <script defer src="{root}static/js/main.js?v=ink1"></script>
+  <script defer src="{root}static/js/main.js?v=ink2"></script>
   <script defer src="{root}static/js/search.js?v=1"></script>{renderers}
 </body>
 </html>
@@ -1155,6 +1167,32 @@ def render_archive(categories: list[Category], notes: list[Article]) -> str:
                       body_html=body, categories=categories, active_cat_slug="posts")
 
 
+def render_about(categories: list[Category], notes: list[Article]) -> str:
+    picks = {
+        "courses/agent框架与多智能体实战/从模型调用到agent循环/": "用户只问了一次，模型为什么要调用两次？",
+        "courses/coding-agent与claude-code/权限判断与hooks/": "一次工具调用，谁有权让它停下？",
+        "projects/pulsefeed/ep07-重试-退避与任务回收/": "进程已经退出，为什么任务还在运行？",
+    }
+    by_url = {note.url_rel: note for note in notes}
+    reading = "".join(note_row(by_url[url], label) for url, label in picks.items() if url in by_url)
+    body = f"""
+    <article class="home-wrap about">
+      <header class="home-intro">
+        <img class="landscape" src="{BASE_URL}static/study.svg" alt="">
+        <h1>你好，我是 xli<span>.</span></h1>
+        <p>BUPT　·　<a href="https://github.com/xiaoxiaoniu1" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </header>
+      <p>我用 Go 和 Python 写后端，也在做 AI Agent。我经常想，如果一个 Agent 告诉我「故障修好了」，它得拿出什么证据，我才会相信？</p>
+      <p>在 <a href="https://github.com/xiaoxiaoniu1/opsguard-agent" target="_blank" rel="noopener">OpsGuard-Agent</a> 里，我让一个 Agent 用只读权限排查故障，另一个在隔离的代码副本里修复。最后，由独立的验证程序运行测试，检查原来的故障能否复现。</p>
+      <h2>我还在做什么</h2>
+      <p>做智能客服 <a href="https://github.com/xiaoxiaoniu1/OmniDesk" target="_blank" rel="noopener">OmniDesk</a> 时，我给自己出了一道题。工单已经建好，回执却丢了，客服再试一次会怎样？我给每次建单请求分配了唯一标识，这样重试时就能找回原来的工单。</p>
+      <p>在信息流项目 <a href="https://github.com/xiaoxiaoniu1/PulseFeed" target="_blank" rel="noopener">PulseFeed</a> 里，我让 AI 给出选题建议，再由后端核对它引用的帖子，附上原文。这样我就能对照着读，看看 AI 有没有误解原作者的意思。</p>
+      {'<h2>从这几篇读起</h2>' + reading if reading else ''}
+    </article>"""
+    return page_shell(title="关于我 · xli", description="我是 xli，来自 BUPT。我用 Go 和 Python 写后端，研究怎样验证 AI Agent 的工作。",
+                      body_html=body, categories=categories, active_cat_slug="about")
+
+
 def render_home(categories: list[Category], notes: list[Article]) -> str:
     # Editorial labels point to existing notes. A removed article drops out automatically.
     picks = {
@@ -1186,7 +1224,7 @@ def render_home(categories: list[Category], notes: list[Article]) -> str:
       <header class="home-intro">
         <div class="landscape" aria-hidden="true">{landscape}</div>
         <h1>xiaoli2002</h1>
-        <p>你好，我是 xli。</p>
+        <p>你好，我是 <a href="{BASE_URL}about/" aria-label="关于 xli">xli</a>。</p>
         <p>我用 Go 和 Python 做后端，研究怎样让 <a href="{BASE_URL}courses/#group-stanford-cs329z">AI Agent</a> 可靠地完成任务。<br class="wide-break">这里记录我的<a href="{BASE_URL}courses/">课程笔记</a>、<a href="{BASE_URL}projects/">项目实践</a>、<a href="{BASE_URL}papers/">论文精读</a>和<a href="{BASE_URL}algorithms/">算法题解</a>。</p>
         {render_projects(categories)}
       </header>
@@ -1308,7 +1346,7 @@ def render_section_sidebar(article: Article, categories: list[Category]) -> str:
     return (
         f'<aside class="doc-sidebar" id="docSidebar" aria-label="{html.escape(cat.name)}目录">'
         f'<div class="doc-sidebar-top">'
-        f'<nav class="drawer-links" aria-label="主导航">{category_links(categories, cat.slug)}</nav>'
+        f'<nav class="drawer-links" aria-label="主导航">{category_links(categories, cat.slug)}<a href="{BASE_URL}about/">关于</a></nav>'
         f'<a class="doc-sidebar-back" href="{BASE_URL}{cat.slug}/">← {html.escape(cat.name)}</a>'
         f'<input type="search" id="sidebarFilter" aria-label="筛选本栏目录" placeholder="筛选本栏目录…" autocomplete="off">'
         f'</div>'
@@ -1457,6 +1495,16 @@ def build(base_url: str | None = None) -> None:
     if STATIC_DIR.exists():
         shutil.copytree(STATIC_DIR, OUTPUT_DIR / "static")
 
+    write_text(OUTPUT_DIR / "manifest.webmanifest", json.dumps({
+        "name": "xli 笔记", "short_name": "xli 笔记", "lang": "zh-CN",
+        "id": BASE_URL, "start_url": BASE_URL, "scope": BASE_URL,
+        "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff",
+        "icons": [
+            {"src": f"{BASE_URL}static/app-{size}.png", "sizes": f"{size}x{size}", "type": "image/png"}
+            for size in (192, 512)
+        ],
+    }, ensure_ascii=False, indent=2))
+
     shutil.make_archive(
         str(OUTPUT_DIR / "paper-to-blog"), "zip", root_dir=ROOT / "skills", base_dir="paper-to-blog"
     )
@@ -1503,6 +1551,7 @@ def build(base_url: str | None = None) -> None:
 
     chronological = sorted(vault.articles, key=lambda a: a.updated, reverse=True)
     write_text(OUTPUT_DIR / "index.html", render_home(categories, chronological))
+    write_text(OUTPUT_DIR / "about/index.html", render_about(categories, chronological))
     write_text(OUTPUT_DIR / "posts/index.html", render_archive(categories, chronological))
     write_text(
         OUTPUT_DIR / "404.html",
