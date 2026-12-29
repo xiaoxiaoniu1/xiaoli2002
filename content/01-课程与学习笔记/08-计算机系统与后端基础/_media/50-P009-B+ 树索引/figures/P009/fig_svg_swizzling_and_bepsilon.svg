@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="780" viewBox="0 0 1240 780">
+
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: 600; fill: #334155; }
+      .sec-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 16px; font-weight: 700; fill: #1e3a8a; }
+      .sec-title-red { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 16px; font-weight: 700; fill: #991b1b; }
+      .label { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #334155; }
+      .label-bold { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #475569; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .key { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .key-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 14px; font-weight: 700; fill: #b91c1c; }
+      .key-blue { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 14px; font-weight: 700; fill: #1d4ed8; }
+      .key-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 14px; font-weight: 700; fill: #15803d; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+<rect width="1240" height="780" fill="#f8fafc"/>
+<text x="620" y="34" text-anchor="middle" class="title">生产级 B+Tree 进阶加速：Pointer Swizzling（指针混写）与写优化 Bε-Tree（级联写缓冲）</text>
+<text x="620" y="56" text-anchor="middle" class="small">据课堂 Slide 53 (Pointer Swizzling) 与 Slide 56 (Write-Optimized B+Tree) 完整重绘（消除原画面右下角遮挡）</text>
+<rect x="24" y="74" width="1192" height="310" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="38" y="88" width="14" height="22" rx="3" fill="#2563eb"/>
+<text x="62" y="105" class="sec-title">机制一：Pointer Swizzling（指针混写）—— 绕过 Buffer Pool Page Table 查表与加锁</text>
+<rect x="44" y="124" width="490" height="240" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="289" y="148" text-anchor="middle" class="label-bold">常规路径（Unswizzled）：每跳一次都要查 Page Table</text>
+<rect x="64" y="168" width="160" height="62" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="144" y="190" text-anchor="middle" class="label-bold">内部节点（Page #1）</text>
+<text x="144" y="214" text-anchor="middle" class="key-blue">Child = PageID #4</text>
+<rect x="268" y="168" width="136" height="62" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="336" y="190" text-anchor="middle" class="label-bold">Page Table</text>
+<text x="336" y="210" text-anchor="middle" class="small">哈希查找 + Latch</text>
+<text x="336" y="224" text-anchor="middle" class="small">#4 → Frame 0x7F10</text>
+<rect x="430" y="168" width="88" height="62" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="1.6"/>
+<text x="474" y="192" text-anchor="middle" class="label-bold">Buffer</text>
+<text x="474" y="210" text-anchor="middle" class="label-bold">Frame</text>
+<text x="474" y="224" text-anchor="middle" class="small">Page #4</text>
+<line x1="224" y1="199" x2="265" y2="199" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+<line x1="404" y1="199" x2="427" y2="199" stroke="#15803d" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="289" y="264" text-anchor="middle" class="small" style="fill:#b91c1c">痛点：3–4 层树每次查询都要反复查全局 Page Table 并争抢并发 Latch，</text>
+<text x="289" y="284" text-anchor="middle" class="small" style="fill:#b91c1c">当热点页全部常驻内存时，Page Table 查找成为显著 CPU 瓶颈。</text>
+<rect x="86" y="302" width="406" height="44" rx="6" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="289" y="328" text-anchor="middle" class="small" style="fill:#991b1b;font-weight:700">每层跳转成本 = 哈希计算 + Page Table Latch + 内存解引用</text>
+<path d="M 544 236 L 594 236" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+<text x="569" y="224" text-anchor="middle" class="small" style="fill:#1d4ed8;font-weight:700">Swizzle</text>
+<rect x="606" y="124" width="590" height="240" rx="8" fill="#f0f9ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="901" y="148" text-anchor="middle" class="label-bold" style="fill:#1e3a8a">混写路径（Swizzled）：直接替换为已 Pin 子页的原始内存指针</text>
+<rect x="628" y="168" width="212" height="66" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="734" y="190" text-anchor="middle" class="label-bold">内部节点（Page #1，标记位=1）</text>
+<text x="734" y="214" text-anchor="middle" class="key-blue">Child = 0x7F10 (raw*)</text>
+<rect x="976" y="168" width="198" height="66" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="1075" y="190" text-anchor="middle" class="label-bold">Buffer Pool Frame（已 Pin）</text>
+<text x="1075" y="214" text-anchor="middle" class="key-green">Addr: 0x7F10 (Page #4)</text>
+<line x1="840" y1="201" x2="972" y2="201" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<text x="906" y="191" text-anchor="middle" class="small" style="fill:#1d4ed8;font-weight:700">直接内存跳转</text>
+<text x="906" y="220" text-anchor="middle" class="small" style="fill:#15803d">绕过 Page Table！</text>
+<rect x="628" y="252" width="546" height="96" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+<text x="644" y="274" class="label-bold" style="fill:#991b1b">工程实现必须严守的两条安全红线（淘汰与落盘）：</text>
+<text x="644" y="298" class="small">① 淘汰子页 #4 前，必须先通知父节点 #1 执行 Unswizzle（还原回 PageID #4），防止悬空指针；</text>
+<text x="644" y="318" class="small">② 父页 #1 刷盘（Flush）前，严禁将内存地址 0x7F10 写入磁盘，必须先还原为 PageID！</text>
+<text x="644" y="338" class="small" style="fill:#475569">（常用最高 1 bit 标志位区分：0 = 逻辑 PageID，1 = 已混写的物理内存指针）</text>
+<rect x="24" y="402" width="1192" height="354" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="38" y="416" width="14" height="22" rx="3" fill="#16a34a"/>
+<text x="62" y="433" class="sec-title" style="fill:#15803d">机制二：写优化 B+Tree（Bε-Tree / Fractal Tree）—— 用内部节点 ModLog 把随机写转为批量级联下推</text>
+<rect x="44" y="458" width="236" height="114" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="162" y="482" text-anchor="middle" class="label-bold" style="fill:#065f46">随机写请求流入</text>
+<text x="60" y="506" class="key-green">+ INSERT(K=14, V=...)</text>
+<text x="60" y="528" class="key-green">~ UPDATE(K=23, V=...)</text>
+<text x="60" y="550" class="key-red">- DELETE(K=7)</text>
+<path d="M 280 508 L 352 508" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<text x="316" y="496" text-anchor="middle" class="small" style="fill:#15803d;font-weight:700">仅追加至根</text>
+<rect x="358" y="454" width="350" height="86" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="533" y="476" text-anchor="middle" class="label-bold">根节点（Root）：路由键 + 写缓冲 ModLog</text>
+<rect x="372" y="486" width="138" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="395.0" y="505.0" text-anchor="middle" class="key">10</text>
+<line x1="418" y1="486" x2="418" y2="514" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="441.0" y="505.0" text-anchor="middle" class="key">20</text>
+<line x1="464" y1="486" x2="464" y2="514" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="487.0" y="505.0" text-anchor="middle" class="key">30</text>
+<rect x="522" y="486" width="174" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="609" y="505" text-anchor="middle" class="small" style="fill:#92400e;font-weight:700">ModLog: [-7, +14, ~23]</text>
+<text x="533" y="532" text-anchor="middle" class="small" style="fill:#b91c1c;font-weight:700">ModLog 满 → 按路由边界批量级联下推（Cascade Down）</text>
+<path d="M 418 540 L 348 590" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+<path d="M 533 540 L 533 590" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+<path d="M 648 540 L 722 590" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+<text x="352" y="568" class="small" style="fill:#b45309;font-weight:700">[-7]</text>
+<text x="556" y="568" class="small" style="fill:#b45309;font-weight:700">[+14]</text>
+<text x="708" y="568" class="small" style="fill:#b45309;font-weight:700">[~23]</text>
+<rect x="256" y="594" width="172" height="58" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="342" y="614" text-anchor="middle" class="small" style="font-weight:700">内节点 (&lt;10)</text>
+<rect x="268" y="622" width="148" height="22" rx="3" fill="#fef3c7" stroke="#d97706"/>
+<text x="342" y="637" text-anchor="middle" class="small" style="fill:#92400e">ModLog: [..., -7]</text>
+<rect x="446" y="594" width="174" height="58" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="533" y="614" text-anchor="middle" class="small" style="font-weight:700">内节点 [10, 20)</text>
+<rect x="458" y="622" width="150" height="22" rx="3" fill="#fef3c7" stroke="#d97706"/>
+<text x="533" y="637" text-anchor="middle" class="small" style="fill:#92400e">ModLog: [..., +14]</text>
+<rect x="638" y="594" width="172" height="58" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="724" y="614" text-anchor="middle" class="small" style="font-weight:700">内节点 [20, 30)</text>
+<rect x="650" y="622" width="148" height="22" rx="3" fill="#fef3c7" stroke="#d97706"/>
+<text x="724" y="637" text-anchor="middle" class="small" style="fill:#92400e">ModLog: [..., ~23]</text>
+<path d="M 342 652 L 342 686" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+<path d="M 533 652 L 533 686" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+<path d="M 724 652 L 724 686" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+<rect x="268" y="690" width="148" height="36" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="342" y="713" text-anchor="middle" class="small" style="font-weight:700">叶子节点（最终落盘）</text>
+<rect x="458" y="690" width="150" height="36" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="533" y="713" text-anchor="middle" class="small" style="font-weight:700">叶子节点（批量合并）</text>
+<rect x="650" y="690" width="148" height="36" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="724" y="713" text-anchor="middle" class="small" style="font-weight:700">叶子节点（批量合并）</text>
+<rect x="844" y="456" width="352" height="270" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="862" y="482" class="label-bold" style="fill:#0f172a">Bε-Tree 读写权衡与代表系统</text>
+<text x="862" y="510" class="label-bold" style="fill:#15803d">✓ 写入收益：</text>
+<text x="862" y="530" class="small">  单次写只改根 ModLog，无需立即随机</text>
+<text x="862" y="548" class="small">  定位叶子页；满后批量下推摊销 I/O 成本。</text>
+<text x="862" y="576" class="label-bold" style="fill:#b91c1c">✗ 读取代价：</text>
+<text x="862" y="596" class="small">  点查/范围查沿路下行时，必须同时检查</text>
+<text x="862" y="614" class="small">  每一层途经内部节点的 ModLog，合并</text>
+<text x="862" y="632" class="small">  尚未下推的最新插入/更新/删除记录！</text>
+<text x="862" y="662" class="label-bold" style="fill:#1e3a8a">● 工业代表（Slide 56）：</text>
+<text x="862" y="684" class="small">  Tokutek (TokuDB) · SplinterDB · STSDB</text>
+<text x="862" y="704" class="small">  RelationalAI · ChromoDB</text>
+</svg>
