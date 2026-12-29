@@ -1,0 +1,24 @@
+[Unit]
+Description=Personal site full-text search
+After=network.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/personal-site
+Environment=INDEX_PATH=/var/www/personal-site/search-full.json
+Environment=GOMEMLIMIT=180MiB
+ExecStart=/opt/personal-site/personal-search
+Restart=on-failure
+RestartSec=5
+MemoryMax=320M
+CPUQuota=80%
+TasksMax=48
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+InaccessiblePaths=-/opt/secret-base -/etc/default/piano-server -/etc/caddy
+
+[Install]
+WantedBy=multi-user.target

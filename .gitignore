@@ -2,3 +2,4 @@ docs/
 __pycache__/
 .DS_Store
 .autosync*
+node_modules/

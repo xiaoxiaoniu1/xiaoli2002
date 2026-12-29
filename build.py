@@ -17,6 +17,7 @@ import os
 import posixpath
 import re
 import shutil
+import subprocess
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
@@ -26,6 +27,7 @@ from typing import Any
 from urllib.parse import unquote
 
 import toolbox
+from search_index import full_records
 
 
 ROOT = Path(__file__).resolve().parent
@@ -760,11 +762,29 @@ class MarkdownRenderer:
         return f"<{tag}{cls}>{''.join(items_html)}</{tag}>", i, " ".join(plain_parts)
 
 
+def revision_dates() -> dict[str, str]:
+    # A checkout or git archive gives unrelated notes the same filesystem date.
+    if not (ROOT / ".git").exists() and not os.environ.get("SITE_REVISION"):
+        return {}
+    log = subprocess.check_output([
+        "git", "-c", "core.quotePath=false", "log", "--pretty=@%cs", "--no-renames",
+        "--name-only", os.environ.get("SITE_REVISION", "HEAD"), "--", "content/*.md",
+    ], cwd=ROOT, text=True)
+    dates = {}
+    for line in log.splitlines():
+        if line.startswith("@"):
+            date = line[1:]
+        elif line.startswith("content/"):
+            dates.setdefault(line[8:], date)
+    return dates
+
+
 def load_vault() -> tuple[list[Category], VaultIndex]:
     vault = VaultIndex()
     categories: list[Category] = []
     if not CONTENT_DIR.exists():
         return categories, vault
+    dates = revision_dates()
 
     for asset in sorted(CONTENT_DIR.rglob("*")):
         if asset.is_file() and asset.suffix.lower() in ASSET_EXTS:
@@ -872,7 +892,7 @@ def load_vault() -> tuple[list[Category], VaultIndex]:
             if raw_title and raw_title != title:
                 aliases.append(raw_title)
 
-            mtime = datetime.fromtimestamp(md_path.stat().st_mtime).strftime("%Y-%m-%d")
+            mtime = dates.get(rel_to_content.as_posix()) or datetime.fromtimestamp(md_path.stat().st_mtime).strftime("%Y-%m-%d")
             created = str(front.get("created") or front.get("date") or mtime)[:10]
             updated = str(front.get("updated") or front.get("lastmod") or mtime)[:10]
             summary = str(front.get("summary") or front.get("description") or extract_auto_summary(body))
@@ -973,7 +993,8 @@ def page_shell(
     desc_esc = html.escape(description or "xiaoli2002 · 技术与学习笔记", quote=True)
     title_esc = html.escape(title)
 
-    nav_links = category_links(categories, active_cat_slug)
+    current = ' class="is-active" aria-current="page"' if active_cat_slug == "posts" else ""
+    nav_links = f'<a href="{root}posts/"{current}>归档</a>' + category_links(categories, active_cat_slug)
     menu_id = "docSidebar" if has_sidebar else "topNav"
     menu_btn = (
         f'<button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="导航菜单" aria-controls="{menu_id}" aria-expanded="false">'
@@ -981,23 +1002,11 @@ def page_shell(
         "</button>"
     )
     # Keep search and navigation independent of third-party article renderers.
-    extra_css = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">' if has_sidebar else ""
+    extra_css = ""
     renderers = ""
-    footer_links = """        <a href="https://github.com/xiaoxiaoniu1/opsguard-agent" target="_blank" rel="noopener">OpsGuard-Agent</a>
-        <a href="https://github.com/xiaoxiaoniu1/OmniDesk" target="_blank" rel="noopener">OmniDesk</a>
-        <a href="https://github.com/xiaoxiaoniu1/PulseFeed" target="_blank" rel="noopener">PulseFeed</a>"""
     if active_cat_slug == "skills":
-        footer_links = '        <a href="#compare">功能对比</a> <a href="#review">复习安排</a>'
-        extra_css += f'<link rel="stylesheet" href="{root}static/css/toolbox.css?v=2">'
+        extra_css = f'<link rel="stylesheet" href="{root}static/css/toolbox.css?v=3">'
         renderers = f'<script defer src="{root}static/js/toolbox.js?v=2"></script>'
-    if has_sidebar:
-        renderers = """
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>"""
-        if 'class="code-block"' in body_html:
-            renderers += '\n  <script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>'
-        if 'class="mermaid-block"' in body_html:
-            renderers += '\n  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>'
 
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -1015,7 +1024,8 @@ def page_shell(
     }})();
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='monospace' font-weight='700' font-size='26'%3Exli%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="{root}static/css/style.css?v=folio2">
+  <link rel="stylesheet" href="{root}static/css/style.css?v=ink1">
+  <link rel="stylesheet" href="{root}static/css/search.css?v=1">
   {extra_css}
 </head>
 <body data-base="{root}" class="{'reading-page' if has_sidebar else 'index-page'}">
@@ -1024,12 +1034,12 @@ def page_shell(
     <div class="topbar-inner">
       <div class="topbar-left">
         {menu_btn}
-        <a class="brand" href="{root}">
-          <svg class="brand-mark" viewBox="0 0 38 30" fill="none" aria-hidden="true">
-            <circle cx="26" cy="7" r="4.3" fill="var(--sun)"/>
-            <path d="M2 22 14 7 24 20M8 24l7-9 7 9m-3-10 3-3 13 13" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <a class="brand" href="{root}" aria-label="xiaoli2002 首页">
+          <svg viewBox="0 0 82 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path pathLength="1" d="M5 23C18 11 23 18 25 26S29 38 37 31C54 17 58 1 51 4C45 6 31 40 43 35Q50 32 58 20C51 32 52 43 74 27M37 13Q27 26 10 37"/>
+            <path pathLength="1" d="M9 44Q30 37 73 36"/>
+            <circle cx="61" cy="12" r="2.2" fill="var(--sun)" stroke="none"/>
           </svg>
-          <span>xiaoli2002</span>
         </a>
       </div>
 
@@ -1040,8 +1050,6 @@ def page_shell(
       <div class="topbar-right">
         <button type="button" class="search-btn" id="searchTrigger" aria-label="搜索笔记">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span>搜索</span>
-          <kbd>⌘K</kbd>
         </button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色主题" title="切换主题">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -1061,31 +1069,23 @@ def page_shell(
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>xiaoli2002　·　技术与学习笔记</span>
+      <span>© xiaoli2002</span>
       <div class="footer-links">
-        <a href="https://github.com/xiaoxiaoniu1" target="_blank" rel="noopener">GitHub</a>
-{footer_links}
+        <a href="{root}posts/">归档</a>
+        <a href="https://github.com/xiaoxiaoniu1" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#main">回到顶部 ↑</a>
       </div>
     </div>
   </footer>
 
-  <div class="search-modal" id="searchModal" hidden aria-hidden="true">
-    <div class="search-backdrop" data-close-search></div>
-    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索笔记">
-      <div class="search-input-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="searchInput" aria-label="搜索标题或内容" placeholder="输入关键词搜索笔记标题或内容…" autocomplete="off" spellcheck="false">
-        <button type="button" data-close-search aria-label="关闭搜索"><kbd>Esc</kbd></button>
-      </div>
-      <div class="search-results" id="searchResults"></div>
-    </div>
-  </div>
+  <div id="searchApp"></div>
 
   <div class="lightbox" id="lightbox" hidden>
     <img id="lightboxImg" alt="">
   </div>
 
-  <script defer src="{root}static/js/main.js?v=folio1"></script>{renderers}
+  <script defer src="{root}static/js/main.js?v=ink1"></script>
+  <script defer src="{root}static/js/search.js?v=1"></script>{renderers}
 </body>
 </html>
 """
@@ -1118,50 +1118,53 @@ def render_projects(categories: list[Category]) -> str:
             continue
         name, intro, icon = PROJECT_SPOTLIGHTS[group.slug]
         links.append(
-            f'<a class="project-link" href="{BASE_URL}{projects.slug}/#group-{group.slug}">'
-            f'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>'
-            f'<span><strong>{name}</strong><small>{intro}</small></span>'
-            f'<span class="project-arrow" aria-hidden="true">↗</span></a>'
+            f'<a class="project-link" href="{BASE_URL}projects/#group-{group.slug}" title="{intro}">'
+            f'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>{name}</a>'
         )
-    if not links:
-        return ""
-    return f"""
-      <section class="project-shelf" aria-labelledby="project-heading">
-        <div class="section-heading">
-          <h2 id="project-heading">项目手记</h2>
-          <a href="{BASE_URL}{projects.slug}/">全部项目 <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="project-list">{''.join(links)}</div>
-      </section>
-    """
+    return '<div class="project-list"><span>我的项目</span>' + "".join(links) + '</div>' if links else ""
 
 
-def render_home(categories: list[Category], vault: VaultIndex) -> str:
-    # Keep explicit featured notes first. Fill gaps from underrepresented collections.
-    highlights = [a for a in vault.articles if a.featured][:8]
-    used = {a.id for a in highlights}
-    for cat in sorted(categories, key=lambda c: sum(a.category is c for a in highlights)):
-        if len(highlights) >= 8:
-            break
-        candidates = sorted(
-            (a for a in cat.articles if a.id not in used and "目录" not in a.title and "导览" not in a.title),
-            key=lambda a: (len(a.outgoing_ids) + len(a.backlinks), a.word_count),
-            reverse=True,
-        )
-        highlights.extend(candidates[:min(2, 8 - len(highlights))])
+def note_row(note: Article, label: str = "") -> str:
+    date = html.escape(note.updated)
+    return (
+        f'<a class="note-row" href="{BASE_URL}{note.url_rel}">'
+        f'<span>{html.escape(label or note.title)}</span>'
+        f'<small><time datetime="{date}">{date[5:].replace("-", "/")}</time>'
+        f' · {note.reading_minutes} 分钟</small></a>'
+    )
 
-    rows = []
-    for note in highlights:
-        name = NAV_LABELS.get(note.category.slug, note.category.name)
-        rows.append(
-            f'<a class="feature-row" href="{BASE_URL}{note.url_rel}">'
-            f'<span class="feature-type">{html.escape(name)}</span>'
-            f'<span class="feature-title">{html.escape(note.title)}</span>'
-            f'<span class="clean-row-meta">{note.reading_minutes} 分钟</span></a>'
-        )
 
-    # Keep links to every topic without pushing the featured articles down.
+def render_archive(categories: list[Category], notes: list[Article]) -> str:
+    years = {}
+    for note in notes:
+        years.setdefault(note.updated[:4], []).append(note_row(note))
+    sections = "".join(
+        f'<section class="year"><h2>{html.escape(year)}</h2>{"".join(rows)}</section>'
+        for year, rows in years.items()
+    )
+    body = f"""
+    <div class="home-wrap archive">
+      <header><h1>笔记归档</h1>
+        <p>共 {len(notes)} 篇，按更新日期排列。</p>
+        <nav aria-label="按栏目浏览">{category_links(categories, "")}</nav>
+      </header>
+      {sections}
+    </div>"""
+    return page_shell(title="笔记归档 · xiaoli2002", description="按年份浏览全部公开笔记",
+                      body_html=body, categories=categories, active_cat_slug="posts")
+
+
+def render_home(categories: list[Category], notes: list[Article]) -> str:
+    # Editorial labels point to existing notes. A removed article drops out automatically.
+    picks = {
+        "courses/agent框架与多智能体实战/从模型调用到agent循环/": "用户只问了一次，模型为什么要调用两次？",
+        "projects/omnidesk/agent编排与工具调用/": "OmniDesk 的 Agent 编排与工具调用",
+    }
+    by_url = {note.url_rel: note for note in notes}
+    selected = [note_row(by_url[url], label) for url, label in picks.items() if url in by_url]
+    selected.extend(note_row(note) for note in notes if note.featured and note.url_rel not in picks)
+
     collections = []
     for cat in categories:
         topics = [
@@ -1181,23 +1184,27 @@ def render_home(categories: list[Category], vault: VaultIndex) -> str:
     body = f"""
     <div class="home-wrap">
       <header class="home-intro">
-        <div class="intro-copy">
-          <h1>你好，我是 <em>xli</em><span>。</span></h1>
-          <p>我用 Go 和 Python 做后端，研究怎样让 AI Agent 可靠地完成任务。这里记录我的项目实践、课程笔记和论文精读。</p>
-          <a class="browse-link" href="#collections">浏览全部 {len(vault.articles)} 篇笔记 <span aria-hidden="true">↓</span></a>
-        </div>
         <div class="landscape" aria-hidden="true">{landscape}</div>
+        <h1>xiaoli2002</h1>
+        <p>你好，我是 xli。</p>
+        <p>我用 Go 和 Python 做后端，研究怎样让 <a href="{BASE_URL}courses/#group-stanford-cs329z">AI Agent</a> 可靠地完成任务。<br class="wide-break">这里记录我的<a href="{BASE_URL}courses/">课程笔记</a>、<a href="{BASE_URL}projects/">项目实践</a>、<a href="{BASE_URL}papers/">论文精读</a>和<a href="{BASE_URL}algorithms/">算法题解</a>。</p>
+        {render_projects(categories)}
       </header>
-      {render_projects(categories)}
-      <section aria-labelledby="featured-heading">
+      <button class="find-note" type="button" data-open-search>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <span>搜索 {len(notes)} 篇笔记</span><kbd>⌘ K</kbd>
+      </button>
+      <section class="home-notes" aria-label="笔记">
         <div class="section-heading">
-          <h2 id="featured-heading">精选笔记</h2>
-          <button class="find-note" type="button" data-open-search>搜索笔记 <kbd>⌘K</kbd></button>
+          <button aria-pressed="true" aria-controls="picks">精选</button>
+          <button aria-pressed="false" aria-controls="recent">最近更新</button>
+          <a href="{BASE_URL}posts/">全部笔记 <span aria-hidden="true">→</span></a>
         </div>
-        {''.join(rows)}
+        <div id="picks">{''.join(selected[:8]) or ''.join(note_row(n) for n in notes[:7])}</div>
+        <div id="recent" hidden>{''.join(note_row(n) for n in notes[:8])}</div>
       </section>
       <section id="collections" aria-labelledby="browse-heading">
-        <div class="section-heading"><h2 id="browse-heading">按主题浏览</h2></div>
+        <h2 id="browse-heading">按主题浏览</h2>
         {''.join(collections)}
       </section>
     </div>
@@ -1205,8 +1212,7 @@ def render_home(categories: list[Category], vault: VaultIndex) -> str:
     return page_shell(
         title="xiaoli2002 · 技术与学习笔记",
         description="AI Agent 系统、Go 后端、课程笔记、项目复盘、论文精读与算法题解",
-        body_html=body,
-        categories=categories,
+        body_html=body, categories=categories,
     )
 
 
@@ -1233,7 +1239,7 @@ def render_category_page(category: Category, categories: list[Category]) -> str:
                 f'<span class="clean-row-title">{html.escape(art.title)}</span>'
                 f'{badge}'
                 f'</div>'
-                f'<span class="clean-row-meta">{art.reading_minutes} 分钟</span>'
+                f'<span class="clean-row-meta">{html.escape(art.updated[5:].replace("-", "/"))} · {art.reading_minutes} 分钟</span>'
                 f'</a>'
             )
         group_sections.append(
@@ -1480,7 +1486,12 @@ def build(base_url: str | None = None) -> None:
         }
         for a in vault.articles
     ]
-    search_records.extend(toolbox.search_entries(BASE_URL))
+    tools = list(toolbox.search_entries(BASE_URL))
+    search_records.extend(tools)
+    if BASE_URL == "/":
+        with (OUTPUT_DIR / "search-full.json").open("w", encoding="utf-8") as stream:
+            json.dump(full_records(vault.articles, tools, BASE_URL), stream, ensure_ascii=False, separators=(",", ":"))
+    shutil.copyfile(ROOT / "frontend" / "search.css", OUTPUT_DIR / "static/css/search.css")
     write_text(OUTPUT_DIR / "skills/index.html", page_shell(
         title="学习工具箱 · xiaoli2002",
         description="用 Pair Programming 读代码，knowledge-distill 整理笔记，OfferForge 刷卡，go-agent-recall 练面试。",
@@ -1490,7 +1501,9 @@ def build(base_url: str | None = None) -> None:
     ))
     write_text(OUTPUT_DIR / "search-index.json", json.dumps(search_records, ensure_ascii=False))
 
-    write_text(OUTPUT_DIR / "index.html", render_home(categories, vault))
+    chronological = sorted(vault.articles, key=lambda a: a.updated, reverse=True)
+    write_text(OUTPUT_DIR / "index.html", render_home(categories, chronological))
+    write_text(OUTPUT_DIR / "posts/index.html", render_archive(categories, chronological))
     write_text(
         OUTPUT_DIR / "404.html",
         page_shell(

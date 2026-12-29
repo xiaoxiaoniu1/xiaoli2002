@@ -4,8 +4,6 @@
 (function () {
   "use strict";
 
-  const BASE = document.body.getAttribute("data-base") || "/";
-
   /* 1. Theme Toggle */
   const themeBtn = document.getElementById("themeToggle");
   const diagramSources = new Map();
@@ -99,7 +97,14 @@
   /* 3. KaTeX, Highlight.js, Mermaid, Copy Code & Image Lightbox */
   window.addEventListener("DOMContentLoaded", () => {
     const prose = document.getElementById("noteProse");
-    if (prose && window.renderMathInElement) {
+    if (!prose) return;
+    function script(src, ready) {
+      const tag = document.createElement("script");
+      tag.src = "https://cdn.jsdelivr.net/" + src;
+      tag.onload = ready;
+      document.head.append(tag);
+    }
+    function typeset() {
       window.renderMathInElement(prose, {
         delimiters: [
           { left: "\\[", right: "\\]", display: true },
@@ -108,12 +113,22 @@
         throwOnError: false,
       });
     }
-    if (window.hljs) {
-      document.querySelectorAll(".code-block pre code").forEach((el) => {
-        window.hljs.highlightElement(el);
+    if (prose.querySelector(".math-inline, .math-display")) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
+      document.head.append(css);
+      script("npm/katex@0.16.11/dist/katex.min.js", () =>
+        script("npm/katex@0.16.11/dist/contrib/auto-render.min.js", typeset));
+    }
+    if (prose.querySelector(".code-block")) {
+      script("gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js", () => {
+        prose.querySelectorAll(".code-block pre code").forEach(el => window.hljs.highlightElement(el));
       });
     }
-    applyMermaidTheme();
+    if (prose.querySelector(".mermaid")) {
+      script("npm/mermaid@11/dist/mermaid.min.js", applyMermaidTheme);
+    }
   });
 
   document.querySelectorAll(".copy-btn").forEach((btn) => {
@@ -182,153 +197,29 @@
     track();
   }
 
-  /* 5. Cmd+K Search Command Palette */
-  const searchModal = document.getElementById("searchModal");
-  const searchInput = document.getElementById("searchInput");
-  const searchResults = document.getElementById("searchResults");
-  let searchIndex = null;
-  let returnFocus;
-  let activeIdx = 0;
-  let currentMatches = [];
-
-  async function ensureSearchIndex() {
-    if (searchIndex) return searchIndex;
-    try {
-      const resp = await fetch(`${BASE}search-index.json`);
-      if (!resp.ok) throw new Error("Search index not available");
-      searchIndex = await resp.json();
-    } catch (_) {
-      searchResults.textContent = "搜索暂时不可用，请稍后重试。";
+  // Keep the document controls usable while article renderers load.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (lightbox && !lightbox.hidden) lightbox.hidden = true;
+      else if (!backdrop.hidden) toggleMenu(false);
     }
-    return searchIndex;
-  }
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
-  function renderSearch(query) {
-    if (!searchResults || !searchIndex) return;
-    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const scored = searchIndex
-      .map((item) => {
-        if (!terms.length) return { item, score: 1 };
-        let total = 0;
-        const t = item.title.toLowerCase();
-        const s = (item.section || "").toLowerCase();
-        const c = (item.category || "").toLowerCase();
-        const h = (item.headings || []).join(" ").toLowerCase();
-        const body = (item.text || "").toLowerCase();
-        for (const q of terms) {
-          let sc = 0;
-          if (t.includes(q)) sc += 15;
-          if (s.includes(q)) sc += 8;
-          if (h.includes(q)) sc += 6;
-          if (c.includes(q)) sc += 4;
-          if (body.includes(q)) sc += 2;
-          if (!sc) return { item, score: 0 };
-          total += sc;
-        }
-        return { item, score: total };
-      })
-      .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 12);
-
-    currentMatches = scored.map((x) => x.item);
-    activeIdx = 0;
-    if (!currentMatches.length) {
-      searchResults.innerHTML = `<div class="search-empty">未找到包含 “${esc(query)}” 的笔记</div>`;
-      return;
-    }
-    searchResults.innerHTML = currentMatches
-      .map(
-        (it, idx) => `
-        <a class="search-item${idx === 0 ? " is-selected" : ""}" href="${esc(it.url)}">
-          <div class="search-item-top">
-            <strong>${esc(it.title)}</strong>
-            <small>${esc(it.category)} · ${esc(it.section)}</small>
-          </div>
-          ${it.summary ? `<p>${esc(it.summary)}</p>` : ""}
-        </a>`
-      )
-      .join("");
-  }
-
-  async function openSearch() {
-    if (!searchModal || !searchInput) return;
-    if (!backdrop.hidden) toggleMenu(false);
-    returnFocus = document.activeElement;
-    searchModal.hidden = false;
-    searchModal.setAttribute("aria-hidden", "false");
-    searchInput.focus();
-    await ensureSearchIndex();
-    renderSearch(searchInput.value);
-  }
-
-  function closeSearch() {
-    if (!searchModal) return;
-    searchModal.hidden = true;
-    searchModal.setAttribute("aria-hidden", "true");
-    returnFocus?.focus({preventScroll: true});
-  }
-
-  document.querySelectorAll("#searchTrigger, [data-open-search]").forEach((btn) => {
-    btn.addEventListener("click", openSearch);
-  });
-  document.querySelectorAll("[data-close-search]").forEach((el) => el.addEventListener("click", closeSearch));
-  searchInput?.addEventListener("input", () => renderSearch(searchInput.value));
-
-  function syncSelection() {
-    const items = searchResults?.querySelectorAll(".search-item") || [];
-    items.forEach((el, idx) => {
-      el.classList.toggle("is-selected", idx === activeIdx);
-      if (idx === activeIdx) el.scrollIntoView({ block: "nearest" });
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Tab" && (!searchModal.hidden || !backdrop.hidden)) {
-      const scope = searchModal.hidden ? mobileMenu : searchModal;
-      const items = Array.from(scope.querySelectorAll("a, button, input, summary"))
-        .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility === "visible");
+    if (event.key === "Tab" && !backdrop.hidden) {
+      const items = Array.from(mobileMenu.querySelectorAll("a, button, input, summary"))
+        .filter(el => el.getClientRects().length && getComputedStyle(el).visibility === "visible");
       const first = items[0], last = items[items.length - 1];
       if (first && (!items.includes(document.activeElement) ||
-          (e.shiftKey ? document.activeElement === first : document.activeElement === last))) {
-        e.preventDefault();
-        (e.shiftKey ? last : first).focus();
-      }
-    }
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (searchModal?.hidden) openSearch();
-      else closeSearch();
-      return;
-    }
-    if (e.key === "Escape") {
-      if (lightbox && !lightbox.hidden) {
-        lightbox.hidden = true;
-        return;
-      }
-      if (searchModal && !searchModal.hidden) {
-        closeSearch();
-        return;
-      }
-      if (!backdrop.hidden) toggleMenu(false);
-    }
-    if (!searchModal.hidden && document.activeElement === searchInput && currentMatches.length) {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        activeIdx = (activeIdx + 1) % currentMatches.length;
-        syncSelection();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        activeIdx = (activeIdx - 1 + currentMatches.length) % currentMatches.length;
-        syncSelection();
-      } else if (e.key === "Enter" && currentMatches[activeIdx]) {
-        e.preventDefault();
-        location.href = currentMatches[activeIdx].url;
+          (event.shiftKey ? document.activeElement === first : document.activeElement === last))) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
       }
     }
   });
+
+  const tabs = document.querySelectorAll(".home-notes button[aria-controls]");
+  tabs.forEach(btn => btn.addEventListener("click", () => {
+    tabs.forEach(tab => {
+      tab.setAttribute("aria-pressed", String(btn === tab));
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = btn !== tab;
+    });
+  }));
 })();

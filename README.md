@@ -37,3 +37,10 @@
 python3 sync_obsidian.py --sync-all --build
 python3 serve.py 18765
 ```
+
+## 阅读与搜索
+
+- `python3 build.py /` 生成主站、`/posts/` 年度归档和按小节切分的全文索引。笔记日期优先使用 front matter 的 `updated` 或 `lastmod`，其余取文件最近一次 Git 提交日期。用 `git archive` 构建时将 `GIT_DIR` 指向完整仓库，`SITE_REVISION` 指向导出的提交。
+- 在 `backend/` 运行 `go test ./...` 与 `go run .`（Go 1.22 及以上）。服务默认读取 `../docs/search-full.json`，仅监听 `127.0.0.1:3000`。网站将同源的 `GET /api/search` 转发给它，支持 `q`、`category`、`page`，按标题和小节命中排序。部署时隐藏原始全文索引，仅在本机访问 `/api/health`。
+- GitHub Pages 构建仍使用 `python3 build.py /xiaoli2002/`。子路径站点或接口不可用时，浏览器改查轻量的 `search-index.json`，只覆盖标题、部分小节与正文摘要。
+- 修改 `frontend/search.ts` 后运行 `npm ci && npm run build`，将生成的 `static/js/search.js` 一起提交。日常写作不依赖 Node.js。Go 服务在下次请求时识别新索引，修改 Go 源码后需另行构建并更新服务程序。
