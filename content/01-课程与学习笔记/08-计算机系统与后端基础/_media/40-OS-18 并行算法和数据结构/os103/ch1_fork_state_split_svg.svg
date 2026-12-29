@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 630" width="1180" height="630">
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="630" fill="#f8fafc" rx="14"/>
+  <text x="590" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#0f172a">多线程进程执行 fork() 瞬间的三层状态命运分野（据课堂期中 1-(2)、3-(2)、3-(3) 推演重绘）</text>
+  <text x="590" y="62" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#475569">同样是 fork() 复制进程，内核对象引用、用户态缓冲区页与用户态互斥锁因“共享语义 vs 线程存活边界”不同而产生截然不同的行为</text>
+
+  <!-- Card 1: FD & Open File -->
+  <rect x="25" y="82" width="365" height="525" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="25" y="82" width="365" height="44" rx="12" fill="#ccfbf1"/>
+  <text x="207" y="110" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#115e59">① 内核打开文件对象：偏移量共享</text>
+
+  <rect x="48" y="146" width="145" height="82" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="120" y="170" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f766e">父进程 fd 表</text>
+  <text x="120" y="194" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#134e4a">fd[1] ──┐</text>
+  <text x="120" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">(独立复制索引表)</text>
+
+  <rect x="220" y="146" width="145" height="82" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="292" y="170" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f766e">子进程 fd 表</text>
+  <text x="292" y="194" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#134e4a">┌── fd[1]</text>
+  <text x="292" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">(独立复制索引表)</text>
+
+  <rect x="65" y="280" width="285" height="110" rx="10" fill="#e6fffa" stroke="#0f766e" stroke-width="2"/>
+  <text x="207" y="306" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#115e59">内核 Open File 对象 (struct file)</text>
+  <text x="207" y="332" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13.5" font-weight="700" fill="#0f766e">f_pos (offset) = 128B (全局唯一)</text>
+  <text x="207" y="355" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" fill="#134e4a">f_count (引用计数): 1 ──► 2</text>
+  <text x="207" y="377" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">指向同一个磁盘 inode / 终端设备</text>
+
+  <line x1="120" y1="228" x2="175" y2="276" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <line x1="292" y1="228" x2="240" y2="276" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+  <rect x="45" y="415" width="325" height="170" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="60" y="440" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">工程推论：(cmd1; cmd2) &gt; file</text>
+  <text x="60" y="465" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• Shell 先打开 file 得 fd=1，再先后 fork 子进程</text>
+  <text x="60" y="488" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• cmd1 写入 128B 后，内核共享 f_pos 推进至 128</text>
+  <text x="60" y="511" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• cmd2 紧接从 offset=128 续写，绝不覆盖 cmd1</text>
+  <text x="60" y="538" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="700" fill="#0f766e">✓ 设计真谛：共享内核偏移量是进程接力协作的前提</text>
+  <text x="60" y="563" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#64748b">（若子进程 close(1)，仅使 f_count 减 1，不影响父进程）</text>
+
+  <!-- Card 2: FILE.buf COW -->
+  <rect x="408" y="82" width="365" height="525" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="408" y="82" width="365" height="44" rx="12" fill="#fef3c7"/>
+  <text x="590" y="110" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#92400e">② 用户态 FILE.buf：写时复制 (COW)</text>
+
+  <rect x="450" y="146" width="280" height="68" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="590" y="170" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#b45309">fork() 前父进程用户态 stdio 缓冲区</text>
+  <text x="590" y="195" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" fill="#78350f">FILE.buf = "Hello," (未满/未遇到 \n)</text>
+
+  <rect x="430" y="268" width="148" height="122" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="504" y="292" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#9a3412">父进程私有页</text>
+  <text x="504" y="316" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#7c2d12">buf = "Hello,"</text>
+  <text x="504" y="340" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9a3412">后续写入触发缺页</text>
+  <text x="504" y="362" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#c2410c">fflush 写出 1 次</text>
+
+  <rect x="602" y="268" width="148" height="122" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="676" y="292" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#9a3412">子进程私有页</text>
+  <text x="676" y="316" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#7c2d12">buf = "Hello,"</text>
+  <text x="676" y="340" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9a3412">COW 分裂独立物理页</text>
+  <text x="676" y="362" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#c2410c">exit 时再刷出 1 次</text>
+
+  <line x1="545" y1="214" x2="510" y2="263" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <line x1="635" y1="214" x2="670" y2="263" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <text x="590" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#b45309">PTE 标只读 → 写时分裂</text>
+
+  <rect x="428" y="415" width="325" height="170" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="443" y="440" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#b45309">经典踩坑：重定向到管道/文件出现双份输出</text>
+  <text x="443" y="465" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• 终端是行缓冲 (\n 即刷)，重定向到文件变全缓冲</text>
+  <text x="443" y="488" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• FILE 结构体位于 libc 用户态堆内存，不归内核管</text>
+  <text x="443" y="511" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• fork 把未刷新的字节一并克隆给子进程，最终刷两遍</text>
+  <text x="443" y="538" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="700" fill="#b45309">! 防御准则：fork() 之前务必显式 fflush(NULL)</text>
+  <text x="443" y="563" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#64748b">（这也是 &lt;stdio.h&gt; 隐藏 FILE 内部字段做封装的原因）</text>
+
+  <!-- Card 3: Multithreaded fork Orphan Lock -->
+  <rect x="790" y="82" width="365" height="525" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <rect x="790" y="82" width="365" height="44" rx="12" fill="#ffe4e6"/>
+  <text x="972" y="110" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#9f1239">③ 用户态互斥锁：孤儿锁永久死锁</text>
+
+  <rect x="812" y="146" width="320" height="82" rx="8" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="972" y="169" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#be123c">父进程 (多线程并发运行中)</text>
+  <text x="972" y="193" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#881337">T1: 调用 fork()   | T2: 持锁 malloc (lk=1)</text>
+  <text x="972" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">T2 预计 50ns 后执行 unlock(&amp;lk)，但在父进程中</text>
+
+  <rect x="812" y="274" width="320" height="116" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+  <text x="972" y="300" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#9f1239">子进程 (POSIX 仅克隆调用线程 T1!)</text>
+  <text x="972" y="325" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" font-weight="700" fill="#be123c">T1 存活  |  T2 彻底消失 (不存在!)</text>
+  <text x="972" y="349" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" fill="#881337">COW 内存原样复制: malloc_lock = 1</text>
+  <text x="972" y="373" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#be123c">✗ 子进程一旦 printf / malloc → 永远等不到解锁</text>
+
+  <line x1="972" y1="228" x2="972" y2="269" stroke="#be123c" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <text x="1048" y="253" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#be123c">复制静态内存值</text>
+
+  <rect x="810" y="415" width="325" height="170" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="825" y="440" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#be123c">Unix 最深的阻抗失配：进程原语 × 线程</text>
+  <text x="825" y="465" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• fork 复制的是内存字节快照，不复制动态语义约束</text>
+  <text x="825" y="488" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• malloc 锁、FILE 锁、日志锁在子进程全变成孤儿锁</text>
+  <text x="825" y="511" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" fill="#1e293b">• POSIX 规定多线程 fork 后仅能调异步信号安全函数</text>
+  <text x="825" y="538" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.8" font-weight="700" fill="#be123c">✓ 唯一工程正解：fork() 后立即 execve 换血地址空间</text>
+  <text x="825" y="563" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#64748b">（现代替代：优先使用 posix_spawn 避免多线程 fork）</text>
+</svg>

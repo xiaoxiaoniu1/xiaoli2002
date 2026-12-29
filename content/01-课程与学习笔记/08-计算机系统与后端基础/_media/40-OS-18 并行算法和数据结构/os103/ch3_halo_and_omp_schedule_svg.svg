@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 650" width="1180" height="650">
+  <defs>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="650" fill="#f8fafc" rx="14"/>
+  <text x="590" y="36" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#0f172a">HPC 物理网格 Halo 边界按轮同步与 OpenMP 静态/动态调度负载均衡（据课堂推演与实测重绘）</text>
+  <text x="590" y="59" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#475569">左：利用空间局部性将通信压缩至子块周长边界；右：当单点计算量不均（分形逃逸迭代数差异巨大）时动态领块消除木桶效应</text>
+
+  <!-- Left Panel: 2D Halo Grid -->
+  <rect x="25" y="78" width="540" height="548" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="295" y="108" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#0f172a">空间局部性分块：内部独立演化 vs 边界 Halo 按轮交换</text>
+
+  <!-- 2x2 Subgrids -->
+  <!-- Top-Left Worker 0 -->
+  <rect x="65" y="132" width="195" height="155" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <rect x="85" y="152" width="155" height="115" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="162" y="198" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#166534">Worker 0 内部区</text>
+  <text x="162" y="220" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d">(k-2)×(k-2) 纯本地计算</text>
+  <text x="162" y="242" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">Δt 内零锁、零通信</text>
+
+  <!-- Top-Right Worker 1 -->
+  <rect x="325" y="132" width="195" height="155" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <rect x="345" y="152" width="155" height="115" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="422" y="198" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#166534">Worker 1 内部区</text>
+  <text x="422" y="220" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d">(k-2)×(k-2) 纯本地计算</text>
+  <text x="422" y="242" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">Δt 内零锁、零通信</text>
+
+  <!-- Bottom-Left Worker 2 -->
+  <rect x="65" y="332" width="195" height="155" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <rect x="85" y="352" width="155" height="115" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="162" y="398" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#166534">Worker 2 内部区</text>
+  <text x="162" y="420" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d">(k-2)×(k-2) 纯本地计算</text>
+  <text x="162" y="442" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">Δt 内零锁、零通信</text>
+
+  <!-- Bottom-Right Worker 3 -->
+  <rect x="325" y="332" width="195" height="155" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <rect x="345" y="352" width="155" height="115" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="422" y="398" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#166534">Worker 3 内部区</text>
+  <text x="422" y="420" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d">(k-2)×(k-2) 纯本地计算</text>
+  <text x="422" y="442" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">Δt 内零锁、零通信</text>
+
+  <!-- Halo Exchange Arrows -->
+  <line x1="264" y1="195" x2="320" y2="195" stroke="#ea580c" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+  <line x1="321" y1="222" x2="265" y2="222" stroke="#ea580c" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+  <line x1="264" y1="395" x2="320" y2="395" stroke="#ea580c" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+  <line x1="321" y1="422" x2="265" y2="422" stroke="#ea580c" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+
+  <line x1="148" y1="291" x2="148" y2="327" stroke="#ea580c" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+  <line x1="178" y1="328" x2="178" y2="292" stroke="#ea580c" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+  <line x1="408" y1="291" x2="408" y2="327" stroke="#ea580c" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+  <line x1="438" y1="328" x2="438" y2="292" stroke="#ea580c" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+
+  <text x="292" y="314" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#c2410c">Halo 边界交换</text>
+
+  <rect x="48" y="504" width="494" height="104" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="64" y="528" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#9a3412">按轮同步 (Bulk Synchronous Parallel) 扩展性判据：</text>
+  <text x="64" y="551" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.6" fill="#334155">• 橙色薄框为 Halo 幽灵边界 (周长 4k)，绿色为独立演化内点 (面积 k²)</text>
+  <text x="64" y="573" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.6" fill="#334155">• 每步 Δt 读旧缓冲 u[t] 写新缓冲 u[t+1]，轮末通过 MPI/屏障交换一次边界</text>
+  <text x="64" y="595" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.6" font-weight="700" fill="#166534">✓ 计算/通信比 = k² / (4k) = k / 4：网格越密 (k 越大)，并行效率越逼近 100%</text>
+
+  <!-- Right Panel: Mandelbrot Static vs Dynamic -->
+  <rect x="585" y="78" width="570" height="548" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="870" y="108" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#0f172a">Mandelbrot 全集 (3200×3200) Apple M5 8 线程实测对比</text>
+
+  <text x="605" y="138" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#b91c1c">A. 静态按列均分 schedule(static)：总耗时 1425.5 ms（最慢线程拖死全局）</text>
+  <text x="605" y="156" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#64748b">T0/T1 落在左侧逃逸区 (1~2 次迭代即退，9ms 结束干等)，T5 压中心形有界区 (880 次满迭代)</text>
+
+  <text x="605" y="378" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">B. 动态原子领块 schedule(dynamic, 8)：总耗时 669.5 ms（提速 2.13 倍！）</text>
+  <text x="605" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#64748b">先算完逃逸薄列的线程自动领走下一批 8 列，8 核工作时长差从 158 倍收敛至 &lt;1.8%</text>
+
+  <text x="632" y="179" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T0</text>
+  <rect x="640" y="166" width="383.4" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="640" y="166" width="3.0" height="16" rx="3" fill="#3b82f6"/>
+  <text x="649.0" y="178.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#1e293b">9.0 ms</text>
+  <text x="632" y="201" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T1</text>
+  <rect x="640" y="188" width="383.4" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="640" y="188" width="4.4" height="16" rx="3" fill="#3b82f6"/>
+  <text x="650.4" y="200.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#1e293b">16.2 ms</text>
+  <text x="632" y="223" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T2</text>
+  <rect x="640" y="210" width="383.4" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="640" y="210" width="95.5" height="16" rx="3" fill="#f59e0b"/>
+  <text x="741.5" y="222.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#1e293b">354.9 ms</text>
+  <text x="632" y="245" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T3</text>
+  <rect x="640" y="232" width="383.4" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="640" y="232" width="121.5" height="16" rx="3" fill="#f59e0b"/>
+  <text x="767.5" y="244.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#1e293b">451.8 ms</text>
+  <text x="632" y="267" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T4</text>
+  <rect x="640" y="254" width="383.4" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="640" y="254" width="280.3" height="16" rx="3" fill="#dc2626"/>
+  <text x="926.3" y="266.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#1e293b">1042.0 ms</text>
+  <text x="632" y="289" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T5</text>
+  <rect x="640" y="276" width="383.4" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="640" y="276" width="383.2" height="16" rx="3" fill="#dc2626"/>
+  <text x="1029.2" y="288.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#1e293b">1424.9 ms</text>
+  <text x="632" y="311" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T6</text>
+  <rect x="640" y="298" width="383.4" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="640" y="298" width="330.6" height="16" rx="3" fill="#dc2626"/>
+  <text x="976.6" y="310.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#1e293b">1229.2 ms</text>
+  <text x="632" y="333" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T7</text>
+  <rect x="640" y="320" width="383.4" height="16" rx="3" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="640" y="320" width="84.3" height="16" rx="3" fill="#f59e0b"/>
+  <text x="730.3" y="332.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#1e293b">313.4 ms</text>
+  <text x="632" y="421" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T0</text>
+  <rect x="640" y="408" width="180.1" height="16" rx="3" fill="#0d9488"/>
+  <text x="826.1" y="420.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0f766e">669.5 ms</text>
+  <text x="632" y="443" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T1</text>
+  <rect x="640" y="430" width="179.6" height="16" rx="3" fill="#0d9488"/>
+  <text x="825.6" y="442.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0f766e">667.8 ms</text>
+  <text x="632" y="465" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T2</text>
+  <rect x="640" y="452" width="179.6" height="16" rx="3" fill="#0d9488"/>
+  <text x="825.6" y="464.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0f766e">667.8 ms</text>
+  <text x="632" y="487" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T3</text>
+  <rect x="640" y="474" width="180.0" height="16" rx="3" fill="#0d9488"/>
+  <text x="826.0" y="486.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0f766e">669.1 ms</text>
+  <text x="632" y="509" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T4</text>
+  <rect x="640" y="496" width="179.6" height="16" rx="3" fill="#0d9488"/>
+  <text x="825.6" y="508.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0f766e">667.8 ms</text>
+  <text x="632" y="531" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T5</text>
+  <rect x="640" y="518" width="179.6" height="16" rx="3" fill="#0d9488"/>
+  <text x="825.6" y="530.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0f766e">667.8 ms</text>
+  <text x="632" y="553" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T6</text>
+  <rect x="640" y="540" width="179.6" height="16" rx="3" fill="#0d9488"/>
+  <text x="825.6" y="552.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0f766e">667.8 ms</text>
+  <text x="632" y="575" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">T7</text>
+  <rect x="640" y="562" width="177.0" height="16" rx="3" fill="#0d9488"/>
+  <text x="823.0" y="574.5" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#0f766e">658.0 ms</text>
+
+  <rect x="605" y="590" width="530" height="26" rx="5" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="870" y="608" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0f766e">结论：Embarrassingly Parallel 无数据依赖，但仍需匹配任务耗时分布选择静态/动态切分</text>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 650" width="1180" height="650">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="650" fill="#f8fafc" rx="14"/>
+  <text x="590" y="36" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#0f172a">高并发数据结构“快慢路径”分层范式与并发哈希表扩容死锁（据课堂例子补充重绘）</text>
+  <text x="590" y="59" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#475569">左：用 TLS 消除 99% 常态路径共享争用；右：细粒度分段锁遇到全局结构重组 (Resize) 时的锁顺序陷阱与渐进式迁移</text>
+
+  <!-- Left Panel: Fast/Slow Path -->
+  <rect x="25" y="78" width="550" height="548" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="300" y="108" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#0f172a">并发系统黄金架构：线程本地快路径 + 分段加锁慢路径</text>
+
+  <!-- Fast Path Zone -->
+  <rect x="45" y="126" width="510" height="205" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <text x="300" y="150" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#15803d">⚡ 快路径 Fast Path (&gt;99% 操作：纯 thread_local 零锁、L1 命中)</text>
+
+  <rect x="62" y="168" width="148" height="106" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="136" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#166534">Thread 1 (%fs/TP)</text>
+  <text x="136" y="213" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">sum_local++</text>
+  <text x="136" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">mcache 小对象池</text>
+  <text x="136" y="253" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">本地 RunQueue</text>
+
+  <rect x="226" y="168" width="148" height="106" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="300" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#166534">Thread 2 (%fs/TP)</text>
+  <text x="300" y="213" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">sum_local++</text>
+  <text x="300" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">mcache 小对象池</text>
+  <text x="300" y="253" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">本地 RunQueue</text>
+
+  <rect x="390" y="168" width="148" height="106" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="464" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#166534">Thread 3 (%fs/TP)</text>
+  <text x="464" y="213" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">sum_local++</text>
+  <text x="464" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">mcache 小对象池</text>
+  <text x="464" y="253" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">本地 RunQueue</text>
+
+  <text x="300" y="312" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#15803d">各线程独占独立缓存行（消除 False Sharing 伪共享），互不广播失效报文</text>
+
+  <!-- Transition Arrows -->
+  <line x1="136" y1="331" x2="210" y2="386" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <line x1="300" y1="331" x2="300" y2="386" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <line x1="464" y1="331" x2="390" y2="386" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="300" y="365" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#475569">仅当本地满阈值 (==B) / 本地池耗尽 / 队列空窃取 (&lt;1%) 时下沉</text>
+
+  <!-- Slow Path Zone -->
+  <rect x="45" y="392" width="510" height="214" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="300" y="418" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#1d4ed8">🛡 慢路径 Slow Path (&lt;1% 批量同步：分段锁 / 原子 CAS)</text>
+
+  <rect x="65" y="435" width="470" height="154" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="82" y="460" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.9" fill="#1e293b">• <tspan font-weight="700" fill="#1e40af">Sloppy Counter / Linux percpu_counter</tspan>：满 B 次拿一次全局锁批量 += B</text>
+  <text x="82" y="486" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.9" fill="#1e293b">• <tspan font-weight="700" fill="#1e40af">tcmalloc / Go mheap+mcentral</tspan>：按 Size Class 分桶加锁，每次批发一页对象</text>
+  <text x="82" y="512" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.9" fill="#1e293b">• <tspan font-weight="700" fill="#1e40af">Go sync.Pool / GMP Work-Stealing</tspan>：本地 P 私池无锁访问，空时从他核窃取一半</text>
+  <text x="82" y="538" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.9" fill="#1e293b">• <tspan font-weight="700" fill="#1e40af">Go sync.Map</tspan>：原子读只读 read map (快路径)，未命中才锁 dirty map 提升</text>
+  <text x="82" y="568" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.6" font-weight="700" fill="#1d4ed8">→ 核心公式：等效同步开销 = (1 / B) × 锁开销 → 随批大小 B 增大趋近于 0</text>
+
+  <!-- Right Panel: Hash Table Resize Deadlock & Solution -->
+  <rect x="595" y="78" width="560" height="548" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="875" y="108" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#0f172a">开放寻址哈希表：分段锁 × 全局扩容 (Resize) 死锁剖析</text>
+
+  <!-- Deadlock Box -->
+  <rect x="615" y="126" width="520" height="222" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <text x="875" y="150" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#be123c">✗ 错误设计：锁获取顺序反转导致经典 ABBA 死锁</text>
+
+  <rect x="635" y="170" width="215" height="92" rx="8" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="742" y="193" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#9f1239">常规插入线程 A</text>
+  <text x="742" y="216" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">1. 已持 BucketLock[3]</text>
+  <text x="742" y="238" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#be123c">2. 满载! 请求 ResizeLock</text>
+
+  <rect x="900" y="170" width="215" height="92" rx="8" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="1007" y="193" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#9f1239">并发扩容线程 B</text>
+  <text x="1007" y="216" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">1. 已持 ResizeLock(W)</text>
+  <text x="1007" y="238" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#be123c">2. 搬迁! 请求 BucketLock[3]</text>
+
+  <path d="M 850 198 L 895 198" stroke="#be123c" stroke-width="2.3" marker-end="url(#arr-rose)"/>
+  <path d="M 900 235 L 855 235" stroke="#be123c" stroke-width="2.3" marker-end="url(#arr-rose)"/>
+  <text x="875" y="190" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#be123c">等 B</text>
+  <text x="875" y="254" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#be123c">等 A</text>
+
+  <text x="635" y="290" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#881337">• 开放寻址外加 Tombstone 墓碑：线性探测链跨越多个相邻桶边界 (x → 墓碑 → w)</text>
+  <text x="635" y="313" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#881337">• 若两个探测线程按不同方向跨段加锁，或先锁桶再申请扩容锁，必形成环路死锁</text>
+  <text x="635" y="335" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#be123c">• 即使不死锁，一次性锁死全表搬迁亿级元素也会引发“秒级服务冻结”</text>
+
+  <!-- Safe Solutions Box -->
+  <rect x="615" y="366" width="520" height="240" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+  <text x="875" y="392" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#115e59">✓ 工业级破局：严格全序层级锁 vs 渐进式双表协作搬迁</text>
+
+  <rect x="633" y="408" width="484" height="82" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="648" y="431" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0f766e">方案 1：严格自顶向下加锁顺序 (Lock Hierarchy)</text>
+  <text x="648" y="453" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">• 普通读写：先拿 Resize 读锁 (RLock) ──► 再按桶下标升序拿 Bucket 锁</text>
+  <text x="648" y="475" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">• 触发扩容：必须先释放 Bucket 锁和读锁，再从顶层申请 Resize 写锁 (WLock) 重检</text>
+
+  <rect x="633" y="504" width="484" height="88" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="648" y="527" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0f766e">方案 2：渐进式双表 Rehash (ConcurrentHashMap / Go map / Redis)</text>
+  <text x="648" y="549" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">• 分配 2 倍新表与旧表并存，已迁完的旧桶写入 Forwarding 转发标记</text>
+  <text x="648" y="571" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e293b">• 每次并发读写仅锁当前分段并顺手帮迁 1~2 个桶，将 O(N) 停顿均摊为 O(1)</text>
+</svg>
