@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 730" width="1180" height="730">
+  <defs>
+    <marker id="arrIndigo" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arrEmerald" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#059669"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="730" fill="#f8fafc" rx="12"/>
+  <text x="590" y="34" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">
+    页目录寻页与 64B 分槽页（Slotted Page）三步演化：删除、紧缩与外部索引 RID 不变式（据实测绘制）
+  </text>
+
+  <!-- Top Row: Left = Heap File Page Directory, Right = External B+ Tree Index -->
+  <rect x="30" y="50" width="520" height="118" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.8"/>
+  <rect x="30" y="50" width="520" height="30" rx="10" fill="#4f46e5"/>
+  <text x="290" y="70" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">
+    Heap File 页目录（Page Directory / PostgreSQL _fsm）
+  </text>
+  <rect x="46" y="92" width="145" height="62" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="118" y="114" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#475569">Page #6</text>
+  <text x="118" y="132" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#64748b">File 1 @ 384B</text>
+  <text x="118" y="148" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#dc2626">剩余空闲: 4B (满)</text>
+
+  <rect x="205" y="90" width="175" height="66" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="292" y="112" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#312e81">★ Page #7 (64B)</text>
+  <text x="292" y="130" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#3730a3">File 1 @ Offset 448B</text>
+  <text x="292" y="148" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4f46e5">连续空闲: 14B→30B→10B</text>
+
+  <rect x="394" y="92" width="140" height="62" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="464" y="114" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#475569">Page #8</text>
+  <text x="464" y="132" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#64748b">File 1 @ 512B</text>
+  <text x="464" y="148" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#059669">剩余空闲: 56B (空)</text>
+
+  <!-- Top Right: External B+ Tree Secondary Index -->
+  <rect x="575" y="50" width="575" height="118" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <rect x="575" y="50" width="575" height="30" rx="10" fill="#059669"/>
+  <text x="862" y="70" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">
+    外部二级 B+ 树索引 idx_dept（仅存逻辑 RID = (page_id, slot_idx)，紧缩全程零修改！）
+  </text>
+  <text x="595" y="103" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#065f46">"CS"     ──► RID(7, 0)</text>
+  <text x="775" y="103" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#334155">→ 查 Slot 0 → 偏移 58 → 始终命中 "Ada|CS"</text>
+
+  <text x="595" y="127" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#991b1b">"Navy"   ──► RID(7, 1)</text>
+  <text x="775" y="127" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#991b1b">→ 查 Slot 1 → 见墓碑 (0,0) 返 None（防 ABA 错读）</text>
+
+  <text x="595" y="151" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1d4ed8">"OS"     ──► RID(7, 2)</text>
+  <text x="775" y="151" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e40af">→ 查 Slot 2 → 偏移 34→50，RID(7,2) 仍命中 "Linus|OS"！</text>
+
+  <!-- Scale note: 64 bytes mapped linearly onto width 1088px (17px per byte, x_start = 46, x_end = 1134) -->
+  <!-- Helper x(b) = 46 + 17 * b -->
+
+  <!-- ================= STATE 1 ================= -->
+  <rect x="30" y="184" width="1120" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="46" y="208" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">
+    状态 ① 连续插入 3 条变长元组后（LSN=3，num_slots=3，slot_end=20，free_upper=34，中间连续空闲 = 14B）
+  </text>
+  <text x="46" y="228" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#475569">
+    双向对长机制：Slot Array 槽偏移数组从字节 8 向右增长 ──► ；变长 Tuple 数据从页尾字节 64 向左倒着增长 ◄── ，共享中间连续空闲池
+  </text>
+
+  <!-- Byte ruler ticks for State 1 (y=245, bar y=252..312) -->
+  <!-- [0..8) Header: x=46, w=136 -->
+  <rect x="46" y="252" width="136" height="62" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="114" y="274" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e293b">Page Header</text>
+  <text x="114" y="292" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#334155">n=3 | up=34</text>
+  <text x="114" y="307" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#475569">CRC=0x29F3</text>
+
+  <!-- [8..12) Slot 0: x=182, w=68 -->
+  <rect x="182" y="252" width="68" height="62" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="216" y="276" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">Slot 0</text>
+  <text x="216" y="296" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#1d4ed8">(58, 6)</text>
+
+  <!-- [12..16) Slot 1: x=250, w=68 -->
+  <rect x="250" y="252" width="68" height="62" fill="#fae8ff" stroke="#a21caf" stroke-width="1.5"/>
+  <text x="284" y="276" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#701a75">Slot 1</text>
+  <text x="284" y="296" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#86198f">(42, 16)</text>
+
+  <!-- [16..20) Slot 2: x=318, w=68 -->
+  <rect x="318" y="252" width="68" height="62" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="352" y="276" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#14532d">Slot 2</text>
+  <text x="352" y="296" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#15803d">(34, 8)</text>
+
+  <!-- [20..34) Free Space 14B: x=386, w=238 -->
+  <rect x="386" y="252" width="238" height="62" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="505" y="279" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#64748b">共享连续空闲区 (14B)</text>
+  <text x="505" y="298" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#64748b">Slot Array ►      ◄ Tuples</text>
+
+  <!-- [34..42) Tuple 3 "Linus|OS" 8B: x=624, w=136 -->
+  <rect x="624" y="252" width="136" height="62" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="692" y="276" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#14532d">"Linus|OS"</text>
+  <text x="692" y="296" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#166534">8B · RID(7,2)</text>
+
+  <!-- [42..58) Tuple 2 "GraceHopper|Navy" 16B: x=760, w=272 -->
+  <rect x="760" y="252" width="272" height="62" fill="#fae8ff" stroke="#a21caf" stroke-width="1.5"/>
+  <text x="896" y="276" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#701a75">"GraceHopper|Navy"</text>
+  <text x="896" y="296" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#86198f">16B · RID(7,1)</text>
+
+  <!-- [58..64) Tuple 1 "Ada|CS" 6B: x=1032, w=102 -->
+  <rect x="1032" y="252" width="102" height="62" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1083" y="276" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">"Ada|CS"</text>
+  <text x="1083" y="296" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1d4ed8">6B·RID(7,0)</text>
+
+  <!-- Byte offsets under State 1 -->
+  <text x="46" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">0</text>
+  <text x="182" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">8</text>
+  <text x="250" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">12</text>
+  <text x="318" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">16</text>
+  <text x="386" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">20 (slot_end)</text>
+  <text x="624" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">34 (free_upper)</text>
+  <text x="760" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">42</text>
+  <text x="1032" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">58</text>
+  <text x="1134" y="330" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">64</text>
+
+  <!-- ================= STATE 2 ================= -->
+  <rect x="30" y="360" width="1120" height="162" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="46" y="384" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#92400e">
+    状态 ② 删除中间元组 RID(7, 1)：Slot 1 置墓碑 (0, 0)，严禁平移 Slot 2！16B 空洞被夹在尾部，直接插入新元组失败
+  </text>
+  <text x="46" y="404" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#78350f">
+    总逻辑空闲虽有 14B + 16B = 30B，但中部连续空闲区 [20..34) 仍仅 14B &lt; 新记录所需 20B（4B Slot + 16B Tuple），触发按需页内紧缩！
+  </text>
+
+  <rect x="46" y="428" width="136" height="62" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="114" y="450" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e293b">Page Header</text>
+  <text x="114" y="468" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#334155">n=3 | up=34</text>
+  <text x="114" y="483" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#475569">CRC=0x713E</text>
+
+  <rect x="182" y="428" width="68" height="62" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="216" y="452" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">Slot 0</text>
+  <text x="216" y="472" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#1d4ed8">(58, 6)</text>
+
+  <!-- Tombstone Slot 1 -->
+  <rect x="250" y="428" width="68" height="62" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="284" y="450" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">Slot 1</text>
+  <text x="284" y="467" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">(0, 0)</text>
+  <text x="284" y="482" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#991b1b">墓碑占位</text>
+
+  <rect x="318" y="428" width="68" height="62" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="352" y="452" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#14532d">Slot 2</text>
+  <text x="352" y="472" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#15803d">(34, 8)</text>
+
+  <rect x="386" y="428" width="238" height="62" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="505" y="455" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#64748b">中部连续空闲仍仅 14B</text>
+  <text x="505" y="474" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#dc2626">塞不下 20B 新记录!</text>
+
+  <rect x="624" y="428" width="136" height="62" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="692" y="452" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#14532d">"Linus|OS"</text>
+  <text x="692" y="472" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#166534">将在紧缩时右移 ►</text>
+
+  <!-- Fragmented Hole [42..58) -->
+  <rect x="760" y="428" width="272" height="62" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="896" y="452" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#b45309">内部碎片空洞 (16B 已删死空间)</text>
+  <text x="896" y="472" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#92400e">被两侧存活元组夹死，无法直接分配</text>
+
+  <rect x="1032" y="428" width="102" height="62" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1083" y="452" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">"Ada|CS"</text>
+  <text x="1083" y="472" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1d4ed8">6B·原地不动</text>
+
+  <text x="386" y="506" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">20</text>
+  <text x="624" y="506" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">34</text>
+  <text x="760" y="506" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b45309">42</text>
+  <text x="1032" y="506" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b45309">58</text>
+  <text x="1134" y="506" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">64</text>
+
+  <!-- ================= STATE 3 ================= -->
+  <rect x="30" y="536" width="1120" height="176" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="46" y="560" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#065f46">
+    状态 ③ 页内紧缩 compact() 后插入 16B 新记录 "AndyPavlo|CMU_DB"（LSN=6，num_slots=4，连续空闲剩 10B）
+  </text>
+  <text x="46" y="580" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#047857">
+    关键不变式："Linus|OS" 从偏移 34 右移至 50 填平空洞，仅把页内 Slot 2 改为 (50, 8)；槽号 2 丝毫未变，外部 B+ 树 RID(7, 2) 零代价继续有效！
+  </text>
+
+  <rect x="46" y="604" width="136" height="62" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="114" y="626" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e293b">Page Header</text>
+  <text x="114" y="644" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#334155">n=4 | up=34</text>
+  <text x="114" y="659" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#475569">CRC=0xD836</text>
+
+  <rect x="182" y="604" width="68" height="62" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="216" y="628" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">Slot 0</text>
+  <text x="216" y="648" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#1d4ed8">(58, 6)</text>
+
+  <rect x="250" y="604" width="68" height="62" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="284" y="628" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">Slot 1</text>
+  <text x="284" y="648" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#dc2626">(0, 0)</text>
+
+  <!-- Slot 2 updated offset! -->
+  <rect x="318" y="604" width="68" height="62" fill="#bbf7d0" stroke="#15803d" stroke-width="2.2"/>
+  <text x="352" y="625" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#14532d">Slot 2★</text>
+  <text x="352" y="643" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">(50, 8)</text>
+  <text x="352" y="658" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#14532d">仅改偏移</text>
+
+  <!-- [20..24) Slot 3: x=386, w=68 -->
+  <rect x="386" y="604" width="68" height="62" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="420" y="628" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#312e81">Slot 3</text>
+  <text x="420" y="648" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#3730a3">(34, 16)</text>
+
+  <!-- [24..34) Remaining Free Space 10B: x=454, w=170 -->
+  <rect x="454" y="604" width="170" height="62" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="539" y="632" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#64748b">连续空闲 (10B)</text>
+  <text x="539" y="650" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">[24..34) 已清零</text>
+
+  <!-- [34..50) Tuple 4 "AndyPavlo|CMU_DB" 16B: x=624, w=272 -->
+  <rect x="624" y="604" width="272" height="62" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="760" y="628" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#312e81">"AndyPavlo|CMU_DB"</text>
+  <text x="760" y="648" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#3730a3">新增 16B · RID(7,3)</text>
+
+  <!-- [50..58) Compacted Tuple 3 "Linus|OS" 8B: x=896, w=136 -->
+  <rect x="896" y="604" width="136" height="62" fill="#bbf7d0" stroke="#15803d" stroke-width="2.2"/>
+  <text x="964" y="628" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#14532d">"Linus|OS"</text>
+  <text x="964" y="648" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#166534">右移16B · 仍RID(7,2)!</text>
+
+  <!-- [58..64) Tuple 1 "Ada|CS" 6B: x=1032, w=102 -->
+  <rect x="1032" y="604" width="102" height="62" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1083" y="628" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">"Ada|CS"</text>
+  <text x="1083" y="648" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1d4ed8">6B·RID(7,0)</text>
+
+  <text x="46" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">0</text>
+  <text x="182" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">8</text>
+  <text x="318" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#15803d">16</text>
+  <text x="386" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#4338ca">20</text>
+  <text x="454" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">24 (slot_end)</text>
+  <text x="624" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">34 (free_upper)</text>
+  <text x="896" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#15803d">50 (紧缩后新起点)</text>
+  <text x="1032" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">58</text>
+  <text x="1134" y="684" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">64</text>
+</svg>

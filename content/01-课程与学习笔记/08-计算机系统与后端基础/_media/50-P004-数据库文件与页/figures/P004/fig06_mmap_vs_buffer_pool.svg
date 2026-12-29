@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 670" width="1160" height="670">
+  <defs>
+    <marker id="arrRed" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#059669"/>
+    </marker>
+    <marker id="arrSlate" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="670" fill="#f8fafc" rx="12"/>
+  <text x="580" y="34" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">
+    为什么 Disk-Oriented DBMS 坚决不用 OS mmap？（补充示意：存储延迟断崖与四大致命缺陷对照）
+  </text>
+
+  <!-- Top Latency Scale Bar -->
+  <rect x="30" y="50" width="1100" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="48" y="72" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">
+    存储层次延迟数量级（归一化人类时间：L1 = 1 秒）：易失内存与非易失磁盘之间横亘着 160 倍～500,000 倍的物理鸿沟
+  </text>
+  <!-- Segments -->
+  <rect x="48" y="82" width="135" height="28" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="115" y="101" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">L1/L2: 1~4ns (1~4秒)</text>
+
+  <rect x="195" y="82" width="155" height="28" rx="5" fill="#bfdbfe" stroke="#2563eb"/>
+  <text x="272" y="101" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">DRAM: 100ns (100秒)</text>
+
+  <line x1="366" y1="77" x2="366" y2="115" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <text x="380" y="94" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626">断电易失 ↑</text>
+  <text x="380" y="109" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">持久块设备 ↓</text>
+
+  <rect x="458" y="82" width="205" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <text x="560" y="101" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#92400e">NVMe SSD: 16μs (4.4 小时)</text>
+
+  <rect x="675" y="82" width="205" height="28" rx="5" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="777" y="101" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#9a3412">HDD 磁盘: 2ms (3.3 周)</text>
+
+  <rect x="892" y="82" width="220" height="28" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="1002" y="101" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#991b1b">S3 网络存储: 50ms (1.5 年)</text>
+
+  <!-- Left Panel: OS mmap -->
+  <rect x="30" y="136" width="535" height="514" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <rect x="30" y="136" width="535" height="40" rx="12" fill="#e11d48"/>
+  <text x="297" y="162" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">
+    ✗ 错误捷径：交由 OS mmap 自动映射管理文件读写
+  </text>
+
+  <!-- Flow diagram inside Left Panel -->
+  <rect x="48" y="190" width="138" height="58" rx="8" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="117" y="215" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#881337">DBMS 工作线程</text>
+  <text x="117" y="235" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#9f1239">val = *(ptr + off)</text>
+
+  <line x1="186" y1="219" x2="226" y2="219" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="230" y="190" width="150" height="58" rx="8" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="305" y="214" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#881337">OS 虚拟内存 / 页表</text>
+  <text x="305" y="234" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#be123c">Page Fault 同步阻塞</text>
+
+  <line x1="380" y1="219" x2="418" y2="219" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="422" y="190" width="125" height="58" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="484" y="214" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#881337">磁盘数据文件</text>
+  <text x="484" y="234" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#be123c">OS 后台随时偷刷!</text>
+
+  <!-- 4 Fatal Flaws -->
+  <rect x="48" y="264" width="499" height="84" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="62" y="287" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#be123c">① 破坏事务安全（违背 WAL 先写日志铁律）</text>
+  <text x="62" y="309" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">内核守护线程（pdflush / kswapd）完全不懂事务边界，随时在 WAL 日志落盘前</text>
+  <text x="62" y="329" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">把未提交脏页偷刷回磁盘，一旦断电崩溃将彻底破坏原子性与持久性契约。</text>
+
+  <rect x="48" y="358" width="499" height="84" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="62" y="381" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#be123c">② 隐式 I/O 停顿（DBMS 查询调度器失控）</text>
+  <text x="62" y="403" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">指针解引用看不出页是否在 RAM 中；一旦踩中缺页中断（Page Fault），工作线程</text>
+  <text x="62" y="423" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">被 OS 强制同步挂起毫秒级，甚至抱着高竞争锁睡觉，madvise 提示亦无强制力。</text>
+
+  <rect x="48" y="452" width="499" height="84" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="62" y="475" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#be123c">③ 致命错误处理（SIGBUS 信号直接炸崩实例）</text>
+  <text x="62" y="497" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">内存加载指令没有错误返回值；遇到磁盘坏扇区或 I/O 硬件故障时，OS 直接发送</text>
+  <text x="62" y="517" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">SIGBUS 信号终止进程（即便注册复杂信号处理器也极难从半截指令安全恢复）。</text>
+
+  <rect x="48" y="546" width="499" height="88" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="62" y="569" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#be123c">④ 虚拟内存性能悬崖（页表锁争用 + TLB Shootdown）</text>
+  <text x="62" y="591" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">高频映射/驱逐 4KB 页严重争抢内核 mmap_lock，引发全核 IPI 中断刷空 TLB；</text>
+  <text x="62" y="611" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">若 OS 开启 2MB 透明大页（THP），改 16KB 页竟触发整块 2MB 写放大灾难。</text>
+
+  <!-- Right Panel: DBMS Buffer Pool -->
+  <rect x="595" y="136" width="535" height="514" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="595" y="136" width="535" height="40" rx="12" fill="#059669"/>
+  <text x="862" y="162" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">
+    ✓ 工业界正道：DBMS 自建 Buffer Pool + 显式 Direct / Async I/O
+  </text>
+
+  <!-- Flow diagram inside Right Panel -->
+  <rect x="613" y="190" width="132" height="58" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="679" y="214" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#064e3b">查询执行引擎</text>
+  <text x="679" y="234" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#047857">FetchPage(pid)</text>
+
+  <line x1="745" y1="219" x2="783" y2="219" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="787" y="190" width="160" height="58" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="867" y="214" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#064e3b">DBMS Buffer Pool</text>
+  <text x="867" y="234" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#047857">Pin 计数 + LSN 门禁</text>
+
+  <line x1="947" y1="219" x2="985" y2="219" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="989" y="190" width="123" height="58" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="1050" y="214" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#064e3b">O_DIRECT 落盘</text>
+  <text x="1050" y="234" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#047857">先刷 WAL 后刷页</text>
+
+  <!-- 4 Matched Advantages -->
+  <rect x="613" y="264" width="499" height="84" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="627" y="287" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#047857">① 100% 掌控刷脏时序（严格捍卫 WAL 恢复契约）</text>
+  <text x="627" y="309" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.8" fill="#334155">Buffer Pool 用 Pin 钉住修改帧，刷盘前强制校验 PageLSN &lt;= FlushedLSN；</text>
+  <text x="627" y="329" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">绕过 OS Page Cache（O_DIRECT），绝不允许任何未写妥 WAL 的脏字节提前落盘。</text>
+
+  <rect x="613" y="358" width="499" height="84" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="627" y="381" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#047857">② 异步非阻塞 I/O 与精细化任务调度</text>
+  <text x="627" y="403" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">DBMS 查自身哈希页表即知目标页是否驻留内存：若缺页则投递 io_uring / AIO 异步读</text>
+  <text x="627" y="423" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">并结合查询计划批量预取（Prefetch），同时立刻切走 CPU 执行其他内存就绪事务。</text>
+
+  <rect x="613" y="452" width="499" height="84" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="627" y="475" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#047857">③ 优雅捕获 I/O 异常与页级 Checksum 自愈</text>
+  <text x="627" y="497" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">pread / pwrite 失败仅返回标准错误码（如 EIO），结合页头 Checksum 校验即可精准</text>
+  <text x="627" y="517" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">识别单页静默损坏，仅回滚当前查询或从副本/备份页恢复，保证数据库实例高可用。</text>
+
+  <rect x="613" y="546" width="499" height="88" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="627" y="569" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#047857">④ 预分配连续物理内存池 + SQL 语义感知驱逐（LRU-K）</text>
+  <text x="627" y="591" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">启动时一次性 malloc / 显式大页锁定固定帧池，运行期零虚拟页表拆建、零 TLB 震荡；</text>
+  <text x="627" y="611" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">利用 SQL 算子语义防止一次大表顺序扫描冲垮整个缓冲池中的高频 B+ 树根叶热点页。</text>
+</svg>

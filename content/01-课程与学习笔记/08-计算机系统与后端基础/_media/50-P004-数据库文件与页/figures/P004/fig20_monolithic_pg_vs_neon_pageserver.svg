@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 650" width="1160" height="650">
+  <defs>
+    <marker id="arrGray4" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrCyan4" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrPurple4" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="650" fill="#f8fafc" rx="12"/>
+  <text x="580" y="34" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">
+    传统单机 PostgreSQL 页存储 vs Neon Serverless 存算分离架构（据 Heikki Linnakangas 分享重绘）
+  </text>
+
+  <!-- Left Panel: Traditional Monolithic PostgreSQL -->
+  <rect x="30" y="54" width="490" height="576" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="30" y="54" width="490" height="40" rx="12" fill="#475569"/>
+  <text x="275" y="80" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">
+    传统单机 PostgreSQL（存算紧耦合 + 双重落盘）
+  </text>
+
+  <rect x="65" y="114" width="420" height="84" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="275" y="140" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e293b">PostgreSQL 单机实例 (CPU + RAM)</text>
+  <text x="275" y="162" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#334155">SQL 解析 / 优化器 / 执行器 / MVCC 事务并发控制</text>
+  <text x="275" y="182" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Shared Buffers (8KB 脏页滞留内存) + Checkpointer 刷脏进程</text>
+
+  <!-- Two heavy write arrows down -->
+  <line x1="165" y1="198" x2="165" y2="266" stroke="#475569" stroke-width="2.2" marker-end="url(#arrGray4)"/>
+  <text x="155" y="232" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">1. 顺序刷 WAL</text>
+  <text x="155" y="248" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#78350f">(含 8KB FPI 全页镜像)</text>
+
+  <line x1="342" y1="198" x2="342" y2="266" stroke="#475569" stroke-width="2.2" marker-end="url(#arrGray4)"/>
+  <text x="352" y="232" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">2. Checkpoint 随机刷脏页</text>
+  <text x="352" y="248" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#991b1b">(原地覆写 8KB 表文件)</text>
+
+  <rect x="65" y="272" width="420" height="104" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+  <text x="275" y="297" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#991b1b">本地挂载 NVMe SSD 磁盘（单机状态孤岛）</text>
+  <rect x="85" y="310" width="175" height="50" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="172" y="332" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#7f1d1d">pg_wal/ 日志段</text>
+  <text x="172" y="350" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#991b1b">崩溃后须逐条重放</text>
+
+  <rect x="285" y="310" width="180" height="50" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="375" y="332" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#7f1d1d">base/16385/ 堆文件</text>
+  <text x="375" y="350" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#991b1b">仅保留最新当前态单版本页</text>
+
+  <!-- Bottlenecks -->
+  <rect x="65" y="396" width="420" height="214" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="83" y="422" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#334155">云原生 Serverless 场景下的三大结构性痛点：</text>
+  <text x="83" y="450" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">• 缩容归零与极速冷启动矛盾：实例拉起时必须扫描重放上一次</text>
+  <text x="83" y="470" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">  Checkpoint 以来的全部 WAL 日志，恢复耗时随写入量膨胀。</text>
+  <text x="83" y="502" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">• 存算资源绑死：只为扩充 2TB 磁盘也迫使升级高配机器；写放大</text>
+  <text x="83" y="522" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">  严重（同一笔修改既写 WAL + FPI，又由 Checkpointer 刷表文件）。</text>
+  <text x="83" y="554" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">• 无法廉价分支与时间旅行：数据页原地覆写抹除了历史 LSN 版本，</text>
+  <text x="83" y="574" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#334155">  拉起 CI/CD 测试库必须物理拷贝整份数百 GB 数据目录。</text>
+
+  <!-- Right Panel: Neon Serverless PostgreSQL -->
+  <rect x="545" y="54" width="585" height="576" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <rect x="545" y="54" width="585" height="40" rx="12" fill="#0284c7"/>
+  <text x="837" y="80" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">
+    Neon Serverless Postgres（无状态计算 + WAL 即按版本重构页流）
+  </text>
+
+  <!-- Compute Node -->
+  <rect x="570" y="112" width="535" height="92" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="837" y="136" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#0c4a6e">
+    无状态计算节点 Compute (MicroVM 内运行原生 PostgreSQL 引擎)
+  </text>
+  <text x="837" y="158" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0369a1">
+    保留全部 SQL 优化器 / 执行器 / MVCC + 内存 Shared Buffers &amp; 本地 SSD 二级文件缓存 (LFC)
+  </text>
+  <text x="837" y="180" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0284c7">
+    ★ 彻底免除 Checkpoint 刷脏与崩溃 WAL Replay（&lt; 1 秒冷启动："Look ma, no WAL replay!"）
+  </text>
+
+  <!-- Left path: Write WAL -> Safekeepers -> Pageservers -->
+  <line x1="705" y1="204" x2="705" y2="256" stroke="#0284c7" stroke-width="2.4" marker-end="url(#arrCyan4)"/>
+  <text x="695" y="235" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#0369a1">写路径：仅流式发送 WAL</text>
+
+  <!-- Right path: Read GetPage@LSN <- Pageservers -->
+  <line x1="975" y1="358" x2="975" y2="208" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrPurple4)"/>
+  <text x="985" y="240" font-family="JetBrains Mono, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6d28d9">读缺页: GetPage@LSN</text>
+  <text x="985" y="257" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#5b21b6">(page_id=7, lsn=0x1A40)</text>
+
+  <!-- Safekeepers -->
+  <rect x="570" y="262" width="275" height="74" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="707" y="286" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#065f46">Safekeepers (Paxos 共识集群)</text>
+  <text x="707" y="306" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#047857">3~5 副本持久化缓冲最新尾部 WAL；</text>
+  <text x="707" y="324" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#047857">多数派落盘即向客户端确认事务提交</text>
+
+  <line x1="707" y1="336" x2="707" y2="366" stroke="#059669" stroke-width="2.2" marker-end="url(#arrCyan4)"/>
+  <text x="717" y="355" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600" fill="#047857">异步拉取已提交 WAL</text>
+
+  <!-- Pageservers -->
+  <rect x="570" y="370" width="535" height="122" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="837" y="394" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#4c1d95">
+    多租户存储引擎 Pageservers（Rust 编写 · 把 WAL 索引化为多版本页仓库）
+  </text>
+  <rect x="588" y="406" width="242" height="72" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="709" y="427" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5b21b6">Delta Layer (增量日志层)</text>
+  <text x="709" y="447" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4c1d95">按 (PageID, LSN) 索引每条 WAL 变更，</text>
+  <text x="709" y="465" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4c1d95">无需每次修改都重写整张 8KB 页</text>
+
+  <rect x="845" y="406" width="242" height="72" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="966" y="427" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5b21b6">Image Layer (物化快照层)</text>
+  <text x="966" y="447" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4c1d95">后台 Compaction 定期合并物化完整</text>
+  <text x="966" y="465" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4c1d95">8KB 基页，截断读放大重放链长度</text>
+
+  <line x1="837" y1="492" x2="837" y2="524" stroke="#475569" stroke-width="2.2" marker-end="url(#arrGray4)"/>
+  <text x="849" y="513" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">不可变 Layer 文件上传归档 / 按需拉取</text>
+
+  <!-- Cloud Object Storage S3 + Copy-on-Write Branching -->
+  <rect x="570" y="528" width="535" height="82" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="837" y="552" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#92400e">
+    云对象存储 (Amazon S3 · 11 个 9 持久性) ── 解锁两大杀手级云原生能力：
+  </text>
+  <text x="837" y="574" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#78350f">
+    ① 秒级 Copy-on-Write 分支（仅记父分支 LSN 指针，零物理拷贝，如 Git branch）
+  </text>
+  <text x="837" y="594" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#78350f">
+    ② 任意时刻 Time-Travel 查询（指定历史 LSN 调用 GetPage@LSN 即刻还原当时快照）
+  </text>
+</svg>
