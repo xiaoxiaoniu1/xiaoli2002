@@ -3,7 +3,7 @@
 [[00-学习路线与求职/00-学习导航|学习总导航]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#建议学习顺序|LLM 与 Agent 学习顺序]] · [[00-学习路线与求职/03-LLM与Agent/07-大模型数据#从两条运行记录开始|07 数据准备]] · [[00-学习路线与求职/03-LLM与Agent/08-推理与部署#本轮部署与推理实验|08 推理验证]] · [[01-课程与知识笔记/05-双栈面试八股库/11-大模型原理与后训练评测面试|11 后训练面试题库]]
 
 > [!NOTE] 本轮只做一条轨迹的概念练习
-> **可以直接做下面的模拟题。** 先查 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#训练与数据|飞书第 3 章与 11.1]]，第 10 章留作面试自测。能区分示范、偏好和奖励就可以跳过。想换成真实案例时，按 [[00-学习路线与求职/03-LLM与Agent/07-大模型数据#从两条运行记录开始|07 的分组方法]] 选一条开发组超时记录。
+> **可以直接做下面的模拟题。** 主读 [[01-课程与知识笔记/02-大模型与Agent/CS336/课程/Lec12-中期训练与后训练对齐(SFT_DPO_RLHF)|CS336 Lec12（SFT/RLHF/DPO）]]、[[01-课程与知识笔记/02-大模型与Agent/CS336/课程/Lec13-推理强化学习(RLVR)与GRPO算法深度解析|Lec13（RLVR/GRPO）]] 与 [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/CMU 11-768/L08-监督微调与轨迹/note|CMU L08 监督微调与轨迹]]；中文速览按需补充 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#训练与数据|飞书第 3 章与 11.1]]。能区分示范、偏好和奖励就可以跳过。想换成真实案例时，按 [[00-学习路线与求职/03-LLM与Agent/07-大模型数据#从两条运行记录开始|07 的分组方法]] 选一条开发组超时记录。
 
 ## 用一次超时学后训练
 
@@ -20,7 +20,7 @@
 
 **选做验证**　模拟推演只用口述。复用真实轨迹时，到 [[02-项目实战笔记/OpsGuard-Agent/00-学习路线与进度#实验记录|OpsGuard 实验记录]] 同一条 `run_id` 下补一条示范、一对偏好、奖励规则和反例判断。注明“概念推演”及人工改写处。固定权重下修改 Skill、提示或评分器，分别记录实际改动，不能据此声称完成微调或 RL 训练。
 
-**按需查阅**　[[01-课程与知识笔记/02-大模型与Agent/CS336/课程/Lec12-中期训练与后训练对齐(SFT_DPO_RLHF)|CS336 Lec12 SFT / RLHF / DPO 推导]] · [[01-课程与知识笔记/02-大模型与Agent/CS336/课程/Lec13-推理强化学习(RLVR)与GRPO算法深度解析|CS336 Lec13 RLVR 与 GRPO / Dr.GRPO]] · [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 5-Alignment-RL/A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战|CS336 A5-02/03 GRPO 与消融实战]] · [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/Stanford CS329Z/09-提示词与权重优化/note|CS329Z P09]] · [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/CMU 11-768/L08-监督微调与轨迹/note|CMU L08 监督微调与轨迹]] · [[01-课程与知识笔记/04-论文精读/04-推理与智能体/12-DeepSeek-R1/DeepSeek-R1|DeepSeek-R1 论文精读]]。算法细节查 [[#从RL基础走到Agentic RL|下表第 1、4 步]]。
+**主读课程与补充**　主读 [[01-课程与知识笔记/02-大模型与Agent/CS336/课程/Lec12-中期训练与后训练对齐(SFT_DPO_RLHF)|CS336 Lec12 SFT / RLHF / DPO 推导]] · [[01-课程与知识笔记/02-大模型与Agent/CS336/课程/Lec13-推理强化学习(RLVR)与GRPO算法深度解析|CS336 Lec13 RLVR 与 GRPO / Dr.GRPO]] · [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/Stanford CS329Z/09-提示词与权重优化/note|CS329Z P09 提示词与权重优化]] · [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/CMU 11-768/L08-监督微调与轨迹/note|CMU L08 监督微调与轨迹]]；实战对照 [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 5-Alignment-RL/A5-02-On-Policy_GRPO全组件实现与双卡权重同步训练实战|CS336 A5-02/03 GRPO 与消融实战]] 与 [[01-课程与知识笔记/04-论文精读/04-推理与智能体/12-DeepSeek-R1/DeepSeek-R1|DeepSeek-R1 论文精读]]；飞书按需补充 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#训练与数据|第 3 章与 11.1]]。算法细节查 [[#从RL基础走到Agentic RL|下表第 1、4 步]]。
 
 ## 原材料各自怎么用
 
@@ -34,7 +34,7 @@
 
 | 步骤 | 具体文字／代码入口 | 学什么、怎样验收 |
 | --- | --- | --- |
-| 0 训练基础 | [[00-学习路线与求职/03-LLM与Agent/03-LLM原理与多模态#大模型原理与多模态底座（飞书「大模型研习社」主读 × CS336 2026 春季重写讲义点查）\|模型基础自测]]。先查飞书原文，需核对实现再看 [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 1-Basics/A1-03-损失函数、AdamW优化器与训练循环实战\|CS336 A1-03]] | Tensor、梯度、交叉熵、tokenizer、batch、优化器；找出参数更新发生在哪里 |
+| 0 训练基础 | [[00-学习路线与求职/03-LLM与Agent/03-LLM原理与多模态#大模型原理与多模态底座（CS336 2026 春季教材主读 × 飞书按需补充）\|CS336 模型基础主线]] 与 [[01-课程与知识笔记/02-大模型与Agent/CS336/作业/Assignment 1-Basics/A1-03-损失函数、AdamW优化器与训练循环实战\|CS336 A1-03]]（飞书按需补充） | Tensor、梯度、交叉熵、tokenizer、batch、优化器；找出参数更新发生在哪里 |
 | 1 轨迹与SFT | 现有SFT/RL笔记第3—5节；[LLaMA-Factory文档](https://llamafactory.readthedocs.io/en/latest/)中Data Preparation、SFT、保存与推理 | system／user／assistant／tool、chat template、EOS、截断、assistant loss mask、LoRA；手工检查一条渲染与标签，小样本拟合后做真实任务评测 |
 | 2 RL基本概念 | [赵世钰教材／PPT](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)基本概念／Bellman／策略梯度主题；[动手学RL](https://hrl.boyuai.com/chapter/)第3／4／5章 | 状态、动作、奖励、回报、策略、V／Q与Bellman；手算一次更新，跟一个Q-learning小例子理解采样与更新 |
 | 3 策略梯度到PPO | 《动手学RL》第9／10／12章；赵世钰策略梯度／Actor-Critic相关小节 | REINFORCE、优势、critic、重要性采样、PPO概率比与clip、KL；找到采样动作、logprob、reward、backward与optimizer.step |
@@ -55,7 +55,7 @@ RL的loss不要求像监督学习一样单调下降。reward上涨需配合独�
 
 ## 需要训练时如何选方案
 
-业务 SFT 可参考 LLaMA-Factory，RL 可参考 veRL。模型原理沿用 05 的飞书入口，CS336 查实现，DIY-LLM 按需查阅。MiniMind 的 DPO trainer 可作为第 4 步的选读实现。若后续要跑独立玩具例子，固定示例版本与环境。
+业务 SFT 可参考 LLaMA-Factory，RL 可参考 veRL。模型原理主线沿用 CS336 讲义与 A1/A5 实现，飞书与 DIY-LLM 按需补充。MiniMind 的 DPO trainer 可作为第 4 步的选读实现。若后续要跑独立玩具例子，固定示例版本与环境。
 
 Search-R1是搜索交互训练参考工程，veRL是训练框架，两者不同；当前不要求另外复现Search-R1、ART、Open-R1、Agent Lightning、verl-agent、RAGEN、SDAR、SEED全部仓库。后续研究长期记忆或训推解耦时，按训练总路线选一个对应机制。
 

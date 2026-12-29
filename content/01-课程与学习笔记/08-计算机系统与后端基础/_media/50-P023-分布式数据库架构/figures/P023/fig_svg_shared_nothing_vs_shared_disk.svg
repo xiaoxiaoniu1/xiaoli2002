@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 680" width="1160" height="680">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13.5px; fill: #475569; }
+      .col-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 17px; font-weight: 700; }
+      .step-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12.5px; fill: #334155; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; fill: #475569; }
+      .code { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; font-weight: 600; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="680" rx="14" fill="#f8fafc"/>
+  <text x="580" y="38" text-anchor="middle" class="title">Shared Nothing vs Shared Disk（存算分离）：路由、扩容与写一致性演进对比</text>
+  <text x="580" y="60" text-anchor="middle" class="subtitle">据 CMU 15-445 第 22 讲课堂例子重绘（00:18:20–00:28:25）｜对比两种主流分布式架构在三种高频操作下的系统状态变化</text>
+
+  <!-- LEFT COLUMN: SHARED NOTHING -->
+  <rect x="24" y="78" width="544" height="580" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.8"/>
+  <rect x="24" y="78" width="544" height="44" rx="12" fill="#eff6ff"/>
+  <rect x="24" y="108" width="544" height="14" fill="#eff6ff"/>
+  <text x="44" y="106" class="col-title" fill="#1d4ed8">Shared Nothing（无共享架构）</text>
+  <text x="550" y="105" text-anchor="end" class="small" fill="#3b82f6">CockroachDB / TiKV / Cassandra</text>
+
+  <!-- Step 1 Left -->
+  <rect x="42" y="136" width="508" height="148" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="54" y="146" width="56" height="22" rx="4" fill="#2563eb"/>
+  <text x="82" y="161" text-anchor="middle" class="badge">阶段 1</text>
+  <text x="120" y="162" class="step-title">跨分片读取：Get ID=200（节点间二次转发）</text>
+
+  <rect x="56" y="182" width="84" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="98" y="201" text-anchor="middle" class="code" fill="#1e3a8a">App</text>
+  <text x="98" y="217" text-anchor="middle" class="small">Get ID=200</text>
+
+  <rect x="196" y="182" width="136" height="52" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="264" y="201" text-anchor="middle" class="code" fill="#0f172a">Node P1 (本地盘)</text>
+  <text x="264" y="218" text-anchor="middle" class="small">仅存 ID: 1–150</text>
+  <text x="264" y="230" text-anchor="middle" class="small" fill="#2563eb">查 Catalog → 找 P2</text>
+
+  <rect x="392" y="182" width="144" height="52" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="464" y="201" text-anchor="middle" class="code" fill="#065f46">Node P2 (本地盘)</text>
+  <text x="464" y="218" text-anchor="middle" class="small">存 ID: 151–300</text>
+  <text x="464" y="230" text-anchor="middle" class="small" fill="#059669">命中 ID=200 返回</text>
+
+  <line x1="140" y1="204" x2="192" y2="204" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="166" y="196" text-anchor="middle" class="small">① 请求</text>
+  <line x1="332" y1="204" x2="388" y2="204" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="360" y="196" text-anchor="middle" class="small">② 转发</text>
+  <text x="56" y="266" class="body">单分片查询极快（本地直读），但请求落错节点或跨分片 Join 需经网络转发。</text>
+
+  <!-- Step 2 Left -->
+  <rect x="42" y="298" width="508" height="196" rx="9" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.4"/>
+  <rect x="54" y="308" width="56" height="22" rx="4" fill="#ea580c"/>
+  <text x="82" y="323" text-anchor="middle" class="badge">阶段 2</text>
+  <text x="120" y="324" class="step-title">扩容加节点 P3：物理数据迁移 + 元数据非原子陷阱</text>
+
+  <rect x="56" y="344" width="128" height="46" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="120" y="363" text-anchor="middle" class="code" fill="#0f172a">P1: 1–100</text>
+  <text x="120" y="380" text-anchor="middle" class="small" fill="#dc2626">迁出 101–150 →</text>
+
+  <rect x="232" y="344" width="128" height="46" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="296" y="363" text-anchor="middle" class="code" fill="#9a3412">新节点 P3</text>
+  <text x="296" y="380" text-anchor="middle" class="small" fill="#9a3412">接管 101–200</text>
+
+  <rect x="408" y="344" width="128" height="46" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="472" y="363" text-anchor="middle" class="code" fill="#0f172a">P2: 201–300</text>
+  <text x="472" y="380" text-anchor="middle" class="small" fill="#dc2626">← 迁出 151–200</text>
+
+  <line x1="184" y1="367" x2="228" y2="367" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="408" y1="367" x2="364" y2="367" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+
+  <rect x="56" y="404" width="480" height="76" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="5,3"/>
+  <text x="70" y="424" class="step-title" fill="#991b1b">经典故障（如早期 MongoDB 自动扩缩容缺陷）：</text>
+  <text x="70" y="445" class="body" fill="#7f1d1d">① 物理磁盘拷贝 GB/TB 级数据占满网络与磁盘 I/O；</text>
+  <text x="70" y="466" class="body" fill="#7f1d1d">② 若 Catalog 更新非原子，查询 ID=101 仍被路由到旧节点 P1 却读不到数据！</text>
+
+  <!-- Step 3 Left -->
+  <rect x="42" y="508" width="508" height="134" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="54" y="518" width="56" height="22" rx="4" fill="#334155"/>
+  <text x="82" y="533" text-anchor="middle" class="badge">总结</text>
+  <text x="120" y="534" class="step-title">Shared Nothing 架构权衡</text>
+  <text x="58" y="562" class="body">• <tspan font-weight="700" fill="#15803d">优势：</tspan>计算紧贴本地磁盘，无共享硬件争用，峰值性能与硬件效率极高。</text>
+  <text x="58" y="586" class="body">• <tspan font-weight="700" fill="#b91c1c">代价：</tspan>算力与存储强绑定，无法空闲关机（关机即丢分片），扩容须重平衡。</text>
+  <text x="58" y="610" class="body">• <tspan font-weight="700" fill="#1d4ed8">写一致性：</tspan>跨分片事务与多副本同步须依赖复杂分布式事务与共识协议。</text>
+
+  <!-- RIGHT COLUMN: SHARED DISK -->
+  <rect x="592" y="78" width="544" height="580" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+  <rect x="592" y="78" width="544" height="44" rx="12" fill="#f0fdfa"/>
+  <rect x="592" y="108" width="544" height="14" fill="#f0fdfa"/>
+  <text x="612" y="106" class="col-title" fill="#0f766e">Shared Disk（存算分离架构）</text>
+  <text x="1118" y="105" text-anchor="end" class="small" fill="#0d9488">Snowflake / Aurora / Neon</text>
+
+  <!-- Step 1 Right -->
+  <rect x="610" y="136" width="508" height="148" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="622" y="146" width="56" height="22" rx="4" fill="#0d9488"/>
+  <text x="650" y="161" text-anchor="middle" class="badge">阶段 1</text>
+  <text x="688" y="162" class="step-title">读取与逻辑分区缓存：Get ID=101 → 拉取 Page XYZ</text>
+
+  <rect x="624" y="182" width="136" height="46" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
+  <text x="692" y="201" text-anchor="middle" class="code" fill="#115e59">Compute Node 1</text>
+  <text x="692" y="218" text-anchor="middle" class="small">逻辑认领 1–150 + 缓存</text>
+
+  <rect x="812" y="182" width="132" height="46" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="878" y="201" text-anchor="middle" class="code" fill="#334155">Compute Node 2</text>
+  <text x="878" y="218" text-anchor="middle" class="small">逻辑认领 151–300</text>
+
+  <rect x="978" y="182" width="126" height="46" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="1041" y="201" text-anchor="middle" class="code" fill="#0369a1">共享存储 (S3)</text>
+  <text x="1041" y="218" text-anchor="middle" class="small">Page XYZ (ID=101)</text>
+
+  <path d="M 760 205 Q 870 248 974 210" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="866" y="246" text-anchor="middle" class="small" fill="#0f766e">经高速网络按需拉取 Page XYZ 进本地 RAM/NVMe 缓存</text>
+  <text x="624" y="268" class="body">所有计算节点都能直读共享盘；加“逻辑分区”是为提高缓存命中率并省 S3 读费。</text>
+
+  <!-- Step 2 Right -->
+  <rect x="610" y="298" width="508" height="196" rx="9" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.4"/>
+  <rect x="622" y="308" width="56" height="22" rx="4" fill="#16a34a"/>
+  <text x="650" y="323" text-anchor="middle" class="badge">阶段 2</text>
+  <text x="688" y="324" class="step-title">秒级零拷贝扩容 &amp; 写更新引发的缓存失效挑战</text>
+
+  <rect x="624" y="344" width="142" height="48" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="695" y="363" text-anchor="middle" class="code" fill="#166534">Node 1: Update 101</text>
+  <text x="695" y="381" text-anchor="middle" class="small">写新页 Page ABC</text>
+
+  <rect x="814" y="344" width="114" height="48" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="871" y="363" text-anchor="middle" class="code" fill="#0369a1">共享存储</text>
+  <text x="871" y="381" text-anchor="middle" class="small">写入 Page ABC</text>
+
+  <rect x="974" y="344" width="130" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1039" y="363" text-anchor="middle" class="code" fill="#92400e">Node 2 / P3</text>
+  <text x="1039" y="381" text-anchor="middle" class="small" fill="#b45309">旧缓存 Page XYZ 失效!</text>
+
+  <line x1="766" y1="368" x2="810" y2="368" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="928" y1="368" x2="970" y2="368" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-amber)"/>
+
+  <rect x="624" y="404" width="480" height="76" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="638" y="424" class="step-title" fill="#166534">扩容零拷贝 vs 写缓存一致性代价：</text>
+  <text x="638" y="445" class="body">① 加减计算节点（如 P3）仅改 Catalog 归属，<tspan font-weight="700" fill="#15803d">零数据迁移</tspan>，支持 Serverless 停机；</text>
+  <text x="638" y="466" class="body">② 各节点私有缓存易过期，写后须靠<tspan font-weight="700" fill="#b45309">广播 / Catalog 脏标记 / Gossip</tspan> 失效。</text>
+
+  <!-- Step 3 Right -->
+  <rect x="610" y="508" width="508" height="134" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="622" y="518" width="56" height="22" rx="4" fill="#334155"/>
+  <text x="650" y="533" text-anchor="middle" class="badge">总结</text>
+  <text x="688" y="534" class="step-title">Shared Disk 架构权衡（云原生逆袭主线）</text>
+  <text x="626" y="562" class="body">• <tspan font-weight="700" fill="#15803d">优势：</tspan>计算与存储独立弹性伸缩，容忍计算节点宕机，天然对接 S3 数据湖。</text>
+  <text x="626" y="586" class="body">• <tspan font-weight="700" fill="#b91c1c">代价：</tspan>依赖高速网络与云存储吞吐；多写场景需协调本地缓存一致性与锁。</text>
+  <text x="626" y="610" class="body">• <tspan font-weight="700" fill="#0f766e">工程转折：</tspan>1980s 受限于硬件，近十年借 S3 外包“共享盘”难题成为云数据库主流。</text>
+</svg>

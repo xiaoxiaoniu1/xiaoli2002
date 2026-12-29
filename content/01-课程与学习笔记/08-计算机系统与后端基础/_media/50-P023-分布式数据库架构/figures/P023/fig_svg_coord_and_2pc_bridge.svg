@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" height="640">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .sec-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .box-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11px; fill: #475569; }
+      .code { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; font-weight: 700; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="m-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="640" rx="14" fill="#f8fafc"/>
+  <text x="580" y="36" text-anchor="middle" class="title">分布式事务协调模式、跨节点 2PL 死锁与 2PC 原子提交阻塞痛点</text>
+  <text x="580" y="57" text-anchor="middle" class="subtitle">上半部据课堂协调拓扑重绘（00:54:47–00:59:45）｜下半部对比本讲 2PL 死锁（01:05:00）与下讲 P024 两阶段提交（2PC）延伸衔接</text>
+
+  <!-- TOP HALF: 3 COORDINATION PATTERNS -->
+  <!-- Card 1: Centralized -->
+  <rect x="24" y="76" width="356" height="222" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <rect x="24" y="76" width="356" height="34" rx="10" fill="#eff6ff"/>
+  <rect x="24" y="98" width="356" height="12" fill="#eff6ff"/>
+  <text x="40" y="98" class="sec-title" fill="#1d4ed8">1. Centralized 协调者（全局锁表）</text>
+
+  <rect x="44" y="126" width="84" height="34" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="86" y="147" text-anchor="middle" class="code" fill="#1e3a8a">App Server</text>
+  <rect x="246" y="126" width="114" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="303" y="147" text-anchor="middle" class="code" fill="#92400e">Coordinator</text>
+  <line x1="128" y1="143" x2="242" y2="143" stroke="#2563eb" stroke-width="1.8" marker-end="url(#m-blue)"/>
+  <text x="185" y="136" text-anchor="middle" class="small">Lock / Commit</text>
+
+  <rect x="64" y="196" width="96" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="112" y="215" text-anchor="middle" class="code" fill="#334155">Partition 1</text>
+  <rect x="216" y="196" width="96" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="264" y="215" text-anchor="middle" class="code" fill="#334155">Partition 2</text>
+  <line x1="86" y1="160" x2="108" y2="192" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m-blue)"/>
+  <line x1="100" y1="160" x2="242" y2="194" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m-blue)"/>
+  <text x="40" y="254" class="body">• Coordinator 仅管锁许可；App 直连各分片执行。</text>
+  <text x="40" y="276" class="body">• 全局视图清晰，但协调者易成单点故障与瓶颈。</text>
+
+  <!-- Card 2: Middleware -->
+  <rect x="402" y="76" width="356" height="222" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5"/>
+  <rect x="402" y="76" width="356" height="34" rx="10" fill="#f5f3ff"/>
+  <rect x="402" y="98" width="356" height="12" fill="#f5f3ff"/>
+  <text x="418" y="98" class="sec-title" fill="#6d28d9">2. Middleware 代理层（透明路由+锁）</text>
+
+  <rect x="424" y="126" width="84" height="34" rx="6" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="466" y="147" text-anchor="middle" class="code" fill="#5b21b6">App Server</text>
+  <rect x="576" y="126" width="154" height="34" rx="6" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="653" y="147" text-anchor="middle" class="code" fill="#4c1d95">Middleware Proxy</text>
+  <line x1="508" y1="143" x2="572" y2="143" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#m-purple)"/>
+
+  <rect x="486" y="196" width="96" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="534" y="215" text-anchor="middle" class="code" fill="#334155">Partition 1</text>
+  <rect x="630" y="196" width="96" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="678" y="215" text-anchor="middle" class="code" fill="#334155">Partition 2</text>
+  <line x1="635" y1="160" x2="544" y2="193" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m-purple)"/>
+  <line x1="665" y1="160" x2="676" y2="193" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m-purple)"/>
+  <text x="418" y="254" class="body">• 代理层兼管锁表与全部数据转发（应用无感知）。</text>
+  <text x="418" y="276" class="body">• 代表：TP Monitor、早年 Facebook MySQL 分库。</text>
+
+  <!-- Card 3: Decentralized -->
+  <rect x="780" y="76" width="356" height="222" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <rect x="780" y="76" width="356" height="34" rx="10" fill="#f0fdfa"/>
+  <rect x="780" y="98" width="356" height="12" fill="#f0fdfa"/>
+  <text x="796" y="98" class="sec-title" fill="#0f766e">3. Decentralized 去中心（动态 Leader）</text>
+
+  <rect x="796" y="126" width="80" height="34" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
+  <text x="836" y="147" text-anchor="middle" class="code" fill="#115e59">App</text>
+  <rect x="972" y="126" width="142" height="34" rx="6" fill="#99f6e4" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="1043" y="147" text-anchor="middle" class="code" fill="#134e4a">P1 (Txn Leader)</text>
+  <line x1="876" y1="143" x2="968" y2="143" stroke="#0d9488" stroke-width="1.8" marker-end="url(#m-teal)"/>
+  <text x="922" y="135" text-anchor="middle" class="small">Begin / Commit</text>
+
+  <rect x="846" y="196" width="96" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="894" y="215" text-anchor="middle" class="code" fill="#334155">Partition 2</text>
+  <rect x="996" y="196" width="96" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="1044" y="215" text-anchor="middle" class="code" fill="#334155">Partition 3</text>
+  <line x1="1015" y1="160" x2="906" y2="193" stroke="#0d9488" stroke-width="1.6" marker-end="url(#m-teal)"/>
+  <line x1="1040" y1="160" x2="1044" y2="193" stroke="#0d9488" stroke-width="1.6" marker-end="url(#m-teal)"/>
+  <text x="796" y="254" class="body">• 首个命中的分片任该事务 Leader，消除中心单点。</text>
+  <text x="796" y="276" class="body">• 工业界常走 Hybrid：定期选举协调节点或按分片路由。</text>
+
+  <!-- BOTTOM LEFT: DISTRIBUTED 2PL DEADLOCK -->
+  <rect x="24" y="318" width="544" height="302" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.6"/>
+  <rect x="24" y="318" width="544" height="36" rx="12" fill="#fef2f2"/>
+  <rect x="24" y="342" width="544" height="12" fill="#fef2f2"/>
+  <text x="42" y="342" class="sec-title" fill="#b91c1c">本讲终点：Distributed 2PL 跨节点隐蔽死锁（01:05:00）</text>
+
+  <rect x="48" y="372" width="126" height="44" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="111" y="391" text-anchor="middle" class="code" fill="#991b1b">Txn T1 (左应用)</text>
+  <text x="111" y="408" text-anchor="middle" class="small">持锁 A，请求锁 B</text>
+
+  <rect x="418" y="372" width="126" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="481" y="391" text-anchor="middle" class="code" fill="#1e3a8a">Txn T2 (右应用)</text>
+  <text x="481" y="408" text-anchor="middle" class="small">持锁 B，请求锁 A</text>
+
+  <rect x="74" y="468" width="134" height="48" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="141" y="488" text-anchor="middle" class="code" fill="#0f172a">Node 1 (存 A)</text>
+  <text x="141" y="506" text-anchor="middle" class="small" fill="#dc2626">🔒 T1 占写锁 A</text>
+
+  <rect x="384" y="468" width="134" height="48" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="451" y="488" text-anchor="middle" class="code" fill="#0f172a">Node 2 (存 B)</text>
+  <text x="451" y="506" text-anchor="middle" class="small" fill="#2563eb">🔒 T2 占写锁 B</text>
+
+  <!-- Cross arrows -->
+  <line x1="174" y1="406" x2="380" y2="478" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#m-red)"/>
+  <line x1="418" y1="406" x2="212" y2="478" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#m-blue)"/>
+
+  <rect x="234" y="422" width="124" height="32" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="296" y="442" text-anchor="middle" class="code" fill="#991b1b">全局环 T1 ⇄ T2</text>
+
+  <rect x="44" y="534" width="504" height="70" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="58" y="554" class="body" fill="#881337">• <tspan font-weight="700">局部盲区：</tspan>Node 1 只看到 T2 等 T1，Node 2 只看到 T1 等 T2，单机均无环！</text>
+  <text x="58" y="575" class="body" fill="#881337">• <tspan font-weight="700">全局代价：</tspan>跨网拼装 Waits-For Graph 延迟极高，叠加节点宕机与时钟偏移</text>
+  <text x="58" y="594" class="body" fill="#881337">  （Clock Skew）后，分布式死锁检测与原子提交成为下一讲的核心命题。</text>
+
+  <!-- BOTTOM RIGHT: 2PC BRIDGE TO P024 -->
+  <rect x="592" y="318" width="544" height="302" rx="12" fill="#ffffff" stroke="#fde68a" stroke-width="1.6"/>
+  <rect x="592" y="318" width="544" height="36" rx="12" fill="#fffbeb"/>
+  <rect x="592" y="342" width="544" height="12" fill="#fffbeb"/>
+  <text x="610" y="342" class="sec-title" fill="#b45309">延伸衔接 P024：原子提交 2PC 与协调者崩溃阻塞痛点</text>
+
+  <!-- Lifelines -->
+  <rect x="626" y="368" width="120" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <text x="686" y="386" text-anchor="middle" class="code" fill="#92400e">Coordinator</text>
+  <line x1="686" y1="396" x2="686" y2="520" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+  <rect x="822" y="368" width="110" height="28" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="877" y="386" text-anchor="middle" class="code" fill="#0369a1">Node 1 (A)</text>
+  <line x1="877" y1="396" x2="877" y2="520" stroke="#0284c7" stroke-width="1.8"/>
+
+  <rect x="988" y="368" width="110" height="28" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="1043" y="386" text-anchor="middle" class="code" fill="#0369a1">Node 2 (B)</text>
+  <line x1="1043" y1="396" x2="1043" y2="520" stroke="#0284c7" stroke-width="1.8"/>
+
+  <!-- Phase 1 Prepare -->
+  <line x1="686" y1="416" x2="872" y2="416" stroke="#2563eb" stroke-width="1.8" marker-end="url(#m-blue)"/>
+  <line x1="686" y1="424" x2="1038" y2="424" stroke="#2563eb" stroke-width="1.8" marker-end="url(#m-blue)"/>
+  <text x="780" y="411" text-anchor="middle" class="small" fill="#1d4ed8">Phase 1: Prepare?</text>
+
+  <!-- Vote OK -->
+  <line x1="877" y1="446" x2="691" y2="446" stroke="#0d9488" stroke-width="1.8" marker-end="url(#m-teal)"/>
+  <line x1="1043" y1="454" x2="691" y2="454" stroke="#0d9488" stroke-width="1.8" marker-end="url(#m-teal)"/>
+  <text x="780" y="442" text-anchor="middle" class="small" fill="#0f766e">Vote OK (已落盘持锁)</text>
+
+  <!-- Coordinator Crash -->
+  <rect x="622" y="468" width="128" height="30" rx="5" fill="#dc2626"/>
+  <text x="686" y="487" text-anchor="middle" class="badge">✖ 协调者在此宕机！</text>
+
+  <!-- Blocking Window -->
+  <rect x="800" y="464" width="316" height="46" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5,3"/>
+  <text x="958" y="483" text-anchor="middle" class="code" fill="#991b1b">In-Doubt 阻塞窗口（死等）</text>
+  <text x="958" y="501" text-anchor="middle" class="small" fill="#7f1d1d">已投 OK 不知决议：不敢提交也不敢回滚，锁持续阻塞</text>
+
+  <rect x="612" y="534" width="504" height="70" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="626" y="554" class="body" fill="#78350f">• <tspan font-weight="700">为什么 2PC 会阻塞：</tspan>参与者投完 OK 后交出决定权；协调者宕机时，参与者</text>
+  <text x="626" y="575" class="body" fill="#78350f">  既可能因另一节点投 Abort 而需回滚，也可能协调者已记 Commit 而须提交。</text>
+  <text x="626" y="594" class="body" fill="#78350f">• <tspan font-weight="700">预告 P024：</tspan>下讲引入 2PC 日志恢复与 Paxos/Raft 多副本共识消除单点阻塞。</text>
+</svg>

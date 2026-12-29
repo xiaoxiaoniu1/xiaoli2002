@@ -1,6 +1,6 @@
 # AI Agent 架构、上下文工程与 Hybrid RAG：面试问答
 
-[[01-课程与知识笔记/05-双栈面试八股库/00-从这里开始|返回题目入口]] · [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#检索与评估|飞书主教材]] · 补充查阅 `JavaGuide/docs/ai/` 与 [[00-学习路线与求职/03-LLM与Agent/04-Agent系统与工程#课程资料|CS329Z × CMU 11-768 课程笔记]]，对照 `OmniDesk`、`OpsGuard-Agent`、`PulseFeed`、`WSDM 2027` 源码。
+[[01-课程与知识笔记/05-双栈面试八股库/00-从这里开始|返回题目入口]] · 主读 [[01-课程与知识笔记/02-大模型与Agent/Agent/CS329Z × CMU 11-768/00-双课总体知识地图|CS329Z × CMU 11-768 双课地图]] 与 [[00-学习路线与求职/03-LLM与Agent/04-Agent系统与工程#十二个主题怎么选|Agent 12 主题]] · 补充查阅 [[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#检索与评估|飞书补充]] 与 `JavaGuide/docs/ai/`，对照 `OmniDesk`、`OpsGuard-Agent`、`PulseFeed`、`WSDM 2027` 源码。
 
 ## 1. Workflow、ReAct Loop 与 `LangGraph` 状态图怎么选？为什么不能所有请求都走重型 Agent？
 
