@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .sec { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .label { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .mono { font-family: "SF Mono", "Menlo", "Consolas", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .mono-sm { font-family: "SF Mono", "Menlo", "Consolas", monospace; font-size: 12px; font-weight: 600; fill: #334155; }
+      .bit-lbl { font-family: "SF Mono", "Menlo", "Consolas", monospace; font-size: 11px; fill: #64748b; }
+      .tag { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" rx="14" fill="#f8fafc"/>
+  <text x="600" y="36" text-anchor="middle" class="title">x86-64 16 个整数寄存器嵌套别名体系与低位写入规则</text>
+
+  <!-- Legend -->
+  <rect x="44" y="52" width="1112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="64" y="61" width="16" height="16" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="86" y="74" class="sub">栈指针（专用：%rsp）</text>
+  <rect x="242" y="61" width="16" height="16" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="264" y="74" class="sub">返回值（%rax）</text>
+  <rect x="394" y="61" width="16" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="416" y="74" class="sub">前 6 个整数参数（%rdi, %rsi, %rdx, %rcx, %r8, %r9）</text>
+  <rect x="760" y="61" width="16" height="16" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="782" y="74" class="sub">其他通用 / 被调用者或调用者保存寄存器</text>
+
+  <!-- Column headers -->
+  <text x="50" y="112" class="sec">左栏：8 个历史命名寄存器（沿袭 8086 → IA32）</text>
+  <text x="624" y="112" class="sec">右栏：8 个 x86-64 新增数字寄存器（统一后缀 d/w/b）</text>
+
+  <!-- Bit scale markers Left -->
+  <text x="50" y="132" class="bit-lbl">位 63</text>
+  <text x="234" y="132" class="bit-lbl">位 31</text>
+  <text x="328" y="132" class="bit-lbl">位 15</text>
+  <text x="384" y="132" class="bit-lbl">位 7</text>
+  <text x="422" y="132" class="bit-lbl">0</text>
+  <text x="448" y="132" class="bit-lbl">典型角色</text>
+
+  <!-- Bit scale markers Right -->
+  <text x="624" y="132" class="bit-lbl">位 63</text>
+  <text x="808" y="132" class="bit-lbl">位 31</text>
+  <text x="902" y="132" class="bit-lbl">位 15</text>
+  <text x="958" y="132" class="bit-lbl">位 7</text>
+  <text x="996" y="132" class="bit-lbl">0</text>
+  <text x="1022" y="132" class="bit-lbl">典型角色</text>
+
+  <!-- ==================== LEFT 8 REGISTERS ==================== -->
+  <!-- Row 1: rax -->
+  <g transform="translate(50,140)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#86efac" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%rax</text>
+    <text x="196" y="23" class="mono-sm">%eax</text>
+    <text x="288" y="22" class="mono-sm">%ax</text>
+    <text x="342" y="22" class="mono-sm">%al</text>
+    <text x="398" y="23" class="tag" fill="#15803d">返回值 / 累加器</text>
+  </g>
+  <!-- Row 2: rbx -->
+  <g transform="translate(50,184)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%rbx</text>
+    <text x="196" y="23" class="mono-sm">%ebx</text>
+    <text x="288" y="22" class="mono-sm">%bx</text>
+    <text x="342" y="22" class="mono-sm">%bl</text>
+    <text x="398" y="23" class="sub">被调用者保存</text>
+  </g>
+  <!-- Row 3: rcx -->
+  <g transform="translate(50,228)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#93c5fd" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%rcx</text>
+    <text x="196" y="23" class="mono-sm">%ecx</text>
+    <text x="288" y="22" class="mono-sm">%cx</text>
+    <text x="342" y="22" class="mono-sm">%cl</text>
+    <text x="398" y="23" class="tag" fill="#1d4ed8">第 4 个参数</text>
+  </g>
+  <!-- Row 4: rdx -->
+  <g transform="translate(50,272)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#93c5fd" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%rdx</text>
+    <text x="196" y="23" class="mono-sm">%edx</text>
+    <text x="288" y="22" class="mono-sm">%dx</text>
+    <text x="342" y="22" class="mono-sm">%dl</text>
+    <text x="398" y="23" class="tag" fill="#1d4ed8">第 3 个参数</text>
+  </g>
+  <!-- Row 5: rsi -->
+  <g transform="translate(50,316)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#93c5fd" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%rsi</text>
+    <text x="196" y="23" class="mono-sm">%esi</text>
+    <text x="288" y="22" class="mono-sm">%si</text>
+    <text x="340" y="22" class="mono-sm">%sil</text>
+    <text x="398" y="23" class="tag" fill="#1d4ed8">第 2 个参数</text>
+  </g>
+  <!-- Row 6: rdi -->
+  <g transform="translate(50,360)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#93c5fd" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%rdi</text>
+    <text x="196" y="23" class="mono-sm">%edi</text>
+    <text x="288" y="22" class="mono-sm">%di</text>
+    <text x="340" y="22" class="mono-sm">%dil</text>
+    <text x="398" y="23" class="tag" fill="#1d4ed8">第 1 个参数</text>
+  </g>
+  <!-- Row 7: rsp -->
+  <g transform="translate(50,404)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.8"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#fca5a5" stroke-width="1"/>
+    <text x="14" y="23" class="mono" fill="#b91c1c">%rsp</text>
+    <text x="196" y="23" class="mono-sm" fill="#b91c1c">%esp</text>
+    <text x="288" y="22" class="mono-sm">%sp</text>
+    <text x="340" y="22" class="mono-sm">%spl</text>
+    <text x="398" y="23" class="tag" fill="#dc2626">栈指针（专用！）</text>
+  </g>
+  <!-- Row 8: rbp -->
+  <g transform="translate(50,448)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%rbp</text>
+    <text x="196" y="23" class="mono-sm">%ebp</text>
+    <text x="288" y="22" class="mono-sm">%bp</text>
+    <text x="340" y="22" class="mono-sm">%bpl</text>
+    <text x="398" y="23" class="sub">帧指针（多已通用化）</text>
+  </g>
+
+  <!-- ==================== RIGHT 8 REGISTERS ==================== -->
+  <!-- Row 1: r8 -->
+  <g transform="translate(624,140)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#93c5fd" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%r8</text>
+    <text x="196" y="23" class="mono-sm">%r8d</text>
+    <text x="286" y="22" class="mono-sm">%r8w</text>
+    <text x="340" y="22" class="mono-sm">%r8b</text>
+    <text x="398" y="23" class="tag" fill="#1d4ed8">第 5 个参数</text>
+  </g>
+  <!-- Row 2: r9 -->
+  <g transform="translate(624,184)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#93c5fd" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%r9</text>
+    <text x="196" y="23" class="mono-sm">%r9d</text>
+    <text x="286" y="22" class="mono-sm">%r9w</text>
+    <text x="340" y="22" class="mono-sm">%r9b</text>
+    <text x="398" y="23" class="tag" fill="#1d4ed8">第 6 个参数</text>
+  </g>
+  <!-- Row 3: r10 -->
+  <g transform="translate(624,228)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%r10</text>
+    <text x="196" y="23" class="mono-sm">%r10d</text>
+    <text x="284" y="22" class="mono-sm">%r10w</text>
+    <text x="338" y="22" class="mono-sm">%r10b</text>
+    <text x="398" y="23" class="sub">调用者保存</text>
+  </g>
+  <!-- Row 4: r11 -->
+  <g transform="translate(624,272)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%r11</text>
+    <text x="196" y="23" class="mono-sm">%r11d</text>
+    <text x="284" y="22" class="mono-sm">%r11w</text>
+    <text x="338" y="22" class="mono-sm">%r11b</text>
+    <text x="398" y="23" class="sub">调用者保存</text>
+  </g>
+  <!-- Row 5: r12 -->
+  <g transform="translate(624,316)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%r12</text>
+    <text x="196" y="23" class="mono-sm">%r12d</text>
+    <text x="284" y="22" class="mono-sm">%r12w</text>
+    <text x="338" y="22" class="mono-sm">%r12b</text>
+    <text x="398" y="23" class="sub">被调用者保存</text>
+  </g>
+  <!-- Row 6: r13 -->
+  <g transform="translate(624,360)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%r13</text>
+    <text x="196" y="23" class="mono-sm">%r13d</text>
+    <text x="284" y="22" class="mono-sm">%r13w</text>
+    <text x="338" y="22" class="mono-sm">%r13b</text>
+    <text x="398" y="23" class="sub">被调用者保存</text>
+  </g>
+  <!-- Row 7: r14 -->
+  <g transform="translate(624,404)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%r14</text>
+    <text x="196" y="23" class="mono-sm">%r14d</text>
+    <text x="284" y="22" class="mono-sm">%r14w</text>
+    <text x="338" y="22" class="mono-sm">%r14b</text>
+    <text x="398" y="23" class="sub">被调用者保存</text>
+  </g>
+  <!-- Row 8: r15 -->
+  <g transform="translate(624,448)">
+    <rect x="0" y="0" width="386" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <rect x="184" y="3" width="199" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="278" y="6" width="102" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="334" y1="6" x2="334" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="23" class="mono">%r15</text>
+    <text x="196" y="23" class="mono-sm">%r15d</text>
+    <text x="284" y="22" class="mono-sm">%r15w</text>
+    <text x="338" y="22" class="mono-sm">%r15b</text>
+    <text x="398" y="23" class="sub">被调用者保存</text>
+  </g>
+
+  <!-- ==================== BOTTOM PANEL: Partial Register Write Rule ==================== -->
+  <rect x="44" y="504" width="1112" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="44" y="504" width="1112" height="34" rx="12" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="44" y="526" width="1112" height="12" fill="#fef3c7"/>
+  <line x1="44" y1="538" x2="1156" y2="538" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="64" y="527" class="sec" fill="#92400e">核心硬规则（补充示意）：写入低位子寄存器时，高位的不同命运（假设初值 %rax = 0xAABBCCDD_11223344）</text>
+
+  <!-- Case 1: 32-bit write -->
+  <rect x="64" y="552" width="524" height="132" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="80" y="575" class="label" fill="#1d4ed8">① 写入 32 位寄存器：movl $0x55667788, %eax</text>
+  <text x="80" y="596" class="sub">x86-64 强制将高 32 位全部清零（消除部分寄存器依赖，天然零扩展）</text>
+
+  <rect x="80" y="610" width="244" height="38" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="202" y="634" text-anchor="middle" class="mono" fill="#1d4ed8">0x00000000（自动清零！）</text>
+  <rect x="324" y="610" width="244" height="38" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="446" y="634" text-anchor="middle" class="mono" fill="#166534">0x55667788（新写入）</text>
+  <text x="202" y="668" text-anchor="middle" class="bit-lbl">高 32 位（位 63..32）</text>
+  <text x="446" y="668" text-anchor="middle" class="bit-lbl">低 32 位 %eax（位 31..0）</text>
+
+  <!-- Case 2: 16/8-bit write -->
+  <rect x="612" y="552" width="524" height="132" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="628" y="575" class="label" fill="#b91c1c">② 写入 16 位或 8 位：movw $0x9999, %ax  或  movb $0xFF, %al</text>
+  <text x="628" y="596" class="sub">严格保留其余高位字节不变（历史兼容：避免破坏 8086/IA32 旧代码）</text>
+
+  <rect x="628" y="610" width="244" height="38" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+  <text x="750" y="634" text-anchor="middle" class="mono" fill="#334155">0xAABBCCDD（原样保留）</text>
+  <rect x="872" y="610" width="122" height="38" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+  <text x="933" y="634" text-anchor="middle" class="mono" fill="#334155">0x1122（保留）</text>
+  <rect x="994" y="610" width="122" height="38" rx="4" fill="#fecaca" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="1055" y="634" text-anchor="middle" class="mono" fill="#991b1b">0x9999（覆盖）</text>
+  <text x="750" y="668" text-anchor="middle" class="bit-lbl">高 32 位（位 63..32）</text>
+  <text x="933" y="668" text-anchor="middle" class="bit-lbl">位 31..16</text>
+  <text x="1055" y="668" text-anchor="middle" class="bit-lbl">低 16 位 %ax</text>
+</svg>

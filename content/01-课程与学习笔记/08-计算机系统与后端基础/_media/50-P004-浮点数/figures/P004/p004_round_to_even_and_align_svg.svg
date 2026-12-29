@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520">
+  <defs>
+    <style>
+      .title { font: 700 21px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #0f172a; }
+      .sub { font: 400 13.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #475569; }
+      .sec { font: 700 15px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #1e293b; }
+      .lbl { font: 600 13px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #1e293b; }
+      .sm { font: 400 12px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #475569; }
+      .mono { font: 700 13px 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; fill: #0f172a; }
+      .mono-sm { font: 600 12px 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; fill: #334155; }
+      .tag { font: 700 11.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="520" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="36" class="title">向偶数舍入（Round-to-Even）判定机制与浮点加法对阶精度吞没</text>
+  <text x="28" y="59" class="sub">据 CMU 15-213 课堂二进制舍入实例与 (3.14f + 1e10f) − 1e10f 加法不满足结合律案例重绘</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="24" y="78" width="504" height="418" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="106" class="sec">① 二进制向偶舍入：看保留末位 g 与右侧余位 r, s</text>
+
+  <g transform="translate(46, 122)">
+    <rect x="0" y="0" width="138" height="36" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="69" y="23" text-anchor="middle" class="lbl">高位保留部分</text>
+    <rect x="142" y="0" width="76" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="180" y="23" text-anchor="middle" class="lbl" fill="#1d4ed8">末位 g</text>
+    <line x1="226" y1="-8" x2="226" y2="54" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4,3"/>
+    <text x="226" y="68" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#be123c">舍入截断线</text>
+
+    <rect x="234" y="0" width="76" height="36" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="272" y="23" text-anchor="middle" class="lbl" fill="#b91c1c">半位 r</text>
+    <rect x="314" y="0" width="144" height="36" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="386" y="23" text-anchor="middle" class="lbl" fill="#b45309">余位粘滞 s (OR)</text>
+  </g>
+
+  <g transform="translate(40, 206)">
+    <rect x="0" y="0" width="472" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="8" y="10" width="64" height="24" rx="4" fill="#64748b"/>
+    <text x="40" y="26" text-anchor="middle" class="tag">r = 0</text>
+    <text x="84" y="20" class="lbl">小于一半（&lt; 1/2）→ 直接截断</text>
+    <text x="84" y="37" class="mono-sm">例：10.00<tspan fill="#dc2626">|011</tspan>₂ → 10.00₂ (2)</text>
+
+    <rect x="0" y="52" width="472" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="8" y="62" width="64" height="24" rx="4" fill="#ea580c"/>
+    <text x="40" y="78" text-anchor="middle" class="tag">r=1, s=1</text>
+    <text x="84" y="72" class="lbl">大于一半（&gt; 1/2）→ 末位加 1 进位</text>
+    <text x="84" y="89" class="mono-sm">例：10.00<tspan fill="#dc2626">|110</tspan>₂ → 10.01₂ (2 1/4)</text>
+
+    <rect x="0" y="104" width="472" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="8" y="114" width="64" height="24" rx="4" fill="#2563eb"/>
+    <text x="40" y="130" text-anchor="middle" class="tag">正半且奇</text>
+    <text x="84" y="124" class="lbl">r=1, s=0 且 g=1（奇）→ 进位变偶</text>
+    <text x="84" y="141" class="mono-sm">例：10.1<tspan fill="#1d4ed8">1</tspan><tspan fill="#dc2626">|100</tspan>₂ → 11.00₂ (3)</text>
+
+    <rect x="0" y="156" width="472" height="44" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+    <rect x="8" y="166" width="64" height="24" rx="4" fill="#0d9488"/>
+    <text x="40" y="182" text-anchor="middle" class="tag">正半且偶</text>
+    <text x="84" y="176" class="lbl">r=1, s=0 且 g=0（偶）→ 截断保偶</text>
+    <text x="84" y="193" class="mono-sm">例：10.1<tspan fill="#0f766e">0</tspan><tspan fill="#dc2626">|100</tspan>₂ → 10.10₂ (2 1/2)</text>
+  </g>
+
+  <rect x="40" y="422" width="472" height="58" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="54" y="444" class="lbl" fill="#92400e">为什么不默认“四舍五入（逢半进一）”？</text>
+  <text x="54" y="466" class="sm" fill="#78350f">逢半恒进位使正数求和持续正偏；向偶舍入一半上浮一半下舍，长期期望漂移为 0。</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="546" y="78" width="510" height="418" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="564" y="106" class="sec">② 浮点加法对阶：为什么 (3.14f + 1e10f) − 1e10f = 0？</text>
+
+  <rect x="564" y="122" width="474" height="72" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="578" y="144" class="mono" fill="#1d4ed8">1e10f ≈ 1.00101010000001011111001₂ × 2³³  (E₁ = 33)</text>
+  <text x="578" y="166" class="mono" fill="#be123c">3.14f ≈ 1.10010001111010111000011₂ × 2¹   (E₂ = 1)</text>
+  <text x="578" y="186" class="sm">对阶原则：小阶向大阶看齐 → 3.14f 尾数需右移 ΔE = 33 − 1 = 32 位！</text>
+
+  <!-- Alignment diagram (cleanly separated vertical bands) -->
+  <g transform="translate(564, 212)">
+    <!-- 24-bit FP32 window -->
+    <rect x="0" y="14" width="234" height="92" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="117" y="6" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">FP32 可保留的 24 位窗口 (2³³ ~ 2¹⁰)</text>
+
+    <!-- 1e10f bar -->
+    <rect x="10" y="26" width="214" height="30" rx="4" fill="#2563eb"/>
+    <text x="117" y="46" text-anchor="middle" class="tag">1e10f 尾数 [2³³ … 2¹⁰]</text>
+
+    <!-- Gap of 8 zero bits -->
+    <rect x="246" y="68" width="82" height="30" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <text x="287" y="88" text-anchor="middle" class="sm">8 位空档</text>
+
+    <!-- 3.14f shifted far right -->
+    <rect x="336" y="68" width="136" height="30" rx="4" fill="#e11d48"/>
+    <text x="404" y="88" text-anchor="middle" class="tag">3.14f [2¹ … 2⁻²²]</text>
+
+    <!-- Shift arrow cleanly placed below 1e10f inside window to left of gap -->
+    <line x1="12" y1="83" x2="236" y2="83" stroke="#be123c" stroke-width="2.2"/>
+    <polygon points="236,78 244,83 236,88" fill="#be123c"/>
+    <text x="117" y="76" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#be123c">右移 32 位 ──▶</text>
+
+    <!-- Well-spaced bit position axis labels -->
+    <text x="10" y="128" class="mono-sm">2³³</text>
+    <text x="206" y="128" class="mono-sm">2¹⁰</text>
+    <text x="256" y="128" class="mono-sm" fill="#be123c">2⁹(r=0)</text>
+    <text x="340" y="128" class="mono-sm" fill="#be123c">2¹</text>
+    <text x="438" y="128" class="mono-sm" fill="#be123c">2⁻²²</text>
+
+    <!-- Explanation banner cleanly below scale -->
+    <rect x="0" y="140" width="474" height="28" rx="5" fill="#fee2e2"/>
+    <text x="237" y="159" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#be123c">3.14f 全部有效位跌出 24 位窗口，连半位 2⁹ 也为 0 → 舍入时完全吞没！</text>
+  </g>
+
+  <!-- Result Comparison Box -->
+  <rect x="564" y="392" width="474" height="88" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="578" y="416" class="mono" fill="#be123c">(3.14f + 1e10f) − 1e10f  =  1e10f − 1e10f  =  0.0f</text>
+  <text x="578" y="440" class="mono" fill="#0f766e">3.14f + (1e10f − 1e10f)  =  3.14f + 0.0f   =  3.14f</text>
+  <text x="578" y="466" class="sm" fill="#334155">警示：编译器绝不能随意重排浮点加法顺序（除非显式开启 -ffast-math）！</text>
+</svg>

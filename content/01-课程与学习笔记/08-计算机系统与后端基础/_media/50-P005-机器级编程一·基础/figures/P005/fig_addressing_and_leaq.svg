@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .sec { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; fill: #1e293b; }
+      .label { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 600; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .mono { font-family: "SF Mono", "Menlo", "Consolas", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .mono-sm { font-family: "SF Mono", "Menlo", "Consolas", monospace; font-size: 12px; font-weight: 600; fill: #334155; }
+      .tag { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 12px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" rx="14" fill="#f8fafc"/>
+  <text x="600" y="36" text-anchor="middle" class="title">x86-64 寻址模式 D(Rb, Ri, S)、movq 合法组合与 leaq 魔法分叉</text>
+
+  <!-- ==================== TOP LEFT: movq 3x3 Matrix ==================== -->
+  <rect x="28" y="54" width="494" height="278" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="54" width="494" height="36" rx="12" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="78" width="494" height="12" fill="#eff6ff"/>
+  <line x1="28" y1="90" x2="522" y2="90" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="78" class="sec">A. movq Src, Dst 操作数组合（AT&amp;T：源在前，目的在后）</text>
+
+  <!-- Matrix Headers -->
+  <text x="112" y="116" text-anchor="middle" class="label" fill="#475569">Src \ Dst</text>
+  <text x="218" y="116" text-anchor="middle" class="label" fill="#1e293b">立即数 Imm</text>
+  <text x="336" y="116" text-anchor="middle" class="label" fill="#1e293b">寄存器 Reg</text>
+  <text x="454" y="116" text-anchor="middle" class="label" fill="#1e293b">内存 Mem</text>
+
+  <!-- Row 1: Imm -->
+  <rect x="46" y="128" width="110" height="54" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="101" y="152" text-anchor="middle" class="label">立即数 Imm</text>
+  <text x="101" y="170" text-anchor="middle" class="mono-sm">如 $0x4</text>
+
+  <rect x="164" y="128" width="108" height="54" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="218" y="152" text-anchor="middle" class="tag" fill="#94a3b8">✗ 禁止</text>
+  <text x="218" y="170" text-anchor="middle" class="sub">常量不可写</text>
+
+  <rect x="280" y="128" width="112" height="54" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="336" y="151" text-anchor="middle" class="tag" fill="#15803d">✓ 合法</text>
+  <text x="336" y="170" text-anchor="middle" class="mono-sm">$0x4, %rax</text>
+
+  <rect x="400" y="128" width="108" height="54" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="454" y="151" text-anchor="middle" class="tag" fill="#15803d">✓ 合法</text>
+  <text x="454" y="170" text-anchor="middle" class="mono-sm">$-147,(%rax)</text>
+
+  <!-- Row 2: Reg -->
+  <rect x="46" y="190" width="110" height="54" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="101" y="214" text-anchor="middle" class="label">寄存器 Reg</text>
+  <text x="101" y="232" text-anchor="middle" class="mono-sm">如 %rax</text>
+
+  <rect x="164" y="190" width="108" height="54" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="218" y="214" text-anchor="middle" class="tag" fill="#94a3b8">✗ 禁止</text>
+  <text x="218" y="232" text-anchor="middle" class="sub">常量不可写</text>
+
+  <rect x="280" y="190" width="112" height="54" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="336" y="213" text-anchor="middle" class="tag" fill="#15803d">✓ 合法</text>
+  <text x="336" y="232" text-anchor="middle" class="mono-sm">%rax, %rdx</text>
+
+  <rect x="400" y="190" width="108" height="54" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="454" y="213" text-anchor="middle" class="tag" fill="#15803d">✓ 合法</text>
+  <text x="454" y="232" text-anchor="middle" class="mono-sm">%rax, (%rdx)</text>
+
+  <!-- Row 3: Mem -->
+  <rect x="46" y="252" width="110" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="101" y="277" text-anchor="middle" class="label">内存 Mem</text>
+  <text x="101" y="295" text-anchor="middle" class="mono-sm">如 (%rax)</text>
+
+  <rect x="164" y="252" width="108" height="58" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="218" y="277" text-anchor="middle" class="tag" fill="#94a3b8">✗ 禁止</text>
+  <text x="218" y="295" text-anchor="middle" class="sub">常量不可写</text>
+
+  <rect x="280" y="252" width="112" height="58" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="336" y="276" text-anchor="middle" class="tag" fill="#15803d">✓ 合法</text>
+  <text x="336" y="295" text-anchor="middle" class="mono-sm">(%rax), %rdx</text>
+
+  <rect x="400" y="252" width="108" height="58" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="454" y="274" text-anchor="middle" class="tag" fill="#b91c1c">✗ 硬性禁止!</text>
+  <text x="454" y="291" text-anchor="middle" class="sub" fill="#991b1b">不可单条</text>
+  <text x="454" y="305" text-anchor="middle" class="sub" fill="#991b1b">Mem → Mem</text>
+
+  <!-- ==================== TOP RIGHT: General Addressing Mode ==================== -->
+  <rect x="542" y="54" width="630" height="278" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="542" y="54" width="630" height="36" rx="12" fill="#f5f3ff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="542" y="78" width="630" height="12" fill="#f5f3ff"/>
+  <line x1="542" y1="90" x2="1172" y2="90" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="560" y="78" class="sec">B. 最通用内存寻址表达式：D(Rb, Ri, S)</text>
+
+  <!-- Formula Banner -->
+  <rect x="566" y="106" width="582" height="46" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="857" y="135" text-anchor="middle" class="mono" fill="#5b21b6" style="font-size:16px;">EA = Reg[Rb] + S × Reg[Ri] + D    →    Mem[EA]</text>
+
+  <!-- 4 Component Boxes -->
+  <rect x="566" y="168" width="134" height="84" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="633" y="191" text-anchor="middle" class="mono" fill="#b45309">D（位移）</text>
+  <text x="633" y="212" text-anchor="middle" class="sub">有符号常偏移</text>
+  <text x="633" y="230" text-anchor="middle" class="sub">1 / 2 / 4 字节</text>
+  <text x="633" y="246" text-anchor="middle" class="mono-sm">如 0x8, -16</text>
+
+  <rect x="714" y="168" width="138" height="84" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="783" y="191" text-anchor="middle" class="mono" fill="#1d4ed8">Rb（基址）</text>
+  <text x="783" y="212" text-anchor="middle" class="sub">16 个整数寄存器</text>
+  <text x="783" y="230" text-anchor="middle" class="sub">任意其一皆可</text>
+  <text x="783" y="246" text-anchor="middle" class="mono-sm">常放数组/结构首址</text>
+
+  <rect x="866" y="168" width="138" height="84" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.3"/>
+  <text x="935" y="191" text-anchor="middle" class="mono" fill="#be185d">Ri（变址）</text>
+  <text x="935" y="212" text-anchor="middle" class="sub">除 %rsp 外任意</text>
+  <text x="935" y="230" text-anchor="middle" class="sub">15 个整数寄存器</text>
+  <text x="935" y="246" text-anchor="middle" class="mono-sm">常放数组下标 i</text>
+
+  <rect x="1018" y="168" width="130" height="84" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="1083" y="191" text-anchor="middle" class="mono" fill="#15803d">S（比例）</text>
+  <text x="1083" y="212" text-anchor="middle" class="sub">仅限 1, 2, 4, 8</text>
+  <text x="1083" y="230" text-anchor="middle" class="sub">对应元素字节宽</text>
+  <text x="1083" y="246" text-anchor="middle" class="mono-sm" style="font-size:11px;">1B / 2B / 4B / 8B</text>
+
+  <!-- Special cases strip -->
+  <rect x="566" y="266" width="582" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="580" y="286" class="label" fill="#334155">常见简写（缺省项自动取 0 或 1）：</text>
+  <text x="580" y="306" class="mono-sm" style="font-size:11px;">(Rb)→Mem[Rb]  |  D(Rb)→Mem[Rb+D]  |  (Rb,Ri)→Mem[Rb+Ri]  |  D(,Ri,S)→Mem[S*Ri+D]</text>
+
+  <!-- ==================== BOTTOM PANEL: movq vs leaq Fork ==================== -->
+  <rect x="28" y="350" width="1144" height="350" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="350" width="1144" height="36" rx="12" fill="#fff7ed" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="374" width="1144" height="12" fill="#fff7ed"/>
+  <line x1="28" y1="386" x2="1172" y2="386" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="374" class="sec">C. 关键分叉：同样的寻址语法，movq 去访存，leaq 截胡有效地址（不访存、不改条件码）</text>
+
+  <!-- Shared input & AGU -->
+  <rect x="52" y="424" width="234" height="92" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="169" y="449" text-anchor="middle" class="label">共享输入操作数表达式</text>
+  <text x="169" y="476" text-anchor="middle" class="mono" fill="#1d4ed8">(%rdi, %rdi, 2)</text>
+  <text x="169" y="500" text-anchor="middle" class="sub">假设 %rdi = x（任意整数）</text>
+
+  <line x1="286" y1="470" x2="334" y2="470" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- AGU Box -->
+  <rect x="340" y="416" width="212" height="108" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="446" y="442" text-anchor="middle" class="label" fill="#92400e">地址生成单元 (AGU)</text>
+  <text x="446" y="468" text-anchor="middle" class="mono" fill="#b45309">EA = %rdi + 2×%rdi</text>
+  <text x="446" y="492" text-anchor="middle" class="mono" fill="#b45309">= 3x</text>
+  <text x="446" y="514" text-anchor="middle" class="sub">纯硬件加法/移位，不改条件码</text>
+
+  <!-- Upper Branch: movq -->
+  <path d="M 552 444 L 610 444 L 610 426 L 648 426" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <rect x="654" y="398" width="496" height="86" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="672" y="422" class="mono" fill="#1d4ed8">分支 ①  movq (%rdi, %rdi, 2), %rax</text>
+  <text x="672" y="445" class="label" fill="#1e3a8a">真正访存：把 3x 当作内存地址，读取 Mem[3x] 的 8 字节写入 %rax</text>
+  <text x="672" y="468" class="sub">⚠ 若 3x 不是合法可读地址（如 x = 10 → 地址 0x1e），CPU 直接触发段错误 SIGSEGV！</text>
+
+  <!-- Lower Branch: leaq -->
+  <path d="M 552 496 L 610 496 L 610 536 L 648 536" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <rect x="654" y="498" width="496" height="90" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="672" y="522" class="mono" fill="#15803d">分支 ②  leaq (%rdi, %rdi, 2), %rax  (Load Effective Address)</text>
+  <text x="672" y="546" class="label" fill="#14532d">截胡写回：绝不访问内存！直接把有效地址数值 3x 写入 %rax</text>
+  <text x="672" y="570" class="sub">✓ 既可算指针 p = &amp;a[i]，更被编译器借用来一条指令完成 x + k·y + D 整数运算！</text>
+
+  <!-- Bottom Worked Example: m12(long x) -->
+  <rect x="52" y="606" width="1098" height="78" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="72" y="632" class="label" fill="#0f172a">课堂实操：long m12(long x) { return x * 12; }  如何避开昂贵乘法器？</text>
+
+  <rect x="72" y="644" width="136" height="28" rx="5" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="140" y="663" text-anchor="middle" class="mono-sm">%rdi = x (如 5)</text>
+
+  <line x1="208" y1="658" x2="262" y2="658" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <rect x="268" y="644" width="276" height="28" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="406" y="663" text-anchor="middle" class="mono-sm">leaq (%rdi,%rdi,2), %rax  →  3x (15)</text>
+
+  <line x1="544" y1="658" x2="598" y2="658" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="604" y="644" width="256" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <text x="732" y="663" text-anchor="middle" class="mono-sm">salq $2, %rax  →  (3x)&lt;&lt;2 = 12x (60)</text>
+
+  <line x1="860" y1="658" x2="914" y2="658" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="920" y="644" width="210" height="28" rx="5" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="1025" y="663" text-anchor="middle" class="mono-sm">ret 返回 %rax = 12x (60)</text>
+</svg>

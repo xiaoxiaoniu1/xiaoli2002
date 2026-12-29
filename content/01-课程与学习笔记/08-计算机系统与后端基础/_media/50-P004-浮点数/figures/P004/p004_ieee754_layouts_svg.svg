@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560">
+  <defs>
+    <style>
+      .title { font: 700 22px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #0f172a; }
+      .sub { font: 400 13.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #475569; }
+      .sec { font: 700 15px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #1e293b; }
+      .lbl { font: 600 14px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #1e293b; }
+      .lbl-sm { font: 400 12.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #334155; }
+      .note { font: 500 12.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #475569; }
+      .note-hi { font: 700 12.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #b45309; }
+      .note-warn { font: 700 12.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #be123c; }
+      .bit-lbl { font: 700 13px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #ffffff; }
+      .mono { font: 600 13.5px 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; fill: #0f172a; }
+      .hex { font: 700 14px 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; fill: #1d4ed8; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="560" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="title">IEEE-754 浮点位布局对照与 15213.0f 编码实解</text>
+  <text x="28" y="61" class="sub">通用数值公式：V = (−1)^s × M × 2^E · 对比课堂 FP64 / FP32 与 AI 训练常用 BF16 / FP16</text>
+
+  <!-- Legend -->
+  <rect x="708" y="20" width="16" height="16" rx="3" fill="#2563eb"/>
+  <text x="730" y="33" class="lbl-sm">s 符号位</text>
+  <rect x="802" y="20" width="16" height="16" rx="3" fill="#d97706"/>
+  <text x="824" y="33" class="lbl-sm">exp 阶码域</text>
+  <rect x="914" y="20" width="16" height="16" rx="3" fill="#0d9488"/>
+  <text x="936" y="33" class="lbl-sm">frac 尾数域</text>
+
+  <!-- Row 1: FP64 (bar ends at 166 + 458 = 624, notes start at 648) -->
+  <text x="28" y="106" class="lbl">FP64 (double)</text>
+  <text x="28" y="124" class="lbl-sm">64 位 · Bias = 1023</text>
+  <g transform="translate(166, 86)">
+    <rect x="0" y="0" width="22" height="36" rx="4" fill="#2563eb"/>
+    <text x="11" y="23" text-anchor="middle" class="bit-lbl">1</text>
+    <rect x="24" y="0" width="106" height="36" rx="4" fill="#d97706"/>
+    <text x="77" y="23" text-anchor="middle" class="bit-lbl">exp (11 位)</text>
+    <rect x="132" y="0" width="326" height="36" rx="4" fill="#0d9488"/>
+    <text x="295" y="23" text-anchor="middle" class="bit-lbl">frac (52 位，约 15–17 位有效数字)</text>
+  </g>
+  <text x="648" y="103" class="note">规格化 E ∈ [−1022, +1023]</text>
+  <text x="648" y="121" class="note">最大 ≈ 1.80 × 10³⁰⁸，最小规格化 ≈ 2.23 × 10⁻³⁰⁸</text>
+
+  <!-- Row 2: FP32 -->
+  <text x="28" y="164" class="lbl">FP32 (float)</text>
+  <text x="28" y="182" class="lbl-sm">32 位 · Bias = 127</text>
+  <g transform="translate(166, 144)">
+    <rect x="0" y="0" width="22" height="36" rx="4" fill="#2563eb"/>
+    <text x="11" y="23" text-anchor="middle" class="bit-lbl">1</text>
+    <rect x="24" y="0" width="86" height="36" rx="4" fill="#d97706"/>
+    <text x="67" y="23" text-anchor="middle" class="bit-lbl">exp (8 位)</text>
+    <rect x="112" y="0" width="226" height="36" rx="4" fill="#0d9488"/>
+    <text x="225" y="23" text-anchor="middle" class="bit-lbl">frac (23 位，约 6–7 位有效数字)</text>
+  </g>
+  <text x="648" y="161" class="note">规格化 E ∈ [−126, +127]</text>
+  <text x="648" y="179" class="note">最大 ≈ 3.40 × 10³⁸，最小规格化 ≈ 1.18 × 10⁻³⁸</text>
+
+  <!-- Row 3: BF16 -->
+  <text x="28" y="222" class="lbl">BF16 (AI 训练)</text>
+  <text x="28" y="240" class="lbl-sm">16 位 · Bias = 127</text>
+  <g transform="translate(166, 202)">
+    <rect x="0" y="0" width="22" height="36" rx="4" fill="#2563eb"/>
+    <text x="11" y="23" text-anchor="middle" class="bit-lbl">1</text>
+    <rect x="24" y="0" width="86" height="36" rx="4" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+    <text x="67" y="23" text-anchor="middle" class="bit-lbl">exp (8 位)</text>
+    <rect x="112" y="0" width="88" height="36" rx="4" fill="#0d9488"/>
+    <text x="156" y="23" text-anchor="middle" class="bit-lbl">frac (7 位)</text>
+  </g>
+  <text x="648" y="219" class="note-hi">保留与 FP32 相同的 8 位阶码（E ∈ [−126, +127]）</text>
+  <text x="648" y="237" class="note">最大 ≈ 3.39 × 10³⁸，防梯度下溢，无需复杂 Loss Scaling</text>
+
+  <!-- Row 4: FP16 -->
+  <text x="28" y="280" class="lbl">FP16 (半精度)</text>
+  <text x="28" y="298" class="lbl-sm">16 位 · Bias = 15</text>
+  <g transform="translate(166, 260)">
+    <rect x="0" y="0" width="22" height="36" rx="4" fill="#2563eb"/>
+    <text x="11" y="23" text-anchor="middle" class="bit-lbl">1</text>
+    <rect x="24" y="0" width="60" height="36" rx="4" fill="#f59e0b"/>
+    <text x="54" y="23" text-anchor="middle" class="bit-lbl">exp (5)</text>
+    <rect x="86" y="0" width="114" height="36" rx="4" fill="#0d9488"/>
+    <text x="143" y="23" text-anchor="middle" class="bit-lbl">frac (10 位)</text>
+  </g>
+  <text x="648" y="277" class="note-warn">仅 5 位阶码（E ∈ [−14, +15]），最大仅 65504</text>
+  <text x="648" y="295" class="note">最小规格化 6.10 × 10⁻⁵，梯度极易下溢为 0 或溢出为 Inf</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="322" x2="1052" y2="322" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6,4"/>
+
+  <!-- Section 2: Worked Example 15213.0f -->
+  <rect x="28" y="340" width="1024" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="368" class="sec">课堂实例实解：将十进制整数 15213 编码为单精度 float（32 位 IEEE-754）</text>
+
+  <text x="48" y="395" class="lbl-sm">① 二进制展开并规格化：</text>
+  <text x="206" y="395" class="mono">15213₁₀ = 11101101101101₂ = 1.<tspan fill="#0d9488" text-decoration="underline">1101101101101</tspan>₂ × 2¹³</text>
+  <text x="668" y="395" class="note">（前导 1 隐含不存，白赚 1 位精度）</text>
+
+  <text x="48" y="422" class="lbl-sm">② 计算三段字段值：</text>
+  <text x="206" y="422" class="mono"><tspan fill="#2563eb">s = 0</tspan>  |  <tspan fill="#d97706">exp = E + Bias = 13 + 127 = 140 = 10001100₂</tspan>  |  <tspan fill="#0d9488">frac = 1101101101101 + 10 个 0</tspan></text>
+
+  <g transform="translate(122, 444)">
+    <rect x="0" y="0" width="26" height="36" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="28" y="0" width="208" height="36" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="238" y="0" width="598" height="36" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="13" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#1d4ed8">0</text>
+    <text x="41" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#b45309">1</text>
+    <text x="67" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#b45309">0</text>
+    <text x="93" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#b45309">0</text>
+    <text x="119" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#b45309">0</text>
+    <line x1="106" y1="38" x2="106" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="145" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#b45309">1</text>
+    <text x="171" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#b45309">1</text>
+    <text x="197" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#b45309">0</text>
+    <text x="223" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#b45309">0</text>
+    <line x1="210" y1="38" x2="210" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="251" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <text x="277" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <text x="303" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="329" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <line x1="316" y1="38" x2="316" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="355" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <text x="381" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="407" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <text x="433" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <line x1="420" y1="38" x2="420" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="459" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="485" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <text x="511" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <text x="537" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <line x1="524" y1="38" x2="524" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="563" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">1</text>
+    <text x="589" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="615" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="641" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <line x1="628" y1="38" x2="628" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="667" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="693" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="719" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="745" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <line x1="732" y1="38" x2="732" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="771" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="797" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="823" y="23" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="14" font-weight="700" fill="#0f766e">0</text>
+    <text x="53.0" y="58" text-anchor="middle" class="hex">0x4</text>
+    <text x="158.0" y="58" text-anchor="middle" class="hex">0x6</text>
+    <text x="263.0" y="58" text-anchor="middle" class="hex">0x6</text>
+    <text x="368.0" y="58" text-anchor="middle" class="hex">0xd</text>
+    <text x="472.0" y="58" text-anchor="middle" class="hex">0xb</text>
+    <text x="576.0" y="58" text-anchor="middle" class="hex">0x4</text>
+    <text x="680.0" y="58" text-anchor="middle" class="hex">0x0</text>
+    <text x="784.0" y="58" text-anchor="middle" class="hex">0x0</text>
+    <text x="418" y="80" text-anchor="middle" class="lbl-sm">32 位合拼结果：<tspan font-family="'SF Mono', monospace" font-weight="700" fill="#1d4ed8">0x466db400</tspan>（与本机 C 程序实测输出完全一致）</text>
+  </g>
+</svg>
