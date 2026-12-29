@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 614" width="1200" height="614">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .lbl-sm { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 11px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 10.5px; fill: #334155; }
+  </style>
+  
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="614" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="34" text-anchor="middle" class="title">图形渲染硬件演进：从 1983 NES PPU 静态扫描管线到现代 3D 可编程着色器管线</text>
+<text x="600" y="54" text-anchor="middle" class="subtitle">为什么 CPU 算不动像素？从“紧凑场景数据结构 + 固定硬件循环”走向“为百万顶点/像素运行同一段着色器代码”</text>
+<rect x="24" y="72" width="1152" height="226" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="24" y="72" width="1152" height="34" rx="10" fill="#EFF6FF"/>
+<text x="42" y="94" class="sec-hdr" fill="#1E3A8A">1. 早期固定功能管线 (1983 NES PPU)：CPU 只改“场景描述结构体”，专用电路逐行并行合成像素</text>
+<rect x="42" y="122" width="198" height="122" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+<text x="141.0" y="146" text-anchor="middle" class="lbl-b" fill="#475569">MOS 6502 CPU</text>
+<text x="141.0" y="170" text-anchor="middle" class="lbl-sm">1.79 MHz (IPC≈0.43)</text>
+<text x="141.0" y="192" text-anchor="middle" class="lbl-sm">每帧仅 ~10,000 条指令</text>
+<text x="141.0" y="214" text-anchor="middle" class="lbl-sm" font-weight="600">绝不逐像素写帧缓冲！</text>
+<line x1="243" y1="183" x2="259" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="264" y="122" width="198" height="122" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="363.0" y="146" text-anchor="middle" class="lbl-b" fill="#2563EB">场景描述数据结构</text>
+<text x="363.0" y="170" text-anchor="middle" class="lbl-sm">Name Table (背景贴块索引)</text>
+<text x="363.0" y="192" text-anchor="middle" class="lbl-sm">256B Sprite RAM (64精灵)</text>
+<text x="363.0" y="214" text-anchor="middle" class="lbl-sm" font-weight="600">(x, y, tile, attr[7:0])</text>
+<line x1="465" y1="183" x2="501" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="506" y="122" width="198" height="122" rx="8" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="605.0" y="146" text-anchor="middle" class="lbl-b" fill="#4F46E5">Tile Pattern ROM</text>
+<text x="605.0" y="170" text-anchor="middle" class="lbl-sm">预存 8×8 像素图案</text>
+<text x="605.0" y="192" text-anchor="middle" class="lbl-sm">每像素 2-bit 调色板索引</text>
+<text x="605.0" y="214" text-anchor="middle" class="lbl-sm" font-weight="600">硬件按 attr[7:6] 翻转图案</text>
+<line x1="707" y1="183" x2="743" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="748" y="122" width="198" height="122" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="847.0" y="146" text-anchor="middle" class="lbl-b" fill="#D97706">PPU 扫描线合成器</text>
+<text x="847.0" y="170" text-anchor="middle" class="lbl-sm">并行比对 64 个 Sprite 的 y</text>
+<text x="847.0" y="192" text-anchor="middle" class="lbl-sm">结合背景/前景 Priority 位</text>
+<text x="847.0" y="214" text-anchor="middle" class="lbl-sm" font-weight="600">早期硬件 Z-Buffer 雏形</text>
+<line x1="949" y1="183" x2="975" y2="183" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="980" y="122" width="176" height="122" rx="8" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+<text x="1068.0" y="146" text-anchor="middle" class="lbl-b" fill="#059669">CRT 实时视频流</text>
+<text x="1068.0" y="170" text-anchor="middle" class="lbl-sm">256 × 240 = 61,440 像素</text>
+<text x="1068.0" y="192" text-anchor="middle" class="lbl-sm">60 FPS 满帧丝滑输出</text>
+<text x="1068.0" y="214" text-anchor="middle" class="lbl-sm" font-weight="600">每像素走完全相同的电路</text>
+<text x="42" y="276" class="lbl-sm" fill="#1E40AF">核心洞察：CPU 每帧只需几十条指令更新主角马里奥/林克的 (x, y) 坐标字节，61,440 个像素的查表与遮挡合成全部由 PPU 固定逻辑门流式并行完成。</text>
+<rect x="24" y="316" width="1152" height="278" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+<rect x="24" y="316" width="1152" height="34" rx="10" fill="#F5F3FF"/>
+<text x="42" y="338" class="sec-hdr" fill="#5B21B6">2. 现代 3D 可编程渲染管线 (OpenGL / Vulkan)：把固定变换与着色升级为开发者编写的 Shader 程序</text>
+<rect x="42" y="368" width="180" height="134" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<text x="132.0" y="394" text-anchor="middle" class="lbl-b" fill="#475569">3D 顶点与网格数据</text>
+<text x="132.0" y="419" text-anchor="middle" class="lbl-sm">Vertex (x, y, z, 1)</text>
+<text x="132.0" y="443" text-anchor="middle" class="code-sm">三角剖分 Face / UV 坐标</text>
+<text x="132.0" y="468" text-anchor="middle" class="lbl-sm" font-weight="600">法线贴图与材质纹理</text>
+<line x1="225" y1="435" x2="243" y2="435" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="248" y="368" width="214" height="134" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2.2"/>
+<rect x="388" y="358" width="68" height="18" rx="4" fill="#7C3AED"/>
+<text x="422" y="371" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.5px" font-weight="700" fill="#FFFFFF">GLSL可编程</text>
+<text x="355.0" y="394" text-anchor="middle" class="lbl-b" fill="#7C3AED">Vertex Shader (可编程)</text>
+<text x="355.0" y="419" text-anchor="middle" class="lbl-sm">对每个顶点并行执行：</text>
+<text x="355.0" y="443" text-anchor="middle" class="code-sm">v' = P·V·M·(x,y,z,1)ᵀ</text>
+<text x="355.0" y="468" text-anchor="middle" class="lbl-sm" font-weight="600">4D 齐次坐标统一平移与透视</text>
+<line x1="465" y1="435" x2="483" y2="435" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="488" y="368" width="214" height="134" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="595.0" y="394" text-anchor="middle" class="lbl-b" fill="#D97706">图元装配与光栅化器</text>
+<text x="595.0" y="419" text-anchor="middle" class="lbl-sm">三角形覆盖像素扫描</text>
+<text x="595.0" y="443" text-anchor="middle" class="code-sm">基于深度 1/z 透视校正插值</text>
+<text x="595.0" y="468" text-anchor="middle" class="lbl-sm" font-weight="600">修正 2D 仿射贴图折痕失真</text>
+<line x1="705" y1="435" x2="723" y2="435" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="728" y="368" width="224" height="134" rx="8" fill="#FCE7F3" stroke="#DB2777" stroke-width="2.2"/>
+<rect x="878" y="358" width="68" height="18" rx="4" fill="#DB2777"/>
+<text x="912" y="371" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.5px" font-weight="700" fill="#FFFFFF">GLSL可编程</text>
+<text x="840.0" y="394" text-anchor="middle" class="lbl-b" fill="#DB2777">Fragment Shader (可编程)</text>
+<text x="840.0" y="419" text-anchor="middle" class="lbl-sm">对每个像素片元并行执行：</text>
+<text x="840.0" y="443" text-anchor="middle" class="code-sm">法线贴图光照 / 径向波纹</text>
+<text x="840.0" y="468" text-anchor="middle" class="lbl-sm" font-weight="600">frag_color = f(uv, u_time)</text>
+<line x1="955" y1="435" x2="973" y2="435" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="978" y="368" width="178" height="134" rx="8" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+<text x="1067.0" y="394" text-anchor="middle" class="lbl-b" fill="#059669">Z-Buffer 与帧缓冲</text>
+<text x="1067.0" y="419" text-anchor="middle" class="lbl-sm">逐像素深度测试遮挡</text>
+<text x="1067.0" y="443" text-anchor="middle" class="code-sm">输出百万级高清像素</text>
+<text x="1067.0" y="468" text-anchor="middle" class="lbl-sm" font-weight="600">1920×1080 = 207 万并发!</text>
+<rect x="42" y="520" width="1114" height="56" rx="8" fill="#FAF5FF" stroke="#D8B4FE"/>
+<text x="60" y="542" class="lbl-b" fill="#581C87">通向 GPGPU 与 CUDA 的历史跃迁 (SC'01 矩阵外积 → 2006 GeForce 8800 G80)：</text>
+<text x="60" y="563" class="lbl" fill="#4C1D95">当 Fragment Shader 能对数百万像素并行执行任意算术代码并读写纹理时，把“纹理”换成通用数组、“颜色”换成矩阵元素，GPU 就化身为通用并行超算！</text>
+</svg>

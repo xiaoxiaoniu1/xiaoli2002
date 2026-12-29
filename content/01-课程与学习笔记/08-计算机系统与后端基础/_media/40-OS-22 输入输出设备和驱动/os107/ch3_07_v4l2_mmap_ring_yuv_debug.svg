@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 670" width="1140" height="670" style="background:#f8fafc;font-family:PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif;">
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1140" height="670" fill="#f8fafc"/>
+  <text x="570" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">V4L2 环形缓冲零拷贝状态机（QBUF/DQBUF）与摄像头绿屏/横条排障机理（据课堂实演重绘）</text>
+
+  <!-- Left Panel: V4L2 Ring Buffer State Machine -->
+  <rect x="25" y="56" width="540" height="590" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="25" y="56" width="540" height="38" rx="12" fill="#1d4ed8"/>
+  <text x="295" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">一、V4L2 乒乓环形缓冲区（mmap 零拷贝生产者-消费者）</text>
+
+  <!-- Producer top -->
+  <rect x="145" y="112" width="300" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="295" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">硬件生产者：UVC 摄像头 + USB xHCI DMA</text>
+  <text x="295" y="155" text-anchor="middle" font-size="11" fill="#475569">按序从入队链表取空槽，DMA 直接写入物理内存页</text>
+
+  <!-- 4 Buffers in a ring -->
+  <!-- buf[0] Top-Left -->
+  <rect x="65" y="215" width="190" height="82" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="160" y="240" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">buf[0]（内核/DMA 持有）</text>
+  <text x="160" y="260" text-anchor="middle" font-size="11" fill="#1e3a8a">状态：QUEUED（待填充/填充中）</text>
+  <text x="160" y="280" text-anchor="middle" font-size="11" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#2563eb">DMA 正在写入 MJPEG 帧...</text>
+
+  <!-- buf[1] Top-Right -->
+  <rect x="335" y="215" width="190" height="82" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="430" y="240" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">buf[1]（完成队列就绪）</text>
+  <text x="430" y="260" text-anchor="middle" font-size="11" fill="#14532d">状态：DONE（帧完整写入）</text>
+  <text x="430" y="280" text-anchor="middle" font-size="11" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#15803d">bytesused = 7883 B</text>
+
+  <!-- buf[3] Bottom-Left -->
+  <rect x="65" y="365" width="190" height="82" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="160" y="390" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">buf[3]（刚归还入队）</text>
+  <text x="160" y="410" text-anchor="middle" font-size="11" fill="#334155">状态：QUEUED（空闲排队中）</text>
+  <text x="160" y="430" text-anchor="middle" font-size="11" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#2563eb">等待前序槽位填满</text>
+
+  <!-- buf[2] Bottom-Right -->
+  <rect x="335" y="365" width="190" height="82" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="430" y="390" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">buf[2]（用户进程持有）</text>
+  <text x="430" y="410" text-anchor="middle" font-size="11" fill="#78350f">状态：DEQUEUED（用户读取中）</text>
+  <text x="430" y="430" text-anchor="middle" font-size="11" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#b45309">bufs[2].start 直读零拷贝</text>
+
+  <!-- Ring transitions -->
+  <line x1="258" y1="256" x2="330" y2="256" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="294" y="246" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">帧完成 IRQ</text>
+
+  <line x1="430" y1="300" x2="430" y2="360" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <text x="488" y="335" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">VIDIOC_DQBUF</text>
+
+  <line x1="332" y1="406" x2="260" y2="406" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <text x="296" y="396" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">VIDIOC_QBUF</text>
+
+  <line x1="160" y1="362" x2="160" y2="302" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <text x="108" y="335" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">轮转递进</text>
+
+  <line x1="240" y1="170" x2="180" y2="210" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- Consumer bottom -->
+  <rect x="65" y="476" width="460" height="150" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="295" y="500" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">用户态消费者（snapshot.c / 端侧视觉 AI 推理线程）</text>
+  <text x="82" y="524" font-size="12" fill="#334155">• 传统 read() 模式：每次采集需将数 MB 图像从内核拷向用户缓冲区。</text>
+  <text x="82" y="546" font-size="12" fill="#065f46" font-weight="bold">• V4L2 mmap 模式：“水不转山转”——物理页原地不动，仅通过 ioctl</text>
+  <text x="82" y="566" font-size="12" fill="#065f46" font-weight="bold">  传递约几十字节的 struct v4l2_buffer 元数据（index 与 bytesused）！</text>
+  <text x="82" y="590" font-size="12" fill="#7f1d1d">• 铁律：处于 QUEUED 状态的槽位归 DMA 写，用户严禁并发读写；</text>
+  <text x="82" y="610" font-size="12" fill="#7f1d1d">  处理完 DEQUEUED 帧后必须再次 QBUF 归还，否则 4 帧后队列枯竭停流！</text>
+
+  <!-- Right Panel: Green Screen & Stripe Troubleshooting -->
+  <rect x="585" y="56" width="530" height="590" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="585" y="56" width="530" height="38" rx="12" fill="#059669"/>
+  <text x="850" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">二、为什么摄像头异常总是“绿屏”或“错位横条”？</text>
+
+  <!-- Case 1: YUV (0,0,0) = Green -->
+  <rect x="605" y="110" width="490" height="162" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="622" y="135" font-size="14" font-weight="bold" fill="#065f46">1. 全零内存 = 亮绿色：YUV 色彩空间的色度零偏置效应</text>
+  <text x="622" y="158" font-size="12" fill="#1e293b">RGB 空间中 (0,0,0) 是纯黑；但摄像头原生采用 YUV (YCbCr)，色度无色基准在 128：</text>
+  <text x="622" y="182" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#047857">R = 1.164(Y - 16) + 1.596(V - 128)</text>
+  <text x="622" y="202" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#047857">G = 1.164(Y - 16) - 0.392(U - 128) - 0.813(V - 128)</text>
+  <text x="622" y="222" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#047857">B = 1.164(Y - 16) + 2.017(U - 128)</text>
+  <text x="622" y="248" font-size="12" font-weight="bold" fill="#065f46">代入未初始化全零字节 (Y=0, U=0, V=0) → R=0, G≈+135, B=0（刺眼亮绿）！</text>
+
+  <!-- Case 2: Classroom capture.jpg glitch -->
+  <rect x="605" y="288" width="490" height="174" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="622" y="313" font-size="14" font-weight="bold" fill="#92400e">2. 课堂 capture.jpg 实拍复盘：首帧冷启动与等时包截断</text>
+  <!-- Mini visual replica of classroom capture.jpg -->
+  <rect x="622" y="326" width="126" height="94" rx="4" fill="#4ade80" stroke="#334155" stroke-width="1.5"/>
+  <line x1="715" y1="328" x2="738" y2="352" stroke="#1e293b" stroke-width="5"/>
+  <line x1="738" y1="352" x2="720" y2="362" stroke="#1e293b" stroke-width="5"/>
+  <rect x="623" y="356" width="124" height="11" fill="#9ca3af"/>
+  <rect x="702" y="356" width="26" height="11" fill="#a21caf"/>
+  <text x="685" y="436" text-anchor="middle" font-size="10" fill="#475569">课堂 capture.jpg 特征</text>
+
+  <text x="762" y="344" font-size="12" fill="#334155">• 现象：右上角可见键盘 'A' 角标，中部一道灰紫横条，</text>
+  <text x="762" y="364" font-size="12" fill="#334155">  其余区域全部坍缩为亮绿色（仅 7883 B MJPEG）。</text>
+  <text x="762" y="388" font-size="12" fill="#78350f">• 根因：STREAMON 后立即抓取第 0 帧，CMOS 自动曝光与</text>
+  <text x="762" y="408" font-size="12" fill="#78350f">  片上 MJPEG 编码器尚未稳定（或 USB 等时微帧丢包）。</text>
+  <text x="762" y="432" font-size="12" font-weight="bold" fill="#065f46">• 工程修复：启动流后先循环 DQBUF+QBUF 丢弃前 3–5 帧，</text>
+  <text x="762" y="450" font-size="12" font-weight="bold" fill="#065f46">  并检查 !(buf.flags &amp; V4L2_BUF_FLAG_ERROR) 再落盘。</text>
+
+  <!-- Case 3: Format / Stride mismatch -->
+  <rect x="605" y="478" width="490" height="150" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="622" y="503" font-size="14" font-weight="bold" fill="#991b1b">3. 像素格式与行步长（Stride）失配：斜纹、重影与花屏</text>
+  <text x="622" y="527" font-size="12" fill="#334155">• YUYV 误当 MJPEG/RGB：snapshot.c 若回退到 YUYV（640×480×2 = 614,400 B</text>
+  <text x="622" y="547" font-size="12" fill="#334155">  未压缩 4:2:2 裸流），直接改后缀 .jpg 无法打开；误按 3 字节 RGB 解码则色彩错乱。</text>
+  <text x="622" y="571" font-size="12" fill="#334155">• 行对齐步长陷阱：硬件 DMA 常要求每行按 64/128B 对齐（fmt.fmt.pix.bytesperline</text>
+  <text x="622" y="591" font-size="12" fill="#334155">  &gt; width × bpp）。若按紧凑 width 强行换行，每行画面会逐行水平错位成 45° 斜纹！</text>
+  <text x="622" y="614" font-size="12" font-weight="bold" fill="#991b1b">• 驱动协商铁律：VIDIOC_S_FMT 返回后，必须回读驱动实际敲定的 fmt.fmt.pix 参数！</text>
+</svg>

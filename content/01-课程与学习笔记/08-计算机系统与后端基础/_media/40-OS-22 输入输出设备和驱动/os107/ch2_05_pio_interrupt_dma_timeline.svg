@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 700" width="1140" height="700" style="background:#f8fafc;font-family:PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif;">
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1140" height="700" fill="#f8fafc"/>
+  <text x="570" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">三种 I/O 传输范式时序对比与 GPU PCIe DMA 锁页内存加速原理（据课堂 T_i8237 重绘）</text>
+
+  <!-- Time axis header -->
+  <line x1="190" y1="60" x2="1100" y2="60" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <text x="1105" y="64" font-size="12" font-weight="bold" fill="#334155">时间 t</text>
+  <text x="245" y="53" text-anchor="middle" font-size="12" fill="#475569">① 下发命令</text>
+  <text x="510" y="53" text-anchor="middle" font-size="12" fill="#475569">② 设备物理准备期（寻道 / 曝光 / 网络到达）</text>
+  <text x="870" y="53" text-anchor="middle" font-size="12" fill="#475569">③ 大块数据搬运至内存期（如 4KB–1GB）</text>
+
+  <!-- Lane 1: PIO Polling -->
+  <rect x="25" y="76" width="1090" height="110" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="110" font-size="14" font-weight="bold" fill="#991b1b">范式 A：PIO 轮询</text>
+  <text x="40" y="130" font-size="11" fill="#475569">（如课堂 ATA readsect）</text>
+  <text x="40" y="158" font-size="12" font-weight="bold" fill="#334155">CPU 状态：</text>
+  <rect x="195" y="94" width="95" height="36" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="242" y="117" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">写 0x1f2..1f7</text>
+  <rect x="296" y="94" width="420" height="36" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="506" y="117" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">waitdisk() 死循环读状态位（CPU 100% 空转忙等）</text>
+  <rect x="722" y="94" width="370" height="36" rx="5" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="907" y="117" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">CPU 循环执行 in_long(0x1f0) 逐字搬入内存</text>
+  <text x="195" y="160" font-size="12" fill="#7f1d1d">痛点：外设机械等待期 + 总线逐字拷贝期全程霸占 CPU，高吞吐场景下算力完全归零。</text>
+
+  <!-- Lane 2: Interrupt PIO -->
+  <rect x="25" y="198" width="1090" height="115" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="232" font-size="14" font-weight="bold" fill="#b45309">范式 B：中断驱动 PIO</text>
+  <text x="40" y="252" font-size="11" fill="#475569">（键盘 / 低速串口 UART）</text>
+  <text x="40" y="282" font-size="12" font-weight="bold" fill="#334155">CPU 状态：</text>
+  <rect x="195" y="216" width="95" height="36" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="242" y="239" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">下发 I/O 命令</text>
+  <rect x="296" y="216" width="390" height="36" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="491" y="239" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">切换执行其他计算任务（释放等待时间）</text>
+  <rect x="692" y="216" width="48" height="36" rx="5" fill="#fef08a" stroke="#ca8a04"/>
+  <text x="716" y="239" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">IRQ!</text>
+  <rect x="746" y="216" width="346" height="36" rx="5" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="919" y="239" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">中断处理程序内仍需 CPU 逐字拷贝数据</text>
+  <text x="195" y="285" font-size="12" fill="#92400e">局限：省去了等待期忙等，但若网卡/NVMe/摄像头每秒涌入数 GB 数据，CPU 仍会沦为全职“搬砖工”。</text>
+
+  <!-- Lane 3: DMA + Interrupt -->
+  <rect x="25" y="325" width="1090" height="145" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="40" y="358" font-size="14" font-weight="bold" fill="#065f46">范式 C：DMA 协处理器</text>
+  <text x="40" y="378" font-size="11" fill="#047857">（课堂 T_i8237 / 现代 PCIe）</text>
+  <text x="40" y="404" font-size="12" font-weight="bold" fill="#334155">主 CPU 轴：</text>
+  <text x="40" y="444" font-size="12" font-weight="bold" fill="#047857">DMA 引擎轴：</text>
+
+  <rect x="195" y="342" width="125" height="34" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="257" y="363" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">配 DMA 地址/长度</text>
+  <rect x="326" y="342" width="700" height="34" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="676" y="363" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">主 CPU 全程自由运行用户计算 / AI 推理（零数据搬运指令！）</text>
+  <rect x="1032" y="342" width="60" height="34" rx="5" fill="#bbf7d0" stroke="#059669"/>
+  <text x="1062" y="363" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">完成中断</text>
+
+  <rect x="326" y="422" width="365" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="508" y="442" text-anchor="middle" font-size="11" fill="#475569">等待外设 FIFO 准备数据</text>
+  <rect x="697" y="422" width="330" height="32" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="862" y="442" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">DMA 硬连线直写物理内存 mem[addr++] = io</text>
+  <line x1="1030" y1="422" x2="1055" y2="380" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Bottom Box: CUDA Pinned Memory vs Pageable Memory -->
+  <rect x="25" y="486" width="1090" height="194" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="25" y="486" width="1090" height="34" rx="12" fill="#1d4ed8"/>
+  <text x="570" y="508" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">AI 系统实战延伸：为什么 cudaMemcpy 传输张量时，锁页内存（Pinned Memory）比普通 malloc 快约 2 倍？</text>
+
+  <!-- Left sub-diagram: Pageable -->
+  <rect x="42" y="532" width="518" height="134" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="58" y="554" font-size="13" font-weight="bold" fill="#991b1b">① 普通可分页内存（malloc / PyTorch 默认 Tensor，~12 GB/s）</text>
+  <rect x="58" y="568" width="125" height="44" rx="6" fill="#ffffff" stroke="#ef4444"/>
+  <text x="120" y="587" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Pageable 内存</text>
+  <text x="120" y="603" text-anchor="middle" font-size="10" fill="#64748b">随时可能被换出</text>
+
+  <line x1="185" y1="590" x2="238" y2="590" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="211" y="581" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">CPU 拷贝</text>
+
+  <rect x="242" y="568" width="132" height="44" rx="6" fill="#fffbeb" stroke="#d97706"/>
+  <text x="308" y="587" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">驱动 Pinned 暂存区</text>
+  <text x="308" y="603" text-anchor="middle" font-size="10" fill="#78350f">物理地址锁定</text>
+
+  <line x1="376" y1="590" x2="428" y2="590" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="402" y="581" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">PCIe DMA</text>
+
+  <rect x="432" y="568" width="112" height="44" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="488" y="594" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">GPU 显存</text>
+  <text x="58" y="636" font-size="11" fill="#7f1d1d">原因：DMA 只认物理地址且不支持缺页异常！驱动被迫先用 CPU 拷入锁页暂存区。</text>
+  <text x="58" y="654" font-size="11" fill="#7f1d1d">代价：两次内存搬运 + 消耗主 CPU 核心算力，无法与核函数真正异步重叠。</text>
+
+  <!-- Right sub-diagram: Pinned -->
+  <rect x="580" y="532" width="518" height="134" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="596" y="554" font-size="13" font-weight="bold" fill="#065f46">② 锁页内存（cudaMallocHost / pin_memory=True，~25+ GB/s）</text>
+  <rect x="596" y="568" width="150" height="44" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="671" y="587" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">Pinned 锁页主机内存</text>
+  <text x="671" y="603" text-anchor="middle" font-size="10" fill="#047857">OS 承诺绝不换出/不迁移</text>
+
+  <line x1="750" y1="590" x2="942" y2="590" stroke="#059669" stroke-width="3" marker-end="url(#arr-green)"/>
+  <text x="846" y="578" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">GPU DMA 引擎直读物理页（零中转）</text>
+
+  <rect x="946" y="568" width="136" height="44" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="1014" y="594" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">GPU HBM 显存</text>
+  <text x="596" y="636" font-size="11" fill="#065f46">优势：省去 CPU 中转拷贝，单次直传跑满 PCIe 链路极限，支持 cudaMemcpyAsync 异步并发！</text>
+  <text x="596" y="654" font-size="11" fill="#047857">权衡：锁页过多会挤占 OS 可回收物理内存，引发宿主系统触发 OOM 或频繁抖动。</text>
+</svg>

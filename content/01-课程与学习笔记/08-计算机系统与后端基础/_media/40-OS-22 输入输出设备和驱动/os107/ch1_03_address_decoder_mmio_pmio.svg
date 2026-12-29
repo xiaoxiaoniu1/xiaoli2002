@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 680" width="1140" height="680" style="background:#f8fafc;font-family:PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif;">
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1140" height="680" fill="#f8fafc"/>
+  <text x="570" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">CPU 地址译码分流（DRAM vs MMIO / PMIO）与两重乱序防御机制（据课堂板书补充示意）</text>
+
+  <!-- Left: CPU Core -->
+  <rect x="30" y="65" width="245" height="335" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="30" y="65" width="245" height="38" rx="12" fill="#1e293b"/>
+  <text x="152" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">CPU 核心（Processor Core）</text>
+
+  <rect x="48" y="118" width="210" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="153" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">普通访存指令（统一编址）</text>
+  <text x="153" y="160" text-anchor="middle" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#1e40af">mov / ldr / str [PhysAddr]</text>
+  <text x="153" y="176" text-anchor="middle" font-size="11" fill="#475569">既可访 DRAM，也可访 MMIO</text>
+
+  <rect x="48" y="196" width="210" height="60" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="153" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="#6d28d9">x86 专用端口指令（独立编址）</text>
+  <text x="153" y="238" text-anchor="middle" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#5b21b6">in / out (16-bit Port)</text>
+
+  <rect x="48" y="270" width="210" height="54" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="153" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">L1/L2 Cache 与写缓冲</text>
+  <text x="153" y="311" text-anchor="middle" font-size="11" fill="#7f1d1d">DRAM 开启缓存；MMIO 必须旁路！</text>
+
+  <rect x="48" y="336" width="210" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="153" y="357" text-anchor="middle" font-size="13" font-weight="bold" fill="#047857">中断控制器引脚（INTR / GIC）</text>
+  <text x="153" y="374" text-anchor="middle" font-size="11" fill="#065f46">接收外设异步事件通知</text>
+
+  <!-- Center: Address Decoder -->
+  <rect x="335" y="95" width="225" height="255" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="447" y="125" text-anchor="middle" font-size="16" font-weight="bold" fill="#92400e">地址译码器</text>
+  <text x="447" y="145" text-anchor="middle" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#b45309">Address Decoder /</text>
+  <text x="447" y="161" text-anchor="middle" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#b45309">Root Complex</text>
+  <line x1="355" y1="175" x2="540" y2="175" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="447" y="198" text-anchor="middle" font-size="12" fill="#78350f">按物理地址区间或</text>
+  <text x="447" y="216" text-anchor="middle" font-size="12" fill="#78350f">总线类型（M/IO# 引脚）</text>
+  <text x="447" y="234" text-anchor="middle" font-size="12" fill="#78350f">将读写事务路由至对应</text>
+  <text x="447" y="252" text-anchor="middle" font-size="12" fill="#78350f">存储控制器或外设寄存器</text>
+  <rect x="355" y="270" width="185" height="62" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="447" y="291" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">CPU 视角极简统一：</text>
+  <text x="447" y="309" text-anchor="middle" font-size="11" fill="#78350f">“只管往线上发地址和数据，</text>
+  <text x="447" y="325" text-anchor="middle" font-size="11" fill="#78350f">译码器决定谁来接听”</text>
+
+  <!-- Arrows CPU -> Decoder -->
+  <line x1="258" y1="150" x2="332" y2="150" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <text x="295" y="141" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">物理地址</text>
+  <line x1="258" y1="226" x2="332" y2="226" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+  <text x="295" y="217" text-anchor="middle" font-size="11" font-weight="bold" fill="#6d28d9">I/O Port</text>
+
+  <!-- Right Top: DRAM -->
+  <rect x="650" y="58" width="468" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="670" y="84" font-size="15" font-weight="bold" fill="#1e3a8a">① 常规物理内存（DRAM Controller）</text>
+  <text x="670" y="106" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#1d4ed8">Phys: 0x0000_0000 – 0x7FFF_FFFF (Cacheable WB)</text>
+  <text x="670" y="128" font-size="11.3" fill="#334155">特征：纯粹存储字节，无外部机械/物理副作用；允许 Cache 缓存、预取与乱序合并。</text>
+  <path d="M 560 135 L 605 135 L 605 104 L 646 104" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Right Middle: MMIO -->
+  <rect x="650" y="164" width="468" height="132" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="670" y="190" font-size="15" font-weight="bold" fill="#9a3412">② 内存映射 I/O（MMIO · 树莓派 GPIO / PCIe BAR 空间）</text>
+  <text x="670" y="210" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#c2410c">Phys: 0xFE20_0000 / PCIe BAR (Uncacheable / Device-nGnRnE)</text>
+  <rect x="670" y="222" width="125" height="36" rx="6" fill="#ffedd5" stroke="#f97316"/>
+  <text x="732" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">Status 状态 [RO]</text>
+  <rect x="810" y="222" width="130" height="36" rx="6" fill="#ffedd5" stroke="#f97316"/>
+  <text x="875" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">Command 命令 [WO]</text>
+  <rect x="955" y="222" width="135" height="36" rx="6" fill="#ffedd5" stroke="#f97316"/>
+  <text x="1022" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">Data 数据 [RW]</text>
+  <text x="670" y="280" font-size="11.3" fill="#334155">写 bit 1 → 引脚输出 3.3V 点亮 LED；写 Command → 触发设备微控制器执行物理动作！</text>
+  <line x1="560" y1="215" x2="646" y2="215" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+
+  <!-- Right Bottom: PMIO -->
+  <rect x="650" y="310" width="468" height="90" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="670" y="335" font-size="15" font-weight="bold" fill="#5b21b6">③ 端口映射 I/O（PMIO · x86 历史兼容独立 64KB 端口空间）</text>
+  <text x="670" y="356" font-size="11.2" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#6d28d9">0x3f8 (COM1 UART) | 0x60,0x64 (PS/2 8042) | 0x1f0–0x1f7 (ATA 磁盘)</text>
+  <text x="670" y="378" font-size="12" fill="#334155">特征：仅 x86 等架构支持（ARM/RISC-V 全采用 MMIO）；天然不经过数据 Cache。</text>
+  <path d="M 560 285 L 605 285 L 605 352 L 646 352" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+
+  <!-- Interrupt feedback line from MMIO/PMIO back to CPU INTR -->
+  <path d="M 650 265 L 590 265 L 590 388 L 262 388" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-green)"/>
+  <text x="455" y="381" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">异步中断信号线（IRQ / MSI）：设备就绪或完成时主动打断 CPU</text>
+
+  <!-- Bottom 2 Hazard Cards -->
+  <rect x="30" y="425" width="525" height="230" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <rect x="30" y="425" width="525" height="36" rx="12" fill="#dc2626"/>
+  <text x="292" y="449" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">第一重陷阱：C 编译器优化误判（假设内存不会自己变）</text>
+  <text x="48" y="484" font-size="12" font-weight="bold" fill="#991b1b">❌ 错误写法（普通指针）：</text>
+  <text x="48" y="505" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#7f1d1d">uint32_t *status = (uint32_t *)0xFE200000;</text>
+  <text x="48" y="523" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#7f1d1d">while (*status &amp; BUSY); // -O2 只读一次进寄存器→死循环！</text>
+  <text x="48" y="543" font-size="12" fill="#475569">同理：连续写 *gpio = 1; *gpio = 0; 会被当作“死存储”直接删掉前一句！</text>
+  <line x1="48" y1="557" x2="535" y2="557" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="48" y="580" font-size="12" font-weight="bold" fill="#065f46">✅ 驱动铁律（volatile 限定符）：</text>
+  <text x="48" y="601" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#047857">volatile uint32_t *status = (volatile uint32_t *)0xFE200000;</text>
+  <text x="48" y="623" font-size="12" fill="#1e293b">强制编译器每次读写都老老实实生成一条真实访存机器指令，绝不省略或重排。</text>
+
+  <rect x="585" y="425" width="525" height="230" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="585" y="425" width="525" height="36" rx="12" fill="#d97706"/>
+  <text x="847" y="449" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">第二重陷阱：CPU 硬件乱序执行、写缓冲与 Cache 截留</text>
+  <text x="603" y="484" font-size="12" font-weight="bold" fill="#9a3412">❌ 仅靠 volatile 不够（硬件仍可能乱序或截留）：</text>
+  <text x="603" y="505" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#7c2d12">*dev_data = 0x41;   // ① 先填发送字节 'A'</text>
+  <text x="603" y="523" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#7c2d12">*dev_cmd  = START;  // ② 再敲启动位（弱序 CPU 可能先发 ②！）</text>
+  <text x="603" y="543" font-size="12" fill="#475569">若页表未禁 Cache，写入被 L1 Cache 吃掉，设备寄存器根本收不到总线电平！</text>
+  <line x1="603" y1="557" x2="1090" y2="557" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="603" y="580" font-size="12" font-weight="bold" fill="#065f46">✅ 硬件级防御（页表属性 + 内存屏障）：</text>
+  <text x="603" y="601" font-size="12" font-family="JetBrains Mono, Menlo, Monaco, Consolas, monospace" fill="#047857">ioremap() 标记页表 UC / Device-nGnRnE + writel() 内置 dmb/mfence</text>
+  <text x="603" y="623" font-size="12" fill="#1e293b">确保旁路各级 Cache，且数据寄存器写事务严格先于启动命令抵达外设引脚。</text>
+</svg>

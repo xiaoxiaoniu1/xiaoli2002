@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 714" width="1200" height="714">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .lbl-sm { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 11px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 10.5px; fill: #334155; }
+  </style>
+  
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="714" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="34" text-anchor="middle" class="title">GPU SIMT 执行模型核心推演：32 线程束 (Warp) 分支发散与全局内存合并访存</text>
+<text x="600" y="54" text-anchor="middle" class="subtitle">共享单一 PC 与译码器换取极致算力密度，同时也带来了分支串行掩码与跨步访存两大性能陷阱</text>
+<rect x="24" y="72" width="1152" height="310" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="24" y="72" width="1152" height="34" rx="10" fill="#FEF2F2"/>
+<text x="42" y="94" class="sec-hdr" fill="#991B1B">A. SIMT 硬件精简哲学与分支发散 (Warp Divergence)：1 个共享 PC 管 32 个线程，分歧分支靠掩码串行执行</text>
+<rect x="42" y="120" width="490" height="44" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+<text x="287" y="140" text-anchor="middle" class="lbl-b" fill="#1E3A8A">Warp 共享前端：单一 Program Counter (PC) + 单一指令取指/译码单元</text>
+<text x="287" y="156" text-anchor="middle" class="lbl-sm" fill="#1E40AF">省去 31 套取指/译码/乱序重命名电路，把芯片面积全部留给 ALU 与寄存器！</text>
+<line x1="69" y1="164" x2="69" y2="184" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="42" y="188" width="54" height="92" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+<text x="69" y="208" text-anchor="middle" class="code-b">T0</text>
+<rect x="47" y="216" width="44" height="26" rx="3" fill="#FFFFFF" stroke="#A7F3D0"/>
+<text x="69" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" fill="#065F46">私用Reg</text>
+<rect x="47" y="248" width="44" height="24" rx="3" fill="#D1FAE5" stroke="#059669"/>
+<text x="69" y="264" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" font-weight="700" fill="#065F46">ALU</text>
+<line x1="131" y1="164" x2="131" y2="184" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="104" y="188" width="54" height="92" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+<text x="131" y="208" text-anchor="middle" class="code-b">T1</text>
+<rect x="109" y="216" width="44" height="26" rx="3" fill="#FFFFFF" stroke="#A7F3D0"/>
+<text x="131" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" fill="#065F46">私用Reg</text>
+<rect x="109" y="248" width="44" height="24" rx="3" fill="#D1FAE5" stroke="#059669"/>
+<text x="131" y="264" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" font-weight="700" fill="#065F46">ALU</text>
+<line x1="193" y1="164" x2="193" y2="184" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="166" y="188" width="54" height="92" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+<text x="193" y="208" text-anchor="middle" class="code-b">T2</text>
+<rect x="171" y="216" width="44" height="26" rx="3" fill="#FFFFFF" stroke="#A7F3D0"/>
+<text x="193" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" fill="#065F46">私用Reg</text>
+<rect x="171" y="248" width="44" height="24" rx="3" fill="#D1FAE5" stroke="#059669"/>
+<text x="193" y="264" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" font-weight="700" fill="#065F46">ALU</text>
+<line x1="255" y1="164" x2="255" y2="184" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="228" y="188" width="54" height="92" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+<text x="255" y="208" text-anchor="middle" class="code-b">T3</text>
+<rect x="233" y="216" width="44" height="26" rx="3" fill="#FFFFFF" stroke="#A7F3D0"/>
+<text x="255" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" fill="#065F46">私用Reg</text>
+<rect x="233" y="248" width="44" height="24" rx="3" fill="#D1FAE5" stroke="#059669"/>
+<text x="255" y="264" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" font-weight="700" fill="#065F46">ALU</text>
+<line x1="317" y1="164" x2="317" y2="184" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="290" y="188" width="54" height="92" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+<text x="317" y="208" text-anchor="middle" class="code-b">T4</text>
+<rect x="295" y="216" width="44" height="26" rx="3" fill="#FFFFFF" stroke="#A7F3D0"/>
+<text x="317" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" fill="#065F46">私用Reg</text>
+<rect x="295" y="248" width="44" height="24" rx="3" fill="#D1FAE5" stroke="#059669"/>
+<text x="317" y="264" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" font-weight="700" fill="#065F46">ALU</text>
+<line x1="379" y1="164" x2="379" y2="184" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="352" y="188" width="54" height="92" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+<text x="379" y="208" text-anchor="middle" class="code-b">T5</text>
+<rect x="357" y="216" width="44" height="26" rx="3" fill="#FFFFFF" stroke="#A7F3D0"/>
+<text x="379" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" fill="#065F46">私用Reg</text>
+<rect x="357" y="248" width="44" height="24" rx="3" fill="#D1FAE5" stroke="#059669"/>
+<text x="379" y="264" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" font-weight="700" fill="#065F46">ALU</text>
+<line x1="441" y1="164" x2="441" y2="184" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="414" y="188" width="54" height="92" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="441" y="208" text-anchor="middle" class="code-b">...</text>
+<line x1="503" y1="164" x2="503" y2="184" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="476" y="188" width="54" height="92" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+<text x="503" y="208" text-anchor="middle" class="code-b">T31</text>
+<rect x="481" y="216" width="44" height="26" rx="3" fill="#FFFFFF" stroke="#A7F3D0"/>
+<text x="503" y="233" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" fill="#065F46">私用Reg</text>
+<rect x="481" y="248" width="44" height="24" rx="3" fill="#D1FAE5" stroke="#059669"/>
+<text x="503" y="264" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10px" font-weight="700" fill="#065F46">ALU</text>
+<text x="42" y="304" class="lbl-sm">注：每个线程在自己独立的寄存器中保存私有坐标 (row=3, col=0..31) 与局部变量 (a, b, n, color)。</text>
+<text x="42" y="324" class="lbl-sm" fill="#991B1B">Mandelbrot 木桶效应：同一 Warp 内哪怕 31 个像素第 10 轮已逃逸，只要 1 个边界像素迭代到</text>
+<text x="42" y="342" class="lbl-sm" fill="#991B1B">880 轮 (@%p6 bra $L__BB0_2 为真)，其余 31 个 ALU 也必须陪跑空转至第 880 轮才能汇合退出！</text>
+<rect x="556" y="118" width="600" height="246" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="572" y="140" class="code-b">if (threadIdx.x &lt; 4) { A; B; } else { X; Y; }  Z; // Warp 内分支发散</text>
+<text x="572" y="168" class="lbl-b">阶段 1：执行 if 分支 (A; B;)</text>
+<text x="1140" y="168" text-anchor="end" class="code-sm" fill="#64748B">活跃掩码 1111_0000...0</text>
+<rect x="572" y="176" width="210" height="32" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+<text x="677" y="196" text-anchor="middle" class="lbl-sm" fill="#166534" font-weight="600">T0..T3: 执行 A; B;</text>
+<rect x="794" y="176" width="346" height="32" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="967" y="196" text-anchor="middle" class="lbl-sm" fill="#64748B" font-weight="600">T4..T31: 掩码禁用 (空转等待)</text>
+<text x="572" y="234" class="lbl-b">阶段 2：执行 else 分支 (X; Y;)</text>
+<text x="1140" y="234" text-anchor="end" class="code-sm" fill="#64748B">活跃掩码 0000_1111...1</text>
+<rect x="572" y="242" width="210" height="32" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="677" y="262" text-anchor="middle" class="lbl-sm" fill="#64748B" font-weight="600">T0..T3: 掩码禁用 (空转等待)</text>
+<rect x="794" y="242" width="346" height="32" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+<text x="967" y="262" text-anchor="middle" class="lbl-sm" fill="#166534" font-weight="600">T4..T31: 执行 X; Y;</text>
+<text x="572" y="300" class="lbl-b">阶段 3：汇合点 (__syncwarp / Z)</text>
+<text x="1140" y="300" text-anchor="end" class="code-sm" fill="#64748B">活跃掩码 1111_1111...1</text>
+<rect x="572" y="308" width="210" height="32" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+<text x="677" y="328" text-anchor="middle" class="lbl-sm" fill="#166534" font-weight="600">T0..T3: 全员锁步执行 Z;</text>
+<rect x="794" y="308" width="346" height="32" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+<text x="967" y="328" text-anchor="middle" class="lbl-sm" fill="#166534" font-weight="600">T4..T31: 全员锁步执行 Z;</text>
+<rect x="24" y="398" width="1152" height="296" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="24" y="398" width="1152" height="34" rx="10" fill="#ECFDF5"/>
+<text x="42" y="420" class="sec-hdr" fill="#065F46">B. 全局显存合并访存 (Memory Coalescing)：等价的二维数组下标顺序，决定 1 次突发传输还是 32 次碎片事务</text>
+<rect x="42" y="444" width="540" height="234" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+<text x="58" y="468" class="code-b" fill="#065F46">✅ 合并访存：screen[row * 1920 + col] = color; // row=3, col=0..31</text>
+<text x="58" y="488" class="lbl-sm" fill="#047857">相邻线程 col 连续递增 1 → 物理地址相差 4 Bytes，完美落入同一条 128-Byte 缓存行</text>
+<rect x="60" y="504" width="76" height="30" rx="5" fill="#DCFCE7" stroke="#059669"/>
+<text x="98" y="523" text-anchor="middle" class="code-sm" fill="#065F46">T0 (3,0)</text>
+<line x1="98" y1="534" x2="98" y2="572" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<rect x="60" y="576" width="76" height="34" rx="4" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="98" y="597" text-anchor="middle" class="code-b" fill="#065F46">+0B</text>
+<rect x="144" y="504" width="76" height="30" rx="5" fill="#DCFCE7" stroke="#059669"/>
+<text x="182" y="523" text-anchor="middle" class="code-sm" fill="#065F46">T1 (3,1)</text>
+<line x1="182" y1="534" x2="182" y2="572" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<rect x="144" y="576" width="76" height="34" rx="4" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="182" y="597" text-anchor="middle" class="code-b" fill="#065F46">+4B</text>
+<rect x="228" y="504" width="76" height="30" rx="5" fill="#DCFCE7" stroke="#059669"/>
+<text x="266" y="523" text-anchor="middle" class="code-sm" fill="#065F46">T2 (3,2)</text>
+<line x1="266" y1="534" x2="266" y2="572" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<rect x="228" y="576" width="76" height="34" rx="4" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="266" y="597" text-anchor="middle" class="code-b" fill="#065F46">+8B</text>
+<rect x="312" y="504" width="76" height="30" rx="5" fill="#DCFCE7" stroke="#059669"/>
+<text x="350" y="523" text-anchor="middle" class="code-sm" fill="#065F46">T3 (3,3)</text>
+<line x1="350" y1="534" x2="350" y2="572" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<rect x="312" y="576" width="76" height="34" rx="4" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="350" y="597" text-anchor="middle" class="code-b" fill="#065F46">+12B</text>
+<rect x="396" y="504" width="76" height="30" rx="5" fill="#DCFCE7" stroke="#059669"/>
+<text x="434" y="523" text-anchor="middle" class="code-sm" fill="#065F46">T4 (3,4)</text>
+<line x1="434" y1="534" x2="434" y2="572" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<rect x="396" y="576" width="76" height="34" rx="4" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="434" y="597" text-anchor="middle" class="code-b" fill="#065F46">+16B</text>
+<rect x="480" y="504" width="76" height="30" rx="5" fill="#DCFCE7" stroke="#059669"/>
+<text x="518" y="523" text-anchor="middle" class="code-sm" fill="#065F46">T31(3,31)</text>
+<line x1="518" y1="534" x2="518" y2="572" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<rect x="480" y="576" width="76" height="34" rx="4" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="518" y="597" text-anchor="middle" class="code-b" fill="#065F46">+124B</text>
+<rect x="60" y="622" width="500" height="42" rx="6" fill="#059669"/>
+<text x="310" y="641" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5px" font-weight="700" fill="#FFFFFF">硬件访存单元 (LSU) 自动合并为 1 次 128-Byte 对齐突发写事务！</text>
+<text x="310" y="657" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11px" fill="#D1FAE5">显存总线有效带宽利用率 = 128B / 128B = 100%</text>
+<rect x="604" y="444" width="554" height="234" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+<text x="620" y="468" class="code-b" fill="#991B1B">❌ 跨步非合并：map[row + col * 1080] = t; // row=3, col=0..31</text>
+<text x="620" y="488" class="lbl-sm" fill="#B91C1C">相邻线程 col 乘上列高 1080 → 相邻线程地址跨步 1080×4B = 4320 Bytes！</text>
+<rect x="622" y="504" width="94" height="30" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
+<text x="669" y="523" text-anchor="middle" class="code-sm" fill="#991B1B">T0 (3,0)</text>
+<line x1="669" y1="534" x2="669" y2="572" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<rect x="622" y="576" width="94" height="34" rx="4" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/>
+<text x="669" y="597" text-anchor="middle" class="code-sm" font-weight="700" fill="#991B1B">+0B</text>
+<rect x="726" y="504" width="94" height="30" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
+<text x="773" y="523" text-anchor="middle" class="code-sm" fill="#991B1B">T1 (3,1)</text>
+<line x1="773" y1="534" x2="773" y2="572" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<rect x="726" y="576" width="94" height="34" rx="4" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/>
+<text x="773" y="597" text-anchor="middle" class="code-sm" font-weight="700" fill="#991B1B">+4320B</text>
+<rect x="830" y="504" width="94" height="30" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
+<text x="877" y="523" text-anchor="middle" class="code-sm" fill="#991B1B">T2 (3,2)</text>
+<line x1="877" y1="534" x2="877" y2="572" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<rect x="830" y="576" width="94" height="34" rx="4" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/>
+<text x="877" y="597" text-anchor="middle" class="code-sm" font-weight="700" fill="#991B1B">+8640B</text>
+<rect x="934" y="504" width="94" height="30" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
+<text x="981" y="523" text-anchor="middle" class="code-sm" fill="#991B1B">T3 (3,3)</text>
+<line x1="981" y1="534" x2="981" y2="572" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<rect x="934" y="576" width="94" height="34" rx="4" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/>
+<text x="981" y="597" text-anchor="middle" class="code-sm" font-weight="700" fill="#991B1B">+12960B</text>
+<rect x="1038" y="504" width="94" height="30" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
+<text x="1085" y="523" text-anchor="middle" class="code-sm" fill="#991B1B">T31(3,31)</text>
+<line x1="1085" y1="534" x2="1085" y2="572" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<rect x="1038" y="576" width="94" height="34" rx="4" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/>
+<text x="1085" y="597" text-anchor="middle" class="code-sm" font-weight="700" fill="#991B1B">+133920B</text>
+<rect x="622" y="622" width="518" height="42" rx="6" fill="#DC2626"/>
+<text x="881" y="641" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5px" font-weight="700" fill="#FFFFFF">散落在 32 个不同显存扇区，被迫拆成 32 次独立内存事务串行排队！</text>
+<text x="881" y="657" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11px" fill="#FEE2E2">每搬运 32B/128B 扇区仅写 4B 有效数据 → 有效带宽暴跌 8×–32×</text>
+</svg>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 652" width="1200" height="652">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .lbl-sm { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 11px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 10.5px; fill: #334155; }
+  </style>
+  
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="652" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="34" text-anchor="middle" class="title">超标量处理器指令级并行 (ILP) 时序对比：串行依赖链 dep vs 独立多路并发 ind / mix</text>
+<text x="600" y="54" text-anchor="middle" class="subtitle">基于课堂 cpu-ilp 内联汇编实验（单轮循环 6 条指令：4 条算术指令 + subs 计数递减 + b.ne 条件跳转）</text>
+<rect x="24" y="70" width="1152" height="265" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+<rect x="24" y="70" width="1152" height="34" rx="10" fill="#FEF2F2"/>
+<text x="42" y="92" class="sec-hdr" fill="#991B1B">A. 串行写后读依赖链 (dep)：每条 add 必须等待上一条写回/旁路转发 w0，超标量多端口被迫闲置</text>
+<rect x="40" y="116" width="234" height="170" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="52" y="138" class="code" fill="#64748B">1: // 单轮 6 条指令</text>
+<text x="52" y="159" class="code" fill="#B45309">add  w0, w0, #1 // I1</text>
+<text x="52" y="180" class="code" fill="#B45309">add  w0, w0, #1 // I2(等I1)</text>
+<text x="52" y="201" class="code" fill="#B45309">add  w0, w0, #1 // I3(等I2)</text>
+<text x="52" y="222" class="code" fill="#B45309">add  w0, w0, #1 // I4(等I3)</text>
+<text x="52" y="243" class="code" fill="#2563EB">subs n,  n,  #1 // I5(独立)</text>
+<text x="52" y="264" class="code" fill="#2563EB">b.ne 1b         // I6(分支)</text>
+<rect x="402" y="116" width="138" height="24" rx="4" fill="#E2E8F0"/>
+<text x="471.0" y="132" text-anchor="middle" class="lbl-b">Cycle 1</text>
+<rect x="546" y="116" width="138" height="24" rx="4" fill="#E2E8F0"/>
+<text x="615.0" y="132" text-anchor="middle" class="lbl-b">Cycle 2</text>
+<rect x="690" y="116" width="138" height="24" rx="4" fill="#E2E8F0"/>
+<text x="759.0" y="132" text-anchor="middle" class="lbl-b">Cycle 3</text>
+<rect x="834" y="116" width="138" height="24" rx="4" fill="#E2E8F0"/>
+<text x="903.0" y="132" text-anchor="middle" class="lbl-b">Cycle 4</text>
+<rect x="978" y="116" width="138" height="24" rx="4" fill="#E2E8F0"/>
+<text x="1047.0" y="132" text-anchor="middle" class="lbl-b">Cycle 5</text>
+<text x="390" y="167" text-anchor="end" class="lbl-b">整数 ALU 0</text>
+<rect x="402" y="146" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<rect x="546" y="146" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<rect x="690" y="146" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<rect x="834" y="146" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<rect x="978" y="146" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="390" y="205" text-anchor="end" class="lbl-b">整数 ALU 1</text>
+<rect x="402" y="184" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="471.0" y="204" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="546" y="184" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="615.0" y="204" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="690" y="184" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="759.0" y="204" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="834" y="184" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="903.0" y="204" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="978" y="184" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="1047.0" y="204" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<text x="390" y="243" text-anchor="end" class="lbl-b">分支/ALU 2</text>
+<rect x="402" y="222" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<rect x="546" y="222" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<rect x="690" y="222" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="759.0" y="242" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="834" y="222" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="903.0" y="242" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="978" y="222" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="1047.0" y="242" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<text x="390" y="281" text-anchor="end" class="lbl-b">浮点/SIMD 端口</text>
+<rect x="402" y="260" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="471.0" y="280" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="546" y="260" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="615.0" y="280" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="690" y="260" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="759.0" y="280" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="834" y="260" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="903.0" y="280" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="978" y="260" width="138" height="32" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+<text x="1047.0" y="280" text-anchor="middle" class="lbl-sm" fill="#94A3B8">闲置 (Bubble)</text>
+<rect x="402" y="146" width="138" height="32" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="471.0" y="166" text-anchor="middle" class="code-b" fill="#92400E">I1: add w0,#1</text>
+<rect x="546" y="146" width="138" height="32" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="615.0" y="166" text-anchor="middle" class="code-b" fill="#92400E">I2: add w0,#1</text>
+<rect x="690" y="146" width="138" height="32" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="759.0" y="166" text-anchor="middle" class="code-b" fill="#92400E">I3: add w0,#1</text>
+<rect x="834" y="146" width="138" height="32" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="903.0" y="166" text-anchor="middle" class="code-b" fill="#92400E">I4: add w0,#1</text>
+<rect x="978" y="146" width="138" height="32" rx="5" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+<text x="1047.0" y="166" text-anchor="middle" class="code-b" fill="#92400E">下轮 I1: add w0</text>
+<line x1="536" y1="162" x2="548" y2="162" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+<line x1="680" y1="162" x2="692" y2="162" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+<line x1="824" y1="162" x2="836" y2="162" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+<line x1="968" y1="162" x2="980" y2="162" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+<rect x="402" y="222" width="138" height="32" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="471.0" y="242" text-anchor="middle" class="code-b" fill="#1E40AF">I5: subs n,#1</text>
+<rect x="546" y="222" width="138" height="32" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="615.0" y="242" text-anchor="middle" class="code-b" fill="#1E40AF">I6: b.ne 1b</text>
+<rect x="40" y="298" width="1116" height="28" rx="6" fill="#FFFBEB" stroke="#FCD34D"/>
+<text x="56" y="317" class="lbl-b" fill="#92400E">吞吐瓶颈：4 条串行 add 锁死单轮 4 周期 → 课堂 64 位树莓派 perf 实测 IPC = 6 / 4 = 1.50（4.00 亿周期）；本机 Apple M5 实测 0.4861 s（4.11 GOp/s ≈ 主频）</text>
+<rect x="24" y="352" width="1152" height="284" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+<rect x="24" y="352" width="1152" height="34" rx="10" fill="#ECFDF5"/>
+<text x="42" y="374" class="sec-hdr" fill="#065F46">B. 独立累加器与异构端口并发 (ind / mix)：寄存器重命名消除假依赖，多执行单元同周期满载发射</text>
+<rect x="40" y="398" width="234" height="186" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="52" y="419" class="code" fill="#64748B">1: // ind: 4个独立寄存器</text>
+<text x="52" y="440" class="code" fill="#047857">add  w0, w0, #1 // → p10</text>
+<text x="52" y="461" class="code" fill="#047857">add  w1, w1, #1 // → p11</text>
+<text x="52" y="482" class="code" fill="#047857">add  w2, w2, #1 // → p12</text>
+<text x="52" y="503" class="code" fill="#047857">add  w3, w3, #1 // → p13</text>
+<text x="52" y="524" class="code" fill="#7C3AED">// mix 将 I2/I4 换为 fadd</text>
+<text x="52" y="545" class="code" fill="#2563EB">subs n,  n,  #1 // → p14</text>
+<text x="52" y="566" class="code" fill="#2563EB">b.ne 1b         // 预测跳转</text>
+<rect x="402" y="398" width="138" height="24" rx="4" fill="#D1FAE5"/>
+<text x="471.0" y="414" text-anchor="middle" class="lbl-b" fill="#065F46">Cycle 1 (轮 1)</text>
+<rect x="546" y="398" width="138" height="24" rx="4" fill="#D1FAE5"/>
+<text x="615.0" y="414" text-anchor="middle" class="lbl-b" fill="#065F46">Cycle 2 (轮 1)</text>
+<rect x="690" y="398" width="138" height="24" rx="4" fill="#D1FAE5"/>
+<text x="759.0" y="414" text-anchor="middle" class="lbl-b" fill="#065F46">Cycle 3 (轮 2)</text>
+<rect x="834" y="398" width="138" height="24" rx="4" fill="#D1FAE5"/>
+<text x="903.0" y="414" text-anchor="middle" class="lbl-b" fill="#065F46">Cycle 4 (轮 2)</text>
+<rect x="978" y="398" width="138" height="24" rx="4" fill="#D1FAE5"/>
+<text x="1047.0" y="414" text-anchor="middle" class="lbl-b" fill="#065F46">Cycle 5 (轮 3)</text>
+<text x="390" y="449" text-anchor="end" class="lbl-b">整数 ALU 0</text>
+<text x="390" y="487" text-anchor="end" class="lbl-b">整数 ALU 1</text>
+<text x="390" y="525" text-anchor="end" class="lbl-b">分支/ALU 2</text>
+<text x="390" y="563" text-anchor="end" class="lbl-b">浮点/SIMD 端口</text>
+<rect x="402" y="428" width="138" height="32" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+<text x="471.0" y="448" text-anchor="middle" class="code-b" fill="#065F46">轮1: add w0,#1</text>
+<rect x="402" y="466" width="138" height="32" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+<text x="471.0" y="486" text-anchor="middle" class="code-b" fill="#065F46">轮1: add w1,#1</text>
+<rect x="402" y="542" width="138" height="32" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="471.0" y="562" text-anchor="middle" class="code-b" fill="#5B21B6">mix: fadd s0,s4</text>
+<rect x="402" y="504" width="138" height="32" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="471.0" y="524" text-anchor="middle" class="code-b" fill="#1E40AF">轮1: subs n,#1</text>
+<rect x="546" y="428" width="138" height="32" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+<text x="615.0" y="448" text-anchor="middle" class="code-b" fill="#065F46">轮1: add w2,#1</text>
+<rect x="546" y="466" width="138" height="32" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+<text x="615.0" y="486" text-anchor="middle" class="code-b" fill="#065F46">轮1: add w3,#1</text>
+<rect x="546" y="542" width="138" height="32" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="615.0" y="562" text-anchor="middle" class="code-b" fill="#5B21B6">mix: fadd s2,s5</text>
+<rect x="546" y="504" width="138" height="32" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="615.0" y="524" text-anchor="middle" class="code-b" fill="#1E40AF">轮1: b.ne 1b</text>
+<rect x="690" y="428" width="138" height="32" rx="5" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="759.0" y="448" text-anchor="middle" class="code-b" fill="#065F46">轮2: add w0,#1</text>
+<rect x="690" y="466" width="138" height="32" rx="5" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="759.0" y="486" text-anchor="middle" class="code-b" fill="#065F46">轮2: add w1,#1</text>
+<rect x="690" y="542" width="138" height="32" rx="5" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="759.0" y="562" text-anchor="middle" class="code-b" fill="#5B21B6">mix: fadd s0,s4</text>
+<rect x="690" y="504" width="138" height="32" rx="5" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="759.0" y="524" text-anchor="middle" class="code-b" fill="#1E40AF">轮2: subs n,#1</text>
+<rect x="834" y="428" width="138" height="32" rx="5" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="903.0" y="448" text-anchor="middle" class="code-b" fill="#065F46">轮2: add w2,#1</text>
+<rect x="834" y="466" width="138" height="32" rx="5" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/>
+<text x="903.0" y="486" text-anchor="middle" class="code-b" fill="#065F46">轮2: add w3,#1</text>
+<rect x="834" y="542" width="138" height="32" rx="5" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="903.0" y="562" text-anchor="middle" class="code-b" fill="#5B21B6">mix: fadd s2,s5</text>
+<rect x="834" y="504" width="138" height="32" rx="5" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="903.0" y="524" text-anchor="middle" class="code-b" fill="#1E40AF">轮2: b.ne 1b</text>
+<rect x="978" y="428" width="138" height="32" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+<text x="1047.0" y="448" text-anchor="middle" class="code-b" fill="#065F46">轮3: add w0,#1</text>
+<rect x="978" y="466" width="138" height="32" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+<text x="1047.0" y="486" text-anchor="middle" class="code-b" fill="#065F46">轮3: add w1,#1</text>
+<rect x="978" y="542" width="138" height="32" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="1047.0" y="562" text-anchor="middle" class="code-b" fill="#5B21B6">mix: fadd s0,s4</text>
+<rect x="978" y="504" width="138" height="32" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1047.0" y="524" text-anchor="middle" class="code-b" fill="#1E40AF">轮3: subs n,#1</text>
+<rect x="40" y="594" width="1116" height="30" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="56" y="614" class="lbl-b" fill="#065F46">实测验证：课堂 3 发射 ARM 上 ind / fp / neon / mix 均达 2 周期/轮（IPC = 3.00，2.00 亿周期）；本机 Apple M5 上 ind 仅需 0.1437 s（提速 3.38×，等效 IPC ≈ 5.07）</text>
+</svg>

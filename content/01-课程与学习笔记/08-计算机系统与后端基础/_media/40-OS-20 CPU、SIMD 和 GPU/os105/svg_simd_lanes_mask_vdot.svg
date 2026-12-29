@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 696" width="1200" height="696">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .lbl-sm { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 11px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 10.5px; fill: #334155; }
+  </style>
+  
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="696" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="34" text-anchor="middle" class="title">SIMD 向量化三大核心机制：指令调度税摊薄、无分支位掩码选择与 INT8 量化点积</text>
+<text x="600" y="54" text-anchor="middle" class="subtitle">从课堂 MMX / AVX-512 演进到本机 Apple Silicon ARM NEON (arm_neon.h) 隔离实测</text>
+<rect x="24" y="72" width="540" height="604" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="24" y="72" width="540" height="34" rx="10" fill="#EFF6FF"/>
+<text x="42" y="94" class="sec-hdr" fill="#1E3A8A">A. 为什么需要 SIMD？分摊高昂的“指令调度税”</text>
+<text x="44" y="128" class="lbl-b" fill="#991B1B">1. 标量 SISD 执行 4 次浮点乘加：支付 4 份前端与动态调度能耗</text>
+<rect x="44" y="140" width="330" height="28" rx="5" fill="#FEE2E2" stroke="#EF4444"/>
+<text x="209" y="158" text-anchor="middle" class="lbl" fill="#991B1B">取指 + 译码 + 寄存器重命名 + 乱序队列调度 (~90% 能耗)</text>
+<rect x="384" y="140" width="156" height="28" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+<text x="462" y="158" text-anchor="middle" class="code-b" fill="#166534">FMA Lane 0 (32b)</text>
+<rect x="44" y="176" width="330" height="28" rx="5" fill="#FEE2E2" stroke="#EF4444"/>
+<text x="209" y="194" text-anchor="middle" class="lbl" fill="#991B1B">取指 + 译码 + 寄存器重命名 + 乱序队列调度 (~90% 能耗)</text>
+<rect x="384" y="176" width="156" height="28" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+<text x="462" y="194" text-anchor="middle" class="code-b" fill="#166534">FMA Lane 1 (32b)</text>
+<rect x="44" y="212" width="330" height="28" rx="5" fill="#FEE2E2" stroke="#EF4444"/>
+<text x="209" y="230" text-anchor="middle" class="lbl" fill="#991B1B">取指 + 译码 + 寄存器重命名 + 乱序队列调度 (~90% 能耗)</text>
+<rect x="384" y="212" width="156" height="28" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+<text x="462" y="230" text-anchor="middle" class="code-b" fill="#166534">FMA Lane 2 (32b)</text>
+<rect x="44" y="248" width="330" height="28" rx="5" fill="#FEE2E2" stroke="#EF4444"/>
+<text x="209" y="266" text-anchor="middle" class="lbl" fill="#991B1B">取指 + 译码 + 寄存器重命名 + 乱序队列调度 (~90% 能耗)</text>
+<rect x="384" y="248" width="156" height="28" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+<text x="462" y="266" text-anchor="middle" class="code-b" fill="#166534">FMA Lane 3 (32b)</text>
+<text x="44" y="308" class="lbl-b" fill="#065F46">2. 向量 SIMD 单条指令 (vfmaq_f32 / vfmadd231ps)：1 份调度税驱动 W 路算术</text>
+<rect x="44" y="322" width="496" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="292" y="345" text-anchor="middle" class="lbl-b" fill="#1E40AF">仅需 1 次取指 / 译码 / 重命名 / 发射（指令调度固定开销被摊薄 W 倍！）</text>
+<line x1="102" y1="358" x2="102" y2="378" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<rect x="44" y="382" width="118" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="103" y="404" text-anchor="middle" class="code-b" fill="#065F46">Lane 0 (32b)</text>
+<text x="103" y="426" text-anchor="middle" class="code-sm" fill="#047857">a[0]*x[0]+b[0]</text>
+<line x1="228" y1="358" x2="228" y2="378" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<rect x="170" y="382" width="118" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="229" y="404" text-anchor="middle" class="code-b" fill="#065F46">Lane 1 (32b)</text>
+<text x="229" y="426" text-anchor="middle" class="code-sm" fill="#047857">a[1]*x[1]+b[1]</text>
+<line x1="354" y1="358" x2="354" y2="378" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<rect x="296" y="382" width="118" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="355" y="404" text-anchor="middle" class="code-b" fill="#065F46">Lane 2 (32b)</text>
+<text x="355" y="426" text-anchor="middle" class="code-sm" fill="#047857">a[2]*x[2]+b[2]</text>
+<line x1="480" y1="358" x2="480" y2="378" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<rect x="422" y="382" width="118" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="481" y="404" text-anchor="middle" class="code-b" fill="#065F46">Lane 3 (32b)</text>
+<text x="481" y="426" text-anchor="middle" class="code-sm" fill="#047857">a[3]*x[3]+b[3]</text>
+<text x="44" y="472" class="lbl-b">3. 打包寄存器 (Packed Registers) 位宽演进与热密度边界</text>
+<text x="44" y="505" class="code-b">MMX %mm</text>
+<rect x="148" y="489" width="90" height="24" rx="4" fill="#94A3B8" opacity="0.18" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="158" y="505" class="lbl-sm" fill="#0F172A">64-bit (8×int8 / 4×int16)</text>
+<text x="44" y="547" class="code-b">SSE / NEON</text>
+<rect x="148" y="531" width="160" height="24" rx="4" fill="#3B82F6" opacity="0.18" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="158" y="547" class="lbl-sm" fill="#0F172A">128-bit (4×fp32 / 16×int8)</text>
+<text x="44" y="589" class="code-b">AVX2 %ymm</text>
+<rect x="148" y="573" width="265" height="24" rx="4" fill="#6366F1" opacity="0.18" stroke="#6366F1" stroke-width="1.5"/>
+<text x="158" y="589" class="lbl-sm" fill="#0F172A">256-bit (8×fp32 / 32×int8)</text>
+<text x="44" y="631" class="code-b">AVX-512 %zmm</text>
+<rect x="148" y="615" width="392" height="24" rx="4" fill="#7C3AED" opacity="0.18" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="158" y="631" class="lbl-sm" fill="#0F172A">512-bit (16×fp32，触及 CPU 热密度墙)</text>
+<rect x="584" y="72" width="592" height="302" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="584" y="72" width="592" height="34" rx="10" fill="#FEF3C7"/>
+<text x="602" y="94" class="sec-hdr" fill="#92400E">B. 数据依赖分支如何向量化？谓词掩码 + 按位选择 (vbslq_f32)</text>
+<text x="600" y="140" class="code-b">输入向量 vv</text>
+<rect x="756" y="122" width="94" height="30" rx="5" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+<text x="803" y="141" text-anchor="middle" class="code-sm" fill="#475569">-1.5f</text>
+<rect x="857" y="122" width="94" height="30" rx="5" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+<text x="904" y="141" text-anchor="middle" class="code-sm" fill="#475569"> 2.4f</text>
+<rect x="958" y="122" width="94" height="30" rx="5" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+<text x="1005" y="141" text-anchor="middle" class="code-sm" fill="#475569"> 7.8f</text>
+<rect x="1059" y="122" width="94" height="30" rx="5" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+<text x="1106" y="141" text-anchor="middle" class="code-sm" fill="#475569"> 0.0f</text>
+<text x="600" y="188" class="code-b">vcgtq_f32(vv, 0)</text>
+<rect x="756" y="170" width="94" height="30" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="803" y="189" text-anchor="middle" class="code-sm" fill="#B45309">0x00000000</text>
+<rect x="857" y="170" width="94" height="30" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="904" y="189" text-anchor="middle" class="code-sm" fill="#B45309">0xFFFFFFFF</text>
+<rect x="958" y="170" width="94" height="30" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="1005" y="189" text-anchor="middle" class="code-sm" fill="#B45309">0xFFFFFFFF</text>
+<rect x="1059" y="170" width="94" height="30" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="1106" y="189" text-anchor="middle" class="code-sm" fill="#B45309">0x00000000</text>
+<text x="600" y="236" class="code-b">vbslq(m_pos,vv,0)</text>
+<rect x="756" y="218" width="94" height="30" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+<text x="803" y="237" text-anchor="middle" class="code-sm" fill="#1D4ED8"> 0.0f</text>
+<rect x="857" y="218" width="94" height="30" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+<text x="904" y="237" text-anchor="middle" class="code-sm" fill="#1D4ED8"> 2.4f</text>
+<rect x="958" y="218" width="94" height="30" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+<text x="1005" y="237" text-anchor="middle" class="code-sm" fill="#1D4ED8"> 7.8f</text>
+<rect x="1059" y="218" width="94" height="30" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+<text x="1106" y="237" text-anchor="middle" class="code-sm" fill="#1D4ED8"> 0.0f</text>
+<text x="600" y="284" class="code-b">ReLU6 截断输出</text>
+<rect x="756" y="266" width="94" height="30" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.2"/>
+<text x="803" y="285" text-anchor="middle" class="code-sm" fill="#15803D"> 0.0f</text>
+<rect x="857" y="266" width="94" height="30" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.2"/>
+<text x="904" y="285" text-anchor="middle" class="code-sm" fill="#15803D"> 2.4f</text>
+<rect x="958" y="266" width="94" height="30" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.2"/>
+<text x="1005" y="285" text-anchor="middle" class="code-sm" fill="#15803D"> 6.0f</text>
+<rect x="1059" y="266" width="94" height="30" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.2"/>
+<text x="1106" y="285" text-anchor="middle" class="code-sm" fill="#15803D"> 0.0f</text>
+<rect x="600" y="314" width="560" height="46" rx="6" fill="#FFFBEB" stroke="#FCD34D"/>
+<text x="614" y="333" class="lbl-b" fill="#92400E">零分支跳转指令：4 路同时算完并按位掩码选路，彻底消除分支预测失败惩罚！</text>
+<text x="614" y="351" class="lbl-sm" fill="#78350F">Apple M5 实测 (16,384×2万轮)：标量分支 0.4455 s → NEON 掩码 0.0292 s（提速 15.26×）</text>
+<rect x="584" y="390" width="592" height="286" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="584" y="390" width="592" height="34" rx="10" fill="#F3E8FF"/>
+<text x="602" y="412" class="sec-hdr" fill="#6B21A8">C. 端侧 AI 量化算子核心：vdotq_s32 单指令 16 路 INT8 乘加规约</text>
+<rect x="600" y="438" width="129" height="30" rx="5" fill="#EDE9FE" stroke="#7C3AED"/>
+<text x="664.5" y="457" text-anchor="middle" class="code-sm" fill="#5B21B6">w[0..3] (4×i8)</text>
+<rect x="600" y="476" width="129" height="30" rx="5" fill="#E0F2FE" stroke="#0284C7"/>
+<text x="664.5" y="495" text-anchor="middle" class="code-sm" fill="#0369A1">a[0..3] (4×i8)</text>
+<line x1="664.5" y1="508" x2="664.5" y2="532" stroke="#6B21A8" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+<rect x="600" y="536" width="129" height="54" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+<text x="664.5" y="557" text-anchor="middle" class="code-b" fill="#065F46">acc[0] (int32)</text>
+<text x="664.5" y="577" text-anchor="middle" class="code-sm" fill="#047857">+= Σ w[k]·a[k]</text>
+<rect x="741" y="438" width="129" height="30" rx="5" fill="#EDE9FE" stroke="#7C3AED"/>
+<text x="805.5" y="457" text-anchor="middle" class="code-sm" fill="#5B21B6">w[4..7] (4×i8)</text>
+<rect x="741" y="476" width="129" height="30" rx="5" fill="#E0F2FE" stroke="#0284C7"/>
+<text x="805.5" y="495" text-anchor="middle" class="code-sm" fill="#0369A1">a[4..7] (4×i8)</text>
+<line x1="805.5" y1="508" x2="805.5" y2="532" stroke="#6B21A8" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+<rect x="741" y="536" width="129" height="54" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+<text x="805.5" y="557" text-anchor="middle" class="code-b" fill="#065F46">acc[1] (int32)</text>
+<text x="805.5" y="577" text-anchor="middle" class="code-sm" fill="#047857">+= Σ w[k]·a[k]</text>
+<rect x="882" y="438" width="129" height="30" rx="5" fill="#EDE9FE" stroke="#7C3AED"/>
+<text x="946.5" y="457" text-anchor="middle" class="code-sm" fill="#5B21B6">w[8..11] (4×i8)</text>
+<rect x="882" y="476" width="129" height="30" rx="5" fill="#E0F2FE" stroke="#0284C7"/>
+<text x="946.5" y="495" text-anchor="middle" class="code-sm" fill="#0369A1">a[8..11] (4×i8)</text>
+<line x1="946.5" y1="508" x2="946.5" y2="532" stroke="#6B21A8" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+<rect x="882" y="536" width="129" height="54" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+<text x="946.5" y="557" text-anchor="middle" class="code-b" fill="#065F46">acc[2] (int32)</text>
+<text x="946.5" y="577" text-anchor="middle" class="code-sm" fill="#047857">+= Σ w[k]·a[k]</text>
+<rect x="1023" y="438" width="129" height="30" rx="5" fill="#EDE9FE" stroke="#7C3AED"/>
+<text x="1087.5" y="457" text-anchor="middle" class="code-sm" fill="#5B21B6">w[12..15] (4×i8)</text>
+<rect x="1023" y="476" width="129" height="30" rx="5" fill="#E0F2FE" stroke="#0284C7"/>
+<text x="1087.5" y="495" text-anchor="middle" class="code-sm" fill="#0369A1">a[12..15] (4×i8)</text>
+<line x1="1087.5" y1="508" x2="1087.5" y2="532" stroke="#6B21A8" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+<rect x="1023" y="536" width="129" height="54" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+<text x="1087.5" y="557" text-anchor="middle" class="code-b" fill="#065F46">acc[3] (int32)</text>
+<text x="1087.5" y="577" text-anchor="middle" class="code-sm" fill="#047857">+= Σ w[k]·a[k]</text>
+<rect x="600" y="604" width="560" height="58" rx="6" fill="#FAF5FF" stroke="#D8B4FE"/>
+<text x="614" y="625" class="lbl-b" fill="#581C87">128-bit 寄存器装入 16 个 INT8 权重，单指令完成 16 次乘法 + 4 组四路累加写回 INT32</text>
+<text x="614" y="646" class="lbl-sm" fill="#6B21A8">Apple M5 单核实测：标量 1.26 GMAC/s → NEON vdotq_s32 达 48.47 GMAC/s（提速 38.41×）</text>
+</svg>

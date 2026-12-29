@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690">
+  <style>
+    .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+    .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 14.5px; font-weight: 700; fill: #1E293B; }
+    .lbl { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #1E293B; }
+    .lbl-b { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .lbl-sm { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif; font-size: 11px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #0F172A; }
+    .code-b { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+    .code-sm { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 10.5px; fill: #334155; }
+  </style>
+  
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="690" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="34" text-anchor="middle" class="title">CUDA 线程-存储层次映射与 GPU 吞吐量哲学：常驻多 Warp 零代价切换隐藏显存延迟</text>
+<text x="600" y="54" text-anchor="middle" class="subtitle">对比 CPU“大容量缓存追求单线程低延迟”与 GPU“超大寄存器堆常驻数十个 Warp 掩盖 400+ 周期 HBM 访存延迟”</text>
+<rect x="24" y="72" width="552" height="596" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="24" y="72" width="552" height="34" rx="10" fill="#EFF6FF"/>
+<text x="42" y="94" class="sec-hdr" fill="#1E3A8A">A. CUDA 编程模型到 SM 物理存储层次映射 (mandelbrot.cu)</text>
+<rect x="42" y="118" width="516" height="106" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+<text x="58" y="140" class="lbl-b">1. Grid 线程网格：gridDim = (800, 800) → 共 640,000 个 Thread Block</text>
+<text x="58" y="159" class="code-sm" fill="#1E40AF">坐标公式：x = blockIdx.x * blockDim.x + threadIdx.x  (PTX: mad.lo.s32)</text>
+<rect x="58" y="172" width="114" height="40" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+<text x="115" y="191" text-anchor="middle" class="code-sm" font-weight="700">Block (0, 0)</text>
+<text x="115" y="205" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10px" fill="#475569">16×16 = 256 线程</text>
+<rect x="182" y="172" width="114" height="40" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="239" y="191" text-anchor="middle" class="code-sm" font-weight="700">Block (1, 0)</text>
+<text x="239" y="205" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10px" fill="#475569">16×16 = 256 线程</text>
+<rect x="306" y="172" width="114" height="40" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="363" y="191" text-anchor="middle" class="code-sm" font-weight="700">Block (2, 0)</text>
+<text x="363" y="205" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10px" fill="#475569">16×16 = 256 线程</text>
+<rect x="430" y="172" width="114" height="40" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="487" y="191" text-anchor="middle" class="code-sm" font-weight="700">Block (799,799)</text>
+<text x="487" y="205" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10px" fill="#475569">16×16 = 256 线程</text>
+<line x1="115" y1="224" x2="210" y2="250" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<text x="224" y="243" class="lbl-sm" fill="#1D4ED8" font-weight="600">以整个 Block 为单位分配进某一个 SM</text>
+<rect x="42" y="254" width="516" height="286" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+<text x="58" y="278" class="lbl-b" fill="#065F46">2. Streaming Multiprocessor (SM 流多处理器) 片上高速资源</text>
+<rect x="58" y="290" width="484" height="68" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+<text x="72" y="310" class="lbl-b" fill="#047857">硬件自动按每 32 个连续线程切分为 Warp（1 个 Block = 256 / 32 = 8 个 Warps）</text>
+<rect x="70" y="320" width="110" height="28" rx="4" fill="#D1FAE5" stroke="#059669"/>
+<text x="125" y="338" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="9.8px" font-weight="700" fill="#065F46">Warp 0 (T0..31)</text>
+<rect x="186" y="320" width="110" height="28" rx="4" fill="#D1FAE5" stroke="#059669"/>
+<text x="241" y="338" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="9.8px" font-weight="700" fill="#065F46">Warp 1 (T32..63)</text>
+<rect x="302" y="320" width="110" height="28" rx="4" fill="#D1FAE5" stroke="#059669"/>
+<text x="357" y="338" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="9.8px" font-weight="700" fill="#065F46">Warp 2 (T64..95)</text>
+<rect x="418" y="320" width="110" height="28" rx="4" fill="#D1FAE5" stroke="#059669"/>
+<text x="473" y="338" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', 'Consolas', monospace" font-size="9.8px" font-weight="700" fill="#065F46">常驻 32~64 Warps</text>
+<rect x="58" y="368" width="484" height="72" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="72" y="390" class="lbl-b" fill="#92400E">超大硬件寄存器堆 (Register File，如每 SM 65,536 个 32-bit 寄存器 = 256 KB)</text>
+<text x="72" y="410" class="lbl-sm" fill="#78350F">• 线程私有 (%r, %fd, %p)，1 周期极速读写；所有常驻 Warp 的寄存器同时物理在位！</text>
+<text x="72" y="428" class="lbl-sm" fill="#78350F">• 切换 Warp 无需像 OS 线程那样压栈/弹栈保存上下文（硬件切换开销 = 0 周期）</text>
+<rect x="58" y="450" width="484" height="76" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="72" y="472" class="lbl-b" fill="#5B21B6">片上共享内存 Shared Memory / L1 Cache (~128–256 KB SRAM，__shared__)</text>
+<text x="72" y="492" class="lbl-sm" fill="#4C1D95">• 同一 Thread Block 内所有线程可见 (~20–30 周期低延迟，聚合带宽超 10+ TB/s)</text>
+<text x="72" y="510" class="lbl-sm" fill="#4C1D95">• cuBLAS 矩阵分块乘法与大模型 FlashAttention 避免反复读写 HBM 的核心武器</text>
+<line x1="300" y1="540" x2="300" y2="568" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="42" y="572" width="516" height="82" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="58" y="594" class="lbl-b" fill="#991B1B">3. 片外全局显存 Global Memory (GDDR6 / HBM3e，经由芯片级 L2 Cache)</text>
+<text x="58" y="614" class="lbl-sm" fill="#7F1D1D">• 整个 Grid 所有线程共享（存放 pic_d[] 图像缓冲及大模型权重 / KV Cache）</text>
+<text x="58" y="633" class="lbl-sm" fill="#7F1D1D">• 物理特性：总带宽高达 1–8 TB/s，但单次不命中访问延迟高达 400–800 个时钟周期！</text>
+<rect x="596" y="72" width="580" height="596" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="596" y="72" width="580" height="34" rx="10" fill="#FEF3C7"/>
+<text x="614" y="94" class="sec-hdr" fill="#92400E">B. 延迟导向 (CPU) vs 吞吐量导向 (GPU)：如何藏住 400 周期显存延迟？</text>
+<rect x="614" y="118" width="544" height="164" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="630" y="140" class="lbl-b" fill="#1E293B">1. CPU 低延迟路线：靠数十 MB 大缓存 + 分支预测全力保单线程不停顿</text>
+<text x="630" y="160" class="lbl-sm">一旦发生 LLC Cache Miss 穿透到 DRAM（~200+ 周期），乱序窗口填满后核心被迫空等：</text>
+<rect x="630" y="176" width="96" height="36" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+<text x="678" y="198" text-anchor="middle" class="lbl-b" fill="#166534">线程 T1 计算</text>
+<rect x="732" y="176" width="286" height="36" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-dasharray="5,3"/>
+<text x="875" y="198" text-anchor="middle" class="lbl-b" fill="#991B1B">等待 DRAM 返回 (~200 周期 ALU 饥饿)</text>
+<rect x="1024" y="176" width="116" height="36" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+<text x="1082" y="198" text-anchor="middle" class="lbl-b" fill="#166534">T1 恢复计算</text>
+<text x="630" y="236" class="lbl-sm" fill="#64748B">为什么不切去别的 OS 线程？CPU 上下文切换需将寄存器压栈并刷流水线，</text>
+<text x="630" y="254" class="lbl-sm" fill="#64748B">耗时数千周期，远比原地等待 DRAM 返回的 200 周期还要昂贵！</text>
+<rect x="614" y="294" width="544" height="274" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+<text x="630" y="318" class="lbl-b" fill="#065F46">2. GPU SM 高吞吐路线：常驻 32 个活跃 Warp，谁等显存就立刻零周期切走！</text>
+<text x="630" y="338" class="lbl-sm" fill="#047857">每个周期，SM 的 Warp Scheduler 从“操作数已就绪”的常驻 Warp 中挑一个发射：</text>
+<text x="702" y="376" text-anchor="end" class="code-b" fill="#1E293B">Warp 0</text>
+<rect x="710" y="358" width="65" height="28" rx="4" fill="#3B82F6" stroke="#3B82F6"/>
+<text x="742.5" y="376" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#FFFFFF">计算</text>
+<rect x="778" y="358" width="293" height="28" rx="4" fill="#FEF2F2" stroke="#EF4444"/>
+<text x="924.5" y="376" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#991B1B">ld.global 等 HBM 返回 (挂起不占 ALU)</text>
+<rect x="1074" y="358" width="69" height="28" rx="4" fill="#3B82F6" stroke="#3B82F6"/>
+<text x="1108.5" y="376" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#FFFFFF">继续算</text>
+<text x="702" y="416" text-anchor="end" class="code-b" fill="#1E293B">Warp 1</text>
+<rect x="778" y="398" width="65" height="28" rx="4" fill="#10B981" stroke="#10B981"/>
+<text x="810.5" y="416" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#FFFFFF">无缝接管</text>
+<rect x="846" y="398" width="283" height="28" rx="4" fill="#FEF2F2" stroke="#EF4444"/>
+<text x="987.5" y="416" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#991B1B">ld.global 等 HBM 返回 (挂起)</text>
+<text x="702" y="456" text-anchor="end" class="code-b" fill="#1E293B">Warp 2</text>
+<rect x="846" y="438" width="65" height="28" rx="4" fill="#8B5CF6" stroke="#8B5CF6"/>
+<text x="878.5" y="456" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#FFFFFF">无缝接管</text>
+<rect x="914" y="438" width="229" height="28" rx="4" fill="#FEF2F2" stroke="#EF4444"/>
+<text x="1028.5" y="456" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#991B1B">ld.global 等 HBM 返回</text>
+<text x="702" y="496" text-anchor="end" class="code-b" fill="#1E293B">Warp 3..31</text>
+<rect x="914" y="478" width="157" height="28" rx="4" fill="#059669" stroke="#059669"/>
+<text x="992.5" y="496" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#FFFFFF">其余就绪 Warp 轮番填满周期...</text>
+<text x="702" y="536" text-anchor="end" class="code-b" fill="#065F46">ALU 利用率</text>
+<rect x="710" y="518" width="433" height="28" rx="4" fill="#15803D" stroke="#15803D"/>
+<text x="926.5" y="536" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8px" font-weight="600" fill="#FFFFFF">100% 持续满载吞吐！（400 周期显存延迟被海量并发线程彻底隐藏）</text>
+<rect x="614" y="580" width="544" height="74" rx="8" fill="#FAF5FF" stroke="#D8B4FE"/>
+<text x="630" y="601" class="lbl-b" fill="#581C87">直通 L21 大模型推理 Roofline 瓶颈：</text>
+<text x="630" y="620" class="lbl-sm" fill="#4C1D95">• Prefill 阶段 (大矩阵 GEMM)：每字节权重复用上千次 → 32+ Warps 轻松藏住访存延迟（算力受限）</text>
+<text x="630" y="639" class="lbl-sm" fill="#4C1D95">• Decode 阶段 (Batch=1 GEMV)：搬 1B 权重只算 1 次乘加 → 全部 Warp 同卡在 HBM 带宽（内存墙！）</text>
+</svg>
