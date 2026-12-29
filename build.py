@@ -1019,7 +1019,7 @@ def page_shell(
   <meta name="description" content="{desc_esc}">
   <link rel="manifest" href="{root}manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="{root}static/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="xli 笔记">
+  <meta name="apple-mobile-web-app-title" content="xli">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
@@ -1496,7 +1496,7 @@ def build(base_url: str | None = None) -> None:
         shutil.copytree(STATIC_DIR, OUTPUT_DIR / "static")
 
     write_text(OUTPUT_DIR / "manifest.webmanifest", json.dumps({
-        "name": "xli 笔记", "short_name": "xli 笔记", "lang": "zh-CN",
+        "name": "xli", "short_name": "xli", "lang": "zh-CN",
         "id": BASE_URL, "start_url": BASE_URL, "scope": BASE_URL,
         "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff",
         "icons": [
