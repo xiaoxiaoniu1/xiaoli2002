@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560">
+  <defs>
+    <style>
+      .font { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .sec-title { font-size: 15px; font-weight: 700; }
+      .label { font-size: 12.5px; font-weight: 700; fill: #1e293b; }
+      .bar-text { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .bar-dark { font-size: 11px; font-weight: 700; fill: #1e293b; }
+      .note { font-size: 12px; fill: #334155; }
+      .axis { font-size: 11px; fill: #64748b; }
+    </style>
+    <marker id="steal-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="560" rx="12" fill="#f8fafc"/>
+  <text x="28" y="36" class="font title">静态均衡分片遇数据倾斜（Straggler）vs. Morsel-Driven + NUMA 感知任务窃取</text>
+  <text x="28" y="56" class="font subtitle">补充示意（HyPer / DuckDB 现代多核调度机制，对应本讲 Exchange 倾斜与调度主权讨论；4 核对比）</text>
+
+  <!-- TOP PANEL: Static Partitioning -->
+  <rect x="24" y="74" width="1112" height="206" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="44" y="100" class="font sec-title" fill="#b91c1c">场景 A：静态按行数均分（Static Equal-Row Partitioning）—— 分区 0 命中热点倾斜，引发严重长尾</text>
+
+  <!-- Axis ticks -->
+  <line x1="150" y1="246" x2="1080" y2="246" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="150" y="264" text-anchor="middle" class="font axis">0%</text>
+  <text x="382" y="264" text-anchor="middle" class="font axis">25%</text>
+  <text x="615" y="264" text-anchor="middle" class="font axis">50%</text>
+  <text x="847" y="264" text-anchor="middle" class="font axis">75%</text>
+  <text x="1116" y="264" text-anchor="end" class="font axis">100%（总耗时 T_static）</text>
+
+  <!-- Ideal 4-core line -->
+  <line x1="398" y1="112" x2="398" y2="246" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="406" y="118" class="font axis" fill="#059669" font-weight="700">理想 4 核耗时线（26%）</text>
+
+  <!-- Worker 0 (Straggler) -->
+  <text x="44" y="142" class="font label">Worker 0</text>
+  <rect x="150" y="124" width="910" height="24" rx="4" fill="#dc2626"/>
+  <text x="605" y="140" text-anchor="middle" class="font bar-text">Partition 0（25% 行，但全为高代价热点键 / 长冲突链：独占 80% 总计算量 → Straggler！）</text>
+
+  <!-- Worker 1-3 -->
+  <text x="44" y="174" class="font label">Worker 1</text>
+  <rect x="150" y="156" width="82" height="24" rx="4" fill="#3b82f6"/>
+  <text x="191" y="172" text-anchor="middle" class="font bar-text">Part 1</text>
+  <rect x="234" y="156" width="826" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="647" y="172" text-anchor="middle" class="font axis">空闲等待 Exchange 同步屏障（CPU 核空转浪费）</text>
+
+  <text x="44" y="206" class="font label">Worker 2</text>
+  <rect x="150" y="188" width="82" height="24" rx="4" fill="#3b82f6"/>
+  <text x="191" y="204" text-anchor="middle" class="font bar-text">Part 2</text>
+  <rect x="234" y="188" width="826" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="647" y="204" text-anchor="middle" class="font axis">空闲等待 Exchange 同步屏障（CPU 核空转浪费）</text>
+
+  <text x="44" y="238" class="font label">Worker 3</text>
+  <rect x="150" y="220" width="82" height="24" rx="4" fill="#3b82f6"/>
+  <text x="191" y="236" text-anchor="middle" class="font bar-text">Part 3</text>
+  <rect x="234" y="220" width="826" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="647" y="236" text-anchor="middle" class="font axis">空闲等待 Exchange 同步屏障（整条查询被迫等待 Worker 0 结束）</text>
+
+  <!-- BOTTOM PANEL: Morsel-Driven + Work Stealing -->
+  <rect x="24" y="294" width="1112" height="246" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+  <text x="44" y="320" class="font sec-title" fill="#047857">场景 B：Morsel-Driven 并行 + NUMA 感知任务窃取（切分为细粒度 Morsel 块，动态消除倾斜）</text>
+
+  <!-- Axis ticks -->
+  <line x1="150" y1="474" x2="1080" y2="474" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="150" y="492" text-anchor="middle" class="font axis">0%</text>
+  <text x="382" y="492" text-anchor="middle" class="font axis">25%</text>
+  <text x="615" y="492" text-anchor="middle" class="font axis">50%</text>
+  <text x="847" y="492" text-anchor="middle" class="font axis">75%</text>
+  <text x="1080" y="492" text-anchor="middle" class="font axis">100%</text>
+
+  <!-- Actual Morsel finish line -->
+  <line x1="428" y1="332" x2="428" y2="474" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="436" y="344" class="font label" fill="#047857">Morsel 总耗时 ≈ 30%~35%（相对静态提速 ~3x）</text>
+
+  <!-- Worker 0 (Local heavy morsels) -->
+  <text x="44" y="368" class="font label">Worker 0</text>
+  <rect x="150" y="350" width="66" height="24" rx="3" fill="#dc2626"/>
+  <text x="183" y="366" text-anchor="middle" class="font bar-text">M0</text>
+  <rect x="219" y="350" width="66" height="24" rx="3" fill="#dc2626"/>
+  <text x="252" y="366" text-anchor="middle" class="font bar-text">M1</text>
+  <rect x="288" y="350" width="66" height="24" rx="3" fill="#dc2626"/>
+  <text x="321" y="366" text-anchor="middle" class="font bar-text">M2</text>
+  <rect x="357" y="350" width="66" height="24" rx="3" fill="#dc2626"/>
+  <text x="390" y="366" text-anchor="middle" class="font bar-text">M3</text>
+
+  <!-- Worker 1 (Local fast + stolen heavy) -->
+  <text x="44" y="400" class="font label">Worker 1</text>
+  <rect x="150" y="382" width="80" height="24" rx="3" fill="#2563eb"/>
+  <text x="190" y="398" text-anchor="middle" class="font bar-text">本地轻块</text>
+  <rect x="234" y="382" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="265" y="398" text-anchor="middle" class="font bar-text">窃 M14</text>
+  <rect x="299" y="382" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="330" y="398" text-anchor="middle" class="font bar-text">窃 M11</text>
+  <rect x="364" y="382" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="395" y="398" text-anchor="middle" class="font bar-text">窃 M8</text>
+
+  <!-- Worker 2 -->
+  <text x="44" y="432" class="font label">Worker 2</text>
+  <rect x="150" y="414" width="80" height="24" rx="3" fill="#2563eb"/>
+  <text x="190" y="430" text-anchor="middle" class="font bar-text">本地轻块</text>
+  <rect x="234" y="414" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="265" y="430" text-anchor="middle" class="font bar-text">窃 M13</text>
+  <rect x="299" y="414" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="330" y="430" text-anchor="middle" class="font bar-text">窃 M10</text>
+  <rect x="364" y="414" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="395" y="430" text-anchor="middle" class="font bar-text">窃 M7</text>
+
+  <!-- Worker 3 -->
+  <text x="44" y="464" class="font label">Worker 3</text>
+  <rect x="150" y="446" width="80" height="24" rx="3" fill="#2563eb"/>
+  <text x="190" y="462" text-anchor="middle" class="font bar-text">本地轻块</text>
+  <rect x="234" y="446" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="265" y="462" text-anchor="middle" class="font bar-text">窃 M12</text>
+  <rect x="299" y="446" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="330" y="462" text-anchor="middle" class="font bar-text">窃 M9</text>
+  <rect x="364" y="446" width="62" height="24" rx="3" fill="#f97316" stroke="#9a3412"/>
+  <text x="395" y="462" text-anchor="middle" class="font bar-text">窃 M6</text>
+
+  <!-- Right-side NUMA & Work Stealing callout box -->
+  <rect x="454" y="352" width="664" height="118" rx="8" fill="#f0fdf4" stroke="#10b981"/>
+  <text x="470" y="373" class="font label" fill="#047857">Morsel-Driven 两大工程铁律：</text>
+  <text x="470" y="394" class="font note" font-size="11.5">1. 本地优先（NUMA-Aware）：优先从本 NUMA 节点本地队列队头取块，保 L2/L3 与内存局部性。</text>
+  <text x="470" y="415" class="font note" font-size="11.5">2. 队尾窃取（Work Stealing）：本地耗尽后从最忙队列队尾窃取，避开队头锁争用，消灭 Straggler。</text>
+  <text x="470" y="436" class="font note" font-size="11.5">3. 粒度权衡：块太大退化为静态分片，太小则派发/锁开销抬升（工业界常取 10K~100K 行）。</text>
+  <text x="470" y="457" class="font note" font-size="11.5">4. 实测验证：文末 Python 4 线程真多核实验（释放 GIL）可复现 2x~3x 稳定提速。</text>
+
+  <!-- Legend -->
+  <rect x="44" y="508" width="14" height="14" rx="2" fill="#dc2626"/>
+  <text x="64" y="520" class="font note">本地高代价热点 Morsel</text>
+  <rect x="220" y="508" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="240" y="520" class="font note">本地低代价普通 Morsel</text>
+  <rect x="396" y="508" width="14" height="14" rx="2" fill="#f97316"/>
+  <text x="416" y="520" class="font note">跨队列窃取的剩余热点 Morsel（自动均衡负载）</text>
+</svg>

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" width="1180" height="620">
+  <defs>
+    <style>
+      .font { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .sec-title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .box-title { font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .node { font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+      .small { font-size: 11px; fill: #475569; }
+      .ex-text { font-size: 11.5px; font-weight: 700; fill: #9a3412; }
+      .badge { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="620" rx="12" fill="#f8fafc"/>
+  <text x="28" y="36" class="font title">Exchange 算子三种路由语义与单查询内并行（Intra-Query）三种范式</text>
+  <text x="28" y="56" class="font subtitle">据 CMU 15-445 第 14 讲（00:23:50–00:33:10）课堂例子重绘（完整还原 Repartition 与三种执行拓扑）</text>
+
+  <!-- TOP HALF: Exchange Operator 3 Modes -->
+  <rect x="24" y="72" width="1132" height="226" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="98" class="font sec-title">上半部分：Exchange 算子的三种核心形态（Volcano / SQL Server 分类，充当跨 Worker 屏障与数据路由）</text>
+
+  <!-- 1. Gather -->
+  <rect x="42" y="112" width="348" height="170" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="58" y="134" class="font box-title" fill="#9a3412">A. Gather（汇聚：N → 1 · 最常见）</text>
+  <rect x="166" y="146" width="100" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="216" y="163" text-anchor="middle" class="font node">上层单一算子</text>
+
+  <rect x="141" y="190" width="150" height="26" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="216" y="207" text-anchor="middle" class="font ex-text">Exchange (Gather)</text>
+
+  <rect x="64" y="238" width="84" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="106" y="256" text-anchor="middle" class="font node">Worker 1</text>
+  <rect x="174" y="238" width="84" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="216" y="256" text-anchor="middle" class="font node">Worker 2</text>
+  <rect x="284" y="238" width="84" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="326" y="256" text-anchor="middle" class="font node">Worker 3</text>
+
+  <line x1="106" y1="238" x2="175" y2="216" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+  <line x1="216" y1="238" x2="216" y2="216" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+  <line x1="326" y1="238" x2="257" y2="216" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+  <line x1="216" y1="190" x2="216" y2="174" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 2. Distribute -->
+  <rect x="416" y="112" width="348" height="170" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="432" y="134" class="font box-title" fill="#0369a1">B. Distribute（分发：1 → M）</text>
+  <rect x="438" y="146" width="84" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="480" y="163" text-anchor="middle" class="font node">Worker 1</text>
+  <rect x="548" y="146" width="84" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="590" y="163" text-anchor="middle" class="font node">Worker 2</text>
+  <rect x="658" y="146" width="84" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="700" y="163" text-anchor="middle" class="font node">Worker 3</text>
+
+  <rect x="505" y="190" width="170" height="26" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="590" y="207" text-anchor="middle" class="font ex-text">Exchange (Distribute)</text>
+
+  <rect x="540" y="238" width="100" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="590" y="256" text-anchor="middle" class="font node">下层单一输入流</text>
+
+  <line x1="590" y1="238" x2="590" y2="218" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="548" y1="190" x2="480" y2="174" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+  <line x1="590" y1="190" x2="590" y2="174" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+  <line x1="632" y1="190" x2="700" y2="174" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+
+  <!-- 3. Repartition -->
+  <rect x="790" y="112" width="348" height="170" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="806" y="134" class="font box-title" fill="#166534">C. Repartition（重分区/Shuffle：N → M）</text>
+  <rect x="854" y="146" width="96" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="902" y="163" text-anchor="middle" class="font node">上层 Worker A</text>
+  <rect x="980" y="146" width="96" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="1028" y="163" text-anchor="middle" class="font node">上层 Worker B</text>
+
+  <rect x="864" y="190" width="200" height="26" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="964" y="207" text-anchor="middle" class="font ex-text">Exchange (Repartition 3→2)</text>
+
+  <rect x="812" y="238" width="84" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="854" y="256" text-anchor="middle" class="font node">下层 W1</text>
+  <rect x="922" y="238" width="84" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="964" y="256" text-anchor="middle" class="font node">下层 W2</text>
+  <rect x="1032" y="238" width="84" height="28" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="1074" y="256" text-anchor="middle" class="font node">下层 W3</text>
+
+  <line x1="854" y1="238" x2="905" y2="216" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+  <line x1="964" y1="238" x2="964" y2="216" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+  <line x1="1074" y1="238" x2="1023" y2="216" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arr-org)"/>
+  <line x1="924" y1="190" x2="902" y2="174" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="1004" y1="190" x2="1028" y2="174" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- BOTTOM HALF: 3 Intra-Query Parallel Modes -->
+  <rect x="24" y="314" width="1132" height="286" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="340" class="font sec-title">下半部分：单条查询内（Intra-Query）的三种并行拓扑对照</text>
+
+  <!-- Mode 1: Intra-Operator -->
+  <rect x="42" y="354" width="348" height="230" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="58" y="376" class="font box-title" fill="#1d4ed8">1. Intra-Operator（算子内横向并行）</text>
+  <rect x="306" y="360" width="72" height="20" rx="10" fill="#2563eb"/>
+  <text x="342" y="374" text-anchor="middle" class="font badge">OLAP 主力</text>
+
+  <rect x="116" y="392" width="200" height="24" rx="5" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="216" y="408" text-anchor="middle" class="font ex-text">Exchange（同步屏障 / Gather）</text>
+
+  <rect x="60" y="432" width="88" height="58" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="104" y="451" text-anchor="middle" class="font node">W1: σ → π</text>
+  <text x="104" y="468" text-anchor="middle" class="font small">Build / Probe</text>
+  <text x="104" y="483" text-anchor="middle" class="font small">分片 A1</text>
+
+  <rect x="172" y="432" width="88" height="58" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="216" y="451" text-anchor="middle" class="font node">W2: σ → π</text>
+  <text x="216" y="468" text-anchor="middle" class="font small">Build / Probe</text>
+  <text x="216" y="483" text-anchor="middle" class="font small">分片 A2</text>
+
+  <rect x="284" y="432" width="88" height="58" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="328" y="451" text-anchor="middle" class="font node">W3: σ → π</text>
+  <text x="328" y="468" text-anchor="middle" class="font small">Build / Probe</text>
+  <text x="328" y="483" text-anchor="middle" class="font small">分片 A3</text>
+
+  <line x1="104" y1="432" x2="170" y2="416" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="216" y1="432" x2="216" y2="416" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="328" y1="432" x2="262" y2="416" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <text x="58" y="514" class="font small">• 同一算子复制 N 份，各扫不相交的数据子集</text>
+  <text x="58" y="534" class="font small">• 建表端完成后以 Exchange 作屏障，再并发探测</text>
+  <text x="58" y="554" class="font small">• 扩展性紧随核数线性增长，是 OLAP 引擎核心</text>
+  <text x="58" y="574" class="font small">• 风险：分区倾斜导致 Straggler（需重分区或窃取）</text>
+
+  <!-- Mode 2: Inter-Operator -->
+  <rect x="416" y="354" width="348" height="230" rx="8" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="432" y="376" class="font box-title" fill="#6d28d9">2. Inter-Operator（算子间纵向流水线）</text>
+  <rect x="680" y="360" width="72" height="20" rx="10" fill="#7c3aed"/>
+  <text x="716" y="374" text-anchor="middle" class="font badge">流处理常见</text>
+
+  <rect x="444" y="410" width="114" height="68" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="501" y="432" text-anchor="middle" class="font node">Worker 1: ⋈</text>
+  <text x="501" y="450" text-anchor="middle" class="font small">逐批吐出连接结果</text>
+  <text x="501" y="466" text-anchor="middle" class="font small">写入跨核队列</text>
+
+  <line x1="558" y1="444" x2="616" y2="444" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="587" y="435" text-anchor="middle" class="font small">流式队列</text>
+
+  <rect x="622" y="410" width="122" height="68" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="683" y="432" text-anchor="middle" class="font node">Worker 2: 重型 π</text>
+  <text x="683" y="450" text-anchor="middle" class="font small">到达即计算（如嵌套</text>
+  <text x="683" y="466" text-anchor="middle" class="font small">哈希），无需等全量</text>
+
+  <text x="432" y="514" class="font small">• 不同算子分驻不同线程，边产出边消费（无物化）</text>
+  <text x="432" y="534" class="font small">• 局限 1：受限于 Pipeline Breaker（排序/聚合/建表）</text>
+  <text x="432" y="554" class="font small">• 局限 2：并行度上限＝算子树深度，吃不满 64 核</text>
+  <text x="432" y="574" class="font small">• 适用：无界流处理引擎（Spark Streaming / Kafka）</text>
+
+  <!-- Mode 3: Bushy Parallelism -->
+  <rect x="790" y="354" width="348" height="230" rx="8" fill="#f8fafc" stroke="#059669" stroke-width="1.5"/>
+  <text x="806" y="376" class="font box-title" fill="#047857">3. Bushy Parallelism（丛林式混合并行）</text>
+  <rect x="1054" y="360" width="72" height="20" rx="10" fill="#059669"/>
+  <text x="1090" y="374" text-anchor="middle" class="font badge">高阶引擎</text>
+
+  <rect x="910" y="388" width="110" height="22" rx="4" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="965" y="403" text-anchor="middle" class="font ex-text">Exchange (终)</text>
+
+  <rect x="850" y="422" width="96" height="24" rx="4" fill="#d1fae5" stroke="#059669"/>
+  <text x="898" y="438" text-anchor="middle" class="font node">W3: 上层 ⋈</text>
+  <rect x="984" y="422" width="96" height="24" rx="4" fill="#d1fae5" stroke="#059669"/>
+  <text x="1032" y="438" text-anchor="middle" class="font node">W4: 上层 ⋈</text>
+
+  <rect x="832" y="462" width="114" height="26" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="889" y="479" text-anchor="middle" class="font node">W1: A ⋈ B</text>
+  <rect x="984" y="462" width="114" height="26" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="1041" y="479" text-anchor="middle" class="font node">W2: C ⋈ D</text>
+
+  <line x1="889" y1="462" x2="898" y2="447" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="910" y1="462" x2="1015" y2="447" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="1020" y1="462" x2="915" y2="447" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="1041" y1="462" x2="1032" y2="447" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="898" y1="422" x2="945" y2="411" stroke="#ea580c" stroke-width="1.3" marker-end="url(#arr-org)"/>
+  <line x1="1032" y1="422" x2="985" y2="411" stroke="#ea580c" stroke-width="1.3" marker-end="url(#arr-org)"/>
+
+  <text x="806" y="514" class="font small">• 同时组合横向（算子内）与纵向（子树间）并行</text>
+  <text x="806" y="534" class="font small">• 如 4 表连接：分支 (A⋈B) 与 (C⋈D) 同步推进</text>
+  <text x="806" y="554" class="font small">• 通过交叉 Exchange 喂给上层多个并发 Join Worker</text>
+  <text x="806" y="574" class="font small">• 优化器搜索空间与内存调度复杂度最高</text>
+</svg>

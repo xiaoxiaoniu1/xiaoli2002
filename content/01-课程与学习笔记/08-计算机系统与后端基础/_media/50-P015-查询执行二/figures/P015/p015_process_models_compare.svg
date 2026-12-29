@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540">
+  <defs>
+    <style>
+      .font { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .card-title { font-size: 15px; font-weight: 700; }
+      .card-sub { font-size: 12px; fill: #475569; }
+      .box-text { font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .box-small { font-size: 11px; fill: #334155; }
+      .bullet { font-size: 12px; fill: #1e293b; }
+      .tag { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .banner-title { font-size: 14px; font-weight: 700; fill: #1e3a8a; }
+      .banner-text { font-size: 12.5px; fill: #1e293b; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1160" height="540" rx="12" fill="#f8fafc"/>
+  <text x="28" y="36" class="font title">DBMS 三种进程/线程并发架构（Process Models）与调度主权对照</text>
+  <text x="28" y="56" class="font subtitle">据 CMU 15-445 第 14 讲（00:07:35–00:17:35）课堂内容重绘</text>
+
+  <!-- Card 1: Process-per-Worker -->
+  <rect x="24" y="74" width="356" height="346" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="74" width="356" height="44" rx="10" fill="#eff6ff"/>
+  <rect x="24" y="106" width="356" height="12" fill="#eff6ff"/>
+  <text x="40" y="101" class="font card-title" fill="#1d4ed8">1. Process-per-Worker（多进程）</text>
+  <rect x="292" y="85" width="74" height="22" rx="11" fill="#3b82f6"/>
+  <text x="329" y="100" text-anchor="middle" class="font tag">强隔离</text>
+
+  <!-- Diagram inside Card 1 -->
+  <rect x="44" y="130" width="316" height="28" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="202" y="149" text-anchor="middle" class="font box-text">OS 调度器 / Dispatcher（分发连接）</text>
+
+  <line x1="94" y1="158" x2="94" y2="178" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <line x1="202" y1="158" x2="202" y2="178" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <line x1="310" y1="158" x2="310" y2="178" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="44" y="182" width="98" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="93" y="201" text-anchor="middle" class="font box-text">Worker 进程 1</text>
+  <text x="93" y="218" text-anchor="middle" class="font box-small">独立地址空间</text>
+
+  <rect x="153" y="182" width="98" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="202" y="201" text-anchor="middle" class="font box-text">Worker 进程 2</text>
+  <text x="202" y="218" text-anchor="middle" class="font box-small">独立地址空间</text>
+
+  <rect x="262" y="182" width="98" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="311" y="201" text-anchor="middle" class="font box-text">Worker 进程 3</text>
+  <text x="311" y="218" text-anchor="middle" class="font box-small">独立地址空间</text>
+
+  <line x1="94" y1="228" x2="94" y2="246" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="202" y1="228" x2="202" y2="246" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="310" y1="228" x2="310" y2="246" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="44" y="250" width="316" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="202" y="273" text-anchor="middle" class="font box-text">Shared Memory（缓冲池 / 锁表 / 元数据）</text>
+
+  <text x="44" y="310" class="font bullet">• 优点：单进程崩溃不拖垮全库；历史兼容性极强</text>
+  <text x="44" y="332" class="font bullet">• 代价：进程切换与页表/TLB 刷新贵；须显式管理</text>
+  <text x="54" y="350" class="font bullet">共享内存与 IPC；高连接数时常配合 Process Pool</text>
+  <text x="44" y="376" class="font bullet" font-weight="700">• 代表：PostgreSQL、IBM DB2、Oracle（传统）</text>
+  <text x="44" y="398" class="font card-sub">注：需借助连接池（如 PgBouncer）控进程数</text>
+
+  <!-- Card 2: Thread-per-Worker -->
+  <rect x="402" y="74" width="356" height="346" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <rect x="402" y="74" width="356" height="44" rx="10" fill="#ecfdf5"/>
+  <rect x="402" y="106" width="356" height="12" fill="#ecfdf5"/>
+  <text x="418" y="101" class="font card-title" fill="#047857">2. Thread-per-Worker（多线程）</text>
+  <rect x="670" y="85" width="74" height="22" rx="11" fill="#059669"/>
+  <text x="707" y="100" text-anchor="middle" class="font tag">现代主流</text>
+
+  <!-- Single Process Frame -->
+  <rect x="422" y="128" width="316" height="160" rx="8" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+  <text x="434" y="146" class="font box-small" font-weight="700" fill="#047857">单一 DBMS 进程（共享虚拟地址空间）</text>
+
+  <rect x="436" y="156" width="288" height="26" rx="5" fill="#d1fae5" stroke="#10b981"/>
+  <text x="580" y="173" text-anchor="middle" class="font box-text">DBMS 自管调度器 / 可选 Dispatcher 线程</text>
+
+  <rect x="436" y="194" width="88" height="42" rx="5" fill="#ffffff" stroke="#059669"/>
+  <text x="480" y="213" text-anchor="middle" class="font box-text">线程 T1</text>
+  <text x="480" y="229" text-anchor="middle" class="font box-small">任务/算子</text>
+
+  <rect x="536" y="194" width="88" height="42" rx="5" fill="#ffffff" stroke="#059669"/>
+  <text x="580" y="213" text-anchor="middle" class="font box-text">线程 T2</text>
+  <text x="580" y="229" text-anchor="middle" class="font box-small">任务/算子</text>
+
+  <rect x="636" y="194" width="88" height="42" rx="5" fill="#ffffff" stroke="#059669"/>
+  <text x="680" y="213" text-anchor="middle" class="font box-text">线程 T3</text>
+  <text x="680" y="229" text-anchor="middle" class="font box-small">任务/算子</text>
+
+  <rect x="436" y="248" width="288" height="30" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <text x="580" y="268" text-anchor="middle" class="font box-text">直接共享堆内存：Buffer Pool / 哈希表 / 索引</text>
+
+  <text x="422" y="310" class="font bullet">• 优点：低上下文切换开销；无需手动维护共享内存</text>
+  <text x="422" y="332" class="font bullet">• 风险：任一线程非法内存访问会令整个 DBMS 崩溃</text>
+  <text x="422" y="354" class="font bullet">• 易错点：多线程 ≠ 自动支持单查询内并行（如 MySQL）</text>
+  <text x="422" y="376" class="font bullet" font-weight="700">• 代表：MySQL、SQL Server、Oracle(2014+)、BusTub</text>
+  <text x="422" y="398" class="font card-sub">注：近 20 年绝大多数新建 DBMS 默认采用此模型</text>
+
+  <!-- Card 3: Embedded DBMS -->
+  <rect x="780" y="74" width="356" height="346" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="780" y="74" width="356" height="44" rx="10" fill="#f5f3ff"/>
+  <rect x="780" y="106" width="356" height="12" fill="#f5f3ff"/>
+  <text x="796" y="101" class="font card-title" fill="#6d28d9">3. Embedded DBMS（嵌入式）</text>
+  <rect x="1048" y="85" width="74" height="22" rx="11" fill="#7c3aed"/>
+  <text x="1085" y="100" text-anchor="middle" class="font tag">零网络开销</text>
+
+  <rect x="800" y="128" width="316" height="160" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="812" y="146" class="font box-small" font-weight="700" fill="#6d28d9">宿主应用程序进程（同一地址空间）</text>
+
+  <rect x="814" y="158" width="132" height="58" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="880" y="183" text-anchor="middle" class="font box-text">App 业务逻辑</text>
+  <text x="880" y="201" text-anchor="middle" class="font box-small">主导线程与调度</text>
+
+  <line x1="946" y1="187" x2="972" y2="187" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <rect x="976" y="158" width="126" height="58" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="1039" y="182" text-anchor="middle" class="font box-text">嵌入式引擎库</text>
+  <text x="1039" y="200" text-anchor="middle" class="font box-small">函数直调 / 内部线程池</text>
+
+  <rect x="814" y="232" width="288" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="958" y="251" text-anchor="middle" class="font box-text">直连本地存储文件 / 内存列块</text>
+  <text x="958" y="268" text-anchor="middle" class="font box-small">（DuckDB 等可在执行复杂查询时临时拉起工作线程）</text>
+
+  <text x="800" y="310" class="font bullet">• 优点：省去 C/S 序列化与网络往返，部署极其轻量</text>
+  <text x="800" y="332" class="font bullet">• 局限：线程与资源受宿主应用约束，多进程并发受限</text>
+  <text x="800" y="354" class="font bullet">• 趋势：本地分析场景大热（如 Python 进程内嵌 DuckDB）</text>
+  <text x="800" y="376" class="font bullet" font-weight="700">• 代表：SQLite、DuckDB、RocksDB、LevelDB</text>
+  <text x="800" y="398" class="font card-sub">注：部分支持外部连接或服务化扩展（如 SQLite/DuckDB）</text>
+
+  <!-- Bottom Scheduling Principle Banner -->
+  <rect x="24" y="434" width="1112" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="44" y="459" class="font banner-title">核心调度原则（Scheduling）：为什么 DBMS 几乎总是比 OS 更懂怎么调度？</text>
+  <text x="44" y="482" class="font banner-text">1. OS 只能看见互不透明的进程/线程时间片；DBMS 掌握完整查询计划树、数据分区位置、流水线阻塞点与缓冲池冷热页。</text>
+  <text x="44" y="504" class="font banner-text">2. 物理核锚定：工作线程数通常绑在物理 CPU 核心数（或略高以掩盖 I/O 阻塞）附近；过度超配只会引发上下文切换风暴与 L1/L2 Cache 抖动。</text>
+</svg>
