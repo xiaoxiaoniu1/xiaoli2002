@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 690" width="1240" height="690">
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f618d"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e8449"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="690" fill="#f8fafc" rx="12"/>
+  <text x="620" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="bold" fill="#0f172a">
+    早期 CODASYL 网状指针导航 vs 关系模型数据独立性（据课堂例子重绘与补充示意）
+  </text>
+  <text x="620" y="64" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#475569">
+    核心对比：应用程序直接追逐磁盘/内存物理指针（强耦合） vs 基于“值匹配”与分层抽象的数据独立性（解耦）
+  </text>
+
+  <!-- Left Panel: CODASYL -->
+  <rect x="28" y="84" width="576" height="580" rx="10" fill="#fff5f5" stroke="#feb2b2" stroke-width="2"/>
+  <rect x="28" y="84" width="576" height="44" rx="10" fill="#c53030"/>
+  <text x="316" y="112" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="bold" fill="#ffffff">
+    1960s–1970s IDS / IMS / CODASYL 网状与层次模型（过程式导航）
+  </text>
+
+  <!-- App code tightly coupled -->
+  <rect x="54" y="146" width="524" height="122" rx="8" fill="#ffffff" stroke="#e53e3e" stroke-width="1.6"/>
+  <text x="70" y="170" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#9b2c2c">
+    应用程序代码（COBOL / 过程式游标，硬编码物理访问路径）：
+  </text>
+  <text x="70" y="196" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#1e293b">1. FIND Artist RECORD BY HASH_KEY("Wu-Tang Clan");</text>
+  <text x="70" y="218" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#1e293b">2. FOLLOW Owner->First_Child_Ptr (Page 0x4A, Slot 2);</text>
+  <text x="70" y="240" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#1e293b">3. WHILE Next_Sibling_Ptr != Owner_Addr: CHASE(Next_Ptr);</text>
+  <text x="70" y="259" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#c53030">▲ 必须在上线前预判全部查询方向；业务程序员必须熟记底层指针拓扑</text>
+
+  <!-- Pointer graph -->
+  <rect x="54" y="286" width="524" height="210" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="70" y="310" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="bold" fill="#334155">
+    物理存储层：双向循环指针链（Record Set / Bachman 图）
+  </text>
+
+  <!-- Owner Box -->
+  <rect x="210" y="324" width="210" height="48" rx="6" fill="#fee2e2" stroke="#c53030" stroke-width="1.8"/>
+  <text x="315" y="345" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#7f1d1d">Owner: Wu-Tang Clan</text>
+  <text x="315" y="363" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#991b1b">Addr: 0x1008 | Hash Bucket #7</text>
+
+  <!-- Child 1 -->
+  <rect x="74" y="416" width="210" height="56" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="179" y="438" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#7f1d1d">1st Child: Enter the Wu-Tang</text>
+  <text x="179" y="458" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#991b1b">Next:0x4B10 | Owner:0x1008</text>
+
+  <!-- Child 2 -->
+  <rect x="346" y="416" width="210" height="56" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="451" y="438" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#7f1d1d">2nd Child: St. Ides Mix Tape</text>
+  <text x="451" y="458" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#991b1b">Prior:0x4A02 | Multi-Owner 冲突!</text>
+
+  <!-- Pointer arrows -->
+  <path d="M 250 372 L 185 414" stroke="#c0392b" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+  <text x="172" y="394" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#c0392b">First_Ptr</text>
+  <path d="M 284 442 L 344 442" stroke="#c0392b" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+  <text x="314" y="434" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#c0392b">Next</text>
+  <path d="M 450 416 L 385 373" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#arr-red)"/>
+  <text x="448" y="394" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#c0392b">Owner_Ptr</text>
+
+  <!-- Crash modes -->
+  <rect x="54" y="512" width="524" height="134" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="70" y="536" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#881337">
+    三大工程崩溃场景（Codd 在 IBM 目睹的真实痛点）：
+  </text>
+  <text x="70" y="560" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#4c0519">① 物理变更即重写：将 Hash 改为 B-Tree 支持年份范围查询 → 全量重写应用代码</text>
+  <text x="70" y="584" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#4c0519">② 多对多关系僵局：一张合辑含多位艺人时，单父节点层次树产生冗余或断链</text>
+  <text x="70" y="608" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#4c0519">③ 局部损坏全局瘫痪：任意一条 Next/Prior 物理指针断链 → 整条记录环遍历崩溃</text>
+  <text x="70" y="632" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#9f1239">结论：缺乏物理数据独立性与逻辑数据独立性，维护成本随业务演进指数爆炸</text>
+
+  <!-- Right Panel: Relational 5-layer Independence -->
+  <rect x="636" y="84" width="576" height="580" rx="10" fill="#f0f9ff" stroke="#90cdf4" stroke-width="2"/>
+  <rect x="636" y="84" width="576" height="44" rx="10" fill="#1e40af"/>
+  <text x="924" y="112" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="bold" fill="#ffffff">
+    E. F. Codd (1970) 关系模型五层数据独立性架构（声明式访问）
+  </text>
+
+  <!-- Layer 1: Apps -->
+  <rect x="670" y="146" width="160" height="52" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="750" y="169" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="bold" fill="#1e3a8a">教务应用 App A</text>
+  <text x="750" y="188" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">只声明查“某课程成绩”</text>
+
+  <rect x="862" y="146" width="160" height="52" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="942" y="169" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="bold" fill="#1e3a8a">财务应用 App B</text>
+  <text x="942" y="188" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">只声明查“学费与税号”</text>
+
+  <!-- Layer 2: External Schema -->
+  <rect x="670" y="226" width="160" height="54" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="750" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">外模式 External View 1</text>
+  <text x="750" y="268" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#1e40af">隐藏 SSN 隐私列</text>
+
+  <rect x="862" y="226" width="160" height="54" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="942" y="248" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">外模式 External View 2</text>
+  <text x="942" y="268" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#1e40af">隐藏 GPA 成绩列</text>
+
+  <line x1="750" y1="198" x2="750" y2="224" stroke="#1f618d" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="942" y1="198" x2="942" y2="224" stroke="#1f618d" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- Logical Data Independence Badge -->
+  <rect x="1038" y="268" width="156" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="1116" y="291" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#14532d">逻辑数据独立性</text>
+  <text x="1116" y="310" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">基础表拆表/新增列</text>
+  <text x="1116" y="326" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">通过 View 屏蔽变更</text>
+
+  <!-- Layer 3: Logical Schema -->
+  <rect x="664" y="322" width="356" height="72" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="842" y="346" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="bold" fill="#0c4a6e">
+    逻辑模式 Logical Schema（关系 / 属性 / 键约束）
+  </text>
+  <text x="842" y="367" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="9.6" fill="#0369a1">Artist(id, name, year) | ArtistAlbum(artist_id, album_id)</text>
+  <text x="842" y="385" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#0f766e">全部关联仅存“逻辑主键值（101, 22）”，严禁暴露物理指针</text>
+
+  <path d="M 750 280 L 795 320" stroke="#1f618d" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 942 280 L 895 320" stroke="#1f618d" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 1038 302 L 925 302" stroke="#1e8449" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#arr-green)"/>
+
+  <!-- Physical Data Independence Badge -->
+  <rect x="1038" y="400" width="156" height="76" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="1116" y="423" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#14532d">物理数据独立性</text>
+  <text x="1116" y="442" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">建 B+Tree/改列存/压缩</text>
+  <text x="1116" y="460" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#166534">上层 SQL 一行不改!</text>
+
+  <!-- Layer 4: Physical Schema -->
+  <rect x="664" y="434" width="356" height="68" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+  <text x="842" y="457" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="bold" fill="#0c4a6e">
+    物理模式 Physical Schema（由 DBMS 自主优化）
+  </text>
+  <text x="842" y="477" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#075985">Slotted Pages (8KB) · Extents · B+Tree / Hash · 行存/列存</text>
+  <text x="842" y="494" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1">查询优化器自动将声明式 SQL 重写为最优关系代数物理计划</text>
+
+  <line x1="842" y1="394" x2="842" y2="432" stroke="#1f618d" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <path d="M 1038 416 L 856 416" stroke="#1e8449" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#arr-green)"/>
+
+  <!-- Layer 5: Storage -->
+  <rect x="664" y="534" width="356" height="54" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+  <text x="842" y="556" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">
+    底层数据库存储介质 Database Storage
+  </text>
+  <text x="842" y="576" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#334155">DRAM Buffer Pool · NVMe SSD · HDD · 云对象存储 (S3)</text>
+  <line x1="842" y1="502" x2="842" y2="532" stroke="#1f618d" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Bottom takeaway -->
+  <rect x="652" y="602" width="544" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="924" y="628" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="bold" fill="#1e3a8a">
+    核心范式跃迁：用户只声明“要什么结果（What）”，DBMS 全权决定“怎么找与怎么存（How）”
+  </text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 680" width="1260" height="680">
+  <rect width="1260" height="680" fill="#f8fafc" rx="12"/>
+  <text x="630" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="bold" fill="#0f172a">
+    关系模型、文档模型与向量模型在现代 AI / RAG 系统中的边界与融合（补充示意）
+  </text>
+  <text x="630" y="64" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#475569">
+    结合课堂后半段（01:05:05–01:22:10）Andy Pavlo 对 Document DB、Vector DB 与 “Always start with PostgreSQL” 的架构评析
+  </text>
+
+  <!-- Column 1: Document Model -->
+  <rect x="26" y="86" width="384" height="566" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="26" y="86" width="384" height="42" rx="10" fill="#d97706"/>
+  <text x="218" y="113" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="bold" fill="#ffffff">
+    A. 文档模型（MongoDB / JSON 嵌套）
+  </text>
+  <text x="44" y="152" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#92400e">初衷：消除 OOP 对象与关系表的“阻抗失配”</text>
+  <rect x="44" y="166" width="348" height="156" rx="7" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="58" y="188" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">{ "artist": "Wu-Tang Clan", "year": 1992,</text>
+  <text x="58" y="208" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">  "albums": [</text>
+  <text x="58" y="228" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#b91c1c">    { "name": "St. Ides Mix Tape", "year": 1994 }</text>
+  <text x="58" y="248" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">  ] }</text>
+  <text x="58" y="274" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#1e293b">{ "artist": "GZA", "albums": [ // 同一合辑冗余拷贝!</text>
+  <text x="58" y="294" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#b91c1c">  { "name": "St. Ides Mix Tape", "year": 1994 }</text>
+  <text x="58" y="312" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#1e293b">] }</text>
+
+  <text x="44" y="350" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#b45309">课堂揭示的三大架构隐患：</text>
+  <text x="44" y="376" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">1. 预烘焙访问方向：按 Artist 查 Album 极快，但反查</text>
+  <text x="44" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">   “哪几个人参与某张专辑”退化为全集合扫描</text>
+  <text x="44" y="422" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">2. 多对多数据冗余：合辑信息在多位艺人文挡中重复拷贝</text>
+  <text x="44" y="448" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">3. 更新/删除异常：修改专辑年份需跨多文档原子更新，</text>
+  <text x="44" y="468" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">   一旦漏改即破坏数据一致性（重蹈前关系时代覆辙）</text>
+
+  <rect x="44" y="502" width="348" height="130" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="60" y="526" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#78350f">若拆成独立 albums 集合并用 album_id 引用？</text>
+  <text x="60" y="550" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e">→ 你只是在应用层手工重新发明了弱化版关系模型!</text>
+  <text x="60" y="574" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e">→ 却丢掉了 DBMS 原生的外键完整性与成熟 Join 优化器</text>
+  <text x="60" y="604" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#1e40af">合理定位：作为关系表内的 JSONB 半结构化扩展列</text>
+
+  <!-- Column 2: Dedicated Vector DB -->
+  <rect x="434" y="86" width="384" height="566" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+  <rect x="434" y="86" width="384" height="42" rx="10" fill="#6d28d9"/>
+  <text x="626" y="113" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="bold" fill="#ffffff">
+    B. 专用向量库（Pinecone / Milvus / Qdrant）
+  </text>
+  <text x="452" y="152" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#4c1d95">核心能力：一维浮点数组 + ANN 近似最近邻索引</text>
+  <rect x="452" y="166" width="348" height="156" rx="7" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="466" y="190" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#5b21b6">Transformer Embedding 语义检索流水线：</text>
+  <text x="466" y="214" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#1e293b">Album("Liquid Swords") -&gt; [0.01, 0.18, 0.85..]</text>
+  <text x="466" y="238" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#1e293b">Query("slinging rocks") -&gt; [0.02, 0.16, 0.83..]</text>
+  <text x="468" y="264" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4c1d95">• 传统 SQL WHERE LIKE '%...%' 只能做字面精确/前缀匹配</text>
+  <text x="468" y="286" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4c1d95">• 向量空间余弦距离 / L2 距离可捕获跨词面语义相似性</text>
+  <text x="468" y="308" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#6d28d9">• 索引内核：HNSW（分层小世界图）/ IVF / FAISS</text>
+
+  <text x="452" y="350" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#5b21b6">Andy Pavlo 的本质拆解（01:10:45）：</text>
+  <text x="452" y="376" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">1. “向量不是一种全新的独立数据模型”——专用向量库本质上</text>
+  <text x="452" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">   是【JSON 文档存储 + 特殊的 ANN 向量索引类型】</text>
+  <text x="452" y="422" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">2. 双库割裂痛点：业务真值在 Postgres，向量在外部 VectorDB</text>
+  <text x="452" y="442" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">   → 跨库双写无 ACID 事务、权限过滤与删改同步易产生脏读</text>
+  <text x="452" y="468" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">3. 检索返回 Ranked IDs 后，仍需回查关系库补全结构化属性</text>
+
+  <rect x="452" y="502" width="348" height="130" rx="7" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="468" y="526" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="bold" fill="#4c1d95">何时才真正需要独立专用向量数据库？</text>
+  <text x="468" y="552" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• 亿级~十亿级高维向量（如 1536 维）要求全内存分布式分片</text>
+  <text x="468" y="576" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• 计算与存储必须完全解耦扩展的超大规模多模态检索集群</text>
+  <text x="468" y="604" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#5b21b6">中小至千万级规模：原生关系库扩展即可一站式闭环</text>
+
+  <!-- Column 3: Modern PostgreSQL Hybrid -->
+  <rect x="842" y="86" width="392" height="566" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <rect x="842" y="86" width="392" height="42" rx="10" fill="#047857"/>
+  <text x="1038" y="113" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffffff">
+    C. 关系型多模融合（Postgres + JSONB + pgvector）
+  </text>
+  <text x="860" y="152" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#065f46">关系内核吸纳一切优秀特性（Relational Absorption）：</text>
+  <rect x="860" y="166" width="356" height="178" rx="7" fill="#ffffff" stroke="#34d399"/>
+  <text x="874" y="188" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="bold" fill="#065f46">CREATE TABLE Album (</text>
+  <text x="874" y="208" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#1e293b">  id        BIGINT GENERATED AS IDENTITY PK,</text>
+  <text x="874" y="228" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#1e293b">  name      TEXT NOT NULL,</text>
+  <text x="874" y="248" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#1e293b">  year      INT CHECK (year &gt; 1900), -- 关系约束</text>
+  <text x="874" y="268" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#b45309">  metadata  JSONB,                   -- 文档扩展列</text>
+  <text x="874" y="288" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#6d28d9">  embedding VECTOR(768)              -- 向量嵌入列</text>
+  <text x="874" y="308" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.8" font-weight="bold" fill="#065f46">); -- B+Tree + GIN(JSONB) + HNSW(embedding)</text>
+  <text x="874" y="332" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#047857">单条 SQL 完成：关系 Join + JSONB 过滤 + Top-K 向量排序!</text>
+
+  <text x="860" y="372" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#065f46">单条混合查询（Hybrid RAG Query）的不可替代优势：</text>
+  <text x="860" y="398" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">1. 强 ACID 事务一致：文本、外键权限与 Embedding 同事务提交</text>
+  <text x="860" y="422" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">2. 统一优化器代价决策：根据 year=1995 选择率自动决定先走</text>
+  <text x="860" y="442" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">   B+Tree 精确过滤还是先走 HNSW 近似最近邻图搜索</text>
+  <text x="860" y="468" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">3. 多对多关系依然由规范化关联表 ArtistAlbum 严谨承载</text>
+
+  <rect x="860" y="502" width="356" height="130" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="1038" y="528" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="bold" fill="#064e3b">
+    Andy Pavlo 课堂总结金句（01:14:20 &amp; 01:21:45）
+  </text>
+  <text x="874" y="554" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#065f46">“Ted Codd 是真正的天才。过去五十年每隔十年都会涌现一波</text>
+  <text x="874" y="574" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#065f46">推翻关系模型的新浪潮，但关系系统总会把新模型的精华吸收</text>
+  <text x="874" y="594" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#065f46">为列类型或索引——新项目选型请默认从 PostgreSQL 起步。”</text>
+</svg>

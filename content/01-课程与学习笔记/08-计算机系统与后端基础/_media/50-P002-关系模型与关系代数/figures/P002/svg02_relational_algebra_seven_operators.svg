@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 820" width="1260" height="820">
+  <rect width="1260" height="820" fill="#f8fafc" rx="12"/>
+  <text x="630" y="36" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="bold" fill="#0f172a">
+    关系代数（Relational Algebra）七大基本算子输入→输出全景对照（据课堂例子重绘）
+  </text>
+  <text x="630" y="61" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#475569">
+    所有算子均满足闭包性质（输入 1 或 2 个关系 → 输出 1 个新关系），因此可任意嵌套组合成复杂查询算子树
+  </text>
+
+  <!-- Input Tables Banner -->
+  <rect x="26" y="76" width="1208" height="114" rx="9" fill="#eef2ff" stroke="#818cf8" stroke-width="1.8"/>
+  <text x="46" y="102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#312e81">
+    课堂基准输入关系（Input Relations）：
+  </text>
+  <text x="46" y="128" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#4338ca">• 单目算子输入 R₁(a_id, b_id)：4 条元组</text>
+  <text x="46" y="150" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#4338ca">• 集合/积算子输入 R(a_id, b_id) 与 S(a_id, b_id)</text>
+  <text x="46" y="172" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#4338ca">• 连接算子输入 R(a_id, b_id) 与 S_join(a_id, b_id, val)</text>
+
+  <!-- Mini input table R1 -->
+  <rect x="370" y="86" width="195" height="94" rx="6" fill="#ffffff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="467" y="104" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" font-weight="bold" fill="#312e81">R₁(a_id, b_id)</text>
+  <text x="467" y="123" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a1, 101) | (a2, 102)</text>
+  <text x="467" y="143" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a2, 103) | (a3, 104)</text>
+  <text x="467" y="166" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6366f1">用于 Select σ / Project π</text>
+
+  <!-- Mini input table R -->
+  <rect x="590" y="86" width="185" height="94" rx="6" fill="#ffffff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="682" y="104" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" font-weight="bold" fill="#312e81">R(a_id, b_id)</text>
+  <text x="682" y="125" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a1, 101)</text>
+  <text x="682" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a2, 102)</text>
+  <text x="682" y="163" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="bold" fill="#b91c1c">(a3, 103) ★公共</text>
+
+  <!-- Mini input table S -->
+  <rect x="798" y="86" width="185" height="94" rx="6" fill="#ffffff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="890" y="104" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" font-weight="bold" fill="#312e81">S(a_id, b_id)</text>
+  <text x="890" y="125" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="bold" fill="#b91c1c">(a3, 103) ★公共</text>
+  <text x="890" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a4, 104)</text>
+  <text x="890" y="163" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a5, 105)</text>
+
+  <!-- Mini input table S_join -->
+  <rect x="1006" y="86" width="212" height="94" rx="6" fill="#ffffff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="1112" y="104" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" font-weight="bold" fill="#312e81">S_join(a_id, b_id, val)</text>
+  <text x="1112" y="125" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="bold" fill="#b91c1c">(a3, 103, 'XXX')</text>
+  <text x="1112" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a4, 104, 'YYY')</text>
+  <text x="1112" y="163" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a5, 105, 'ZZZ')</text>
+
+  <!-- Row 1: 4 cards (Select, Project, Union, Intersection) -->
+  <!-- Card 1: Select -->
+  <rect x="26" y="206" width="290" height="260" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+  <rect x="26" y="206" width="290" height="36" rx="9" fill="#0284c7"/>
+  <text x="171" y="229" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#ffffff">1. 选择 Select · σ_p(R₁)</text>
+  <text x="42" y="264" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">水平过滤行（保留全部列）：</text>
+  <text x="42" y="286" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#0369a1">σ_(a_id='a2' ∧ b_id&gt;102)(R₁)</text>
+  <rect x="42" y="300" width="258" height="72" rx="6" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="171" y="322" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#0c4a6e">输出关系：a_id | b_id</text>
+  <text x="171" y="346" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" fill="#0f172a">('a2', 103)  [仅 1 行命中]</text>
+  <text x="42" y="396" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#475569">SQL: SELECT * FROM R1</text>
+  <text x="42" y="414" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#475569">WHERE a_id='a2' AND b_id&gt;102;</text>
+  <text x="42" y="446" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0369a1">注意：谓词为 UNKNOWN(NULL) 时丢弃</text>
+
+  <!-- Card 2: Project -->
+  <rect x="332" y="206" width="290" height="260" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <rect x="332" y="206" width="290" height="36" rx="9" fill="#0d9488"/>
+  <text x="477" y="229" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#ffffff">2. 投影 Project · π_A(R₁)</text>
+  <text x="348" y="264" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">垂直裁剪/重排列/派生表达式：</text>
+  <text x="348" y="286" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#0f766e">π_(b_id-100, a_id)(σ_(a_id='a2')(R₁))</text>
+  <rect x="348" y="300" width="258" height="72" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="477" y="322" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#134e4a">输出：b_id-100 | a_id</text>
+  <text x="477" y="344" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#0f172a">(2, 'a2') , (3, 'a2')</text>
+  <text x="348" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="bold" fill="#b45309">★ Set vs Bag 关键差异：</text>
+  <text x="348" y="416" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">纯关系代数 π_(a_id)(R₁) 去重得 3 行；</text>
+  <text x="348" y="435" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">SQL 默认 SELECT a_id 保留重复得 4 行</text>
+  <text x="348" y="453" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0f766e">（省去昂贵 Sort/Hash 去重开销）</text>
+
+  <!-- Card 3: Union -->
+  <rect x="638" y="206" width="290" height="260" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="638" y="206" width="290" height="36" rx="9" fill="#7c3aed"/>
+  <text x="783" y="229" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#ffffff">3. 并集 Union · (R ∪ S)</text>
+  <text x="654" y="264" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">前提：R 与 S 必须并相容（同列同域）</text>
+  <rect x="654" y="282" width="258" height="90" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="783" y="303" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#4c1d95">集合语义输出（5 行，去重）：</text>
+  <text x="783" y="325" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a1,101), (a2,102), (a3,103)</text>
+  <text x="783" y="345" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a4,104), (a5,105)</text>
+  <text x="783" y="364" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6d28d9">(a3,103) 在集合语义下仅保留 1 次</text>
+  <text x="654" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">★ 课堂口误勘误（00:53:10）：</text>
+  <text x="654" y="416" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">• SQL UNION → 执行集合去重（5 行）</text>
+  <text x="654" y="435" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">• SQL UNION ALL → 包语义不去重（6 行）</text>
+
+  <!-- Card 4: Intersection -->
+  <rect x="944" y="206" width="290" height="260" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="944" y="206" width="290" height="36" rx="9" fill="#2563eb"/>
+  <text x="1089" y="229" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#ffffff">4. 交集 Intersection · (R ∩ S)</text>
+  <text x="960" y="264" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">前提：R 与 S 并相容；取公共元组</text>
+  <rect x="960" y="282" width="258" height="90" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="1089" y="308" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#1e3a8a">输出关系：a_id | b_id</text>
+  <text x="1089" y="336" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13.5" font-weight="bold" fill="#b91c1c">('a3', 103)  [仅 1 行]</text>
+  <text x="1089" y="360" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8">等价导出式：R ∩ S ≡ R − (R − S)</text>
+  <text x="960" y="398" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#475569">SQL: (SELECT * FROM R)</text>
+  <text x="960" y="416" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#475569">     INTERSECT</text>
+  <text x="960" y="434" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#475569">     (SELECT * FROM S);</text>
+
+  <!-- Row 2: 3 wider cards (Difference, Product, Join) -->
+  <!-- Card 5: Difference -->
+  <rect x="26" y="486" width="386" height="310" rx="9" fill="#ffffff" stroke="#e11d48" stroke-width="1.8"/>
+  <rect x="26" y="486" width="386" height="36" rx="9" fill="#e11d48"/>
+  <text x="219" y="509" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#ffffff">5. 差集 Difference · (R − S) [非对称!]</text>
+  <text x="44" y="544" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">属于左关系 R 但不属于右关系 S（顺序不可交换）：</text>
+  <rect x="44" y="558" width="168" height="92" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="128" y="579" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#881337">R − S 输出（2 行）</text>
+  <text x="128" y="603" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#0f172a">(a1, 101)</text>
+  <text x="128" y="625" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#0f172a">(a2, 102)</text>
+
+  <rect x="226" y="558" width="168" height="92" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="310" y="579" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#881337">S − R 输出（2 行）</text>
+  <text x="310" y="603" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#0f172a">(a4, 104)</text>
+  <text x="310" y="625" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#0f172a">(a5, 105)</text>
+
+  <text x="44" y="676" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#475569">SQL 标准关键字: EXCEPT（Oracle 方言用 MINUS）</text>
+  <text x="44" y="702" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#be123c">• 包语义 EXCEPT ALL 次数 = max(0, count_R(t) − count_S(t))</text>
+  <text x="44" y="726" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">• 差集是关系代数表达“否定（NOT EXISTS）”的唯一根基</text>
+
+  <!-- Card 6: Product -->
+  <rect x="432" y="486" width="386" height="310" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="432" y="486" width="386" height="36" rx="9" fill="#d97706"/>
+  <text x="625" y="509" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#ffffff">6. 笛卡尔积 Product · (R × S)</text>
+  <text x="450" y="544" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">无需并相容；列数相加 (deg=2+2=4)，行数相乘 (3×3=9)：</text>
+  <rect x="450" y="558" width="350" height="122" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="625" y="578" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="bold" fill="#92400e">R.a_id | R.b_id | S.a_id | S.b_id （共 9 行）</text>
+  <text x="625" y="599" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a1,101, a3,103) , (a1,101, a4,104) , (a1,101, a5,105)</text>
+  <text x="625" y="619" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a2,102, a3,103) , (a2,102, a4,104) , (a2,102, a5,105)</text>
+  <text x="625" y="639" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1e293b">(a3,103, a3,103)★, (a3,103, a4,104) , (a3,103, a5,105)</text>
+  <text x="625" y="664" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309">仅 ★ 标记的 1 行满足同名列相等，其余 8 行均为无效组合膨胀!</text>
+  <text x="450" y="704" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#475569">SQL: SELECT * FROM R CROSS JOIN S; (或 FROM R, S)</text>
+  <text x="450" y="728" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b45309">警示：漏写 JOIN ON 条件会退化为 |R|×|S| 内存灾难</text>
+
+  <!-- Card 7: Join -->
+  <rect x="838" y="486" width="396" height="310" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <rect x="838" y="486" width="396" height="36" rx="9" fill="#16a34a"/>
+  <text x="1036" y="509" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#ffffff">7. 连接 Join · (R ⋈ S_join)</text>
+  <text x="856" y="544" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#334155">匹配同名属性 (a_id, b_id) 并消除重复列：</text>
+  <rect x="856" y="558" width="360" height="92" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="1036" y="580" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="bold" fill="#14532d">自然连接输出：a_id | b_id | val</text>
+  <text x="1036" y="608" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13.5" font-weight="bold" fill="#15803d">('a3', 103, 'XXX')  [仅 1 行，丢弃重复列]</text>
+  <text x="1036" y="634" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#166534">一般 θ-连接定义：R ⋈_θ S ≡ σ_θ(R × S)</text>
+  <text x="856" y="676" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#dc2626">★ Andy Pavlo 生产铁律（00:59:10）：</text>
+  <text x="856" y="698" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">严禁用 NATURAL JOIN（表新增 updated_at 同名列即静默错连）!</text>
+  <text x="856" y="720" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#15803d">推荐: SELECT R.a_id, R.b_id, S.val FROM R</text>
+  <text x="856" y="738" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#15803d">      JOIN S ON R.a_id = S.a_id AND R.b_id = S.b_id;</text>
+  <text x="856" y="766" font-family="'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">扩展算子：重命名 ρ · 赋值 ← · 去重 δ · 聚合 γ · 排序 τ · 除法 ÷</text>
+</svg>
