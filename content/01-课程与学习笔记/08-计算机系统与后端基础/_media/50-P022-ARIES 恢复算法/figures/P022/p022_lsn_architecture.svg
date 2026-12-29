@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .card-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12.2px; fill: #334155; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.8px; fill: #1e293b; }
+      .mono-bold { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.8px; font-weight: 700; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .small { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.2px; fill: #475569; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="620" rx="14" fill="#f8fafc"/>
+  <text x="28" y="38" class="title">ARIES 五大 LSN 与内存 / 磁盘核心数据结构全景联动图</text>
+  <text x="28" y="60" class="subtitle">补充示意（对应原片 00:08:30–00:14:30）：展示 flushedLSN、pageLSN、recLSN、lastLSN、MasterRecord 与 WAL 刷盘铁律</text>
+
+  <!-- Left Zone: Volatile Memory -->
+  <rect x="24" y="80" width="494" height="516" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2" stroke-dasharray="7 4"/>
+  <rect x="40" y="92" width="188" height="28" rx="6" fill="#2563eb"/>
+  <text x="52" y="111" class="badge">易失内存（Volatile RAM）</text>
+
+  <!-- Memory Card 1 -->
+  <rect x="40" y="132" width="462" height="122" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="54" y="154" class="card-title">WAL 日志尾缓冲区（WAL Tail Buffer）</text>
+  <text x="54" y="176" class="mono">017 | prev:nil | &lt;T5 BEGIN&gt;</text>
+  <text x="54" y="196" class="mono">018 | prev:017 | &lt;T5, P3.A: 9 -&gt; 8&gt;</text>
+  <text x="54" y="216" class="mono" fill="#b91c1c" font-weight="700">019 | prev:018 | &lt;T5, P3.B: 5 -&gt; 1&gt;  (尚未落盘)</text>
+  <rect x="54" y="226" width="434" height="22" rx="4" fill="#dbeafe"/>
+  <text x="64" y="241" class="mono-bold" fill="#1d4ed8">flushedLSN = 016</text>
+  <text x="196" y="241" class="small">内存中追踪：磁盘 WAL 已安全持久化的最大 LSN</text>
+
+  <!-- Memory Card 2 -->
+  <rect x="40" y="268" width="462" height="114" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="54" y="290" class="card-title">缓冲池（Buffer Pool）—— 脏页 P3</text>
+  <rect x="54" y="302" width="194" height="68" rx="6" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/>
+  <rect x="54" y="302" width="194" height="24" rx="6" fill="#fee2e2"/>
+  <text x="64" y="319" class="mono-bold" fill="#b91c1c">pageLSN = 019</text>
+  <text x="64" y="344" class="mono">A = 8 | B = 1 | C = 2</text>
+  <text x="64" y="362" class="small">页头记录最新修改该页的 LSN</text>
+
+  <rect x="260" y="302" width="228" height="68" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="272" y="322" class="body" font-weight="700" fill="#92400e">淘汰 / 刷脏页前检查：</text>
+  <text x="272" y="342" class="mono-bold" fill="#b91c1c" font-size="11px">pageLSN(019) &gt; flushed(016)</text>
+  <text x="272" y="362" class="small" fill="#92400e">禁止刷盘！须先将 WAL 刷至 ≥ 019</text>
+
+  <!-- Memory Card 3: ATT & DPT -->
+  <rect x="40" y="396" width="224" height="184" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="54" y="418" class="card-title" fill="#166534">活跃事务表（ATT）</text>
+  <text x="54" y="436" class="small">跟踪所有尚未写 TXN-END 的事务</text>
+  <rect x="52" y="446" width="200" height="24" fill="#dcfce7"/>
+  <text x="60" y="462" class="mono-bold" fill="#14532d">TxnId | 状态 | lastLSN</text>
+  <line x1="52" y1="470" x2="252" y2="470" stroke="#86efac"/>
+  <text x="60" y="488" class="mono">T4    |  U   |  016</text>
+  <text x="60" y="510" class="mono">T5    |  U   |  019</text>
+  <rect x="52" y="528" width="200" height="42" rx="5" fill="#ffffff" stroke="#86efac"/>
+  <text x="60" y="544" class="small" fill="#166534"><tspan font-weight="700">lastLSN</tspan>：该事务最新一条日志</text>
+  <text x="60" y="561" class="small" fill="#166534">用于 Undo 时逆向回滚起点</text>
+
+  <rect x="278" y="396" width="224" height="184" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="292" y="418" class="card-title" fill="#9a3412">脏页表（DPT）</text>
+  <text x="292" y="436" class="small">跟踪内存中已脏但未确认刷盘的页</text>
+  <rect x="290" y="446" width="200" height="24" fill="#ffedd5"/>
+  <text x="298" y="462" class="mono-bold" fill="#7c2d12">PageId |  recLSN</text>
+  <line x1="290" y1="470" x2="490" y2="470" stroke="#fdba74"/>
+  <text x="298" y="488" class="mono">P1     |   011</text>
+  <text x="298" y="510" class="mono">P3     |   015</text>
+  <rect x="290" y="528" width="200" height="42" rx="5" fill="#ffffff" stroke="#fdba74"/>
+  <text x="298" y="544" class="small" fill="#9a3412"><tspan font-weight="700">recLSN</tspan>：上次刷盘后<tspan font-weight="700">最早</tspan>变脏 LSN</text>
+  <text x="298" y="561" class="small" fill="#9a3412">决定 Redo 阶段最早回溯起点</text>
+
+  <!-- Right Zone: Non-Volatile Disk -->
+  <rect x="652" y="80" width="484" height="516" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="668" y="92" width="218" height="28" rx="6" fill="#0f172a"/>
+  <text x="680" y="111" class="badge">持久化磁盘（Non-Volatile Disk）</text>
+
+  <!-- Disk Card 1 -->
+  <rect x="668" y="132" width="452" height="218" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="682" y="154" class="card-title">持久化 WAL 日志文件（顺序追加写）</text>
+  <text x="682" y="176" class="mono">007 | prev:--- | &lt;CHECKPOINT-BEGIN&gt;  ◀─ 模糊检查点起点</text>
+  <text x="682" y="196" class="mono">008 | prev:--- | &lt;CHECKPOINT-END, ATT, DPT&gt;</text>
+  <text x="682" y="216" class="mono">011 | prev:010 | &lt;T4, P1.X: 5 -&gt; 6&gt;</text>
+  <text x="682" y="236" class="mono">015 | prev:012 | &lt;T4, P3.B: 2 -&gt; 3&gt;</text>
+  <text x="682" y="256" class="mono" fill="#1d4ed8" font-weight="700">016 | prev:015 | &lt;T4, P3.C: 1 -&gt; 2&gt;  ◀─ flushedLSN=016</text>
+  <rect x="682" y="272" width="424" height="66" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="692" y="292" class="small"><tspan font-weight="700" fill="#0f172a">prevLSN</tspan>：每条日志自带指针，串起同一事务的逆序回滚链</text>
+  <text x="692" y="311" class="small"><tspan font-weight="700" fill="#0f172a">undoNextLSN</tspan>：仅存在于 CLR，指向下一待撤销日志，防重复 Undo</text>
+  <text x="692" y="330" class="small"><tspan font-weight="700" fill="#0f172a">单调递增</tspan>：全局唯一 LSN 作为物理时间标尺，状态可严格比较</text>
+
+  <!-- Disk Card 2 -->
+  <rect x="668" y="364" width="452" height="104" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="682" y="386" class="card-title" fill="#115e59">磁盘数据页（Database Pages）</text>
+  <rect x="682" y="398" width="198" height="58" rx="6" fill="#ffffff" stroke="#5eead4"/>
+  <rect x="682" y="398" width="198" height="22" rx="6" fill="#ccfbf1"/>
+  <text x="692" y="414" class="mono-bold" fill="#0f766e">P3: pageLSN = 016</text>
+  <text x="692" y="438" class="mono">A = 9 | B = 3 | C = 2</text>
+  <text x="892" y="414" class="small" fill="#115e59">Redo 阶段跳过判据③：</text>
+  <text x="892" y="432" class="mono-bold" fill="#0f766e">disk.pageLSN &gt;= LSN</text>
+  <text x="892" y="449" class="small" fill="#115e59">说明该修改已落盘，无需重做</text>
+
+  <!-- Disk Card 3 -->
+  <rect x="668" y="482" width="452" height="98" rx="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+  <text x="682" y="504" class="card-title" fill="#6b21a8">磁盘固定位置：MasterRecord</text>
+  <rect x="682" y="516" width="184" height="32" rx="6" fill="#f3e8ff" stroke="#c084fc"/>
+  <text x="694" y="537" class="mono-bold" fill="#7e22ce">MasterRecord = 007</text>
+  <text x="878" y="530" class="small" fill="#581c87">保存最近一次<tspan font-weight="700">已完成</tspan>的</text>
+  <text x="878" y="547" class="small" fill="#581c87">CHECKPOINT-BEGIN 的 LSN</text>
+  <text x="682" y="569" class="small" fill="#6b21a8">重启后恢复程序第一步读取 MasterRecord，由此启动 Phase 1（Analysis 阶段）</text>
+
+  <!-- Middle Connecting Arrows -->
+  <path d="M502,188 L664,188" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <rect x="542" y="156" width="84" height="24" rx="5" fill="#2563eb"/>
+  <text x="553" y="172" class="badge">刷写 WAL</text>
+
+  <path d="M502,336 C562,336 598,412 664,412" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#arr-red)"/>
+  <rect x="524" y="346" width="122" height="48" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="585" y="365" text-anchor="middle" class="small" font-weight="700" fill="#b91c1c">WAL 铁律门控</text>
+  <text x="585" y="384" text-anchor="middle" class="mono-bold" font-size="10.5px" fill="#b91c1c">pageLSN ≤ flushed</text>
+
+  <!-- MasterRecord pointer -->
+  <path d="M1120,530 C1146,530 1146,172 1122,172" fill="none" stroke="#7e22ce" stroke-width="2" marker-end="url(#arr-blue)"/>
+</svg>

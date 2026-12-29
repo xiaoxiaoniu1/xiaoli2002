@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .lane { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.2px; fill: #334155; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12.3px; fill: #334155; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="560" rx="14" fill="#f8fafc"/>
+  <text x="28" y="38" class="title">模糊检查点（Fuzzy Checkpoint）执行时间线与 MasterRecord 指向解析</text>
+  <text x="28" y="60" class="subtitle">据课堂例子重绘（对应原片 00:37:20–00:41:20）：检查点不暂停写事务、不强制刷脏页，MasterRecord 在 END 后更新但指向 BEGIN</text>
+
+  <!-- Main Timeline Box -->
+  <rect x="24" y="78" width="1112" height="272" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Shaded Fuzzy Checkpoint Window enclosing 006..010 cleanly -->
+  <rect x="424" y="90" width="468" height="244" rx="8" fill="#fef9c3" fill-opacity="0.55" stroke="#eab308" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="658" y="110" text-anchor="middle" class="body" font-weight="700" fill="#854d0e">模糊检查点窗口（并发读写持续进行，无全局停顿）</text>
+
+  <!-- Horizontal Time Axis -->
+  <line x1="120" y1="322" x2="1104" y2="322" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="1072" y="341" class="body" font-weight="700">LSN 递增</text>
+
+  <!-- Swimlanes -->
+  <line x1="120" y1="158" x2="1095" y2="158" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="208" x2="1095" y2="208" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="258" x2="1095" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="38" y="144" class="lane" fill="#7c2d12">检查点线程</text>
+  <text x="38" y="190" class="lane" fill="#1d4ed8">事务 T1</text>
+  <text x="38" y="238" class="lane" fill="#0f766e">事务 T2</text>
+  <text x="38" y="288" class="lane" fill="#be123c">事务 T3</text>
+
+  <!-- T1 -->
+  <rect x="132" y="170" width="90" height="28" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="177" y="188" text-anchor="middle" class="mono-sm">001 BEGIN</text>
+  <rect x="234" y="170" width="118" height="28" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="293" y="188" text-anchor="middle" class="mono-sm">002 UPD P11</text>
+  <rect x="612" y="170" width="106" height="28" rx="5" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="665" y="188" text-anchor="middle" class="mono-sm" font-weight="700">009 COMMIT</text>
+
+  <!-- T2 -->
+  <rect x="260" y="218" width="90" height="28" rx="5" fill="#ccfbf1" stroke="#14b8a6"/>
+  <text x="305" y="236" text-anchor="middle" class="mono-sm">004 BEGIN</text>
+  <rect x="358" y="218" width="118" height="28" rx="5" fill="#ccfbf1" stroke="#14b8a6"/>
+  <text x="417" y="236" text-anchor="middle" class="mono-sm">005 UPD P22</text>
+  <rect x="916" y="218" width="118" height="28" rx="5" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="975" y="236" text-anchor="middle" class="mono-sm">012 UPD P11</text>
+
+  <!-- T3 -->
+  <rect x="498" y="268" width="90" height="28" rx="5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="543" y="286" text-anchor="middle" class="mono-sm" font-weight="700" fill="#9f1239">007 BEGIN</text>
+  <rect x="598" y="268" width="124" height="28" rx="5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="660" y="286" text-anchor="middle" class="mono-sm" font-weight="700" fill="#9f1239">008 UPD P33</text>
+
+  <!-- Checkpointer badges (generous width, centered text) -->
+  <rect x="434" y="120" width="184" height="30" rx="6" fill="#15803d"/>
+  <text x="526" y="140" text-anchor="middle" class="badge">006 CHECKPOINT-BEGIN</text>
+
+  <rect x="646" y="120" width="234" height="30" rx="6" fill="#b45309"/>
+  <text x="763" y="140" text-anchor="middle" class="badge">010 CHECKPOINT-END (ATT, DPT)</text>
+
+  <!-- Snapshot callout cleanly positioned to the right of window -->
+  <rect x="902" y="156" width="156" height="54" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="910" y="172" class="mono-sm" font-weight="700" fill="#78350f">010 快照(BEGIN时):</text>
+  <text x="910" y="188" class="mono-sm" fill="#92400e">ATT={T1, T2}</text>
+  <text x="910" y="203" class="mono-sm" fill="#92400e">DPT={P11, P22}</text>
+
+  <!-- Crash marker -->
+  <line x1="1070" y1="90" x2="1070" y2="322" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <rect x="1032" y="94" width="76" height="24" rx="5" fill="#dc2626"/>
+  <text x="1070" y="110" text-anchor="middle" class="badge">CRASH!</text>
+
+  <!-- Bottom Comparison -->
+  <rect x="24" y="366" width="546" height="172" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+  <rect x="40" y="380" width="286" height="26" rx="5" fill="#15803d"/>
+  <text x="183" y="398" text-anchor="middle" class="badge">正确设计：MasterRecord 指向 006 (BEGIN)</text>
+  <text x="40" y="428" class="body">1. <tspan font-weight="700" fill="#14532d">更新时机</tspan>：必须等 <tspan class="mono-sm">010 CHECKPOINT-END</tspan> 安全落盘后，才将</text>
+  <text x="56" y="448" class="body">磁盘固定位置的 <tspan class="mono-sm">MasterRecord</tspan> 原子更新为 <tspan font-weight="700" fill="#15803d">006</tspan>。</text>
+  <text x="40" y="472" class="body">2. <tspan font-weight="700" fill="#14532d">重启 Analysis 路径</tspan>：从 <tspan class="mono-sm">006</tspan> 正向扫描至日志末尾：</text>
+  <text x="56" y="492" class="body">• 先捕获窗口内新增的 <tspan font-weight="700" fill="#be123c">007 (T3 BEGIN)</tspan>、<tspan font-weight="700" fill="#be123c">008 (P33 脏页)</tspan> 与 <tspan font-weight="700">009 (T1 提交)</tspan>；</text>
+  <text x="56" y="512" class="body">• 扫到 <tspan class="mono-sm">010 END</tspan> 时再合并 <tspan class="mono-sm">ATT/DPT</tspan> 快照（仅补入缺失项，绝不覆盖新状态）。</text>
+
+  <rect x="590" y="366" width="546" height="172" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="606" y="380" width="304" height="26" rx="5" fill="#dc2626"/>
+  <text x="758" y="398" text-anchor="middle" class="badge">反例警示：若 MasterRecord 错指 010 (END)</text>
+  <text x="606" y="428" class="body">1. <tspan font-weight="700" fill="#991b1b">快照盲区</tspan>：由于 <tspan class="mono-sm">010 END</tspan> 的快照在窗口启动时已定格（或漏拍并发事务），</text>
+  <text x="622" y="448" class="body">其中<tspan font-weight="700" fill="#dc2626">不包含</tspan>在 <tspan class="mono-sm">006</tspan> 之后才启动的 <tspan font-weight="700" fill="#be123c">T3</tspan> 与脏页 <tspan font-weight="700" fill="#be123c">P33</tspan>。</text>
+  <text x="606" y="472" class="body">2. <tspan font-weight="700" fill="#991b1b">灾难后果</tspan>：若崩溃后从 <tspan class="mono-sm">010</tspan> 开始分析，且 <tspan class="mono-sm">T3</tspan> 在 <tspan class="mono-sm">010</tspan> 后无新日志，</text>
+  <text x="622" y="492" class="body">Analysis 将彻底<tspan font-weight="700" fill="#dc2626">漏掉 T3 和 P33</tspan> —— 未提交脏页永远不会被 Undo，</text>
+  <text x="622" y="512" class="body">甚至 <tspan class="mono-sm">009 (T1 COMMIT)</tspan> 也会丢失，导致已提交事务被误回滚！</text>
+</svg>

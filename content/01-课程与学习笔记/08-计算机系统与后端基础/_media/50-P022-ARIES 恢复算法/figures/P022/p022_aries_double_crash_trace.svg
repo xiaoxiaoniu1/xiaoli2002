@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 710" width="1120" height="710">
+  <defs>
+    <style>
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .card-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 14.5px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12.3px; fill: #334155; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11.8px; fill: #0f172a; }
+      .mono-sm { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 11px; fill: #334155; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="710" rx="14" fill="#f8fafc"/>
+  <text x="32" y="38" class="title">ARIES 二次崩溃恢复完整状态机与 CLR undoNextLSN 跳转链</text>
+  <text x="32" y="60" class="subtitle">据课堂综合案例重绘并修正勘误（对应原片 00:58:00–01:05:25）：展示为何恢复中途再次断电也不会重复 Undo 已撤销操作</text>
+
+  <!-- Left Column: WAL Stream with Arrows -->
+  <rect x="28" y="78" width="490" height="608" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="44" y="92" width="230" height="26" rx="6" fill="#0f172a"/>
+  <text x="55" y="110" class="badge">持久化 WAL 日志流（含两次崩溃）</text>
+
+  <!-- Log entries (y spacing = 34px starting at 136) -->
+  <!-- 001 -->
+  <rect x="44" y="130" width="370" height="28" rx="4" fill="#f1f5f9"/>
+  <text x="52" y="149" class="mono">001: &lt;CHECKPOINT-BEGIN&gt;  (MasterRecord)</text>
+  <!-- 002 -->
+  <rect x="44" y="162" width="370" height="28" rx="4" fill="#f1f5f9"/>
+  <text x="52" y="181" class="mono">002: &lt;CHECKPOINT-END&gt;    (ATT=∅, DPT=∅)</text>
+  <!-- 003 -->
+  <rect x="44" y="194" width="370" height="28" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="52" y="213" class="mono">003: &lt;T1, P5.A: 1-&gt;2&gt;      prev:nil</text>
+  <!-- 004 (target of 101!) -->
+  <rect x="44" y="226" width="370" height="28" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="52" y="245" class="mono" font-weight="700" fill="#1d4ed8">004: &lt;T2, P3.B: 2-&gt;3&gt;      prev:nil</text>
+  <!-- 005 -->
+  <rect x="44" y="258" width="370" height="28" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="52" y="277" class="mono">005: &lt;T1 ABORT&gt;            prev:003</text>
+  <!-- 006 -->
+  <rect x="44" y="290" width="370" height="28" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="52" y="309" class="mono">006: &lt;CLR Undo T1 003&gt;     undoNext:nil</text>
+  <!-- 007 -->
+  <rect x="44" y="322" width="370" height="28" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="52" y="341" class="mono" fill="#166534">007: &lt;T1 TXN-END&gt;          (T1 彻底结束)</text>
+  <!-- 008 -->
+  <rect x="44" y="354" width="370" height="28" rx="4" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="52" y="373" class="mono" fill="#9a3412">008: &lt;T3, P1.C: 4-&gt;5&gt;      prev:nil</text>
+  <!-- 009 -->
+  <rect x="44" y="386" width="370" height="28" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="52" y="405" class="mono" fill="#1d4ed8">009: &lt;T2, P5.D: 6-&gt;7&gt;      prev:004</text>
+
+  <!-- CRASH #1 -->
+  <rect x="44" y="422" width="370" height="26" rx="5" fill="#dc2626"/>
+  <text x="150" y="440" class="badge">⚡ CRASH #1（首次崩溃）</text>
+
+  <!-- 101 CLR -->
+  <rect x="44" y="456" width="370" height="28" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="52" y="475" class="mono" font-weight="700" fill="#991b1b">101: &lt;CLR Undo T2 009&gt; undoNext=004</text>
+  <!-- 102 CLR -->
+  <rect x="44" y="488" width="370" height="28" rx="4" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="52" y="507" class="mono" fill="#9a3412">102: &lt;CLR Undo T3 008&gt; undoNext=nil</text>
+  <!-- 103 TXN-END -->
+  <rect x="44" y="520" width="370" height="28" rx="4" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="52" y="539" class="mono" font-weight="700" fill="#166534">103: &lt;T3 TXN-END&gt;  (刷脏页 + WAL 落盘!)</text>
+
+  <!-- CRASH #2 -->
+  <rect x="44" y="556" width="370" height="26" rx="5" fill="#b91c1c"/>
+  <text x="128" y="574" class="badge">⚡ CRASH #2（恢复中途二次崩溃）</text>
+
+  <!-- 201 CLR -->
+  <rect x="44" y="590" width="370" height="28" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="52" y="609" class="mono" font-weight="700" fill="#5b21b6">201: &lt;CLR Undo T2 004&gt; undoNext=nil*</text>
+  <!-- 202 TXN-END -->
+  <rect x="44" y="622" width="370" height="28" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="52" y="641" class="mono" font-weight="700" fill="#14532d">202: &lt;T2 TXN-END&gt;  (恢复彻底完成)</text>
+
+  <text x="44" y="672" font-family="'PingFang SC', sans-serif" font-size="10.8" fill="#6d28d9">*勘误注：原片将 201 误标为 UndoNext=101，按 ARIES 规范 004.prev=nil 故应为 nil</text>
+
+  <!-- Jump Arrow: 101 -> 004 (Red curved arrow on right gutter of left box) -->
+  <path d="M414,470 L468,470 L468,240 L418,240" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <rect x="424" y="330" width="84" height="44" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="430" y="348" class="mono-sm" font-weight="700" fill="#b91c1c">undoNext</text>
+  <text x="430" y="365" class="mono-sm" fill="#b91c1c">跳过 009!</text>
+
+  <!-- Right Column Top Card: Recovery Run #1 -->
+  <rect x="540" y="78" width="552" height="282" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="556" y="92" width="276" height="26" rx="6" fill="#1d4ed8"/>
+  <text x="566" y="110" class="badge">第一次崩溃恢复（CRASH #1 之后）</text>
+
+  <text x="556" y="138" class="card-title" fill="#1e3a8a">① Analysis（扫描 001 → 009）</text>
+  <text x="556" y="158" class="body">• 发现 <tspan class="mono-sm">007: &lt;T1 TXN-END&gt;</tspan>，故将 <tspan font-weight="700">T1 从 ATT 中剔除</tspan>（课堂已口头纠正幻灯片）</text>
+  <text x="556" y="177" class="body">• 终态 <tspan class="mono-sm" font-weight="700">ATT = {T2:(U, 009), T3:(U, 008)}</tspan>；<tspan class="mono-sm" font-weight="700">DPT = {P5:003, P3:004, P1:008}</tspan></text>
+
+  <text x="556" y="205" class="card-title" fill="#1e3a8a">② Redo（从 min(recLSN) = 003 忠实重演历史）</text>
+  <text x="556" y="225" class="body">• 依次检查 <tspan class="mono-sm">003, 004, 006, 008, 009</tspan>：凡磁盘页 <tspan class="mono-sm">pageLSN &lt; LSN</tspan> 者一律重做</text>
+  <text x="556" y="244" class="body">• 即使 <tspan class="mono-sm">T2, T3</tspan> 未提交也要先重演，将数据库精确还原至 Crash #1 瞬间</text>
+
+  <text x="556" y="272" class="card-title" fill="#1e3a8a">③ Undo（大顶堆按最大 LSN 逆向回滚）</text>
+  <text x="556" y="292" class="body">• 弹出最大 <tspan class="mono-sm" font-weight="700">009 (T2)</tspan> → 还原 <tspan class="mono-sm">P5.D=6</tspan>，写 <tspan class="mono-sm" fill="#b91c1c" font-weight="700">101 (CLR, undoNext=004)</tspan></text>
+  <text x="556" y="311" class="body">• 弹出下一最大 <tspan class="mono-sm" font-weight="700">008 (T3)</tspan> → 还原 <tspan class="mono-sm">P1.C=4</tspan>，写 <tspan class="mono-sm">102 (CLR)</tspan> 与 <tspan class="mono-sm" fill="#166534" font-weight="700">103 (&lt;T3 TXN-END&gt;)</tspan></text>
+  <text x="556" y="330" class="body">• 刷盘后在尚未撤销 <tspan class="mono-sm">004</tspan> 时突发 <tspan font-weight="700" fill="#dc2626">CRASH #2</tspan>！</text>
+  <text x="556" y="349" class="mono-sm" fill="#475569">此时磁盘：P1(pageLSN=102, C=4), P3(004, B=3), P5(101, A=1, D=6)</text>
+
+  <!-- Right Column Bottom Card: Recovery Run #2 -->
+  <rect x="540" y="382" width="552" height="304" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="556" y="396" width="318" height="26" rx="6" fill="#6d28d9"/>
+  <text x="566" y="414" class="badge">第二次崩溃恢复（CRASH #2 之后 —— 无重复撤销）</text>
+
+  <text x="556" y="442" class="card-title" fill="#5b21b6">① Analysis（再次从 MasterRecord=001 扫描至 103）</text>
+  <text x="556" y="462" class="body">• <tspan class="mono-sm">T1 (007)</tspan> 与 <tspan class="mono-sm">T3 (103)</tspan> 均见 <tspan class="mono-sm">TXN-END</tspan>，都被剔除；ATT 仅剩唯一败者：</text>
+  <text x="556" y="481" class="mono" font-weight="700" fill="#5b21b6">   ATT = { T2 : (Status=U, lastLSN=101) }</text>
+
+  <text x="556" y="509" class="card-title" fill="#5b21b6">② Redo（从 003 扫至 102 —— CLR 只 Redo 不 Undo）</text>
+  <text x="556" y="529" class="body">• 磁盘 <tspan class="mono-sm">P5.pageLSN=101</tspan>、<tspan class="mono-sm">P1.pageLSN=102</tspan>、<tspan class="mono-sm">P3.pageLSN=004</tspan>，均满足 <tspan class="mono-sm">pageLSN ≥ LSN</tspan></text>
+  <text x="556" y="548" class="body">• 全部安全跳过！（若 CRASH #2 前未刷盘，Redo 亦会重演 101/102 还原撤销成果）</text>
+
+  <text x="556" y="576" class="card-title" fill="#5b21b6">③ Undo（凭借 CLR.undoNextLSN 精准接续进度）</text>
+  <text x="556" y="596" class="body">• 取出 <tspan class="mono-sm" font-weight="700">T2.lastLSN = 101</tspan>：发现是 CLR → <tspan font-weight="700" fill="#dc2626">绝不撤销 CLR</tspan>，沿 <tspan class="mono-sm" fill="#dc2626" font-weight="700">undoNext=004</tspan> 直跳</text>
+  <text x="556" y="615" class="body">• 直接跳过已撤销的 <tspan class="mono-sm">009</tspan>，对 <tspan class="mono-sm" font-weight="700">004</tspan> 执行撤销：还原 <tspan class="mono-sm">P3.B=2</tspan></text>
+  <text x="556" y="634" class="body">• 写 <tspan class="mono-sm" font-weight="700" fill="#5b21b6">201: &lt;CLR Undo T2 004, undoNext=nil&gt;</tspan> 与 <tspan class="mono-sm" font-weight="700" fill="#15803d">202: &lt;T2 TXN-END&gt;</tspan></text>
+  <rect x="556" y="646" width="520" height="28" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="568" y="665" class="mono" font-weight="700" fill="#14532d">最终磁盘一致：P1(C=4) · P3(B=2) · P5(A=1, D=6)，对外恢复服务！</text>
+</svg>
