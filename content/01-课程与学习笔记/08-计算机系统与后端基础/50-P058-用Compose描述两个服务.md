@@ -49,7 +49,7 @@ services:
 ```
 
 > [!warning] 端口行的空格会改变类型
-> [00:03:12–00:03:31](https://www.bilibili.com/video/BV1LQ4y127n4/?p=58&t=192) 课件写作 `- 8090: 8090`。**本地实测**用 PyYAML 6.0.3 离线读取，得到键和值均为整数 8090 的映射；`- "8090:8090"` 则得到字符串。这里要用[端口短语法](https://docs.docker.com/reference/compose-file/services/#ports)，双引号内的冒号两侧不加空格。课件顶部的 `version: "3.8"` 是旧文件格式标记，当前 [Compose 规范](https://docs.docker.com/reference/compose-file/version-and-name/) 已不要求它。
+> [00:03:12–00:03:31](https://www.bilibili.com/video/BV1LQ4y127n4/?p=58&t=192) 课件写作 `- 8090: 8090`。**本地实测**用 PyYAML 6.0.3 离线读取，得到键和值均为整数 8090 的映射；`- "8090:8090"` 则得到字符串。这里要用[端口短语法](https://docs.docker.com/reference/compose-file/workload-spec/#ports)，双引号内的冒号两侧不加空格。课件顶部的 `version: "3.8"` 是旧文件格式标记，当前 [Compose 规范](https://docs.docker.com/reference/compose-file/version-and-name/) 已不要求它。
 
 ![冒号后的空格让列表项分出键和值](figures/P058/yaml-port.svg)  
 [00:03:12–00:03:31](https://www.bilibili.com/video/BV1LQ4y127n4/?p=58&t=192) **补充示意**　两边都从 `ports` 的第一个列表项开始读。左边解析树长出两支，右边只有一个字符串值。下图用短写对比类型，上方复现代码另外加了本机地址。

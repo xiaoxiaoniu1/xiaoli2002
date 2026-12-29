@@ -1,8 +1,8 @@
 # A1-01：Unicode 与字节级 BPE 分词器实战（从零实现并行训练与流式编解码）
 
-- **原视频标题**：【零基础手搓大模型】跟着斯坦福 CS336 动手学大模型（`P1` 课程与作业全局导览 / `P23` 补充 1：BPE 分词器原理与训练手写实现 / `P24` 真实数据集 BPE 实验与 Tokenizer 编解码类实现）
-- **原视频链接**：[P1 导览](https://www.bilibili.com/video/BV1NV8t6AE4T?p=1) ｜ [P23 BPE 训练精讲](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23) ｜ [P24 实验与编解码实现](https://www.bilibili.com/video/BV1NV8t6AE4T?p=24)（BV 号：`BV1NV8t6AE4T`，分 P：`P1 / P23 / P24`）
-- **视频总时长**：`01:27:41`（`P1` `24:45` / `1485.33s` + `P23` `38:54` / `2334.60s` + `P24` `24:01` / `1441.80s`）
+- **原视频标题**　【斯坦福 CS336】零基础手搓大模型：分词器、transformer 结构、数据与训练、文本生成
+- **原视频链接**　[P1 导览与大模型基础](https://www.bilibili.com/video/BV1NV8t6AE4T?p=1) ｜ [P22 BPE 分词器（上）· 原理与训练](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22) ｜ [P23 BPE 分词器（下）· 实验与编解码](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23)（`BV1NV8t6AE4T`）
+- **视频总时长**　按分集列表合计约 `01:27:43`（P1 `24:46` + P22 `38:55` + P23 `24:02`）
 - **权威题面与验收依据**：Stanford CS336 Spring 2026 Assignment 1 Handout (`Version 26.0.3`, Section 1 & Section 2)、官方 Starter Repo `tests/adapters.py` / `tests/test_train_bpe.py` / `tests/test_tokenizer.py` 及 1080P 原片板书逐帧核验
 - **交付模式**：A · 仅 Markdown（题面导读与踩坑清单默认展开 + 分步提示与完整参考代码 Obsidian 折叠框默认收起）
 - **生成日期**：2026-12-26
@@ -175,7 +175,7 @@ assignment1-basics/
 
 ![Unicode_C0控制字符表与U+0000空字符定义](assets/A1-01-BPE分词器/unicode_c0_control_nul_table.png)
 
-来源时间：[00:01:00–00:01:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=60) — 读图要点：码点表区间 `U+0000` 至 `U+001F` 全部分配给了不可见的 `C0` 控制字符（如 `U+0009` 水平制表符 `\t`、`U+000A` 换行符 `\n`），其中排在首位的 `U+0000` 是空字符（Null Character，缩写 `NUL`）。
+来源时间：[00:01:00–00:01:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=60) — 读图要点：码点表区间 `U+0000` 至 `U+001F` 全部分配给了不可见的 `C0` 控制字符（如 `U+0009` 水平制表符 `\t`、`U+000A` 换行符 `\n`），其中排在首位的 `U+0000` 是空字符（Null Character，缩写 `NUL`）。
 
 #### 1. 官方题面要求与破题框架（`Problem: unicode1`，1 分）
 
@@ -234,7 +234,7 @@ assignment1-basics/
 
 ![Unicode码点到UTF-8四区间字节序列的位级转换规则](assets/A1-01-BPE分词器/utf8_four_range_bit_mapping.png)
 
-来源时间：[00:01:48–00:04:15](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=108) — 读图要点：UTF-8 按码点数值大小划为 4 个区间，用首字节的高位前缀 `0`、`110`、`1110`、`11110` 唯一标识该字符共占 1、2、3 或 4 个字节，且所有多字节编码的后续延续字节（Continuation Bytes）一律以 `10` 开头。图中手写演示了单字节 `'A'`（`U+0041` $\to$ `01000001`）与三字节汉字 `'字'`（`U+5B57` $\to$ `11100101 10101101 10010111`）的填位过程。
+来源时间：[00:01:48–00:04:15](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=108) — 读图要点：UTF-8 按码点数值大小划为 4 个区间，用首字节的高位前缀 `0`、`110`、`1110`、`11110` 唯一标识该字符共占 1、2、3 或 4 个字节，且所有多字节编码的后续延续字节（Continuation Bytes）一律以 `10` 开头。图中手写演示了单字节 `'A'`（`U+0041` $\to$ `01000001`）与三字节汉字 `'字'`（`U+5B57` $\to$ `11100101 10101101 10010111`）的填位过程。
 
 结合上图，我们将 UTF-8、UTF-16（无 BOM 小端 `utf-16-le`）与 UTF-32（无 BOM 小端 `utf-32-le`）的字节开销结构汇总对比如下：
 
@@ -249,7 +249,7 @@ assignment1-basics/
 
 ![Python中ASCII汉字与Emoji的UTF-8十进制字节列表实测](assets/A1-01-BPE分词器/python_utf8_byte_values_demo.png)
 
-来源时间：[00:04:40–00:05:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=280) — 读图要点：`'A'` 编码为单字节 `[65]`；汉字 `'你'`（`0x4F60`）编码为 3 个字节 `[228, 189, 160]`（十六进制 `e4 bd a0`）；笑脸 Emoji 编码为 4 个字节 `[240, 159, 152, 128]`。注意多字节字符拆出的单个字节整数均大于 `127`（最高比特位为 `1`）。
+来源时间：[00:04:40–00:05:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=280) — 读图要点：`'A'` 编码为单字节 `[65]`；汉字 `'你'`（`0x4F60`）编码为 3 个字节 `[228, 189, 160]`（十六进制 `e4 bd a0`）；笑脸 Emoji 编码为 4 个字节 `[240, 159, 152, 128]`。注意多字节字符拆出的单个字节整数均大于 `127`（最高比特位为 `1`）。
 
 #### 1. 官方题面要求与破题框架（`Problem: unicode2`，3 分）
 
@@ -346,7 +346,7 @@ assignment1-basics/
 
 ![纯字节分词序列膨胀与子词高频短语聚合直觉](assets/A1-01-BPE分词器/subword_vs_byte_length_tradeoff.png)
 
-来源时间：[00:09:20–00:10:55](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=560) — 读图要点：左侧一句仅含 9 个英文单词的短句 `"Once upon a time, there was a little girl"`，按 UTF-8 字节切分长度暴涨至 41；右侧在子词分词器（以 DeepSeek-R1 词表为例）下，高频共现的 `"人工智能"`（12 字节）、`"北京大学"`（12 字节）、`"端午节"`（9 字节）均各自被聚合成了单个子词 Token，含标点总长仅需 5 个 Token。
+来源时间：[00:09:20–00:10:55](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=560) — 读图要点：左侧一句仅含 9 个英文单词的短句 `"Once upon a time, there was a little girl"`，按 UTF-8 字节切分长度暴涨至 41；右侧在子词分词器（以 DeepSeek-R1 词表为例）下，高频共现的 `"人工智能"`（12 字节）、`"北京大学"`（12 字节）、`"端午节"`（9 字节）均各自被聚合成了单个子词 Token，含标点总长仅需 5 个 Token。
 
 1994 年 Philip Gage 提出**字节对编码（Byte-Pair Encoding, BPE）**用于数据压缩，2016 年 Sennrich 等人将其引入神经机器翻译子词构建，2019 年 OpenAI 在 **GPT-2** 中正式确立了**字节级 BPE（Byte-Level BPE）**范式。其训练思想极为简洁：
 1. **初始词表 $V_0$**：纳入全部 256 个单字节 `0x00..0xFF` 及用户指定的特殊 Token（如 `<|endoftext|>`）；
@@ -355,7 +355,7 @@ assignment1-basics/
 
 ![字节级BPE训练前三步：特殊Token硬边界、256基础字节词表与预分词词频表](assets/A1-01-BPE分词器/bpe_training_init_and_pretoken_flow.png)
 
-来源时间：[00:11:40–00:16:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=700) — 读图要点：Step 0 中 `<|endoftext|>` 充当不可逾越的文档硬边界；Step 1 初始化 `0..255` 单字节映射并追加特殊 Token（`ID 256`）；Step 2 将重复出现的海量文本压缩为去重后的“字节元组（或初始 ID 元组）$\to$ 出现频次”字典 `tokens`，使后续统计开销与原语料总长度解耦，仅与唯一预分词种类数相关。
+来源时间：[00:11:40–00:16:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=700) — 读图要点：Step 0 中 `<|endoftext|>` 充当不可逾越的文档硬边界；Step 1 初始化 `0..255` 单字节映射并追加特殊 Token（`ID 256`）；Step 2 将重复出现的海量文本压缩为去重后的“字节元组（或初始 ID 元组）$\to$ 出现频次”字典 `tokens`，使后续统计开销与原语料总长度解耦，仅与唯一预分词种类数相关。
 
 ---
 
@@ -376,7 +376,7 @@ PAT = r"""'(?:[sdmt]|ll|ve|re)| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s
 
 ![GPT-2预分词正则PAT对缩写空格标点与连续数字的切分行为](assets/A1-01-BPE分词器/gpt2_regex_pretokenization_cases.png)
 
-来源时间：[00:13:45–00:15:25](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=825) — 读图要点：观察三组输出——① `"i'll buy 3 apples; price: $99.99!"` 中缩写 `"'ll"` 被单独剥离，前导单空格被并入紧随的词或符号（`' buy'`, `' 3'`, `' $'`）；② `"123+256"` 被拆为 `['123', '+', '256']`；③ `"111111111111"` 在 GPT-2 的 `\p{N}+` 下保持为一整块（后来的 GPT-4/Llama-3 改用 `\p{N}{1,3}` 限制最多 3 位数字以增强算术能力）；最下方提示若直接对 `"<|endoftext|>"` 运行 `PAT`，它会被标点规则撕碎！
+来源时间：[00:13:45–00:15:25](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=825) — 读图要点：观察三组输出——① `"i'll buy 3 apples; price: $99.99!"` 中缩写 `"'ll"` 被单独剥离，前导单空格被并入紧随的词或符号（`' buy'`, `' 3'`, `' $'`）；② `"123+256"` 被拆为 `['123', '+', '256']`；③ `"111111111111"` 在 GPT-2 的 `\p{N}+` 下保持为一整块（后来的 GPT-4/Llama-3 改用 `\p{N}{1,3}` 限制最多 3 位数字以增强算术能力）；最下方提示若直接对 `"<|endoftext|>"` 运行 `PAT`，它会被标点规则撕碎！
 
 为了让这串看似天书的正则彻底透明，我们将 `PAT` 按 `|`（从左至右短路优先匹配）拆解为 **6 条精密分支**：
 
@@ -405,7 +405,7 @@ PAT = r"""'(?:[sdmt]|ll|ve|re)| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s
 
 ![BPE单轮统计平局字典序决胜与片段替换完整板书推演](assets/A1-01-BPE分词器/bpe_tiebreak_and_merge_update_trace.png)
 
-来源时间：[00:17:00–00:21:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=1020) — 读图要点：Step 3 汇总全表相邻对频次后，`(b'e', b's')` 与 `(b's', b't')` 同为最高频 9 次（3 次来自 `widest` + 6 次来自 `newest`）；Step 4 按字节序比较第 1 个元素 `b's' > b'e'`（`115 > 101`），故胜出者为 `(b's', b't')`，注册新词元 `vocab[257] = b'st'`；注意右下角手写警示 `low / id0, er / id1`——到了多字节合并轮次，平局比较**必须查表还原为字节串 `(vocab[id0], vocab[id1])` 比大小**，绝不能直接比整数 `id0, id1`！
+来源时间：[00:17:00–00:21:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=1020) — 读图要点：Step 3 汇总全表相邻对频次后，`(b'e', b's')` 与 `(b's', b't')` 同为最高频 9 次（3 次来自 `widest` + 6 次来自 `newest`）；Step 4 按字节序比较第 1 个元素 `b's' > b'e'`（`115 > 101`），故胜出者为 `(b's', b't')`，注册新词元 `vocab[257] = b'st'`；注意右下角手写警示 `low / id0, er / id1`——到了多字节合并轮次，平局比较**必须查表还原为字节串 `(vocab[id0], vocab[id1])` 比大小**，绝不能直接比整数 `id0, id1`！
 
 为什么**绝不能**直接用整数元组 `(count, id0, id1)` 比大小？让我们用一个具体反例一针见血地戳破这个高频 Bug：
 - 假设词表中单字节 `b'b'` 的 ID 是 `98`，而上一轮刚合并出的双字节词元 `b'aa'` 的 ID 是 `257`。
@@ -803,7 +803,7 @@ $$
 
 ![单进程预分词耗时瓶颈与合并阶段耗时实测对比](assets/A1-01-BPE分词器/bpe_pretokenization_bottleneck_profile.png)
 
-来源时间：[00:03:20–00:04:15](https://www.bilibili.com/video/BV1NV8t6AE4T?p=24&t=200) — 读图要点：在 TinyStories 上单进程试跑 `1,000` 轮合并（`vocab_size=1257`）时，得益于倒排索引增量更新，纯合并循环仅耗时 **`5.21s`**；但包含初始化与单进程 GPT-2 正则预分词的脚本总耗时却飙升至 **`840.06s`（约 14 分钟）**——超过 **99.3%** 的壁钟时间全部卡在单核预分词扫描与词频哈希累加阶段！
+来源时间：[00:03:20–00:04:15](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=200) — 读图要点：在 TinyStories 上单进程试跑 `1,000` 轮合并（`vocab_size=1257`）时，得益于倒排索引增量更新，纯合并循环仅耗时 **`5.21s`**；但包含初始化与单进程 GPT-2 正则预分词的脚本总耗时却飙升至 **`840.06s`（约 14 分钟）**——超过 **99.3%** 的壁钟时间全部卡在单核预分词扫描与词频哈希累加阶段！
 
 用 `cProfile` 对训练全过程做函数级剖析，耗时排名前三的热点清晰揭示了多核并行化的必要性：
 
@@ -845,7 +845,7 @@ $$
 
 ![TinyStories与OpenWebText词表最长Token实测对比与乱码脏数据诊断](assets/A1-01-BPE分词器/tinystories_vs_owt_longest_token.png)
 
-来源时间：[00:05:00–00:05:55](https://www.bilibili.com/video/BV1NV8t6AE4T?p=24&t=300) — 读图要点：在干净的 TinyStories 10K 词表中，最长 Token 是带前导空格的正常高频英文长词 `b' accomplishment'`（15 字节，语料中出现 1,400 余次，部分并列 15 字节的还有 `b' disappointment'` 等常见故事词汇）；而在未经深度清洗的 OpenWebText 32K 词表中，最长 Token 竟长达 **64 字节**——全由重复字节对 `\xc3\x83\xc3\x82` 拼成，解码后呈现为一长串诡异的 `"ÃÂÃÂÃÂ..."`（同长度并列的往往还有 64 个连字符 `b"----------------------------------------------------------------"` 等网页分隔线）！
+来源时间：[00:05:00–00:05:55](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=300) — 读图要点：在干净的 TinyStories 10K 词表中，最长 Token 是带前导空格的正常高频英文长词 `b' accomplishment'`（15 字节，语料中出现 1,400 余次，部分并列 15 字节的还有 `b' disappointment'` 等常见故事词汇）；而在未经深度清洗的 OpenWebText 32K 词表中，最长 Token 竟长达 **64 字节**——全由重复字节对 `\xc3\x83\xc3\x82` 拼成，解码后呈现为一长串诡异的 `"ÃÂÃÂÃÂ..."`（同长度并列的往往还有 64 个连字符 `b"----------------------------------------------------------------"` 等网页分隔线）！
 
 为什么 OpenWebText 会把宝贵的词表槽位浪费在 `"ÃÂÃÂÃÂ..."` 这种怪胎上？这绝非代码 Bug，而是自然语言处理工程中鼎鼎大名的**莫吉巴克（Mojibake，多重字符集错位重编码）现象**：
 1. 假设原始网页中有一个常见的 UTF-8 非断行空格（NBSP，`U+00A0`，UTF-8 编码为两字节 `0xC2 0xA0`）或带重音拉丁字符（首字节 `0xC3`）。
@@ -1072,7 +1072,7 @@ $$
 
 ![re.split不使用捕获组与使用括号捕获组对特殊Token保留行为的对比](assets/A1-01-BPE分词器/re_split_capturing_group_comparison.png)
 
-来源时间：[00:15:55–00:16:25](https://www.bilibili.com/video/BV1NV8t6AE4T?p=24&t=955) — 读图要点：对包含 `<|endoftext|>` 的句子调用 `re.split(pattern, chunk_text)` 时，不加括号会直接吞掉分隔符，仅返回前后两段普通文本；加上外层捕获括号 `"(" + pattern + ")"` 后，Python / `regex` 的 `split` 规范会将捕获组命中的 `'<|endoftext|>'` 原封不动夹在两段文本中间一并返回！
+来源时间：[00:15:55–00:16:25](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=955) — 读图要点：对包含 `<|endoftext|>` 的句子调用 `re.split(pattern, chunk_text)` 时，不加括号会直接吞掉分隔符，仅返回前后两段普通文本；加上外层捕获括号 `"(" + pattern + ")"` 后，Python / `regex` 的 `split` 规范会将捕获组命中的 `'<|endoftext|>'` 原封不动夹在两段文本中间一并返回！
 
 紧接着是一道在官方单测 `test_overlapping_special_tokens` 中专门设伏的高频杀手题——**重叠特殊 Token（Overlapping Special Tokens）**！
 假设用户构造分词器时传入：
@@ -1099,7 +1099,7 @@ self._special_split_re = re.compile(f"({joined})")
 
 ![BPE编码四步全流程与按merge_ranks优先级循环合并手推板书](assets/A1-01-BPE分词器/bpe_encode_rank_priority_trace.png)
 
-来源时间：[00:07:20–00:12:35](https://www.bilibili.com/video/BV1NV8t6AE4T?p=24&t=440) — 读图要点：初始化时预先构建反向词表 `bytes_to_id` 与合并优先级字典 `merge_ranks = {pair: rank}`（下标 `rank` 越小优先级越高）；Step 1 用带捕获组的 `re.split` 将输入拆为普通词 `"newest"` 与特殊词 `"<|endoftext|>"`（直查 `256`）；Step 2 将 `"newest"` 拆为单字节序列；Step 3 在每轮循环中提取所有相邻对查询 `merge_ranks`，先合并 `rank=0` 的 `(s, t) -> 257`，再合并 `rank=1` 的 `(w, e) -> 258`，第 3 轮所有剩余相邻对的 `rank` 均为 $\infty$ 遂跳出循环，最终拼出完整 ID 序列 `[110, 101, 258, 257, 256]`。
+来源时间：[00:07:20–00:12:35](https://www.bilibili.com/video/BV1NV8t6AE4T?p=23&t=440) — 读图要点：初始化时预先构建反向词表 `bytes_to_id` 与合并优先级字典 `merge_ranks = {pair: rank}`（下标 `rank` 越小优先级越高）；Step 1 用带捕获组的 `re.split` 将输入拆为普通词 `"newest"` 与特殊词 `"<|endoftext|>"`（直查 `256`）；Step 2 将 `"newest"` 拆为单字节序列；Step 3 在每轮循环中提取所有相邻对查询 `merge_ranks`，先合并 `rank=0` 的 `(s, t) -> 257`，再合并 `rank=1` 的 `(w, e) -> 258`，第 3 轮所有剩余相邻对的 `rank` 均为 $\infty$ 遂跳出循环，最终拼出完整 ID 序列 `[110, 101, 258, 257, 256]`。
 
 这里隐藏着一个决定编码吞吐量差出 **1,000 倍**的关键算法选择：
 - **错误慢写法（外层遍历 `merges` 列表）**：对每个词块写成 `for b0, b1 in self.merges: ...`。在 GPT-2（`50,000` 条合并）或 OpenWebText（`31,743` 条合并）上，哪怕编码一个只有 3 个字母的 `"cat"`，也要空转扫描 **3 万至 5 万次** Python 循环！编码 `5 MB` 文本就会卡死数十分钟！

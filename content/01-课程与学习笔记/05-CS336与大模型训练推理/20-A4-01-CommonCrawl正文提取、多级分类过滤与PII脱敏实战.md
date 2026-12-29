@@ -122,7 +122,7 @@ assignment4-data/
 
 结合我们实验室 **5 节点（`node1`–`node5`）12×RTX 3090 Slurm 集群** 的存储拓扑——主目录 `~/` 空间有限，而 **`/data1/` 拥有 14TB 高速大容量存储**——最规范的工程做法是在 `/workspace/cs336_a4_data/` 建立统一公共资产仓，用官方公开直链一次性拉齐全部数据与预训练分类器，再软链回项目的 `cs336_data/assets`！
 
-下面给出可在实验室登录节点直接运行的完整初始化脚本 `setup_a4_data.sh`（支持断点续传 `-c`、Common Crawl S3 索引动态兜底，以及离线计算节点 `NLTK` 分词包预下载）：
+下面给出可在实验室登录节点直接运行的完整初始化脚本 `setup_a4_data.sh`（支持断点续传 `-c`、按官方索引配对的 Common Crawl 样本校验，以及离线计算节点 `NLTK` 分词包预下载）：
 
 ```bash
 #!/usr/bin/env bash
@@ -138,22 +138,15 @@ mkdir -p "${DATA_ROOT}/CC" \
          "${DATA_ROOT}/wiki" \
          "${DATA_ROOT}/nltk_data"
 
-echo "[1/5] 下载 Common Crawl 2026 样本 WARC (~1.0 GB) 与对应 WET (~160 MB)..."
-# 优先拉取 2026 春季 PDF p.2 指定的 CC-MAIN-2026-12 样本；若未来官方归档路径轮转，自动从最新 crawl 索引取第 0 号分片兜底
-CC_WARC_URL="https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-12/segments/1741613651012.6/warc/CC-MAIN-20260310152245-20260310182245-00000.warc.gz"
-CC_WET_URL="https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-12/segments/1741613651012.6/wet/CC-MAIN-20260310152245-20260310182245-00000.warc.wet.gz"
+echo "[1/5] 下载 Common Crawl 2026 样本 WARC（约 816 MB）与对应 WET（约 63 MB）..."
+# 两个文件来自 CC-MAIN-2026-12 官方 warc.paths.gz 和 wet.paths.gz 的首条记录。
+# 若更换数据批次，请成对更换 URL 并使用新的数据目录，避免续传旧分片。
+CC_WARC_URL="https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-12/segments/1772687277079.88/warc/CC-MAIN-20260305070756-20260305100756-00000.warc.gz"
+CC_WET_URL="https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-12/segments/1772687277079.88/wet/CC-MAIN-20260305070756-20260305100756-00000.warc.wet.gz"
 
-if ! wget -c --tries=3 "${CC_WARC_URL}" -O "${DATA_ROOT}/CC/example.warc.gz"; then
-    echo "提示：指定分片直链不可达，正在从 Common Crawl 官方索引动态解析配对分片..."
-    curl -fsSL "https://data.commoncrawl.org/crawl-data/CC-MAIN-2025-18/warc.paths.gz" | gunzip | head -n 1 > "${DATA_ROOT}/CC/_first_warc.path"
-    REL_WARC="$(cat "${DATA_ROOT}/CC/_first_warc.path")"
-    REL_WET="${REL_WARC/\/warc\//\/wet\/}"
-    REL_WET="${REL_WET/.warc.gz/.warc.wet.gz}"
-    wget -c "https://data.commoncrawl.org/${REL_WARC}" -O "${DATA_ROOT}/CC/example.warc.gz"
-    wget -c "https://data.commoncrawl.org/${REL_WET}"  -O "${DATA_ROOT}/CC/example.warc.wet.gz"
-else
-    wget -c --tries=3 "${CC_WET_URL}" -O "${DATA_ROOT}/CC/example.warc.wet.gz"
-fi
+wget -c --tries=3 "$CC_WARC_URL" -O "$DATA_ROOT/CC/example.warc.gz"
+wget -c --tries=3 "$CC_WET_URL" -O "$DATA_ROOT/CC/example.warc.wet.gz"
+gzip -t "$DATA_ROOT/CC/example.warc.gz" "$DATA_ROOT/CC/example.warc.wet.gz"
 
 echo "[2/5] 下载 Meta fastText 176 语种识别模型 lid.176.bin (126 MB)..."
 wget -c "https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin" \

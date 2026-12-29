@@ -1,14 +1,14 @@
 # A1-04：资源核算、自回归解码与 TinyStories / OpenWebText 完整训练消融实验
 
-- **原视频标题**：零基础手搓大模型 · 跟着斯坦福公开课 CS336（Assignment 1 Basics 实战精讲 P16–P22：资源估算、实验日志、TinyStories 调参消融、文本解码生成与 OpenWebText 竞速优化）
-- **视频来源**：
-  - P16（资源核算）：[BV1NV8t6AE4T P16](https://www.bilibili.com/video/BV1NV8t6AE4T?p=16)（`21:55`）
-  - P17（实验日志）：[BV1NV8t6AE4T P17](https://www.bilibili.com/video/BV1NV8t6AE4T?p=17)（`08:21`）
-  - P18（TinyStories 超参扫描）：[BV1NV8t6AE4T P18](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18)（`19:23`）
-  - P19（四大架构消融）：[BV1NV8t6AE4T P19](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19)（`13:13`）
-  - P20（自回归解码生成）：[BV1NV8t6AE4T P20](https://www.bilibili.com/video/BV1NV8t6AE4T?p=20)（`25:56`）
-  - P21（OpenWebText 全量基线）：[BV1NV8t6AE4T P21](https://www.bilibili.com/video/BV1NV8t6AE4T?p=21)（`13:50`）
-  - P22（排行榜冲榜优化）：[BV1NV8t6AE4T P22](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22)（`12:46`）
+- **原视频标题**　【斯坦福 CS336】零基础手搓大模型：分词器、transformer 结构、数据与训练、文本生成
+- **视频来源**　`BV1NV8t6AE4T`，P15–P21
+  - [P15 训练资源估算](https://www.bilibili.com/video/BV1NV8t6AE4T?p=15)（`19:55`）
+  - [P16 实验日志](https://www.bilibili.com/video/BV1NV8t6AE4T?p=16)（`08:21`）
+  - [P17 TinyStories 实验（上）· 超参扫描](https://www.bilibili.com/video/BV1NV8t6AE4T?p=17)（`19:23`）
+  - [P18 TinyStories 实验（下）· 架构消融](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18)（`13:14`）
+  - [P19 文本生成与自回归解码](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19)（`25:56`）
+  - [P20 OWT 实验（上）· 云 GPU 与训练基线](https://www.bilibili.com/video/BV1NV8t6AE4T?p=20)（`13:51`）
+  - [P21 OWT 实验（下）· 训练优化](https://www.bilibili.com/video/BV1NV8t6AE4T?p=21)（`12:46`）
 - **权威题面依据**：Stanford CS336 Spring 2026 *Assignment 1: Basics* 官方 PDF（Section 3.5 Resource Accounting、Section 4.3 AdamW Accounting、Section 6 Generating Text、Section 7 Experiments）及官方 Starter Repo `tests/` 契约
 - **字幕与证据来源**：Bilibili 分 P 时间轴字幕、1080P 原片逐帧核验与开源实验基准交叉复核
 - **生成日期**：2026-12-26
@@ -54,7 +54,7 @@
 
 ![CS336版现代Transformer完整组件拓扑与逐层参数量拆解代码](assets/A1-04-资源核算与训练实验/transformer_param_count_arch.png)
 
-来源时间：[00:04:30–00:05:10](https://www.bilibili.com/video/BV1NV8t6AE4T?p=16&t=270) — 读图要点：右侧结构图自底向上依次展示词元嵌入（Token Embedding）、$N$ 层 Pre-Norm Transformer Block（每层含 2 个 RMSNorm、带 RoPE 的因果多头自注意力、SwiGLU 前馈网）以及顶层 RMSNorm 与输出线性层（LM Head）；左侧 `count_params` 函数将各层无偏置权重精确映射为代数闭合式。
+来源画面　[P15 · 00:04:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=15&t=270) — 读图要点：右侧结构图自底向上依次展示词元嵌入（Token Embedding）、$N$ 层 Pre-Norm Transformer Block（每层含 2 个 RMSNorm、带 RoPE 的因果多头自注意力、SwiGLU 前馈网）以及顶层 RMSNorm 与输出线性层（LM Head）；左侧 `count_params` 函数将各层无偏置权重精确映射为代数闭合式。
 
 **第一步：可训练参数量 $P$ 的无遗漏拆解**
 
@@ -236,7 +236,7 @@ $$
 
 ![矩阵乘2mnp法则、反向传播2倍前向算力推导与前向激活值缓存链式法则计算图](assets/A1-04-资源核算与训练实验/matmul_flops_and_activation_cache_board.png)
 
-来源时间：[00:15:15–00:16:05](https://www.bilibili.com/video/BV1NV8t6AE4T?p=16&t=915) — 读图要点：右上角严格证明了线性层 $Y = X W$ 前向只需 1 次矩阵乘（$2 B d_{\text{in}} d_{\text{out}}$），而反向传播需同时求权重梯度 $\frac{\partial \mathcal{L}}{\partial W} = X^\top \frac{\partial \mathcal{L}}{\partial Y}$ 与输入梯度 $\frac{\partial \mathcal{L}}{\partial X} = \frac{\partial \mathcal{L}}{\partial Y} W^\top$ 共 2 次同规模矩阵乘，故单步训练总算力 $\approx 3 \times$ 前向算力；下半部分两层网络计算图直观解释了为何前向产生的中间激活 $X, Z_1, A_1, Z_2$ 必须常驻显存直到反向链式求导消费完毕。
+来源画面　[P15 · 00:14:25](https://www.bilibili.com/video/BV1NV8t6AE4T?p=15&t=865) — 读图要点：右上角严格证明了线性层 $Y = X W$ 前向只需 1 次矩阵乘（$2 B d_{\text{in}} d_{\text{out}}$），而反向传播需同时求权重梯度 $\frac{\partial \mathcal{L}}{\partial W} = X^\top \frac{\partial \mathcal{L}}{\partial Y}$ 与输入梯度 $\frac{\partial \mathcal{L}}{\partial X} = \frac{\partial \mathcal{L}}{\partial Y} W^\top$ 共 2 次同规模矩阵乘，故单步训练总算力 $\approx 3 \times$ 前向算力；下半部分两层网络计算图直观解释了为何前向产生的中间激活 $X, Z_1, A_1, Z_2$ 必须常驻显存直到反向链式求导消费完毕。
 
 **核心机制一：纯 FP32 AdamW 的 `16 Bytes/Param` 静态铁律与逐层激活账本**
 
@@ -284,11 +284,11 @@ $$
 
 ![GPT-2_XL与实验小模型在不同batch_size下的四分项显存运行输出对比](assets/A1-04-资源核算与训练实验/adamw_peak_memory_breakdown_run.png)
 
-来源时间：[00:12:35–00:13:20](https://www.bilibili.com/video/BV1NV8t6AE4T?p=16&t=755) — 读图要点：下方终端实测打印了 GPT-2 XL 与 TinyStories 实验模型在 `batch_size = 16, 32, 64` 下的四分项显存占用；可以看到 GPT-2 XL 在 `batch_size=16` 时仅激活值就高达 `245.60 GiB`（总计 `270.05 GiB`），而我们后续要跑的 TinyStories 17M 实验配置在 `batch_size=64` 时理论总显存仅 `5.42 GiB`（RTX 3090 Ti 实测含 CUDA 上下文与分配器缓存约 `7.4 GB`），单张 24GB 显卡可轻松满载运行。
+来源画面　[P15 · 00:12:05](https://www.bilibili.com/video/BV1NV8t6AE4T?p=15&t=725) — 读图要点：下方终端实测打印了 GPT-2 XL 与 TinyStories 实验模型在 `batch_size = 16, 32, 64` 下的四分项显存占用；可以看到 GPT-2 XL 在 `batch_size=16` 时仅激活值就高达 `245.60 GiB`（总计 `270.05 GiB`），而我们后续要跑的 TinyStories 17M 实验配置在 `batch_size=64` 时理论总显存仅 `5.42 GiB`（RTX 3090 Ti 实测含 CUDA 上下文与分配器缓存约 `7.4 GB`），单张 24GB 显卡可轻松满载运行。
 
 ![单步训练前向加反向3倍FLOPs算力估算代码与输出对比](assets/A1-04-资源核算与训练实验/training_step_3x_flops_run.png)
 
-来源时间：[00:19:10–00:19:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=16&t=1150) — 读图要点：代码按 `backward = 2 * forward`、`train_step = 3 * forward` 计算 `batch_size = 64` 时的单步总算力：GPT-2 XL 单步高达 `675.22 TFLOPs`，而 TinyStories 实验配置单步仅需 `1.83 TFLOPs`，相差近 370 倍。
+来源画面　[P15 · 00:17:45](https://www.bilibili.com/video/BV1NV8t6AE4T?p=15&t=1065) — 读图要点：代码按 `backward = 2 * forward`、`train_step = 3 * forward` 计算 `batch_size = 64` 时的单步总算力：GPT-2 XL 单步高达 `675.22 TFLOPs`，而 TinyStories 实验配置单步仅需 `1.83 TFLOPs`，相差近 370 倍。
 
 **核心机制二：从 80GB H100 到实验室单卡 RTX 3090 24GB 的工程实战映射**
 
@@ -418,7 +418,7 @@ $$
 
 ![自回归单步解码流程第一阶段：提取序列末位Logits与温度缩放Softmax数值演示](assets/A1-04-资源核算与训练实验/decoding_step1_logits_slice.png)
 
-来源时间：[00:01:30–00:02:20](https://www.bilibili.com/video/BV1NV8t6AE4T?p=20&t=90) — 读图要点：输入 4 个词元组成的序列后，模型输出 $(1, 4, 5)$ 的 Logits 张量；通过 `logits[:, -1, :]` 仅提取末位词「人」对应的词表分数向量 $v = (1.5, 2.5, 0.5, 0.0, -0.5)$，用于预测紧随其后的下一个词元。
+来源时间：[00:01:30–00:02:20](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19&t=90) — 读图要点：输入 4 个词元组成的序列后，模型输出 $(1, 4, 5)$ 的 Logits 张量；通过 `logits[:, -1, :]` 仅提取末位词「人」对应的词表分数向量 $v = (1.5, 2.5, 0.5, 0.0, -0.5)$，用于预测紧随其后的下一个词元。
 
 如果直接对原始 Logits $v$ 做标准 Softmax 多项式采样，小规模语言模型（如 17M 参数的 TinyStories 模型）极易暴露出著名的**神经文本退化（Neural Text Degeneration）**现象：词表长尾中成千上万个微弱非零概率（如 $10^{-5}$）累加起来仍有可观的概率质量，一旦某一步偶然抽中一个离谱的生僻词，自回归条件就会瞬间偏离训练分布，引发后续雪崩式的胡言乱语；反之若永远只取最大概率词（贪心解码 Greedy Decoding），模型又极易陷入无限循环复读（如 *"She was very happy. She was very happy..."*）。
 
@@ -465,11 +465,11 @@ $$
 
 ![Top-p核采样降序排列、前缀和截断、原下标逆映射置零与重归一化完整张量追踪图](assets/A1-04-资源核算与训练实验/decoding_temp_top_p_tensor_flow.png)
 
-来源时间：[00:04:45–00:05:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=20&t=285) — 读图要点：图中以 $q = (0.12, 0.86, 0.01, 0.006, 0.004)$、$p = 0.90$ 完整追踪了张量变换——降序排序得 `q_sorted = (0.86, 0.12, ...)` 与原始下标 `indices_orig = (1, 0, 2, 3, 4)`；前缀和 `cumsum = (0.86, 0.98, ...)` 在排序位置 `1` 处首次达到 `0.98 >= 0.90`，因此位置 `0`（「你」，86%）与**跨过阈值的临界位置 `1`（「我」，12%）都必须保留**，仅将位置 `2, 3, 4` 映射回原词表下标置零，重归一化为 $(0.122, 0.878, 0, 0, 0)$ 后采样。
+来源时间：[00:04:45–00:05:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19&t=285) — 读图要点：图中以 $q = (0.12, 0.86, 0.01, 0.006, 0.004)$、$p = 0.90$ 完整追踪了张量变换——降序排序得 `q_sorted = (0.86, 0.12, ...)` 与原始下标 `indices_orig = (1, 0, 2, 3, 4)`；前缀和 `cumsum = (0.86, 0.98, ...)` 在排序位置 `1` 处首次达到 `0.98 >= 0.90`，因此位置 `0`（「你」，86%）与**跨过阈值的临界位置 `1`（「我」，12%）都必须保留**，仅将位置 `2, 3, 4` 映射回原词表下标置零，重归一化为 $(0.122, 0.878, 0, 0, 0)$ 后采样。
 
 ![TinyStories训练模型在不同温度tau与top_p组合下的真实续写文本对比](assets/A1-04-资源核算与训练实验/tinystories_temp_top_p_generation_compare.png)
 
-来源时间：[00:24:20–00:25:05](https://www.bilibili.com/video/BV1NV8t6AE4T?p=20&t=1460) — 读图要点：固定同一句提示词 `Once upon a time, there was a little girl named Lily.`，当 $\tau=0.2, p=0.9$ 时续写贴合高频套路且最保守；当 $\tau=0.8, p=0.9$ 时故事兼具情节变化与语法通顺（甜点区间）；当 $\tau=1.5, p=0.95$ 时因高温拉平长尾且核阈值过宽，出现了 `Reakedfange`、`babiesbbist`、`birdSm` 等子词乱拼生造词。
+来源时间：[00:24:20–00:25:05](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19&t=1460) — 读图要点：固定同一句提示词 `Once upon a time, there was a little girl named Lily.`，当 $\tau=0.2, p=0.9$ 时续写贴合高频套路且最保守；当 $\tau=0.8, p=0.9$ 时故事兼具情节变化与语法通顺（甜点区间）；当 $\tau=1.5, p=0.95$ 时因高温拉平长尾且核阈值过宽，出现了 `Reakedfange`、`babiesbbist`、`birdSm` 等子词乱拼生造词。
 
 #### 2. 接口设计契约与实验室运行命令
 
@@ -512,7 +512,7 @@ $$
 > 3. **截断低概率词后漏掉重归一化，或误对概率向量二次调用 `softmax`**：
 >    注意 $\text{softmax}([0.86, 0.12, 0, 0, 0])$ 会因为 $\exp(0) = 1$ 把原本已经置零的三个词重新复活成非零概率！截断后只需做简单线性除法 `kept_probs = kept_probs / kept_probs.sum(dim=-1, keepdim=True)`（虽然 PyTorch 的 `torch.multinomial` 内部会自动按非负权重总和归一化，但显式除以总和既符合公式 (24) 又能方便打印调试概率值）。
 > 4. **特殊 Token `<|endoftext|>` 拼写或注册不一致导致永不停止**：
->    正如 P20 视频 `00:21:44` 处主讲人亲身踩坑展示的那样：如果训练分词器时错把 `<|endoftext|>` 写成了 `<|end_of_text|>`，或者解码时未用 `tokenizer.encode("<|endoftext|>")` 动态获取真实 ID 而硬编码了 `0`，模型生成出结束符后仍会继续强行拼接下一篇毫不相干的故事。
+>    正如 P19 视频 `00:21:44` 处主讲人亲身踩坑展示的那样：如果训练分词器时错把 `<|endoftext|>` 写成了 `<|end_of_text|>`，或者解码时未用 `tokenizer.encode("<|endoftext|>")` 动态获取真实 ID 而硬编码了 `0`，模型生成出结束符后仍会继续强行拼接下一篇毫不相干的故事。
 > 5. **漏加 `@torch.no_grad()` 与 `model.eval()`**：
 >    自回归生成 `256` 步若不加 `torch.no_grad()`，PyTorch 会把 `256` 次前向传播的完整计算图串联保存在显存中，不仅拖慢数倍推理速度，还会无端耗尽数 GB 显存。
 
@@ -621,7 +621,7 @@ $$
 >     return x[0].tolist()
 > ```
 >
-> **关键状态追踪（对照 P20 板书 5 词表极小输入手推验证）**：
+> **关键状态追踪（对照 P19 板书 5 词表极小输入手推验证）**：
 > - **输入状态**：`last_logits = [[1.5, 2.5, 0.5, 0.0, -0.5]]`，$\tau = 0.5$，$p = 0.90$；
 > - **温度缩放与 Softmax**：`scaled_logits = [[3.0, 5.0, 1.0, 0.0, -1.0]]` $\to$ `probs ≈ [[0.1173, 0.8668, 0.0159, 0.0058, 0.0022]]`（为便于口算对标板书近似为 `[0.12, 0.86, 0.01, 0.006, 0.004]`）；
 > - **降序排列**：`sorted_probs = [[0.86, 0.12, 0.01, 0.006, 0.004]]`，`sorted_indices = [[1, 0, 2, 3, 4]]`；
@@ -658,11 +658,11 @@ $$
 
 ![W&B实验面板多组运行在wall_time与val_loss及train_loss和lr四图联动对比](assets/A1-04-资源核算与训练实验/wandb_multirun_step_walltime_panel.png)
 
-来源时间：[00:01:15–00:01:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=17&t=75) — 读图要点：面板左侧按统一命名规范（如 `lr_sweep-lr1e-2_1e-3-bs64-s2026`）管理所有实验 Run，右侧同步联动展示 `wall_time`、`val_loss`、`train_loss` 与余弦退火 `lr` 曲线，可随时按任意超参过滤叠加对比。
+来源时间：[00:01:15–00:01:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=16&t=75) — 读图要点：面板左侧按统一命名规范（如 `lr_sweep-lr1e-2_1e-3-bs64-s2026`）管理所有实验 Run，右侧同步联动展示 `wall_time`、`val_loss`、`train_loss` 与余弦退火 `lr` 曲线，可随时按任意超参过滤叠加对比。
 
 ![训练主循环中将同一步的train_loss与定期val_loss及wall_time合并为单一metrics字典记录](assets/A1-04-资源核算与训练实验/train_loop_wandb_metrics_dict.png)
 
-来源时间：[00:04:05–00:04:45](https://www.bilibili.com/video/BV1NV8t6AE4T?p=17&t=245) — 读图要点：第 134–146 行展示了极为关键的日志工程习惯——同一步的 `train_loss`、`lr`、周期性触发的 `val_loss` 与 `wall_time` 组装在同一个 `metrics` 字典中一次性调用 `run.log(metrics, step=i)`，避免多次分开调用 `log` 导致内部全局 Step 自增错位。
+来源时间：[00:04:05–00:04:45](https://www.bilibili.com/video/BV1NV8t6AE4T?p=16&t=245) — 读图要点：第 134–146 行展示了极为关键的日志工程习惯——同一步的 `train_loss`、`lr`、周期性触发的 `val_loss` 与 `wall_time` 组装在同一个 `metrics` 字典中一次性调用 `run.log(metrics, step=i)`，避免多次分开调用 `log` 导致内部全局 Step 自增错位。
 
 #### 2. 实验室集群友好型“本地 JSONL + W&B 双栈”契约
 
@@ -877,11 +877,11 @@ $$
 
 ![TinyStories学习率网格扫描中极高学习率5e-1引发心电图式剧烈震荡与常规收敛曲线对比](assets/A1-04-资源核算与训练实验/tinystories_lr_sweep_oscillation_curve.png)
 
-来源时间：[00:06:00–00:06:55](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18&t=360) — 读图要点：棕色曲线对应过高的最大学习率 $\alpha_{\max} = 5 \times 10^{-1}$，在前 3000 步呈现高达 `120+` 的剧烈尖峰震荡（直到后期余弦退火将学习率压低后才勉强回落至 `3.99` 的劣质平台）；若继续调高至 $10^0$ 以上则会彻底发散为 `NaN`。
+来源时间：[00:06:00–00:06:55](https://www.bilibili.com/video/BV1NV8t6AE4T?p=17&t=360) — 读图要点：棕色曲线对应过高的最大学习率 $\alpha_{\max} = 5 \times 10^{-1}$，在前 3000 步呈现高达 `120+` 的剧烈尖峰震荡（直到后期余弦退火将学习率压低后才勉强回落至 `3.99` 的劣质平台）；若继续调高至 $10^0$ 以上则会彻底发散为 `NaN`。
 
 ![TinyStories学习率扫描验证集val_loss从保守小学习率到稳定崩溃边缘最优学习率的单调加速过程](assets/A1-04-资源核算与训练实验/tinystories_lr_sweep_val_loss_edge.png)
 
-来源时间：[00:09:50–00:10:45](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18&t=590) — 读图要点：当 $\alpha_{\max}$ 从 $6 \times 10^{-4}$ 沿对数网格逐步放大经 $10^{-3} \to 3 \times 10^{-3} \to 6 \times 10^{-3} \to 10^{-2}$ 时，相同步数下的 `val_loss` 单调下降；一旦越过约 $2 \times 10^{-2} \sim 5 \times 10^{-2}$ 的临界悬崖（如粉色曲线 $5 \times 10^{-2}$ 在早期跌入局部尖锐谷后反弹耗时三千步才恢复），训练稳定性迅速恶化。
+来源时间：[00:09:50–00:10:45](https://www.bilibili.com/video/BV1NV8t6AE4T?p=17&t=590) — 读图要点：当 $\alpha_{\max}$ 从 $6 \times 10^{-4}$ 沿对数网格逐步放大经 $10^{-3} \to 3 \times 10^{-3} \to 6 \times 10^{-3} \to 10^{-2}$ 时，相同步数下的 `val_loss` 单调下降；一旦越过约 $2 \times 10^{-2} \sim 5 \times 10^{-2}$ 的临界悬崖（如粉色曲线 $5 \times 10^{-2}$ 在早期跌入局部尖锐谷后反弹耗时三千步才恢复），训练稳定性迅速恶化。
 
 从优化动力学来看，设损失曲面局部的二阶 Hessian 矩阵最大特征值（即最陡方向曲率 Sharpness）为 $\lambda_{\max}(H)$。对于梯度下降类方法，步长超过 $2 / \lambda_{\max}$ 就会在最陡峡谷两侧来回弹跳发散；而在 Pre-Norm + RMSNorm + 梯度裁剪（`max_l2_norm = 1.0`）的保护下，**紧贴发散阈值下方约 $2\times \sim 3\times$ 处的学习率（对 17M 小模型在 $B=64\text{–}128$ 下通常落在 $\alpha_{\max} \in [3 \times 10^{-3},\; 1 \times 10^{-2}]$）具有两大优势**：
 1. 在平坦方向拥有最大的有效推进步幅，能在有限的 `327.68M` Token 预算内走过最远的参数轨迹；
@@ -893,7 +893,7 @@ $$
 
 ![固定总训练Token预算下Batch_Size从1到64的TinyStories验证集损失收敛与震荡幅度对比](assets/A1-04-资源核算与训练实验/tinystories_batch_size_const_tokens_curve.png)
 
-来源时间：[00:18:00–00:18:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18&t=1080) — 读图要点：在保持总消费 Token 量恒定（$B$ 减半则总步数翻倍）的条件下，`BS=1`（紫红色锯齿线）受单样本梯度方差冲击剧烈震荡且每步 GPU 利用率极低；随着 $B$ 增至 `32`、`64`（及 `128`），梯度均值估计迅速平滑，单位墙钟时间吞吐大幅跃升。
+来源时间：[00:18:00–00:18:50](https://www.bilibili.com/video/BV1NV8t6AE4T?p=17&t=1080) — 读图要点：在保持总消费 Token 量恒定（$B$ 减半则总步数翻倍）的条件下，`BS=1`（紫红色锯齿线）受单样本梯度方差冲击剧烈震荡且每步 GPU 利用率极低；随着 $B$ 增至 `32`、`64`（及 `128`），梯度均值估计迅速平滑，单位墙钟时间吞吐大幅跃升。
 
 为什么“Batch Size 越大就永远越好”在固定数据预算下**并不成立**？根据 McCandlish et al. (2018) 提出的**梯度噪声尺度（Gradient Noise Scale）与临界批次大小 $B_{\text{crit}}$** 理论：
 
@@ -914,7 +914,7 @@ $$
 
 > [!warning] 跑 TinyStories 超参扫描最容易浪费一整晚算力的 4 个陷阱
 > 1. **只跑了 5,000 步（`81.9M` Tokens）就奇怪为什么 `val_loss` 卡在 `1.49` 进不了 `1.45`**：
->    注意 P18 视频中主讲人为了在笔记本显卡上省时间，把 `BS=64` 的步数缩减到了 `5,000` 步（仅处理了 $64 \times 5000 \times 256 = 81.92\text{M}$ Tokens，只有官方要求 `327.68M` 的 **四分之一**！），因此他的最优 `val_loss` 停在了 `1.49`。只要你在单张 RTX 3090 上开启 `--bf16 --compile` 跑满官方规定的 `327.68M` Tokens（例如 `BS=128, total_steps=10000` 或 `BS=64, total_steps=20000`），仅需 **16–19 分钟** 就能轻松降到 **`1.37 ~ 1.41`**，稳稳通关 `<= 1.45`！
+>    注意 P17 视频中主讲人为了在笔记本显卡上省时间，把 `BS=64` 的步数缩减到了 `5,000` 步（仅处理了 $64 \times 5000 \times 256 = 81.92\text{M}$ Tokens，只有官方要求 `327.68M` 的 **四分之一**！），因此他的最优 `val_loss` 停在了 `1.49`。只要你在单张 RTX 3090 上开启 `--bf16 --compile` 跑满官方规定的 `327.68M` Tokens（例如 `BS=128, total_steps=10000` 或 `BS=64, total_steps=20000`），仅需 **16–19 分钟** 就能轻松降到 **`1.37 ~ 1.41`**，稳稳通关 `<= 1.45`！
 > 2. **改了 `batch_size` 或 `total_steps`，却忘了同步修改余弦退火终点 `cosine_cycle_iters`（$T_c$）**：
 >    官方 PDF 第 40 页特别提醒：当总训练步数为 $N$ 时，务必令 $T_c = N$，使学习率在训练结束那一刻恰好退火至 $\alpha_{\min}$。若 $N = 10000$ 而 $T_c$ 还写死为 $20000$，训练结束时学习率仍停在半山腰，最终 `val_loss` 会平白损失 `0.05+`！
 > 3. **把几个 GB 的 `.bin/.npy` 数据集放在 NFS 共享主目录 `~` 而非高速大容量存储 `~/data1/`**：
@@ -1041,7 +1041,7 @@ $$
 
 ![移除全部RMSNorm后模型在500步内激活爆炸并于700步变成NaN的验证损失曲线](assets/A1-04-资源核算与训练实验/ablation_no_rmsnorm_nan_explosion.png)
 
-来源时间：[00:04:00–00:04:28](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19&t=240) — 读图要点：在沿用基准最优学习率（`1e-2 -> 1e-3, BS=64`）时，其余全部消融组在 `Step 700` 均已平稳降至 `2.33 ~ 2.57`（压在图表最底端水平线上），唯独移除归一化的 `ablation_no_rmsnorm`（橙棕色竖直线）在 `500` 步前验证损失便飙破 $1.6 \times 10^{26}$，并在 `Step 700` 彻底溢出浮点数上限变为 `NaN`！
+来源时间：[00:04:00–00:04:28](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18&t=240) — 读图要点：在沿用基准最优学习率（`1e-2 -> 1e-3, BS=64`）时，其余全部消融组在 `Step 700` 均已平稳降至 `2.33 ~ 2.57`（压在图表最底端水平线上），唯独移除归一化的 `ablation_no_rmsnorm`（橙棕色竖直线）在 `500` 步前验证损失便飙破 $1.6 \times 10^{26}$，并在 `Step 700` 彻底溢出浮点数上限变为 `NaN`！
 
 为什么拿掉区区 $2 L d + d$ 个缩放参数的 `RMSNorm`，仅仅 4 层的浅层 Transformer 就会瞬间崩溃？我们可以从**前向方差级联爆炸**与**反向曲率悬崖**两方面给出严格诊断：
 1. **前向激活范数的指数级联膨胀**：没有 `RMSNorm` 将每层子网络输入强制拉回单位均方根球面（$\text{RMS}(x) \approx 1$）时，对于无归一化的残差迭代 $x_{l+1} = x_l + \mathcal{F}_l(x_l)$，若子层映射放大系数略大于 $1$，特别是包含**二阶双线性乘积**的注意力打分 $Q K^\top / \sqrt{d_k}$（随 $\|x_l\|^2$ 二次增长！）与 **SwiGLU 门控乘积** $\text{SiLU}(W_1 x_l) \odot (W_3 x_l)$（同样随 $\|x_l\|^2$ 二次增长！），仅仅穿过 4 个 Block 就会出现 $\|x_{l+1}\| \propto \|x_l\|^{2^4} = \|x_l\|^{16}$ 的超指数级爆炸！一旦注意力分数进入百位量级，Softmax 瞬间坍缩为硬 One-hot，而顶层 Logits 直接冲破 `BF16`（上限 $3.39 \times 10^{38}$）甚至 `FP32` 表示范围。
@@ -1063,7 +1063,7 @@ $$
 
 ![Post-Norm与Pre-Norm在TinyStories验证集上的全程收敛曲线对比](assets/A1-04-资源核算与训练实验/ablation_prenorm_vs_postnorm_arch_and_curve.png)
 
-来源时间：[00:06:20–00:07:05](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19&t=380) — 读图要点：在 4 层浅模型与充足预热保护下，Post-Norm（洋红色曲线）虽然没有像无归一化那样崩溃，但在整个训练周期的每一个评估点上均被 Pre-Norm（青绿色曲线）稳稳压制，`Step 4900` 处 `val_loss` 从 `1.491` 退化至 `1.561`（劣化 `+0.070`）。
+来源时间：[00:06:20–00:07:05](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18&t=380) — 读图要点：在 4 层浅模型与充足预热保护下，Post-Norm（洋红色曲线）虽然没有像无归一化那样崩溃，但在整个训练周期的每一个评估点上均被 Pre-Norm（青绿色曲线）稳稳压制，`Step 4900` 处 `val_loss` 从 `1.491` 退化至 `1.561`（劣化 `+0.070`）。
 
 为什么仅仅把 `RMSNorm` 从残差支路内部移到残差相加之后，就会损害收敛速度与深层可训练性？写出第 $L$ 层输出 $x_L$ 对第 $l$ 层输入 $x_l$ 的反向传播雅可比矩阵即可一目了然（Xiong et al., ICML 2020）：
 
@@ -1139,7 +1139,7 @@ $$
 
 ![移除旋转位置编码NoPE与标准RoPE在早期及全程的验证损失差距对比](assets/A1-04-资源核算与训练实验/ablation_rope_vs_nope_curve.png)
 
-来源时间：[00:08:15–00:08:55](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19&t=495) — 读图要点：令人惊讶的是，完全不加任何位置编码的 `ablation_nope`（橙黄色曲线）依然能顺畅收敛！但在训练前期（如图中光标 `Step 500` 处），NoPE 的 `val_loss = 2.765` 显著落后于标准 RoPE 的 `2.460`（差距达 `0.305`）；直至训练末期（`Step 4900`）仍存在 `1.58` vs `1.49`（全量 `327.68M` Tokens 下约 `1.45` vs `1.37`）的稳定性能鸿沟。
+来源时间：[00:08:15–00:08:55](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18&t=495) — 读图要点：令人惊讶的是，完全不加任何位置编码的 `ablation_nope`（橙黄色曲线）依然能顺畅收敛！但在训练前期（如图中光标 `Step 500` 处），NoPE 的 `val_loss = 2.765` 显著落后于标准 RoPE 的 `2.460`（差距达 `0.305`）；直至训练末期（`Step 4900`）仍存在 `1.58` vs `1.49`（全量 `327.68M` Tokens 下约 `1.45` vs `1.37`）的稳定性能鸿沟。
 
 为什么 **Decoder-only 因果语言模型不加任何位置编码（NoPE）也能隐式感知位置**，但性能又始终不如 `RoPE`？正如官方题面引用的 Tsai et al. (2019) 与 Kazemnejad et al. (2023) 定理所揭示的那样：
 1. **下三角因果掩码（Causal Mask）天然打破了对称性**：在位置 $t \in \{1, \dots, S\}$ 处，注意力只允许对前缀 $\{1, \dots, t\}$ 求加权和。试想第 1 层某个注意力头学会把键向量投影为近似常数（均匀注意力）或聚焦于句首词，则位置 $t$ 聚合出的前缀特征方差按 $1/t$ 缩放（或包含比例为 $1/t$ 的首词分量）——下一层前馈网络只需读取该通道的幅值或统计矩，就能**反推出当前位置索引 $t$**，进而由多层组合恢复相对距离！
@@ -1159,7 +1159,7 @@ $$
 
 ![等参数量匹配下无门控SiLU前馈网与SwiGLU在TinyStories上的验证损失曲线对比](assets/A1-04-资源核算与训练实验/ablation_swiglu_vs_silu_curve.png)
 
-来源时间：[00:11:35–00:12:35](https://www.bilibili.com/video/BV1NV8t6AE4T?p=19&t=695) — 读图要点：在 TinyStories 的 5,000 步短程实验中，`SwiGLU`（青蓝线 `1.491`）与扩大至 $4 d_{\text{model}}$ 的无门控 `SiLU`（深绿线 `1.478`）全程几乎重叠（后者因多出 `0.13M` 参数微弱占优 `0.01`）；而当跑满全量 `327.68M` Tokens 或切入高熵语料 OpenWebText 时，`SwiGLU` 凭借双线性乘性门控的特征过滤优势稳定反超无门控 `SiLU`。
+来源时间：[00:11:35–00:12:35](https://www.bilibili.com/video/BV1NV8t6AE4T?p=18&t=695) — 读图要点：在 TinyStories 的 5,000 步短程实验中，`SwiGLU`（青蓝线 `1.491`）与扩大至 $4 d_{\text{model}}$ 的无门控 `SiLU`（深绿线 `1.478`）全程几乎重叠（后者因多出 `0.13M` 参数微弱占优 `0.01`）；而当跑满全量 `327.68M` Tokens 或切入高熵语料 OpenWebText 时，`SwiGLU` 凭借双线性乘性门控的特征过滤优势稳定反超无门控 `SiLU`。
 
 如何深刻解读这一实验现象（这也是写好本题 Deliverable 评述的加分亮点）？
 - **乘性门控（Multiplicative Gating）的归纳偏置**：在 $\text{SiLU}(W_1 x) \odot (W_3 x)$ 中，线性分支 $W_3 x$ 与平滑激活门 $\text{SiLU}(W_1 x)$ 构成了输入特征的**二阶双线性交互（Bilinear Interaction）**——不仅允许某个通道根据上下文动态充当“软开关”过滤无关噪声特征，还在反向传播时提供了 $\text{SiLU}(W_1 x) W_3^\top$ 这条不经过激活函数导数衰减的梯度旁路（Shazeer, 2020）。
@@ -1169,7 +1169,7 @@ $$
 
 > [!warning] 实现 `no_pos_emb` 与 `swiglu_ablation` 最易踩中的 2 个代码陷阱
 > 1. **切勿学视频里用 `--rope-theta 0` 关闭位置编码！**
->    P19 视频中主讲人通过传入 `rope_theta = 0` 来模拟 NoPE，之所以没崩只是因为他的代码把频率写成了乘法巧合得到 `0`；而在标准公式 $\theta_k = \Theta^{-2k / d_k} = 1 / \Theta^{2k / d_k}$ 中，当 $k > 0$ 时传入 $\Theta = 0$ 会直接触发 **`0.0` 的负幂次除零错误（`ZeroDivisionError` 或产生 `inf/NaN`）**！最干净、零开销的正道是在 `TransformerLM` 中提供显式布尔开关 `--no-rope`：启用时直接令 `rope = None`，在注意力层跳过旋转函数调用，连多余的逐元素乘加算子都一并省掉！
+>    P18 视频中主讲人通过传入 `rope_theta = 0` 来模拟 NoPE，之所以没崩只是因为他的代码把频率写成了乘法巧合得到 `0`；而在标准公式 $\theta_k = \Theta^{-2k / d_k} = 1 / \Theta^{2k / d_k}$ 中，当 $k > 0$ 时传入 $\Theta = 0$ 会直接触发 **`0.0` 的负幂次除零错误（`ZeroDivisionError` 或产生 `inf/NaN`）**！最干净、零开销的正道是在 `TransformerLM` 中提供显式布尔开关 `--no-rope`：启用时直接令 `rope = None`，在注意力层跳过旋转函数调用，连多余的逐元素乘加算子都一并省掉！
 > 2. **切到 `SiLU` 消融时忘记同步把 `--d-ff` 从 `1344` 改为 `2048`（$4 d_{\text{model}}$）**：
 >    若保留 `d_ff = 1344` 直接跑双矩阵 `SiLU`，每层 FFN 参数量会从 `2.06M` 暴跌三分之一至 `1.38M`，测出来的性能退化混杂了“参数缩水”与“失去门控”两个因素，违背了官方等参数量消融要求。
 
@@ -1244,7 +1244,7 @@ $$
 >   --device cuda:0 --seed 2026 ${FLAGS}
 > ```
 >
-> **3. 四大架构消融实验全量量化对比汇总表**（TinyStories `327.68M` Tokens vs. P19 短训 `81.9M` Tokens vs. 第五章 OWT 真实语料交叉印证）：
+> **3. 四大架构消融实验全量量化对比汇总表**（TinyStories `327.68M` Tokens vs. P18 短训 `81.9M` Tokens vs. 第五章 OWT 真实语料交叉印证）：
 >
 > | 实验组（单变量改动） | 参数量（TS 10K） | 学习率 $\alpha_{\max}$ | TS 短训（5k步, `82M` tok） | TS 全量（10k步, `328M` tok） | OWT 全量（`32K` 词表） | 核心动力学结论 |
 > | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -1274,19 +1274,19 @@ OpenWebText 是 GPT-2 闭源训练语料 WebText 的开源复现版本（抓取 
 
 不要小看词表从 `10K` 扩大到 `32K` 这一个数字的变化！代入第一章的资源核算方程，模型的物理画像发生了两大剧变：
 1. **总参数量翻倍且“头重脚轻”**：4 层 Transformer 主干参数依然是 $12.46\text{M}$，但输入 `token_embeddings` 与未绑定权重的输出 `lm_head`（合计 $2 V d$）从 $10.24\text{M}$ 激增 $3.2$ 倍至 **$32.77\text{M}$**！全模型总参数量翻倍至 **$45.23\text{M}$（`45,228,544`）**，其中高达 **`72.45%` 的参数都集中在一头一尾两张词表矩阵上**。
-2. **输出 Logits 显存膨胀 $3.2$ 倍**：顶层 `logits` 与交叉熵中间张量 $(B, S, V)$ 的单批次体积扩大 $3.2$ 倍。若不开启 `BF16 + torch.compile` 算子融合，在 `BS = 64` 下显存占用即突破 `12–13 GB`，开到 `BS = 128` 便逼近 `22+ GB`（几乎占满单张 RTX 3090 的 24GB 显存）；而开启 `--bf16 --compile` 后，`BS = 128` 峰值显存可稳稳控制在 `~9.5 GB` 以内，单张 RTX 3090 约 **28–32 分钟** 即可跑完 `327.68M` Tokens（若想让模型把约 `2.5B` Tokens 的 OWT 训练集见得更充分，也可像 P21 视频那样跑 `BS=64, 16,000 步` 或 `BS=128, 10,000~20,000 步`）。
+2. **输出 Logits 显存膨胀 $3.2$ 倍**：顶层 `logits` 与交叉熵中间张量 $(B, S, V)$ 的单批次体积扩大 $3.2$ 倍。若不开启 `BF16 + torch.compile` 算子融合，在 `BS = 64` 下显存占用即突破 `12–13 GB`，开到 `BS = 128` 便逼近 `22+ GB`（几乎占满单张 RTX 3090 的 24GB 显存）；而开启 `--bf16 --compile` 后，`BS = 128` 峰值显存可稳稳控制在 `~9.5 GB` 以内，单张 RTX 3090 约 **28–32 分钟** 即可跑完 `327.68M` Tokens（若想让模型把约 `2.5B` Tokens 的 OWT 训练集见得更充分，也可像 P20 视频那样跑 `BS=64, 16,000 步` 或 `BS=128, 10,000~20,000 步`）。
 
 ![OpenWebText数据集上Batch_Size从8到128的验证集损失收敛速度对比](assets/A1-04-资源核算与训练实验/owt_batch_size_val_loss_curve.png)
 
-来源时间：[00:09:50–00:10:48](https://www.bilibili.com/video/BV1NV8t6AE4T?p=21&t=590) — 读图要点：在 OWT 真实网页高噪声语料上，批次大小对梯度方差的抑制作用比 TinyStories 更加悬殊——在 `Step 14600` 处，`BS=8`（`5.593`）、`BS=16`（`5.019`）、`BS=32`（`4.536`）与 `BS=64`（蓝色线，`3.998`）拉开巨大阶梯；而最下方浅橙色 `BS=128` 仅用 `6,500` 步就率先跌破 `4.0` 关口！
+来源时间：[00:09:50–00:10:48](https://www.bilibili.com/video/BV1NV8t6AE4T?p=20&t=590) — 读图要点：在 OWT 真实网页高噪声语料上，批次大小对梯度方差的抑制作用比 TinyStories 更加悬殊——在 `Step 14600` 处，`BS=8`（`5.593`）、`BS=16`（`5.019`）、`BS=32`（`4.536`）与 `BS=64`（蓝色线，`3.998`）拉开巨大阶梯；而最下方浅橙色 `BS=128` 仅用 `6,500` 步就率先跌破 `4.0` 关口！
 
 ![OpenWebText上完整基线与No_RMSNorm、Post-Norm、NoPE、无门控SiLU及权重绑定的消融对比](assets/A1-04-资源核算与训练实验/owt_batch_size_and_ablations_val_loss.png)
 
-来源时间：[00:11:25–00:12:10](https://www.bilibili.com/video/BV1NV8t6AE4T?p=21&t=685) — 读图要点：将第四章的全部消融搬到复杂度更高的 OWT（`16,000` 步，`BS=64`）复验，架构优劣被进一步放大：`no_rmsnorm` 依旧瞬间 `NaN`；`post_norm`（`4.225`）与 `nope`（`4.185`）明显落后于完整基线（`4.060`）；无门控 `no_gated`（`4.062`）丧失了在 TinyStories 上的微弱参数红利被 `SwiGLU` 反超；而提前剧透的权重绑定 `ablation_tied`（`4.051`）在砍掉 1638 万参数后反而刷新了全场最低损失！
+来源时间：[00:11:25–00:12:10](https://www.bilibili.com/video/BV1NV8t6AE4T?p=20&t=685) — 读图要点：将第四章的全部消融搬到复杂度更高的 OWT（`16,000` 步，`BS=64`）复验，架构优劣被进一步放大：`no_rmsnorm` 依旧瞬间 `NaN`；`post_norm`（`4.225`）与 `nope`（`4.185`）明显落后于完整基线（`4.060`）；无门控 `no_gated`（`4.062`）丧失了在 TinyStories 上的微弱参数红利被 `SwiGLU` 反超；而提前剧透的权重绑定 `ablation_tied`（`4.051`）在砍掉 1638 万参数后反而刷新了全场最低损失！
 
 ![加载OpenWebText_45.2M训练检查点与32K分词器进行科技新闻风格文本续写实测](assets/A1-04-资源核算与训练实验/owt_trained_model_text_generation.png)
 
-来源时间：[00:12:40–00:13:40](https://www.bilibili.com/video/BV1NV8t6AE4T?p=21&t=760) — 读图要点：加载训练至 `val_loss ≈ 4.0` 的 OWT 检查点与 32K 分词器，输入新闻风格提示词 `"The company announced today that it would be expanding its cloud services."`（$\tau=0.8, p=0.9$），模型成功续写出包含 `confirmed the funding`、`on the agenda in the coming months`、`backed by Google`、`$50 billion in annual revenue` 等地道财经科技短语的连贯英文句子，但在三四句话后逐渐出现长程逻辑发散与数字胡编。
+来源时间：[00:12:40–00:13:40](https://www.bilibili.com/video/BV1NV8t6AE4T?p=20&t=760) — 读图要点：加载训练至 `val_loss ≈ 4.0` 的 OWT 检查点与 32K 分词器，输入新闻风格提示词 `"The company announced today that it would be expanding its cloud services."`（$\tau=0.8, p=0.9$），模型成功续写出包含 `confirmed the funding`、`on the agenda in the coming months`、`backed by Google`、`$50 billion in annual revenue` 等地道财经科技短语的连贯英文句子，但在三四句话后逐渐出现长程逻辑发散与数字胡编。
 
 **深度作答官方题面两大核心灵魂拷问（`Problem (main_experiment)` 满分得分点）**：
 
@@ -1353,11 +1353,11 @@ OpenWebText 是 GPT-2 闭源训练语料 WebText 的开源复现版本（抓取 
 
 ![OpenWebText上权重绑定Weight_Tying、未分组调参Muon与标准AdamW基线的验证损失对比](assets/A1-04-资源核算与训练实验/leaderboard_tied_muon_val_loss_compare.png)
 
-来源时间：[00:09:35–00:10:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=575) — 读图要点：图中展示了在 4 层 OWT 模型（`BS=64, 16000步`）上的初步尝试——开启输入输出词表权重绑定的 `ablation_tied`（珊瑚红线，`4.05121`）在砍掉逾 `1/3` 参数后不仅更快，最终验证损失还优于未绑定的 `lr_sweep` 基线（虚线蓝，`4.05988`）；而直接把所有参数原封不动塞给 `Muon` 且沿用 AdamW 学习率 `2.4e-3` 的 `accel_muon`（实线蓝，`4.17659`）却反而掉分了 `0.12`！下文将揭晓让 Muon 真正发挥逆天威力的“2D/1D 分治 + 专属步长”核心机密。
+来源时间：[00:09:35–00:10:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=21&t=575) — 读图要点：图中展示了在 4 层 OWT 模型（`BS=64, 16000步`）上的初步尝试——开启输入输出词表权重绑定的 `ablation_tied`（珊瑚红线，`4.05121`）在砍掉逾 `1/3` 参数后不仅更快，最终验证损失还优于未绑定的 `lr_sweep` 基线（虚线蓝，`4.05988`）；而直接把所有参数原封不动塞给 `Muon` 且沿用 AdamW 学习率 `2.4e-3` 的 `accel_muon`（实线蓝，`4.17659`）却反而掉分了 `0.12`！下文将揭晓让 Muon 真正发挥逆天威力的“2D/1D 分治 + 专属步长”核心机密。
 
 ![OpenWebText训练期间标准AdamW基线、Muon优化器与Weight_Tying权重绑定的GPU显存分配量对比](assets/A1-04-资源核算与训练实验/leaderboard_gpu_memory_allocated_compare.png)
 
-来源时间：[00:10:55–00:11:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=22&t=655) — 读图要点：W&B 系统监控清晰记录了三者的 GPU 显存水位（单位 Bytes）：未绑定 AdamW 基线最高（`~13.29 GB`）；仅维护一阶动量的 `Muon` 次之（`~12.66 GB`）；而直接消灭整张 $32000 \times 512$ 输出头参数、梯度及二阶优化器状态的 **Weight Tying 显存占用最低（降至 `~12.43 GB`）**，省出的显存恰好可以用来把模型加深到 8–12 层！
+来源时间：[00:10:55–00:11:30](https://www.bilibili.com/video/BV1NV8t6AE4T?p=21&t=655) — 读图要点：W&B 系统监控清晰记录了三者的 GPU 显存水位（单位 Bytes）：未绑定 AdamW 基线最高（`~13.29 GB`）；仅维护一阶动量的 `Muon` 次之（`~12.66 GB`）；而直接消灭整张 $32000 \times 512$ 输出头参数、梯度及二阶优化器状态的 **Weight Tying 显存占用最低（降至 `~12.43 GB`）**，省出的显存恰好可以用来把模型加深到 8–12 层！
 
 下面我们系统拆解经实战验证投资回报率（ROI）最高的**四大冲榜利器**：
 
@@ -1368,7 +1368,7 @@ OpenWebText 是 GPT-2 闭源训练语料 WebText 的开源复现版本（抓取 
 2. **稀有词双向梯度共享**：OWT 中的低频词在每次作为输入上下文出现和作为预测目标被分类时，梯度都叠加更新到同一行词向量上，有效缓解长尾词嵌入欠训练导致的过拟合；
 3. **官方 PDF 第 45 页特别点名的“初始化方差陷阱”**：回想 `A1-02` 中官方默认初始化设定 `Embedding` 的标准差为 $\sigma_{\text{emb}} = 1.0$，而 `Linear`（`lm_head`）的标准差为 $\sigma_{\text{head}} = \sqrt{2 / (V + d)} \approx 0.0078$！如果你直接把 `sigma = 1.0` 的 `token_embeddings.weight` 绑给 `lm_head`，由于顶层 `ln_final` 输出每个分量的均方根约为 $1$，内积算出的初始 Logits 标准差将高达 $\sqrt{d} \cdot 1.0 = \sqrt{512} \approx \mathbf{22.6}$，导致第 1 步初始交叉熵高达 `25.0+`（远超均匀分布的 $\ln 32000 \approx 10.37$），白白浪费前两千步去压缩虚高的词向量模长！**正确解法**：开启 Weight Tying 时，必须按官方提示**将共享词嵌入的初始化标准差下调至 $\sigma_{\text{tied}} = 1 / \sqrt{d} \approx 0.044$（或主流 LLM 惯用的 `0.02`）**，一步即可额外白捡 `0.04 ~ 0.07` 的 `val_loss` 降幅！
 
-**利器二：混合 Muon + AdamW 正交化动量优化器（破解 P22 视频中 Muon 掉分的根本原因！）**
+**利器二：混合 Muon + AdamW 正交化动量优化器（破解 P21 视频中 Muon 掉分的根本原因！）**
 
 Muon（*Momentum Orthogonalized by Newton-Schulz*，Keller Jordan, 2024，`modded-nanogpt` 霸榜第一功臣并被 Kimi Moonlight 等大模型大规模验证）的核心洞察是：Transformer 内部的 2D 线性权重（$W_Q, W_K, W_V, W_O, W_1, W_2, W_3$）本质上是矩阵算子；AdamW 按元素各自除以 $\sqrt{v_t}$ 后，更新矩阵往往仍被少数几个大奇异值方向统治（低秩更新），大量中小奇异值对应的特征学习缓慢。
 
@@ -1380,7 +1380,7 @@ $$
 
 式中当 $m > n$ 时先对 $X_0^\top$ 计算再转置回来以减小方阵乘法维度。5 次迭代后，$X_5$ 的全部奇异值被均匀推向 $1$（近似于梯度动量 SVD 分解 $G_t = U \Sigma V^\top$ 的**最近半正交矩阵 $U V^\top$**），让所有特征子空间齐头并进，且**每个参数只需存储 1 份动量（省去二阶矩 $v$），单步矩阵乘耗时不足前反向的 `1.5%`**！
 
-那么，**为什么 P22 视频里 `accel_muon` 反而比 AdamW 差了 `0.12`？** 因为正确驾驭 Muon 必须严守两条铁律：
+那么，**为什么 P21 视频里 `accel_muon` 反而比 AdamW 差了 `0.12`？** 因为正确驾驭 Muon 必须严守两条铁律：
 1. **严格“2D 隐藏矩阵归 Muon、词表与 1D 向量归 AdamW”分治**：`token_embeddings` / `lm_head` 本质是按离散行索引稀疏更新的查找表（不是稠密线性变换算子！对其做全局矩阵正交化会把未出现词的零动量强行搅浑污染！），而 `RMSNorm` 权重是 1D 向量。**必须将内部 Block 的 2D 权重分给 `Muon`，而将 `Embedding/LM Head` 与 `RMSNorm` 参数留在 `AdamW` 中联合优化**！
 2. **专属步长尺度校准**：半正交矩阵 $U V^\top \in \mathbb{R}^{m \times n}$ 的逐元素均方根幅值约为 $1 / \sqrt{\max(m, n)}$（对 $512 \times 512$ 矩阵约为 $1/22.6 \approx 0.044$），而 AdamW 更新量 $m_t / \sqrt{v_t}$ 的逐元素均方根约为 $1$！因此若直接套用 AdamW 的学习率 `2.4e-3`，Muon 的实际参数步幅相当于被缩小了 **20 倍**，自然严重欠收敛！只需按矩阵形状补偿缩放因子 $\sqrt{\max(1, m / n)}$ 并将 Muon 组峰值学习率设为 **`0.015 ~ 0.025`**（AdamW 组保持 **`3e-3`**），混合 `Muon + AdamW` 就能立即反超纯 AdamW **`0.08 ~ 0.14` Nats**！
 
@@ -1395,7 +1395,7 @@ $$
 
 **利器四：零报错 `torch.compile` + FlashAttention（SDPA）算子融合**
 
-为什么 P22 视频中主讲人调用 `torch.compile` 报了错被迫放弃？常见罪魁祸首只有两个：① 在 `model.forward` 内部写了依赖张量数值的 Python 条件分支或动态创建无缓存设备张量；② 自定义的朴素四维注意力 `(Q @ K^T) / sqrt(d)` + 显式布尔掩码在长序列下未命中 FlashAttention 内核。
+为什么 P21 视频中主讲人调用 `torch.compile` 报了错被迫放弃？常见罪魁祸首只有两个：① 在 `model.forward` 内部写了依赖张量数值的 Python 条件分支或动态创建无缓存设备张量；② 自定义的朴素四维注意力 `(Q @ K^T) / sqrt(d)` + 显式布尔掩码在长序列下未命中 FlashAttention 内核。
 在冲榜代码中（此时已不受 `A1-02` 单测必须手写朴素 `softmax` 的限制！），将注意力核替换为 `torch.nn.functional.scaled_dot_product_attention(q, k, v, is_causal=True)` 并配合 `torch.compile(raw_model)`，单卡吞吐直接翻倍，等于在 45 分钟限时内**免费获得双倍训练数据量**！
 
 #### 2. 冲榜高频踩坑清单与 45 分钟限时冲榜完整代码

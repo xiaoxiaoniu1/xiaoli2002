@@ -359,7 +359,7 @@ Stanford CS149 可以作为替代课程，不需要两门都完整学习。
 
 | 学习顺序 | 资源 | 内容 |
 |---|---|---|
-| 1 | [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/) | Thread、Block、Grid、Warp |
+| 1 | [CUDA Programming Guide §1.2 编程模型](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html) | Thread、Block、Grid、Warp |
 | 2 | [GPU MODE](https://github.com/gpu-mode/lectures) | GPU 性能分析与算子开发 |
 | 3 | [Triton Tutorials](https://triton-lang.org/main/getting-started/tutorials/) | 使用 Triton 实现 GPU 算子 |
 | 4 | Stanford [[01-课程与知识笔记/04-大模型与Agent/02-大模型原理与实现/CS336/作业/00-CS336五大作业实战总目录与实验室集群运行指南#2. Assignment 2 — Systems：单卡算子融合、显存重计算与多卡分布式并行（3 篇）\|CS336 Systems]] | FlashAttention、性能分析、分布式训练 |

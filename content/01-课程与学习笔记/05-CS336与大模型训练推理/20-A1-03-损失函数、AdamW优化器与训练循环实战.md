@@ -3,7 +3,7 @@
 - **笔记标识**：`A1-03`（Assignment 1: Basics · 第三篇）
 - **对应官方题面**：Stanford CS336（Spring 2026）Assignment 1 PDF `Section 4 (Training a Transformer LM)` & `Section 5 (Training loop)`
 - **关联单元测试**：`tests/test_nn_utils.py`、`tests/test_optimizer.py`、`tests/test_data.py`、`tests/test_serialization.py`（统一通过 `tests/adapters.py` 接线）
-- **精讲视频来源**：Bilibili [零基础手搓大模型 · 跟着斯坦福公开课 CS336（P8–P15：训练损失、优化器与完整训练循环）](https://www.bilibili.com/video/BV1NV8t6AE4T?p=8)（BV 号：`BV1NV8t6AE4T`，分 P：`P8`–`P15`，合计时长：`01:09:21` / `4161.7` 秒）
+- **精讲视频来源**　Bilibili [斯坦福 CS336 · P8–P14 训练损失、优化器与完整训练循环](https://www.bilibili.com/video/BV1NV8t6AE4T?p=8)（`BV1NV8t6AE4T`，合计约 `01:07:26`）。P13 包含数据加载和检查点，P14 组装完整训练循环。
 - **字幕与证据来源**：B 站原片时间轴对齐字幕、1080P 关键帧白板逐帧视觉核验、2026 春季官方 Starter Repo 测试契约
 - **生成日期**：2026-12-26
 - **配图资源目录**：`assets/A1-03-优化器与训练循环`
@@ -955,7 +955,7 @@ $$
 
 ![TinyStories原始文本语料与预分词落盘的NPY二进制Token数组目录结构](assets/A1-03-优化器与训练循环/tinystories_corpus_and_npy_files.png)
 
-来源时间：[00:06:18–00:07:16](https://www.bilibili.com/video/BV1NV8t6AE4T?p=15&t=378) — 读图要点：右侧编辑器展示了 `TinyStoriesV2-GPT4-valid.txt` 中以 `<|endoftext|>` 分隔的英文短篇童话；左侧资源管理器 `data/` 目录下并列存放着预分词持久化后的 `TinyStoriesV2-GPT4-train.npy` 与 `TinyStoriesV2-GPT4-valid.npy` 大型一维 Token ID 数组文件，训练脚本无需在启动时解析文本或把整个数组读入物理内存，直接以只读内存映射模式挂载即可秒级开训。
+来源画面　[P14 · 00:06:18](https://www.bilibili.com/video/BV1NV8t6AE4T?p=14&t=378) — 读图要点：右侧编辑器展示了 `TinyStoriesV2-GPT4-valid.txt` 中以 `<|endoftext|>` 分隔的英文短篇童话；左侧资源管理器 `data/` 目录下并列存放着预分词持久化后的 `TinyStoriesV2-GPT4-train.npy` 与 `TinyStoriesV2-GPT4-valid.npy` 大型一维 Token ID 数组文件，训练脚本无需在启动时解析文本或把整个数组读入物理内存，直接以只读内存映射模式挂载即可秒级开训。
 
 理解 `np.memmap` 的底层系统机制与**两类二进制文件格式的加载铁律**，能帮你避开实训中最隐蔽的数据损坏事故：
 
@@ -1120,7 +1120,7 @@ uv run pytest tests/test_data.py
 
 ![检查点Checkpointing三大核心状态组成与官方函数接口设计要点](assets/A1-03-优化器与训练循环/checkpointing_three_states_contract.png)
 
-来源时间：[00:00:46–00:01:48](https://www.bilibili.com/video/BV1NV8t6AE4T?p=14&t=46) — 读图要点：上方清晰列出了恢复有状态训练缺一不可的**三大核心组件**——① 模型可学习权重 `model.state_dict()`、② 有状态优化器（如 AdamW 的一阶矩 $m$、二阶矩 $v$ 与单参数步数 $t$）状态字典 `optimizer.state_dict()`、③ 全局迭代步数 `iteration`（驱动动态余弦退火学习率调度）；下方框图明确了 `out` 与 `src` 必须同时兼容磁盘文件路径与二进制流对象，并在读取时通过 `map_location` 对齐目标设备。
+来源画面　[P13 · 00:10:40](https://www.bilibili.com/video/BV1NV8t6AE4T?p=13&t=640) — 读图要点：上方清晰列出了恢复有状态训练缺一不可的**三大核心组件**——① 模型可学习权重 `model.state_dict()`、② 有状态优化器（如 AdamW 的一阶矩 $m$、二阶矩 $v$ 与单参数步数 $t$）状态字典 `optimizer.state_dict()`、③ 全局迭代步数 `iteration`（驱动动态余弦退火学习率调度）；下方框图明确了 `out` 与 `src` 必须同时兼容磁盘文件路径与二进制流对象，并在读取时通过 `map_location` 对齐目标设备。
 
 为什么**只存模型权重 `model.state_dict()` 而不存优化器状态与步数**，在续训瞬间会引发严重的训练崩盘？让我们从第三、四章的公式直接推演这一事故现场：
 1. **丢失 AdamW 的 $m_t, v_t$ 会引发剧烈步长失真**：假设模型已平稳训练了 5000 步，各层参数的二阶矩 $v_t$ 已经精准刻画了不同维度的局部曲率尺度。若续训时重新初始化一个空的 `AdamW`，`self.state` 里的 $m_0, v_0$ 全部归零、内部步数 `t` 重置为 `1`——如我们在 3.4 节手推证明的那样，AdamW 在 `t=1` 时会退化为满幅度的**符号梯度下降 $-\alpha \cdot \text{sign}(g)$**！原本精细收敛的权重会在续训第一步遭到粗暴冲刷，导致 Loss 瞬间向上蹿出一个巨大的尖峰（Loss Spike），需要数百步才能重新平复！
@@ -1263,7 +1263,7 @@ uv run pytest tests/test_serialization.py
 
 ![组装完整训练循环的双层架构规范与Problem_18四大核心交付要求](assets/A1-03-优化器与训练循环/training_together_architecture_spec.png)
 
-来源时间：[00:01:15–00:02:07](https://www.bilibili.com/video/BV1NV8t6AE4T?p=15&t=75) — 读图要点：推荐将单步更新解耦封装并在外层主循环驱动——每步先依据当前步号算出余弦退火学习率 `lr` 写入优化器参数组，执行“前向传播 $\to$ 交叉熵损失 $\to$ 清零梯度 $\to$ 反向传播 $\to$ 全局梯度裁剪 $\to$ 优化器更新”，并按预设步数间隔切换 `model.eval()` + `torch.no_grad()` 评估验证集损失、落盘检查点及输出日志。
+来源画面　[P14 · 00:01:15](https://www.bilibili.com/video/BV1NV8t6AE4T?p=14&t=75) — 读图要点：推荐将单步更新解耦封装并在外层主循环驱动——每步先依据当前步号算出余弦退火学习率 `lr` 写入优化器参数组，执行“前向传播 $\to$ 交叉熵损失 $\to$ 清零梯度 $\to$ 反向传播 $\to$ 全局梯度裁剪 $\to$ 优化器更新”，并按预设步数间隔切换 `model.eval()` + `torch.no_grad()` 评估验证集损失、落盘检查点及输出日志。
 
 基础教学版脚本跑通玩具样例很容易，但为了让你接下来在实验室 **5 节点 12×RTX 3090（单卡 24GB 显存，Ampere 架构）Slurm 集群**上跑完 TinyStories（`3.28 亿` Token）和 OpenWebText 实验时既不爆显存又能跑满算力吞吐，我们的工业级 `train.py` 需要一步到位内建以下**三项核心系统机制**：
 
@@ -1288,7 +1288,7 @@ $$
 
 ![完整训练脚本train_llm命令行启动与初始交叉熵收敛终端日志实录](assets/A1-03-优化器与训练循环/train_lm_cli_execution_logs.png)
 
-来源时间：[00:10:20–00:11:08](https://www.bilibili.com/video/BV1NV8t6AE4T?p=15&t=620) — 读图要点：终端执行烟雾测试命令 `--total_iters 10 --val_interval 2 --save_interval 2` 后，打印出训练集与验证集 Token 总数、运行设备 `cuda`，以及每步的 `train_loss`、动态爬升的预热学习率 `lr`、累计墙钟耗时 `wall_time`、周期 `val_loss` 与检查点落盘提示。特别留意第 1 步初始损失 `9.2895`——对于 TinyStories `10000` 词表，随机均匀盲猜的理论初始熵恰好是 $\ln(10000) \approx \mathbf{9.2103}$，一眼即可确认模型初始化、前向 Logits 尺度与交叉熵实现全部健康无误！
+来源画面　[P14 · 00:09:45](https://www.bilibili.com/video/BV1NV8t6AE4T?p=14&t=585) — 读图要点：终端执行烟雾测试命令 `--total_iters 10 --val_interval 2 --save_interval 2` 后，打印出训练集与验证集 Token 总数、运行设备 `cuda`，以及每步的 `train_loss`、动态爬升的预热学习率 `lr`、累计墙钟耗时 `wall_time`、周期 `val_loss` 与检查点落盘提示。特别留意第 1 步初始损失 `9.2895`——对于 TinyStories `10000` 词表，随机均匀盲猜的理论初始熵恰好是 $\ln(10000) \approx \mathbf{9.2103}$，一眼即可确认模型初始化、前向 Logits 尺度与交叉熵实现全部健康无误！
 
 #### 2. 命令行超参规范、实验室 Slurm 启动模板与高频踩坑自检
 
