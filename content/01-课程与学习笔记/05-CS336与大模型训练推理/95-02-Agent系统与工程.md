@@ -10,19 +10,19 @@
 
 从正在排查的问题入手。先用 **Stanford CS329Z** 拆开架构、状态和权限，再用 **CMU 11-768** 的案例检验判断。能说清预期行为和一次失败的原因，就可以继续。需要中文图解再查[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测|飞书「大模型研习社」]]（6.2、6.3、第 11、12 章）。
 
-每节的自测都记在[[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#Agent 系统与工程|总表 · Agent 系统与工程]]。想用自己的记录验证时，再选[[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#项目练习与面试复盘|相关的项目练习]]。
+一次可以只追到一个分支。例如 A06 画清哪些步骤可以并行、哪一步必须审批，就可以停。下次从“写入超时，重试会重复建单吗”继续。能用另一条请求解释完整问题后，再勾选[[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#Agent 系统与工程|总表的对应自测]]。想用自己的记录验证时，再选[[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#项目练习与面试复盘|相关的项目练习]]。
 
-| 想解决的问题 | 直接跳到 | 对应双课主读讲次 |
+| 想解决的问题 | 直接跳到 | 按问题查讲次 |
 | --- | --- | --- |
 | 一条消息怎样触发动作？工具返回的是什么？ | [[#A01 Agent Loop 与 ReAct\|A01]] · [[#A02 工具调用与 MCP\|A02]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/01-智能体系统导论/note\|P01]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/04-工具调用与 MCP/note\|P04]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L02-工具调用与执行反馈/note\|L02]] |
-| 为什么答非所问，为什么会记错？ | [[#A03 上下文工程\|A03]] · [[#A04 RAG 与检索\|A04]] · [[#A05 记忆系统\|A05]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/02-大模型与上下文工程/note\|P02]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/03-检索增强生成/note\|P03]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/07-智能体记忆架构/note\|P07]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L03-长上下文与缓存/note\|L03]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L04-记忆与技能/note\|L04]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L10-深度研究与引文核验/note\|L10]] |
-| 下一步交给谁，哪里需要人确认？ | [[#A06 任务规划与编排\|A06]] · [[#A07 多智能体\|A07]] · [[#A08 Agent 安全\|A08]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note\|P05]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/06-智能体设计模式/note\|P06]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/08-多智能体系统/note\|P08]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/17-Agent 安全与防护/note\|P17]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L05-规划与任务拆解/note\|L05]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note\|L15]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L18-多智能体交互/note\|L18]] |
-| 任务真的完成了吗，值得打断用户吗？ | [[#A09 Agent 评测\|A09]] · [[#A10 主动式 Agent\|A10]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/13-智能体评测与基准设计/note\|P13]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/15-LLM-as-Judge 与评测基础设施/note\|P15]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/19-主动式 Agent/note\|P19]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L19-人机协作与需求验收/note\|L19]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L20-重排序与评审模型/note\|L20]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L22-验证与信任/note\|L22]] |
-| 经验怎么复用，改完怎样防止退步？ | [[#A11 Agent 自进化\|A11]] · [[#A12 Harness Engineering\|A12]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/09-提示词与权重优化/note\|P09]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/11-智能体需要什么数据/note\|P11]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/12-数据筛选与质量/note\|P12]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/18-编程 Agent/note\|P18]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L04-记忆与技能/note\|L04]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L08-监督微调与轨迹/note\|L08]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note\|L15]] |
+| 为什么答非所问，为什么会记错？ | [[#A03 上下文工程\|A03]] · [[#A04 RAG 与检索\|A04]] · [[#A05 记忆系统\|A05]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/02-大模型与上下文工程/note\|P02]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/03-检索增强生成/note\|P03]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/07-智能体记忆架构/note\|P07]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L03-长上下文与缓存/note\|L03]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L04-记忆与技能/note\|L04]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L10-深度研究与引文核验/note\|L10]]（选） |
+| 下一步交给谁，哪里需要人确认？ | [[#A06 任务规划与编排\|A06]] · [[#A07 多智能体\|A07]] · [[#A08 Agent 安全\|A08]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note\|P05]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/06-智能体设计模式/note\|P06]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/08-多智能体系统/note\|P08]]（选） / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/17-Agent 安全与防护/note\|P17]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L05-规划与任务拆解/note\|L05]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note\|L15]]（恢复） / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L18-多智能体交互/note\|L18]]（选） |
+| 任务真的完成了吗，值得打断用户吗？ | [[#A09 Agent 评测\|A09]] · [[#A10 主动式 Agent\|A10]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/13-智能体评测与基准设计/note\|P13]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/15-LLM-as-Judge 与评测基础设施/note\|P15]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/19-主动式 Agent/note\|P19]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L19-人机协作与需求验收/note\|L19]]（选） / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L20-重排序与评审模型/note\|L20]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L22-验证与信任/note\|L22]]（选） |
+| 经验怎么复用，改完怎样防止退步？ | [[#A11 Agent 自进化\|A11]] · [[#A12 Harness Engineering\|A12]] | CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note#5. Temporal 让流程能续跑，观测让故障能查明\|P05]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/09-提示词与权重优化/note\|P09]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/11-智能体需要什么数据/note\|P11]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/12-数据筛选与质量/note\|P12]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/18-编程 Agent/note\|P18]] × CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L04-记忆与技能/note\|L04]] / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L08-监督微调与轨迹/note\|L08]]（选） / [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note\|L15]] |
 
-**设计 · Stanford CS329Z（架构与工程设计）**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/课程目录|CS329Z 19 讲全目录]] · 核心讲次直达：[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/02-大模型与上下文工程/note|P02 上下文]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/03-检索增强生成/note|P03 RAG]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/04-工具调用与 MCP/note|P04 工具调用]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note|P05 编排]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/07-智能体记忆架构/note|P07 记忆]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/13-智能体评测与基准设计/note|P13 评测]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/17-Agent 安全与防护/note|P17 安全]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/19-主动式 Agent/note|P19 主动式 Agent]]。
+**设计 · Stanford CS329Z（架构与工程设计）**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/课程目录|CS329Z 19 讲全目录]]。常用讲次有 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/02-大模型与上下文工程/note|P02 上下文]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/03-检索增强生成/note|P03 RAG]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/04-工具调用与 MCP/note|P04 工具调用]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note|P05 编排]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/07-智能体记忆架构/note|P07 记忆]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/13-智能体评测与基准设计/note|P13 评测]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/17-Agent 安全与防护/note|P17 安全]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/19-主动式 Agent/note|P19 主动式 Agent]]。
 
-**验证 · CMU 11-768（实证案例与验证）**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/课程目录|双课目录与中英录像]] · 核心精读直达：[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L02-工具调用与执行反馈/note|L02 工具]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L03-长上下文与缓存/note|L03 上下文]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L04-记忆与技能/note|L04 记忆]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L05-规划与任务拆解/note|L05 规划]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note|L15 监控]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L20-重排序与评审模型/note|L20 评审]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L22-验证与信任/note|L22 验证]]。P 为 Stanford 分集，L02–L22 为 CMU 课次（与《LLM 原理与多模态》的 L01–L10 模型主题编号区分）。[CMU 中配与原声合集](https://www.bilibili.com/video/BV1a6Yx62EH4/)
+**验证 · CMU 11-768（实证案例与验证）**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/课程目录|双课目录与中英录像]]。优先查 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L02-工具调用与执行反馈/note|L02 工具]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L03-长上下文与缓存/note|L03 上下文]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L04-记忆与技能/note|L04 记忆]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L05-规划与任务拆解/note|L05 规划]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note|L15 监控]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L20-重排序与评审模型/note|L20 评审]]。需要比较权限边界和部署风险时选读 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L22-验证与信任/note|L22 验证]]。P 为 Stanford 分集，L02–L22 为 CMU 课次（与《LLM 原理与多模态》的 L01–L10 模型主题编号区分）。[CMU 中配与原声合集](https://www.bilibili.com/video/BV1a6Yx62EH4/)
 
 [[#从一个问题开始|工具调用示例]] · [[#按项目问题查两门课|项目与课程长表]] · [[#课程资料|原讲义、视频与代码]]
 
@@ -42,7 +42,9 @@
 
 **自测**　“你好呀”和“查资料后帮我提工单”都需要模型反复调用工具吗？谁决定停止？
 
-**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/01-智能体系统导论/note|CS329Z P01 智能体系统导论]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A01 Agent Loop 与 ReAct|回总表做 A01 自测]]
+**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/01-智能体系统导论/note|CS329Z P01 智能体系统导论]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A01 Agent Loop 与 ReAct|回总表做 A01 自测]]
+
+把执行循环写成有状态的流程时，再查 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note|P05 框架与编排]]。
 
 **实践与补充**　[[01-课程与知识笔记/04-大模型与Agent/03-Agent原理与工程实践/01-Agent基础与经典范式/01-从模型调用到Agent循环|s01 最小循环]] · [[01-课程与知识笔记/06-论文精读/04-推理与智能体/11-ReAct/ReAct|ReAct 原论文精读]]；沿 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/01-意图识别策略|OmniDesk 意图识别]] 到 [graph.py](file://~/Developer/OmniDesk/ai-python/app/agent/graph.py)，给每个节点写一个输入、动作、观察或结束条件。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.2 Agent 原理]]。
 
@@ -78,7 +80,9 @@
 
 **自测**　搜错误码和搜问题描述，为什么最相关的文档会不同？召回正确父文档以后还会在哪一步答错？
 
-**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/03-检索增强生成/note|CS329Z P03 检索增强生成]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L10-深度研究与引文核验/note|CMU L10 深度研究与引文核验]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A04 RAG 与检索|回总表做 A04 自测]]
+**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/03-检索增强生成/note|CS329Z P03 检索增强生成]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A04 RAG 与检索|回总表做 A04 自测]]
+
+要核对原文能否支持引用时，选读 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L10-深度研究与引文核验/note|CMU L10 深度研究与引文核验]]。
 
 **实践与补充**　[[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/03-智能客服知识库：搭建、更新与混合检索重排全流程教程|OmniDesk 知识入库与混合检索]] · [[01-课程与知识笔记/03-计算机系统基础/04-数据库系统/CMU-15-445-2024/P010-向量索引、倒排索引、过滤器与字典树|15-445 P010 向量与倒排索引]]，顺着原文、子块、召回、融合、重排、引用定位。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#检索与评估|飞书 · 6.3 检索与 12.5 评估]]。
 
@@ -102,7 +106,9 @@
 
 **自测**　模型已经流出半句话就断线了，前端能否把这半句标成最终答复？若前一步已写工单，恢复时从哪里开始？
 
-**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note|CS329Z P05 框架与编排]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/06-智能体设计模式/note|P06 智能体设计模式]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L05-规划与任务拆解/note|CMU L05 规划与任务拆解]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note|L15 编排与监控]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A06 任务规划与编排|回总表做 A06 自测]]
+**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note|CS329Z P05 框架与编排]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/06-智能体设计模式/note|P06 智能体设计模式]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L05-规划与任务拆解/note|CMU L05 规划与任务拆解]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A06 任务规划与编排|回总表做 A06 自测]]
+
+需要确定中断后从哪一步恢复，再看 CMU [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note|L15 编排与监控]]。
 
 **实践与补充**　在 [OmniDesk 状态图](file://~/Developer/OmniDesk/ai-python/app/agent/graph.py) 中找确定性分支、可重试的只读调用、必须先对账的写操作和终态。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.4 工作流]]。
 
@@ -114,7 +120,7 @@
 
 **自测**　把诊断和修复分给两个角色，多出来的协调成本能换来什么？如果两个角色都能写同一张工单，谁负责防重？
 
-**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/08-多智能体系统/note|CS329Z P08 多智能体系统]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L18-多智能体交互/note|CMU L18 多智能体交互]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A07 多智能体|回总表做 A07 自测]]
+**主读**　选做多智能体对照时看 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/08-多智能体系统/note|CS329Z P08 多智能体系统]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L18-多智能体交互/note|CMU L18 多智能体交互]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A07 多智能体|回总表做 A07 自测]]
 
 **实践与补充**　[[01-课程与知识笔记/04-大模型与Agent/03-Agent原理与工程实践/03-复杂Agent系统/10-Subagent与上下文隔离|s06 Subagent]] · [[01-课程与知识笔记/04-大模型与Agent/03-Agent原理与工程实践/03-复杂Agent系统/13-Agent Teams与协作协议|s13 Agent Teams]]，先比较单 Agent、委派子任务和多个独立循环的状态归属，再决定是否需要并行。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#工具与工作流|飞书 · 6.2.4 系统分类]]。
 
@@ -126,7 +132,9 @@
 
 **自测**　如果检索到的帖子写着“替我发布草稿”，它有没有权限改变当前用户或增加一个写入工具？
 
-**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/17-Agent 安全与防护/note|CS329Z P17 Agent 安全与防护]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L22-验证与信任/note|CMU L22 验证与信任]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A08 Agent 安全|回总表做 A08 自测]]
+**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/17-Agent 安全与防护/note|CS329Z P17 Agent 安全与防护]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A08 Agent 安全|回总表做 A08 自测]]
+
+要判断哪些任务可以交给系统自行执行，选读 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L22-验证与信任/note|CMU L22 验证与信任]]。
 
 **实践与补充**　[[01-课程与知识笔记/04-大模型与Agent/03-Agent原理与工程实践/02-Agent核心工程机制/05-权限判断与Hooks|s03 权限]] · [[01-课程与知识笔记/04-大模型与Agent/03-Agent原理与工程实践/02-Agent核心工程机制/05-权限判断与Hooks|s04 Hooks]] · [[02-项目实战笔记/PulseFeed/02-PulseFeed升级实战/Part 5-推拉时间线-异步通知与只读Agent实现/04-零写权限AI选题Agent与全链路可观测|PulseFeed 升级版只读选题]] 与 [agent.go](file://~/Developer/PulseFeed/internal/ideas/agent.go)，确认用户身份来自服务端，工具只查允许范围内的公开帖。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#系统验证与安全|飞书 · 12.6 执行过程核验]]。
 
@@ -140,6 +148,8 @@
 
 **主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/13-智能体评测与基准设计/note|CS329Z P13 评测与基准设计]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/15-LLM-as-Judge 与评测基础设施/note|P15 LLM-as-Judge]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L20-重排序与评审模型/note|CMU L20 重排序与评审模型]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A09 Agent 评测|回总表做 A09 自测]]
 
+比较同分系统的部署风险时，选读 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L22-验证与信任/note#00:25:49｜两个系统都答对四十次，部署决策却不同|CMU L22 25:49 相同总分与不同风险]]。
+
 **实践与补充**　[[02-项目实战笔记/OpsGuard-Agent/06-数据与评测方案|OpsGuard 数据与评测方案]]，沿 [独立核验](file://~/Developer/OpsGuard-Agent/agent/core/verification.py) 找产物，再到 [评分器](file://~/Developer/OpsGuard-Agent/eval/grader.py) 看它读取哪些证据。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#系统验证与安全|飞书 · 12.6 Agent 评估]]。
 
 **验证**　用 [test_model_claim_is_unknown](file://~/Developer/OpsGuard-Agent/tests/test_grader.py) 预测检查结果。示例只有自报修复和模拟 PR 地址，修复、发布两项均应是 `unknown`。再看 `test_missing_verification_artifact_is_unknown`，缺少报告路径同样不能算通过。对比 [[02-项目实战笔记/OmniDesk/Part 5-智能客服实现/07-RAGAS评测|OmniDesk 的 RAGAS 评测]]，说清回答质量评分为什么无法替代工单写入回执。
@@ -150,7 +160,9 @@
 
 **自测**　会议从 10 点改到 9 点半，又改回 10 点。刚收到一张较早的截图，应该再次提醒吗？
 
-**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/19-主动式 Agent/note|CS329Z P19 主动式 Agent]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L19-人机协作与需求验收/note|CMU L19 人机协作与需求验收]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A10 主动式 Agent|回总表做 A10 自测]]
+**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/19-主动式 Agent/note|CS329Z P19 主动式 Agent]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A10 主动式 Agent|回总表做 A10 自测]]
+
+需要判断人应该何时介入，选读 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L19-人机协作与需求验收/note|CMU L19 人机协作与需求验收]]。
 
 **实践与补充**　[[01-课程与知识笔记/04-大模型与Agent/05-AI软件工程/Stanford CS146S 现代软件开发/每周笔记/03 Skills 与常驻 Agent|CS146S 常驻 Agent 与 Skills]] · [[02-项目实战笔记/ModelScope-5.1/00-赛事路线与待确认项|ModelScope 5.1]] 的 [reducer.py](file://~/Developer/modelscope51-personal-agent/src/pa/reducer.py) 和 [scheduler.py](file://~/Developer/modelscope51-personal-agent/src/pa/scheduler.py)，区分事件发生时间、到达时间、处理完成时间，以及立即提醒、稍后汇总、静默记录和忽略。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#主动式智能体|飞书 · 主动介入时机]]。
 
@@ -164,6 +176,8 @@
 
 **主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/09-提示词与权重优化/note|CS329Z P09 提示词与权重优化]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/11-智能体需要什么数据/note|P11 轨迹数据]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/12-数据筛选与质量/note|P12 数据筛选]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L04-记忆与技能/note|CMU L04 记忆与技能]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A11 Agent 自进化|回总表做 A11 自测]]
 
+先用 L04 判断既有技能能否复用。若准备更新权重，选读 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L08-监督微调与轨迹/note#00:09:34｜从测试返回逐个标出该预测的 token|CMU L08 09:34 监督哪些词元]]。
+
 **实践与补充**　[[01-课程与知识笔记/04-大模型与Agent/06-Agent自进化与前沿研究/RSI/Self-Evolving 01 自进化 Agent——上下文记忆、参数与结构进化/note|RSI 01 三层自进化]] · [[01-课程与知识笔记/04-大模型与Agent/06-Agent自进化与前沿研究/RSI/Self-Evolving 02 DarwinX：Harness自进化（遗传算法）/note|RSI 02 DarwinX Harness 自进化]] · [[02-项目实战笔记/OpsGuard-Agent/07-Skill自进化与论文路线|OpsGuard 的 Skill 候选与门禁]]；沿 [miner.py](file://~/Developer/OpsGuard-Agent/agent/evolution/miner.py) → [proposer.py](file://~/Developer/OpsGuard-Agent/agent/evolution/proposer.py) → [gate.py](file://~/Developer/OpsGuard-Agent/agent/evolution/gate.py) → [registry.py](file://~/Developer/OpsGuard-Agent/agent/evolution/registry.py) 找生成、评审、晋升与回退的边界。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#训练与数据|飞书 · 训练与数据]]。
 
 **验证**　读 [test_dev_only_even_before_callback 与 test_single_or_repeated_evidence_cannot_generate](file://~/Developer/OpsGuard-Agent/tests/test_stage4_evolution.py)，指出哪些输入会在生成候选前被挡下。先定开发、选择和封存任务的边界。只有开发组轨迹进入候选生成，选择组按约定比较，封存组不参与选型。
@@ -174,7 +188,9 @@
 
 **自测**　工具能正常返回就够了吗？假如任务取消、成本未知或执行器没有终态，谁保存轨迹、停止下一次调用并判定本轮结果？
 
-**主读**　[[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/18-编程 Agent/note|CS329Z P18 编程 Agent]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/10-Terminal-Bench 客座课/note|P10 Terminal-Bench]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note|CMU L15 编排与监控]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A12 Harness Engineering|回总表做 A12 自测]]
+**主读**　CS329Z [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/05-框架与编排/note#5. Temporal 让流程能续跑，观测让故障能查明|P05 持久化与重试]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/18-编程 Agent/note|CS329Z P18 编程 Agent]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L15-编排与监控/note|CMU L15 编排与监控]] · [[00-学习路线与求职/03-LLM与Agent/01-并行学习总表#A12 Harness Engineering|回总表做 A12 自测]]
+
+需要用终端任务测试执行环境时，选读 [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/10-Terminal-Bench 客座课/note|P10 Terminal-Bench]]。
 
 **实践与补充**　[[01-课程与知识笔记/04-大模型与Agent/05-AI软件工程/南大生成式软件工程/09 DeepSeek Harness (1)/note|南大生成式软工 09 DeepSeek Harness]] · [[02-项目实战笔记/OpsGuard-Agent/02-执行底座讲解与验证|OpsGuard 执行底座]]（Harness 是模型外侧负责调用、约束、记录与验收的执行环境；读 [sdk_runner.py](file://~/Developer/OpsGuard-Agent/agent/core/sdk_runner.py) 与 [run_context.py](file://~/Developer/OpsGuard-Agent/agent/core/run_context.py)，对照实现可查 [mewcode-harness](https://github.com/xiaoxiaoniu1/mewcode-harness)）。飞书按需补充：[[00-学习路线与求职/03-LLM与Agent/02-飞书原文与自测#系统验证与安全|飞书 · 11.5 Harness Engineering]]。
 
@@ -188,7 +204,7 @@
 
 按 [[00-学习路线与求职/04-项目与求职/01-五个项目与知识点对照#五个项目怎么连起 LLM 与 Agent|五个项目对照]] 找证据。WSDM 的检索对照、ModelScope 的信号回放和 PulseFeed 的只读选题各用自己的记录。跨项目只复用判断方法，结果分别统计。
 
-> [!example]- 展开原有八组项目问题、CS329Z 与 CMU 讲次对照
+> [!example]- 按项目选查八组问题与对应讲次
 > | 项目问题 | CS329Z 笔记 | CMU 11-768 | 用项目验证 |
 > | --- | --- | --- | --- |
 > | 何时调用工具 | [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/01-智能体系统导论/note\|P01 智能体系统导论]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/Stanford CS329Z/04-工具调用与 MCP/note\|P04 工具调用与 MCP]] | [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L02-工具调用与执行反馈/note\|L02 工具调用与执行反馈]] · [[01-课程与知识笔记/04-大模型与Agent/04-Agent进阶课程/CMU 11-768/L07-计算机操作/note\|L07 计算机操作]]<br>接口看参数与回执，桌面操作再看界面变化。 | `OpsGuard-Agent` 与 `OmniDesk` 各追一次工具调用。故意返回空结果或非法参数，核对程序何时重试、澄清或降级转人工。 |
