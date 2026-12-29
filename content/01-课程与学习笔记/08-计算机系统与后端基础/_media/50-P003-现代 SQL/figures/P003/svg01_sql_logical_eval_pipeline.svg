@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc" rx="12"/>
+  <text x="600" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0f172a">
+    SQL 书写顺序 vs 数据库引擎逻辑求值流水线（及 SELECT 列别名可见性边界）
+  </text>
+  <text x="600" y="64" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" fill="#475569">
+    据 CMU 15-445 第 02 讲课堂聚合 / HAVING / 窗口函数报错案例重绘 · 解释为何 WHERE 禁用别名与聚合、窗口排名须套子查询过滤
+  </text>
+
+  <!-- Left Panel: Lexical Writing Order -->
+  <rect x="30" y="88" width="275" height="640" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="30" y="88" width="275" height="42" rx="10" fill="#1e293b"/>
+  <text x="167" y="115" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+    程序员代码书写顺序（Lexical）
+  </text>
+
+  <!-- Lexical Boxes -->
+  <g font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="13" font-weight="600">
+    <rect x="50" y="148" width="235" height="46" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="64" y="169" fill="#1d4ed8">1. SELECT [DISTINCT]</text>
+    <text x="64" y="186" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="400" fill="#475569">写在最前，却在第 7/8 步才求值！</text>
+
+    <rect x="50" y="208" width="235" height="46" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="64" y="229" fill="#0f172a">2. FROM / JOIN / LATERAL</text>
+    <text x="64" y="246" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="400" fill="#475569">真正的数据源起点（逻辑第 1 步）</text>
+
+    <rect x="50" y="268" width="235" height="46" rx="6" fill="#fef2f2" stroke="#ef4444"/>
+    <text x="64" y="289" fill="#b91c1c">3. WHERE &lt;行级谓词&gt;</text>
+    <text x="64" y="306" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="400" fill="#991b1b">聚合前过滤，看不见别名与 AVG()</text>
+
+    <rect x="50" y="328" width="235" height="46" rx="6" fill="#fff7ed" stroke="#f97316"/>
+    <text x="64" y="349" fill="#c2410c">4. GROUP BY &lt;分组键&gt;</text>
+    <text x="64" y="366" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="400" fill="#9a3412">按分组键分桶并坍缩多行为单行</text>
+
+    <rect x="50" y="388" width="235" height="46" rx="6" fill="#fef2f2" stroke="#ef4444"/>
+    <text x="64" y="409" fill="#b91c1c">5. HAVING &lt;组级谓词&gt;</text>
+    <text x="64" y="426" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="400" fill="#991b1b">聚合后过滤（标准 SQL 仍无别名）</text>
+
+    <rect x="50" y="448" width="235" height="46" rx="6" fill="#faf5ff" stroke="#a855f7"/>
+    <text x="64" y="469" fill="#7e22ce">6. WINDOW / OVER (...)</text>
+    <text x="64" y="486" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6b21a8">在 GROUP/HAVING 后、SELECT 时开窗</text>
+
+    <rect x="50" y="508" width="235" height="46" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
+    <text x="64" y="529" fill="#15803d">7. ORDER BY &lt;排序键&gt;</text>
+    <text x="64" y="546" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="400" fill="#166534">SELECT 之后执行，可安全引用别名</text>
+
+    <rect x="50" y="568" width="235" height="46" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
+    <text x="64" y="589" fill="#15803d">8. LIMIT / OFFSET / FETCH</text>
+    <text x="64" y="606" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="400" fill="#166534">最终输出截断（无 ORDER BY 则无序）</text>
+  </g>
+
+  <rect x="48" y="632" width="239" height="80" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="60" y="654" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#b45309">核心心智陷阱：</text>
+  <text x="60" y="674" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#78350f">SEQUEL 为贴近英语口语把 SELECT</text>
+  <text x="60" y="692" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#78350f">前置，导致 90% 初学者误以为别名</text>
+  <text x="60" y="708" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#78350f">在 WHERE / GROUP BY 中已经存在。</text>
+
+  <!-- Right Panel: Logical Evaluation Pipeline -->
+  <rect x="330" y="88" width="840" height="640" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="330" y="88" width="840" height="42" rx="10" fill="#0f172a"/>
+  <text x="750" y="115" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+    关系引擎逻辑求值流水线（Logical Query Evaluation Order）与元组基数变化
+  </text>
+
+  <!-- Red Alias Forbidden Zone Bracket -->
+  <rect x="885" y="146" width="265" height="340" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="1017" y="170" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">
+    SELECT 别名不可见禁区（阶段 ①–⑥）
+  </text>
+  <text x="900" y="196" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7f1d1d">• 报错 1（课堂 Slide 15）：</text>
+  <text x="908" y="215" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#991b1b">WHERE avg_gpa &gt; 3.9</text>
+  <text x="908" y="233" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">→ ② 执行时 ④ 尚未算 AVG，⑦ 尚未赋名</text>
+
+  <text x="900" y="263" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7f1d1d">• 报错 2（标准 SQL-92 / PG）：</text>
+  <text x="908" y="282" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#991b1b">HAVING avg_gpa &gt; 3.9</text>
+  <text x="908" y="300" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">→ ⑤ 虽在聚合后，但早于 ⑦ SELECT！</text>
+  <text x="908" y="317" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">（注：MySQL/SQLite 做了方言放宽扩展）</text>
+
+  <text x="900" y="347" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7f1d1d">• 报错 3（高频笔试大坑）：</text>
+  <text x="908" y="366" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#991b1b">WHERE RANK() OVER(...) = 2</text>
+  <text x="908" y="384" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">→ ⑥ 窗口函数在 ② WHERE 和 ⑤ HAVING</text>
+  <text x="908" y="401" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">之后才运行！必须包一层子查询/CTE 过滤</text>
+
+  <text x="900" y="432" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7f1d1d">• 报错 4（非分组列悬空）：</text>
+  <text x="908" y="451" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="9.8" fill="#991b1b">SELECT AVG(gpa), s.name .. GROUP BY cid</text>
+  <text x="908" y="469" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">→ 桶内多行 s.name 无法坍缩为单值！</text>
+
+  <!-- Green Alias Visible Zone Bracket -->
+  <rect x="885" y="502" width="265" height="206" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="1017" y="528" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#15803d">
+    SELECT 别名正式生效区（阶段 ⑦–⑩）
+  </text>
+  <text x="900" y="555" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#14532d">• 阶段 ⑦ 完成表达式投射与 AS 命名：</text>
+  <text x="908" y="575" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#166534">AVG(s.gpa) AS avg_gpa</text>
+  <text x="900" y="604" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#14532d">• 阶段 ⑨ ORDER BY 可直接按别名排：</text>
+  <text x="908" y="624" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#166534">ORDER BY avg_gpa DESC</text>
+  <text x="900" y="653" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#14532d">• 特殊规则：阶段 ⑧ DISTINCT 去重后，</text>
+  <text x="908" y="672" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#14532d">⑨ ORDER BY 不能引用未出现在 SELECT</text>
+  <text x="908" y="689" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#14532d">列表中的底层列（多行已合并，值不确定）。</text>
+
+  <!-- Center Pipeline Steps 1 to 10 -->
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13">
+    <!-- Step 1 -->
+    <rect x="355" y="146" width="505" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="370" y="166" font-weight="700" fill="#0f172a">① FROM / JOIN ON / LATERAL</text>
+    <text x="370" y="183" font-size="11.5" fill="#475569">构造初始工作虚表（笛卡尔积 + ON 连接过滤 / 横向逐行绑定）；基数：M × N → J 行</text>
+    <line x1="607" y1="190" x2="607" y2="203" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 2 -->
+    <rect x="355" y="205" width="505" height="44" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="370" y="225" font-weight="700" fill="#991b1b">② WHERE（行级三值逻辑过滤）</text>
+    <text x="370" y="242" font-size="11.5" fill="#7f1d1d">仅保留谓词求值为 TRUE 的原始行（FALSE 与 UNKNOWN 全部丢弃）；基数：J → W 行</text>
+    <line x1="607" y1="249" x2="607" y2="262" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 3 & 4 -->
+    <rect x="355" y="264" width="505" height="48" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+    <text x="370" y="284" font-weight="700" fill="#9a3412">③ GROUP BY 分桶  +  ④ 聚合函数求值（COUNT / SUM / AVG）</text>
+    <text x="370" y="303" font-size="11.5" fill="#7c2d12">NULL 归入同一分组桶；每个分组桶的多行坍缩为 1 行汇总元组；基数：W → G 组（G ≤ W）</text>
+    <line x1="607" y1="312" x2="607" y2="325" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 5 -->
+    <rect x="355" y="327" width="505" height="44" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="370" y="347" font-weight="700" fill="#991b1b">⑤ HAVING（组级聚合过滤）</text>
+    <text x="370" y="364" font-size="10.6" fill="#7f1d1d">对坍缩后的 G 个分组检验聚合条件（如 AVG(s.gpa) &gt; 3.9），剔除不达标分组；基数：G → H 组</text>
+    <line x1="607" y1="371" x2="607" y2="384" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 6 -->
+    <rect x="355" y="386" width="505" height="48" rx="7" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="370" y="406" font-weight="700" fill="#6b21a8">⑥ WINDOW 窗口函数求值（OVER PARTITION BY ... ORDER BY ...）</text>
+    <text x="370" y="425" font-size="10.6" fill="#581c87">在阶段 ⑤ 幸存结果集上划分窗口并计算 RANK / LAG / 滑动聚合，不坍缩行数；基数：保持 H 行</text>
+    <line x1="607" y1="434" x2="607" y2="452" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Alias Birth Divider -->
+    <line x1="345" y1="444" x2="875" y2="444" stroke="#16a34a" stroke-width="2" stroke-dasharray="8,4"/>
+    <rect x="505" y="435" width="205" height="18" rx="4" fill="#dcfce7"/>
+    <text x="607" y="448" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">▼ 列别名（AS alias）在此诞生 ▼</text>
+
+    <!-- Step 7 -->
+    <rect x="355" y="458" width="505" height="44" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="370" y="478" font-weight="700" fill="#1e40af">⑦ SELECT 投影与标量表达式 / 相关标量子查询计算</text>
+    <text x="370" y="495" font-size="11.5" fill="#1e3a8a">裁剪未选中的列，计算算术/字符串表达式，绑定输出列别名；基数：H 行</text>
+    <line x1="607" y1="502" x2="607" y2="515" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 8 -->
+    <rect x="355" y="517" width="505" height="42" rx="7" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="370" y="536" font-weight="700" fill="#0369a1">⑧ DISTINCT 多重集去重（Bag → Set）</text>
+    <text x="370" y="552" font-size="11.5" fill="#075985">将完全相同的投影行合并（此处两个 NULL 视为相等并去重）；基数：H → D 行（D ≤ H）</text>
+    <line x1="607" y1="559" x2="607" y2="572" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 9 -->
+    <rect x="355" y="574" width="505" height="44" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="370" y="594" font-weight="700" fill="#15803d">⑨ ORDER BY 全局输出排序（ASC / DESC / NULLS FIRST|LAST）</text>
+    <text x="370" y="611" font-size="11.5" fill="#166534">唯一保证返回顺序的算子（未写 ORDER BY 时关系表本质无序）；可直接用 SELECT 别名</text>
+    <line x1="607" y1="618" x2="607" y2="631" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 10 -->
+    <rect x="355" y="633" width="505" height="44" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="370" y="653" font-weight="700" fill="#15803d">⑩ LIMIT / OFFSET（或 SQL 标准 FETCH FIRST n ROWS ONLY）</text>
+    <text x="370" y="670" font-size="10.6" fill="#166534">跳过前 offset 行并截取最多 count 行交付客户端游标；终态基数：min(count, max(0, D - offset))</text>
+
+    <text x="607" y="698" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">
+      注：上述为语义等价的「逻辑求值顺序」；物理执行时查询优化器（Optimizer）
+    </text>
+    <text x="607" y="715" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">
+      会在严格保持语义结果不变的前提下执行谓词下推（Predicate Pushdown）与子查询解嵌套。
+    </text>
+  </g>
+</svg>

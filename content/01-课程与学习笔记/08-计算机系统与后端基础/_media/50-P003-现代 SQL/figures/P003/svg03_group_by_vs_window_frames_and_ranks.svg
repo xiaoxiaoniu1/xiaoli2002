@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="1200" height="730">
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="730" fill="#f8fafc" rx="12"/>
+  <text x="600" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="21" font-weight="700" fill="#0f172a">
+    GROUP BY 行坍缩 vs 窗口函数保留原行、三大排名函数并列差异与 ROWS / RANGE 帧边界陷阱
+  </text>
+  <text x="600" y="63" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" fill="#475569">
+    据课堂 Postgres 现场实测表 enrolled（课程 15-721 含两名并列 'A' 与一名 'C'）逐行复算重绘
+  </text>
+
+  <!-- Panel 1 (Left): GROUP BY Collapse vs Window OVER Preservation -->
+  <rect x="25" y="86" width="365" height="618" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="25" y="86" width="365" height="38" rx="10" fill="#1e293b"/>
+  <text x="207" y="111" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">
+    1. GROUP BY 坍缩 vs OVER 保行对比
+  </text>
+
+  <text x="42" y="147" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#334155">输入分区：15-721 的 3 条选课原始行</text>
+  <rect x="42" y="157" width="330" height="92" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <g font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#1e3a8a">
+    <text x="56" y="179">Row 1: (sid=53655, cid='15-721', grade='A')</text>
+    <text x="56" y="206">Row 2: (sid=53688, cid='15-721', grade='A')</text>
+    <text x="56" y="233">Row 3: (sid=53666, cid='15-721', grade='C')</text>
+  </g>
+
+  <!-- Split arrows -->
+  <line x1="125" y1="250" x2="125" y2="288" stroke="#475569" stroke-width="1.8" marker-end="url(#arr3)"/>
+  <line x1="285" y1="250" x2="285" y2="288" stroke="#475569" stroke-width="1.8" marker-end="url(#arr3)"/>
+
+  <!-- GROUP BY Box -->
+  <rect x="42" y="294" width="155" height="175" rx="7" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="119" y="316" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#c2410c">GROUP BY cid</text>
+  <text x="119" y="335" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#9a3412">（3 行坍缩成 1 行！）</text>
+  <rect x="52" y="350" width="135" height="44" rx="5" fill="#ffedd5" stroke="#fb923c"/>
+  <text x="119" y="369" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" font-weight="700" fill="#9a3412">'15-721' | cnt=3</text>
+  <text x="119" y="385" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" fill="#7c2d12">个体 sid/grade 被销毁</text>
+  <text x="52" y="418" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#7c2d12">代价：若还想看每位</text>
+  <text x="52" y="435" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#7c2d12">学生的明细及组内名次，</text>
+  <text x="52" y="452" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#7c2d12">必须再自连接回原表！</text>
+
+  <!-- OVER Box -->
+  <rect x="212" y="294" width="160" height="175" rx="7" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="292" y="316" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#7e22ce">OVER (PARTITION BY)</text>
+  <text x="292" y="335" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#6b21a8">（保留全部 3 条原行！）</text>
+  <rect x="222" y="346" width="140" height="76" rx="5" fill="#f3e8ff" stroke="#c084fc"/>
+  <g font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#581c87">
+    <text x="228" y="365">53655 | 'A' | cnt=3</text>
+    <text x="228" y="387">53688 | 'A' | cnt=3</text>
+    <text x="228" y="409">53666 | 'C' | cnt=3</text>
+  </g>
+  <text x="222" y="442" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#581c87">优势：原行属性完整保留，</text>
+  <text x="222" y="459" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#581c87">向右侧横向追加计算列。</text>
+
+  <rect x="42" y="486" width="330" height="200" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="510" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">课堂互动真题陷阱（47:03 学生提问）：</text>
+  <text x="56" y="532" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#b91c1c">ORDER BY grade ASC 为什么是最高分排第 1？</text>
+  <text x="56" y="554" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#334155">• 课堂 grade 是字符型（'A', 'B', 'C'），按 ASCII</text>
+  <text x="56" y="573" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#334155">  码升序：'A'(65) &lt; 'B'(66) &lt; 'C'(67)，故 ASC 把</text>
+  <text x="56" y="592" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#334155">  'A' 排在第 1 名！</text>
+  <text x="56" y="615" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">• 延伸警示 1：若成绩为数值（95, 80），须用 DESC！</text>
+  <text x="56" y="636" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">• 延伸警示 2：若有 'A+', 'A', 'A-'，ASCII 顺序是</text>
+  <text x="56" y="655" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#991b1b">  'A'(65) &lt; 'A+'(65,43) &lt; 'A-'(65,45)</text>
+  <text x="56" y="673" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">  'A' 竟排在 'A+' 前！必须用 CASE WHEN 映射权重。</text>
+
+  <!-- Panel 2 (Center): ROW_NUMBER vs RANK vs DENSE_RANK -->
+  <rect x="408" y="86" width="405" height="618" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="408" y="86" width="405" height="38" rx="10" fill="#4f46e5"/>
+  <text x="610" y="111" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">
+    2. 三大排名函数遇并列值（Tie）逐行编号对照
+  </text>
+
+  <text x="424" y="147" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">窗口规格：<tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" fill="#4338ca">OVER (PARTITION BY cid ORDER BY grade ASC)</tspan></text>
+
+  <!-- Comparison Table -->
+  <rect x="424" y="162" width="373" height="232" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="424" y="162" width="373" height="36" rx="6" fill="#eef2ff"/>
+  <g font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="700" fill="#1e1b4b">
+    <text x="434" y="185">cid</text>
+    <text x="492" y="185">sid</text>
+    <text x="545" y="185">grade</text>
+    <text x="595" y="185" fill="#0284c7">ROW_NUM</text>
+    <text x="673" y="185" fill="#dc2626">RANK</text>
+    <text x="724" y="185" fill="#16a34a">DENSE</text>
+  </g>
+  <line x1="424" y1="198" x2="797" y2="198" stroke="#94a3b8"/>
+
+  <!-- Rows -->
+  <g font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12">
+    <!-- 15-445 -->
+    <text x="434" y="222" fill="#334155">15-445</text><text x="492" y="222" fill="#334155">53655</text><text x="556" y="222" fill="#334155">'B'</text>
+    <text x="618" y="222" fill="#0284c7">1</text><text x="684" y="222" fill="#dc2626">1</text><text x="744" y="222" fill="#16a34a">1</text>
+
+    <text x="434" y="250" fill="#334155">15-445</text><text x="492" y="250" fill="#334155">53666</text><text x="556" y="250" fill="#334155">'C'</text>
+    <text x="618" y="250" fill="#0284c7">2</text><text x="684" y="250" font-weight="700" fill="#dc2626">2</text><text x="744" y="250" font-weight="700" fill="#16a34a">2</text>
+    <line x1="424" y1="264" x2="797" y2="264" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+    <!-- 15-721 Tie highlight -->
+    <rect x="425" y="266" width="371" height="58" fill="#fef9c3"/>
+    <text x="434" y="288" fill="#0f172a">15-721</text><text x="492" y="288" fill="#0f172a">53655</text><text x="556" y="288" font-weight="700" fill="#b45309">'A'</text>
+    <text x="618" y="288" font-weight="700" fill="#0284c7">1</text><text x="684" y="288" font-weight="700" fill="#dc2626">1</text><text x="744" y="288" font-weight="700" fill="#16a34a">1</text>
+
+    <text x="434" y="314" fill="#0f172a">15-721</text><text x="492" y="314" fill="#0f172a">53688</text><text x="556" y="314" font-weight="700" fill="#b45309">'A'</text>
+    <text x="618" y="314" font-weight="700" fill="#0284c7">2</text><text x="684" y="314" font-weight="700" fill="#dc2626">1</text><text x="744" y="314" font-weight="700" fill="#16a34a">1</text>
+
+    <!-- 15-721 Rank 3 vs 2 crucial row! -->
+    <rect x="425" y="325" width="371" height="32" fill="#fee2e2"/>
+    <text x="434" y="346" fill="#0f172a">15-721</text><text x="492" y="346" fill="#0f172a">53666</text><text x="556" y="346" font-weight="700" fill="#991b1b">'C'</text>
+    <text x="618" y="346" font-weight="700" fill="#0284c7">3</text><text x="680" y="346" font-weight="700" fill="#dc2626">3 (!)</text><text x="740" y="346" font-weight="700" fill="#16a34a">2 (!)</text>
+    <line x1="424" y1="358" x2="797" y2="358" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+    <!-- 15-826 -->
+    <text x="434" y="381" fill="#334155">15-826</text><text x="492" y="381" fill="#334155">53688</text><text x="556" y="381" fill="#334155">'B'</text>
+    <text x="618" y="381" fill="#0284c7">1</text><text x="684" y="381" fill="#dc2626">1</text><text x="744" y="381" fill="#16a34a">1</text>
+  </g>
+
+  <!-- Explanation cards -->
+  <rect x="424" y="410" width="373" height="84" rx="6" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="436" y="431" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0369a1">• ROW_NUMBER() → 1, 2, 3（物理行连续唯一流水号）</text>
+  <text x="436" y="451" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#0c4a6e">即使两名学生同为 'A' 也强行分出 1 和 2（未指定第二排序键</text>
+  <text x="436" y="469" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#0c4a6e">sid 时谁得 1 具有非确定性！）。适用：分页去重取唯一 Top-1。</text>
+
+  <rect x="424" y="504" width="373" height="88" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="436" y="525" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">• RANK() → 1, 1, 3（奥运奖牌跳号排名：双金无银直接铜牌）</text>
+  <text x="436" y="545" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">名次 = 1 + 严格排在当前值之前的行数。课堂实测 WHERE rank=2</text>
+  <text x="436" y="563" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">时 15-721 整门课消失，正是因为 2 号位被并列第 1 挤跳过！</text>
+
+  <rect x="424" y="602" width="373" height="84" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="436" y="623" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#15803d">• DENSE_RANK() → 1, 1, 2（密集无跳号等级梯队排名）</text>
+  <text x="436" y="643" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#14532d">名次 = 1 + 严格排在当前值之前的「不同等级值」个数。若题目</text>
+  <text x="436" y="661" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#14532d">问「第二高成绩档次的学生」（LeetCode 176/184），必选它！</text>
+
+  <!-- Panel 3 (Right): Window Frame Trap ROWS vs Default RANGE -->
+  <rect x="831" y="86" width="344" height="618" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="831" y="86" width="344" height="38" rx="10" fill="#0f766e"/>
+  <text x="1003" y="111" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">
+    3. 窗口帧边界陷阱：默认 RANGE vs ROWS
+  </text>
+
+  <text x="847" y="146" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#334155">一旦写了 <tspan font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" fill="#0f766e">ORDER BY</tspan>，SQL 标准隐式默认帧是：</text>
+  <rect x="847" y="156" width="312" height="34" rx="5" fill="#fef2f2" stroke="#f87171"/>
+  <text x="1003" y="177" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="9.6" font-weight="700" fill="#b91c1c">RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</text>
+
+  <!-- Trap A: Peer rows merged in RANGE -->
+  <rect x="847" y="204" width="312" height="225" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="860" y="226" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#b45309">陷阱 A：RANGE 按「值相等」吸纳全部同分同行！</text>
+  <text x="860" y="247" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#78350f">对 15-721 求滑动累计人数 COUNT(*) OVER (...)：</text>
+
+  <rect x="860" y="259" width="286" height="88" rx="5" fill="#ffffff" stroke="#fcd34d"/>
+  <g font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#334155">
+    <text x="868" y="278">sid   | grade | 默认RANGE | 显式ROWS</text>
+    <text x="868" y="298" fill="#b91c1c">53655 |  'A'  |    2 (!)  |    1</text>
+    <text x="868" y="318">53688 |  'A'  |    2      |    2</text>
+    <text x="868" y="338">53666 |  'C'  |    3      |    3</text>
+  </g>
+  <text x="860" y="368" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#78350f">原因：RANGE 的 CURRENT ROW 指「与当前排序键</text>
+  <text x="860" y="386" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#78350f">值相等的所有对等行（Peers）」，第 1 行就把第 2</text>
+  <text x="860" y="404" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#78350f">行的 'A' 一起圈进窗口！逐行累加必写 ROWS！</text>
+
+  <!-- Trap B: LAST_VALUE & LAG/LEAD -->
+  <rect x="847" y="443" width="312" height="243" rx="7" fill="#f0fdfa" stroke="#2dd4bf"/>
+  <text x="860" y="465" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">陷阱 B：LAST_VALUE 失效与 LAG / LEAD 越界</text>
+  <text x="860" y="488" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#134e4a">1. LAST_VALUE(sid) OVER (PARTITION BY cid</text>
+  <text x="860" y="506" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#134e4a">   ORDER BY grade) 默认帧终点停在 CURRENT ROW，</text>
+  <text x="860" y="524" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#134e4a">   取到的永远是当前行自己！必须显式拓宽到：</text>
+  <text x="860" y="543" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" font-weight="700" fill="#0f766e">   ROWS BETWEEN UNBOUNDED PRECEDING</text>
+  <text x="860" y="559" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" font-weight="700" fill="#0f766e">            AND UNBOUNDED FOLLOWING</text>
+  <text x="860" y="585" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#134e4a">2. LAG(col, k, default) / LEAD(col, k, default)：</text>
+  <text x="860" y="604" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#134e4a">   分区首行向前 LAG 或末行向后 LEAD 越界时，</text>
+  <text x="860" y="622" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#134e4a">   默认返回 NULL！算环比增长率 (cur - prev)/prev</text>
+  <text x="860" y="640" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#134e4a">   须传第 3 参数默认值或用 NULLIF 防除零与污染；</text>
+  <text x="860" y="658" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#134e4a">   且偏移只认分区内 ORDER BY，无视 ROWS 帧大小。</text>
+</svg>

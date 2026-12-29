@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 620">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="620" fill="url(#bg3)" rx="12"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="1172" height="64" rx="10" fill="#0F172A"/>
+  <text x="610" y="45" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20.5" font-weight="700" fill="#FFFFFF">
+    现代数据库系统工程演进：传统单体架构（Monolithic DBMS）vs 可组合架构（Composable DBMS）
+  </text>
+  <text x="610" y="68" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#94A3B8">
+    据第 00 讲 Database Building Blocks（00:19:03–00:20:08）重绘：从“烟囱式全栈私有实现”走向“Apache Arrow + DataFusion 标准化积木复用”
+  </text>
+
+  <!-- ==================== LEFT: MONOLITHIC DBMS ==================== -->
+  <rect x="24" y="98" width="550" height="498" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="24" y="98" width="550" height="46" rx="12" fill="#F1F5F9"/>
+  <rect x="24" y="132" width="550" height="12" fill="#F1F5F9"/>
+  <line x1="24" y1="144" x2="574" y2="144" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="299" y="127" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#1E293B">
+    传统单体数据库（Monolithic Systems）
+  </text>
+
+  <!-- Silo 1: PostgreSQL -->
+  <rect x="48" y="164" width="150" height="318" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+  <rect x="48" y="164" width="150" height="36" rx="8" fill="#2563EB"/>
+  <text x="123" y="187" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">PostgreSQL</text>
+  <rect x="60" y="214" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="123" y="235" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">PG 私有 SQL 解析器</text>
+  <text x="123" y="251" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">libpg_query 语法树</text>
+  <rect x="60" y="274" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="123" y="295" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">PG 专属 CBO 优化器</text>
+  <text x="123" y="311" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">内部 Path/Plan 结构</text>
+  <rect x="60" y="334" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="123" y="355" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">PG 火山执行引擎</text>
+  <text x="123" y="371" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">TupleTableSlot 行格式</text>
+  <rect x="60" y="394" width="126" height="72" rx="5" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="123" y="417" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">PG 8KB Heap 页存储</text>
+  <text x="123" y="435" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">MVCC + WAL + B-Tree</text>
+  <text x="123" y="453" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10" fill="#94A3B8">（全套 C 代码紧耦合）</text>
+
+  <!-- Silo 2: SQLite -->
+  <rect x="224" y="164" width="150" height="318" rx="8" fill="#F0FDF4" stroke="#4ADE80" stroke-width="1.5"/>
+  <rect x="224" y="164" width="150" height="36" rx="8" fill="#16A34A"/>
+  <text x="299" y="187" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">SQLite</text>
+  <rect x="236" y="214" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#86EFAC"/>
+  <text x="299" y="235" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#14532D">Lemon 专属解析器</text>
+  <text x="299" y="251" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">轻量嵌入式 AST</text>
+  <rect x="236" y="274" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#86EFAC"/>
+  <text x="299" y="295" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#14532D">SQLite 查询规划器</text>
+  <text x="299" y="311" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">嵌套循环路径搜索</text>
+  <rect x="236" y="334" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#86EFAC"/>
+  <text x="299" y="355" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#14532D">VDBE 字节码虚拟机</text>
+  <text x="299" y="371" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">私有寄存器指令集</text>
+  <rect x="236" y="394" width="126" height="72" rx="5" fill="#FFFFFF" stroke="#86EFAC"/>
+  <text x="299" y="417" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#14532D">单文件 B-Tree Pager</text>
+  <text x="299" y="435" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">Rollback / WAL 日志</text>
+  <text x="299" y="453" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10" fill="#94A3B8">（不可拆出独立复用）</text>
+
+  <!-- Silo 3: Oracle -->
+  <rect x="400" y="164" width="150" height="318" rx="8" fill="#FEF2F2" stroke="#F87171" stroke-width="1.5"/>
+  <rect x="400" y="164" width="150" height="36" rx="8" fill="#DC2626"/>
+  <text x="475" y="187" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Oracle Database</text>
+  <rect x="412" y="214" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="475" y="235" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#7F1D1D">Oracle PL/SQL 解析</text>
+  <text x="475" y="251" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">闭源私有前端</text>
+  <rect x="412" y="274" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="475" y="295" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#7F1D1D">Oracle 商业 CBO</text>
+  <text x="475" y="311" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">数十年闭源启发规则</text>
+  <rect x="412" y="334" width="126" height="46" rx="5" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="475" y="355" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#7F1D1D">私有行/列双模执行器</text>
+  <text x="475" y="371" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">In-Memory 私有列块</text>
+  <rect x="412" y="394" width="126" height="72" rx="5" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="475" y="417" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#7F1D1D">ASM 表空间与 Undo</text>
+  <text x="475" y="435" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#64748B">Redo / RAC 集群锁</text>
+  <text x="475" y="453" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10" fill="#94A3B8">（商业黑盒深度绑定）</text>
+
+  <!-- Monolithic Summary -->
+  <rect x="48" y="496" width="502" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="62" y="518" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">单体架构工程特征：</text>
+  <text x="62" y="539" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">• 优势：全链路私有内存结构，跨层垂直协同极深（尤其适合极致低延迟 OLTP）。</text>
+  <text x="62" y="560" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#B91C1C">• 代价：每造一个新领域数据库（如时序/向量/生信），都要把解析、优化、执行重造一遍！</text>
+
+  <!-- ==================== RIGHT: COMPOSABLE DBMS ==================== -->
+  <rect x="598" y="98" width="598" height="498" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="2.2"/>
+  <rect x="598" y="98" width="598" height="46" rx="12" fill="#F0FDFA"/>
+  <rect x="598" y="132" width="598" height="12" fill="#F0FDFA"/>
+  <line x1="598" y1="144" x2="1196" y2="144" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="897" y="127" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#115E59">
+    可组合数据库系统（Composable Systems / Building Blocks）
+  </text>
+
+  <!-- Domain systems built on top -->
+  <text x="897" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">
+    上层领域专用数据库系统（只需聚焦核心差异化业务，直接拼装底层积木）
+  </text>
+  <rect x="618" y="178" width="104" height="44" rx="6" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <text x="670" y="198" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#155E75">InfluxDB 3</text>
+  <text x="670" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#0E7490">时序数据库</text>
+
+  <rect x="732" y="178" width="108" height="44" rx="6" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <text x="786" y="198" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#155E75">GreptimeDB</text>
+  <text x="786" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#0E7490">云原生可观测</text>
+
+  <rect x="850" y="178" width="104" height="44" rx="6" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <text x="902" y="198" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#155E75">ParadeDB</text>
+  <text x="902" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#0E7490">全文与分析检索</text>
+
+  <rect x="964" y="178" width="94" height="44" rx="6" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <text x="1011" y="198" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#155E75">Exon</text>
+  <text x="1011" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#0E7490">生物信息分析</text>
+
+  <rect x="1068" y="178" width="108" height="44" rx="6" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <text x="1122" y="198" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#155E75">DF Comet</text>
+  <text x="1122" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#0E7490">Spark 原生加速</text>
+
+  <!-- Shared Query Engine Block: DataFusion -->
+  <rect x="618" y="238" width="558" height="84" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="897" y="262" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.8" font-weight="700" fill="#1D4ED8">
+    共享积木 1 · 可嵌入查询优化与执行引擎：Apache DataFusion (Rust)
+  </text>
+  <text x="897" y="284" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.8" fill="#334155">
+    开箱即用 SQL / DataFrame 前端 + 可扩展 CBO 代价优化器 + 多核向量化流式算子
+  </text>
+  <text x="897" y="305" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.2" fill="#2563EB">
+    配合 Substrait 跨语言计划协议或 Theseus GPU 引擎，免去从零重复手写 Hash Join
+  </text>
+
+  <!-- Shared Memory Plane: Apache Arrow -->
+  <rect x="618" y="336" width="558" height="62" rx="8" fill="#0D9488"/>
+  <text x="897" y="360" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">
+    ★ 核心粘合剂 · 统一列式内存规范：Apache Arrow（跨组件 Zero-Copy 零拷贝）
+  </text>
+  <text x="897" y="383" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#CCFBF1">
+    消灭序列化与反序列化开销，让存储层、执行引擎与 Python / AI 生态直接共享列内存块
+  </text>
+
+  <!-- Shared Storage Layer: OpenDAL + Parquet -->
+  <rect x="618" y="412" width="558" height="70" rx="8" fill="#F0FDF4" stroke="#10B981" stroke-width="1.6"/>
+  <text x="897" y="437" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#065F46">
+    共享积木 2 · 统一存储抽象与开放列存：Apache OpenDAL + Parquet / Lance
+  </text>
+  <text x="897" y="460" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">
+    一套接口无缝对接 AWS S3 对象存储、本地 NVMe SSD 与分布式文件系统，存算彻底解耦
+  </text>
+
+  <!-- Composable Summary -->
+  <rect x="618" y="496" width="558" height="84" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="632" y="518" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#115E59">可组合架构对学习 CMU 15-445 的启示：</text>
+  <text x="632" y="539" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">• 即使工业界转向积木化拼装，每块积木内部（DataFusion 的 Hash Join / CBO、Arrow 的列存编码）</text>
+  <text x="632" y="560" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#0F766E" font-weight="700">  依然 100% 建立在本课程讲授的缓冲池、索引、向量化执行与并发恢复基本功之上！</text>
+</svg>

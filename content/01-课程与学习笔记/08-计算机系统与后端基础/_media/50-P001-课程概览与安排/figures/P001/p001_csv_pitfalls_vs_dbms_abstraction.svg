@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="760" fill="url(#bg1)" rx="12"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="1192" height="64" rx="10" fill="#0F172A"/>
+  <text x="620" y="45" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">
+    数据管理架构三代演进：平铺 CSV 四大灾难 → 早期指针导航迷宫 → 关系型 DBMS 声明式抽象
+  </text>
+  <text x="620" y="69" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#94A3B8">
+    以音乐库应用（artists / albums）为例，直观对比“业务代码直管物理字节”与“物理数据独立性（Physical Data Independence）”的本质分野
+  </text>
+
+  <!-- ==================== COLUMN 1: FLAT CSV ==================== -->
+  <rect x="24" y="98" width="380" height="638" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+  <rect x="24" y="98" width="380" height="46" rx="12" fill="#FEF2F2"/>
+  <rect x="24" y="132" width="380" height="12" fill="#FEF2F2"/>
+  <line x1="24" y1="144" x2="404" y2="144" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="214" y="127" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#991B1B">
+    ① 自定义 CSV 平铺文件（业务直写字节）
+  </text>
+
+  <!-- App scripts box -->
+  <rect x="44" y="158" width="340" height="64" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+  <text x="214" y="181" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#881337">
+    业务脚本群（Python / C++ 各自解析）
+  </text>
+  <text x="214" y="204" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#9F1239">
+    row = line.split(","); year = int(row[3])
+  </text>
+
+  <line x1="214" y1="222" x2="214" y2="250" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="226" y="241" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#B91C1C">硬编码列下标与分隔符</text>
+
+  <!-- CSV raw file box -->
+  <rect x="44" y="254" width="340" height="84" rx="8" fill="#1E293B"/>
+  <text x="58" y="275" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="700" fill="#FCA5A5">albums.csv (无 Schema 裸文本文件)</text>
+  <text x="58" y="295" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#E2E8F0">101,Enter the Wu-Tang,1,1993</text>
+  <text x="58" y="313" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#E2E8F0">102,Liquid Swords,2,1995</text>
+  <text x="58" y="330" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#FB7185">101,Ghost,999,Nineteen-Ninety-Three</text>
+
+  <!-- 4 Failure Cards -->
+  <rect x="44" y="352" width="340" height="82" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+  <text x="56" y="373" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">灾难 1 · 数据完整性缺失 (Data Integrity)</text>
+  <text x="56" y="393" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">无主键/外键/类型门卫：重复 ID=101、幽灵歌手</text>
+  <text x="56" y="411" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">999、文本年份直接落盘，触发下游 ValueError。</text>
+
+  <rect x="44" y="444" width="340" height="82" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+  <text x="56" y="465" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">灾难 2 · 实现开销与 O(N) 扫描灾难</text>
+  <text x="56" y="485" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">查单年份须全表逐行切分字符串；实测 10 万行耗时</text>
+  <text x="56" y="503" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#B91C1C" font-weight="700">15.76 ms（比 B+ 树索引 3.64 μs 慢 4334 倍）</text>
+
+  <rect x="44" y="536" width="340" height="88" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+  <text x="56" y="557" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">灾难 3 · 并发丢失更新与崩溃写撕裂</text>
+  <text x="56" y="577" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">10 线程各累加 50 次播放量，实测仅剩 plays=6</text>
+  <text x="56" y="595" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#B91C1C" font-weight="700">（丢失 98.8% 更新）；写半行断电即损毁整表。</text>
+
+  <rect x="44" y="634" width="340" height="86" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+  <text x="56" y="655" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">灾难 4 · 物理与逻辑强耦合 (Coupling)</text>
+  <text x="56" y="675" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#475569">中间插入 genre 列后，旧脚本按 row[3] 把</text>
+  <text x="56" y="693" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#B91C1C" font-weight="700">artist_id 当年份，静默算错均值 1994.0 → 1.5！</text>
+
+  <!-- ==================== COLUMN 2: EARLY NAVIGATIONAL DBMS ==================== -->
+  <rect x="430" y="98" width="380" height="638" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2"/>
+  <rect x="430" y="98" width="380" height="46" rx="12" fill="#FFFBEB"/>
+  <rect x="430" y="132" width="380" height="12" fill="#FFFBEB"/>
+  <line x1="430" y1="144" x2="810" y2="144" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="620" y="127" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#92400E">
+    ② 早期导航式 DBMS（1960s IDS / IMS）
+  </text>
+
+  <!-- Procedural COBOL/C pointer code -->
+  <rect x="450" y="158" width="340" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="620" y="180" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#78350F">
+    命令式“追指针”查询代码（How to Navigate）
+  </text>
+  <text x="466" y="201" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#92400E">rec = find_artist("Wu-Tang");</text>
+  <text x="466" y="219" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#92400E">for (p = rec-&gt;first_child; p; p = p-&gt;next)</text>
+
+  <line x1="620" y1="234" x2="620" y2="262" stroke="#D97706" stroke-width="2" marker-end="url(#arrAmber)"/>
+  <text x="632" y="253" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#B45309">绑定死树状/网状物理指针链</text>
+
+  <!-- Pointer Maze Diagram -->
+  <rect x="450" y="266" width="340" height="196" rx="8" fill="#FEF3C7" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="620" y="287" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#78350F">
+    树状（IMS）/ 网状（CODASYL IDS）物理指针迷宫
+  </text>
+
+  <!-- Artist parent node -->
+  <rect x="470" y="302" width="142" height="44" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="541" y="321" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#78350F">Artist #1</text>
+  <text x="541" y="338" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#92400E">Wu-Tang (0x1040)</text>
+
+  <!-- Child 1 -->
+  <rect x="470" y="388" width="132" height="52" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="536" y="408" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#78350F">Album #101</text>
+  <text x="536" y="424" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10" fill="#92400E">36 Chambers</text>
+  <text x="536" y="436" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="9.5" fill="#B45309">next_ptr → 0x2080</text>
+
+  <!-- Child 2 -->
+  <rect x="638" y="388" width="132" height="52" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="704" y="408" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#78350F">Album #105</text>
+  <text x="704" y="424" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10" fill="#92400E">Wu-Tang Forever</text>
+  <text x="704" y="436" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="9.5" fill="#B45309">collab_ptr → ???</text>
+
+  <line x1="536" y1="346" x2="536" y2="384" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+  <text x="544" y="369" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10" fill="#92400E">child_ptr</text>
+  <line x1="602" y1="414" x2="634" y2="414" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+
+  <!-- Co-artist dilemma box -->
+  <rect x="638" y="302" width="132" height="44" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="704" y="321" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#991B1B">多歌手联合专辑？</text>
+  <text x="704" y="338" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#B91C1C">单亲树断裂/数据冗余</text>
+  <line x1="704" y1="346" x2="704" y2="384" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+
+  <!-- Historical Limitations -->
+  <rect x="450" y="478" width="340" height="242" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="464" y="502" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#92400E">历史进步与致命桎梏（Bachman vs Codd）</text>
+  <text x="464" y="526" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">• 进步：引入了底层记录管理与基础事务日志。</text>
+  <text x="464" y="550" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">• 桎梏 1（无物理数据独立性）：访问路径在建库时</text>
+  <text x="464" y="569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">  焊死为父子指针；若想按“发行年份=1993”反查，</text>
+  <text x="464" y="588" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">  无预埋链条就只能退化为全库遍历。</text>
+  <text x="464" y="614" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">• 桎梏 2（多对多关系噩梦）：一张专辑由两位歌手</text>
+  <text x="464" y="633" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">  合作时，IMS 层次树必须复制两份专辑或建虚拟指针。</text>
+  <text x="464" y="659" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#B45309" font-weight="700">• 桎梏 3（人工充当优化器）：程序员每写一条查询</text>
+  <text x="464" y="678" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#B45309" font-weight="700">  都要亲自设计指针跳转算法，维护成本极高。</text>
+  <text x="464" y="704" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#64748B">→ 催生 1970 年 Ted Codd 关系模型革命（详见 P002）</text>
+
+  <!-- ==================== COLUMN 3: RELATIONAL DBMS ==================== -->
+  <rect x="836" y="98" width="380" height="638" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+  <rect x="836" y="98" width="380" height="46" rx="12" fill="#ECFDF5"/>
+  <rect x="836" y="132" width="380" height="12" fill="#ECFDF5"/>
+  <line x1="836" y1="144" x2="1216" y2="144" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="1026" y="127" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#065F46">
+    ③ 关系型 DBMS（声明式抽象 + 数据独立性）
+  </text>
+
+  <!-- Declarative SQL Layer -->
+  <rect x="856" y="158" width="340" height="84" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="1026" y="180" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#1E40AF">
+    逻辑层 · 声明式查询（只说 What，不管 How）
+  </text>
+  <text x="870" y="202" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1D4ED8">SELECT AVG(year) FROM albums</text>
+  <text x="870" y="220" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#1D4ED8">WHERE artist_id = 1; -- 零物理位置依赖</text>
+  <text x="870" y="236" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#2563EB">+ PK / FK / STRICT 类型约束由内核强制守卫</text>
+
+  <!-- Physical Data Independence Shield -->
+  <rect x="850" y="256" width="352" height="32" rx="16" fill="#059669"/>
+  <text x="1026" y="277" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">
+    ★ 物理数据独立性屏障（Physical Data Independence）
+  </text>
+
+  <!-- DBMS Internals Box (CMU 15-445 Scope!) -->
+  <rect x="856" y="302" width="340" height="418" rx="10" fill="#F0FDF4" stroke="#10B981" stroke-width="1.8"/>
+  <text x="1026" y="326" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="700" fill="#064E3B">
+    DBMS 内核引擎（CMU 15-445 / BusTub 核心疆域）
+  </text>
+
+  <rect x="872" y="340" width="308" height="74" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.2"/>
+  <text x="884" y="361" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#065F46">1. 查询优化器与执行引擎 (CBO &amp; Executor)</text>
+  <text x="884" y="381" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">利用关系代数等价变换 + 基数统计（如 HLL）</text>
+  <text x="884" y="399" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">自动在 SeqScan 与 B+ 树索引间挑选最低代价计划。</text>
+
+  <rect x="872" y="426" width="308" height="74" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.2"/>
+  <text x="884" y="447" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#065F46">2. 索引与访问方法 (B+Tree / Hash / Vector)</text>
+  <text x="884" y="467" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">CREATE INDEX 后查询跃升至 O(log_B N)（3.64 μs），</text>
+  <text x="884" y="485" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#047857" font-weight="700">且上层业务 SQL 代码无需修改哪怕一个字符！</text>
+
+  <rect x="872" y="512" width="308" height="74" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.2"/>
+  <text x="884" y="533" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#065F46">3. 并发控制与崩溃恢复 (2PL / MVCC / ARIES)</text>
+  <text x="884" y="553" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">通过锁/多版本隔离与 WAL 预写日志保障 ACID：</text>
+  <text x="884" y="571" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#047857" font-weight="700">10 线程 500 次并发累加精确等于 500，断电可恢复。</text>
+
+  <rect x="872" y="598" width="308" height="106" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.2"/>
+  <text x="884" y="619" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#065F46">4. 缓冲池与页式存储 (Buffer Pool &amp; Pages)</text>
+  <text x="884" y="639" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">接管内存驻留（LRU-K）与 Slotted Pages / 列存压缩；</text>
+  <text x="884" y="657" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#334155">ALTER TABLE 新增 genre 列后，旧查询按列名映射，</text>
+  <text x="884" y="675" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#047857" font-weight="700">彻底消灭位置错位静默算错灾难（输出准确 1994.0）。</text>
+  <text x="884" y="695" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#64748B">→ 这正是本课程花整学期用 C++17 造内核的原因</text>
+</svg>

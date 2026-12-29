@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740">
+  <defs>
+    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrBlue4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="740" fill="#f8fafc" rx="12"/>
+  <text x="600" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="21" font-weight="700" fill="#0f172a">
+    WITH RECURSIVE 递归 CTE 双缓冲工作表（Working Table）逐轮迭代不动点收敛状态机
+  </text>
+  <text x="600" y="63" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" fill="#475569">
+    延伸推导示意（SQL:1999 标准半朴素求值 Semi-Naive Evaluation 引擎模型 · 以 CMU 课程菱形先修图 15-799 先修链 SQLite 实测为例）
+  </text>
+
+  <!-- Top Left: Engine State Machine Flowchart -->
+  <rect x="28" y="84" width="730" height="275" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="84" width="730" height="36" rx="10" fill="#1e293b"/>
+  <text x="393" y="108" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">
+    数据库内核递归求值状态机（注意：递归成员每轮只读上一轮增量 Working Table，绝非重扫全量 Result！）
+  </text>
+
+  <!-- Anchor Box -->
+  <rect x="48" y="142" width="165" height="72" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="165" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">① 基础锚点成员 Q₀</text>
+  <text x="130" y="185" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.5" fill="#1e3a8a">WHERE cid = '15-799'</text>
+  <text x="130" y="203" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#475569">仅在第 0 轮执行一次</text>
+
+  <line x1="213" y1="178" x2="245" y2="178" stroke="#334155" stroke-width="1.8" marker-end="url(#arr4)"/>
+
+  <!-- Working Table W_i -->
+  <rect x="250" y="136" width="175" height="84" rx="7" fill="#fef9c3" stroke="#eab308" stroke-width="1.8"/>
+  <text x="337" y="159" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#854d0e">② 工作表 Wᵢ（增量缓冲）</text>
+  <text x="337" y="179" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#713f12">初始化 W₀ = Q₀</text>
+  <text x="337" y="197" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#a16207">判停条件：Wᵢ == ∅ ?</text>
+  <text x="337" y="212" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" fill="#713f12">非空则继续，为空则收敛停机</text>
+
+  <line x1="425" y1="178" x2="462" y2="178" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrBlue4)"/>
+  <text x="443" y="170" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">非空</text>
+
+  <!-- Recursive Member -->
+  <rect x="467" y="136" width="270" height="84" rx="7" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="602" y="159" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#6b21a8">③ 递归成员 Q_rec(Wᵢ)</text>
+  <text x="602" y="180" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#581c87">Wᵢ ⋈ prereq (ON Wᵢ.req = p.cid)</text>
+  <text x="602" y="199" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#6b21a8">算出本轮新发现元组 W′ = Wᵢ₊₁</text>
+  <text x="602" y="214" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" fill="#7e22ce">（若为 UNION 则剔除已在 R 中的旧行）</text>
+
+  <!-- Feedback Loop & Result Table -->
+  <rect x="250" y="264" width="250" height="74" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="375" y="287" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#15803d">④ 累积结果表 Result Table R</text>
+  <text x="375" y="307" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#166534">R ← R ∪ Wᵢ₊₁（追加本轮新增行）</text>
+  <text x="375" y="326" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#14532d">Wᵢ == ∅ 时将 R 交付外层主查询 SELECT</text>
+
+  <!-- Arrows connecting W_i -> Result and Q_rec -> W_i & Result -->
+  <path d="M 650 220 L 650 301 L 505 301" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <path d="M 560 220 L 560 246 L 337 246 L 337 224" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrBlue4)"/>
+  <text x="352" y="240" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">指针覆写：Wᵢ ← Wᵢ₊₁ 进入下一轮</text>
+  <path d="M 130 214 L 130 301 L 245 301" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr4)"/>
+  <text x="140" y="292" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" fill="#475569">初始化 R₀ = W₀</text>
+
+  <!-- Top Right: Prerequisite Diamond DAG + Optional Dirty Cycle -->
+  <rect x="776" y="84" width="396" height="275" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="776" y="84" width="396" height="36" rx="10" fill="#334155"/>
+  <text x="974" y="108" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">
+    示例课程先修有向图（菱形汇聚 + 脏数据环）
+  </text>
+
+  <!-- Graph nodes -->
+  <rect x="920" y="135" width="108" height="34" rx="17" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="974" y="157" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" font-weight="700" fill="#1e40af">15-799 (起点)</text>
+
+  <rect x="815" y="196" width="100" height="32" rx="16" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="865" y="217" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="700" fill="#854d0e">15-721</text>
+
+  <rect x="1033" y="196" width="100" height="32" rx="16" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="1083" y="217" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="700" fill="#854d0e">15-826</text>
+
+  <rect x="924" y="254" width="100" height="32" rx="16" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="974" y="275" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="700" fill="#6b21a8">15-445</text>
+
+  <rect x="924" y="312" width="100" height="32" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="974" y="333" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="700" fill="#15803d">15-213</text>
+
+  <!-- Graph edges -->
+  <line x1="944" y1="169" x2="885" y2="194" stroke="#334155" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <line x1="1004" y1="169" x2="1063" y2="194" stroke="#334155" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <line x1="885" y1="228" x2="948" y2="252" stroke="#334155" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <line x1="1063" y1="228" x2="1000" y2="252" stroke="#334155" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <line x1="974" y1="286" x2="974" y2="309" stroke="#334155" stroke-width="1.6" marker-end="url(#arr4)"/>
+
+  <!-- Optional dirty cycle edge -->
+  <path d="M 924 328 C 790 328, 785 212, 812 212" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr4)"/>
+  <text x="802" y="294" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">异常环边（测试防死循环）</text>
+  <text x="1038" y="304" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" fill="#475569">菱形汇聚：两条路径均通向</text>
+  <text x="1038" y="320" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.5" fill="#475569">15-445 与 15-213</text>
+
+  <!-- Bottom Half: Round-by-Round Iteration Trace Table (DAG under UNION ALL vs UNION) -->
+  <rect x="28" y="376" width="1144" height="340" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="376" width="1144" height="36" rx="10" fill="#0f172a"/>
+  <text x="600" y="400" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">
+    逐轮迭代状态追踪表（无环菱形图上 UNION ALL 路径展开 vs 有环图上防死循环机制对比）
+  </text>
+
+  <!-- Table Header -->
+  <rect x="44" y="424" width="1112" height="32" rx="5" fill="#f1f5f9"/>
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1e293b">
+    <text x="58" y="445">迭代轮次</text>
+    <text x="180" y="445">当前工作表 Wᵢ（仅含上一轮新增行，参与本轮 JOIN）</text>
+    <text x="575" y="445">累积结果表 Result Table R（UNION ALL 保留全部路径）</text>
+    <text x="955" y="445">若改用 UNION（集合去重）</text>
+  </g>
+  <line x1="44" y1="456" x2="1156" y2="456" stroke="#94a3b8"/>
+
+  <!-- Round 0 -->
+  <g font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">
+    <text x="58" y="480" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-weight="700" fill="#1d4ed8">Round 0 (锚点)</text>
+    <text x="180" y="480">W₀ = { (15-721, d=1), (15-826, d=1) }  [2 行]</text>
+    <text x="575" y="480">R₀ = { 15-721(d=1), 15-826(d=1) }  [共 2 行]</text>
+    <text x="955" y="480" fill="#0f766e">{ 15-721, 15-826 }</text>
+    <line x1="44" y1="492" x2="1156" y2="492" stroke="#e2e8f0"/>
+
+    <!-- Round 1 -->
+    <text x="58" y="516" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-weight="700" fill="#6b21a8">Round 1 (JOIN)</text>
+    <text x="180" y="516">W₁ = { (15-445, d=2), (15-445, d=2) }  [菱形汇合 2 行!]</text>
+    <text x="575" y="516">R₁ = R₀ + 两份 15-445（分别经由 721 与 826）[共 4 行]</text>
+    <text x="955" y="516" fill="#0f766e">合并为单行 { 15-445 }!</text>
+    <line x1="44" y1="528" x2="1156" y2="528" stroke="#e2e8f0"/>
+
+    <!-- Round 2 -->
+    <text x="58" y="552" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-weight="700" fill="#6b21a8">Round 2 (JOIN)</text>
+    <text x="180" y="552">W₂ = { (15-213, d=3), (15-213, d=3) }  [2 行分别衍生]</text>
+    <text x="575" y="552">R₂ = R₁ + 两份 15-213（完整保留 2 条先修路径）[共 6 行]</text>
+    <text x="955" y="552" fill="#0f766e">仅扩展 1 次得 { 15-213 }</text>
+    <line x1="44" y1="564" x2="1156" y2="564" stroke="#e2e8f0"/>
+
+    <!-- Round 3 -->
+    <text x="58" y="588" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-weight="700" fill="#15803d">Round 3 (收敛)</text>
+    <text x="180" y="588" font-weight="700" fill="#15803d">W₃ = ∅（15-213 无先修课，JOIN 产出 0 行 → 停机！）</text>
+    <text x="575" y="588" font-weight="700" fill="#15803d">输出最终 R₂（共 6 条路径记录，SQLite 实测完全一致）</text>
+    <text x="955" y="588" font-weight="700" fill="#15803d">输出 4 门唯一先修课并停机</text>
+  </g>
+
+  <!-- Cycle Protection Summary Footer -->
+  <rect x="44" y="608" width="1112" height="92" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="60" y="630" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#c2410c">生产环境防死循环三重保险（当存在异常环边 15-213 → 15-721 时）：</text>
+  <text x="60" y="652" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7c2d12">1. 纯节点可达性查询（不含递增列 depth/path）：直接用 UNION 替代 UNION ALL，已见节点无法再次进入 Wᵢ₊₁，天然在有限步内到达集合不动点收敛；</text>
+  <text x="60" y="673" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7c2d12">2. 需携带层级 depth 或完整路径 path 时（每轮产生新元组，UNION 去重失效！）：必须维护 visited_path 并在 WHERE 中校验新节点未访问（或用 PG 14+ / SQL:2023 的 CYCLE 子句）；</text>
+  <text x="60" y="692" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#7c2d12">3. 兜底硬熔断（Circuit Breaker）：在递归成员内永远加上 WHERE depth &lt; MAX_DEPTH（如 32 层），防止脏数据打满临时表磁盘或连接超时。</text>
+</svg>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrGrn2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f8fafc" rx="12"/>
+  <text x="600" y="38" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="21" font-weight="700" fill="#0f172a">
+    SQL 三值逻辑（3VL）致命面试坑：NOT IN 遇 NULL 全表归零 vs NOT EXISTS 安全消解机制
+  </text>
+  <text x="600" y="63" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" fill="#475569">
+    补充推导示意（基于课堂 student 表检验 Bieber sid=53688 是否未出现在含脏数据 NULL 的选课子表 enrolled_with_null = {53666, 53655, NULL}）
+  </text>
+
+  <!-- Top Half: NOT IN Disaster -->
+  <rect x="28" y="84" width="835" height="295" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="28" y="84" width="835" height="38" rx="10" fill="#dc2626"/>
+  <text x="445" y="109" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+    ❌ 错误写法：WHERE s.sid NOT IN (SELECT sid FROM enrolled_with_null)  →  全表返回 0 行！
+  </text>
+
+  <!-- Step boxes inside NOT IN -->
+  <rect x="46" y="138" width="230" height="90" rx="7" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="161" y="160" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. 外层候选行输入</text>
+  <text x="161" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#1e40af">Bieber: s.sid = 53688</text>
+  <text x="161" y="206" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#475569">直觉期望：53688 不在集合内，</text>
+  <text x="161" y="221" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#475569">理应命中并输出 Bieber！</text>
+
+  <line x1="276" y1="183" x2="305" y2="183" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed2)"/>
+
+  <rect x="310" y="134" width="295" height="104" rx="7" fill="#fef2f2" stroke="#f87171"/>
+  <text x="457" y="155" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#991b1b">2. 等价逻辑展开（= &lt;&gt; ALL (...)）</text>
+  <text x="325" y="177" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#166534">  (53688 &lt;&gt; 53666)  →  TRUE</text>
+  <text x="325" y="198" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#166534">AND (53688 &lt;&gt; 53655)  →  TRUE</text>
+  <text x="325" y="219" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="700" fill="#dc2626">AND (53688 &lt;&gt; NULL)   →  UNKNOWN !</text>
+
+  <line x1="605" y1="183" x2="634" y2="183" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed2)"/>
+
+  <rect x="639" y="138" width="206" height="96" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="742" y="160" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#991b1b">3. 合取传染与 WHERE 丢弃</text>
+  <text x="742" y="183" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="700" fill="#b91c1c">T ∧ T ∧ UNKNOWN = UNKNOWN</text>
+  <text x="742" y="205" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">WHERE 仅放行 TRUE，</text>
+  <text x="742" y="222" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#991b1b">Bieber 被静默吞掉（0 行）！</text>
+
+  <!-- Formula explanation bar inside NOT IN -->
+  <rect x="46" y="252" width="799" height="112" rx="7" fill="#fff5f5" stroke="#fecaca"/>
+  <text x="62" y="275" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#991b1b">为什么连一行真值都逃不出去？（德摩根定律展开证明）：</text>
+  <text x="62" y="299" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#7f1d1d">x NOT IN (v1, v2, NULL)  ≡  NOT (x = v1 OR x = v2 OR x = NULL)  ≡  (x &lt;&gt; v1) AND (x &lt;&gt; v2) AND (x &lt;&gt; NULL)</text>
+  <text x="62" y="324" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.8" fill="#7f1d1d">• 若外层行 x 在列表里（如 Kanye=53666）：第一项 (53666 &lt;&gt; 53666) 为 FALSE，而在 3VL 中 FALSE AND UNKNOWN = FALSE（不输出）；</text>
+  <text x="62" y="346" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.6" font-weight="700" fill="#b91c1c">• 若 x 不在列表里（如 Bieber=53688）：前两项为 TRUE，末项与 NULL 比较得 UNKNOWN，TRUE AND UNKNOWN = UNKNOWN（不输出）！</text>
+
+  <!-- Right Sidebar: 3VL Truth Table Reference -->
+  <rect x="882" y="84" width="290" height="610" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="882" y="84" width="290" height="38" rx="10" fill="#1e293b"/>
+  <text x="1027" y="109" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">
+    SQL 三值逻辑（3VL）速查真值表
+  </text>
+
+  <text x="900" y="146" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">1. 任何标量比较遇 NULL 均得 UNKNOWN：</text>
+  <rect x="900" y="156" width="254" height="68" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="912" y="176" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">53688 = NULL    →  UNKNOWN</text>
+  <text x="912" y="195" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">53688 &lt;&gt; NULL   →  UNKNOWN</text>
+  <text x="912" y="214" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="10.4" fill="#334155">NULL = NULL  → UNKNOWN (须用 IS NULL)</text>
+
+  <text x="900" y="250" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">2. 逻辑与（AND）吸收律与传染律：</text>
+  <rect x="900" y="260" width="254" height="90" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="912" y="281" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#166534">TRUE    AND TRUE    = TRUE</text>
+  <text x="912" y="301" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="700" fill="#dc2626">TRUE    AND UNKNOWN = UNKNOWN (传染!)</text>
+  <text x="912" y="321" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#0369a1">FALSE   AND UNKNOWN = FALSE   (短路!)</text>
+  <text x="912" y="341" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#64748b">UNKNOWN AND UNKNOWN = UNKNOWN</text>
+
+  <text x="900" y="376" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">3. 逻辑或（OR）与逻辑非（NOT）：</text>
+  <rect x="900" y="386" width="254" height="90" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="912" y="407" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#166534">TRUE    OR  UNKNOWN = TRUE  (IN 可工作!)</text>
+  <text x="912" y="427" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#dc2626">FALSE   OR  UNKNOWN = UNKNOWN</text>
+  <text x="912" y="447" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="700" fill="#dc2626">NOT (UNKNOWN)       = UNKNOWN (翻不出 T!)</text>
+  <text x="912" y="467" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#475569">↑ IN 用 OR 连接，故 IN 遇 NULL 仅漏 NULL</text>
+
+  <text x="900" y="502" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#15803d">4. EXISTS 的「二值坍缩防火墙」：</text>
+  <rect x="900" y="512" width="254" height="164" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="912" y="534" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#14532d">EXISTS(...) 只检查子查询返回的</text>
+  <text x="912" y="553" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">「物理行数是否 ≥ 1」：</text>
+  <text x="912" y="576" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#166534">• 行数 ≥ 1 → 严格返回 TRUE</text>
+  <text x="912" y="595" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11" fill="#166534">• 行数 = 0 → 严格返回 FALSE</text>
+  <text x="912" y="616" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">绝不返回 UNKNOWN！</text>
+  <text x="912" y="638" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#14532d">因此外层取反 NOT EXISTS 永远是干净</text>
+  <text x="912" y="656" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11" fill="#14532d">的二值布尔翻转（NOT FALSE = TRUE）。</text>
+
+  <!-- Bottom Half: NOT EXISTS Safe Solution -->
+  <rect x="28" y="399" width="835" height="295" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <rect x="28" y="399" width="835" height="38" rx="10" fill="#16a34a"/>
+  <text x="445" y="424" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+    ✅ 工业级安全写法：WHERE NOT EXISTS (SELECT 1 FROM enrolled_with_null en WHERE en.sid = s.sid)
+  </text>
+
+  <rect x="46" y="454" width="230" height="96" rx="7" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="161" y="476" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. 外层绑定参数传入</text>
+  <text x="161" y="500" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12.5" fill="#1e40af">Bieber: s.sid = 53688</text>
+  <text x="161" y="523" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="11.5" fill="#475569">关联谓词逐行扫描子表：</text>
+  <text x="161" y="539" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#334155">WHERE en.sid = 53688</text>
+
+  <line x1="276" y1="502" x2="305" y2="502" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGrn2)"/>
+
+  <rect x="310" y="450" width="295" height="106" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="457" y="471" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#16653d">2. 内层 WHERE 提前吸收并滤除 UNKNOWN</text>
+  <text x="323" y="493" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#475569">53666 = 53688 → FALSE   (内层丢弃)</text>
+  <text x="323" y="514" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" fill="#475569">53655 = 53688 → FALSE   (内层丢弃)</text>
+  <text x="323" y="535" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="11.5" font-weight="700" fill="#15803d">NULL  = 53688 → UNKNOWN (内层直接丢弃!)</text>
+
+  <line x1="605" y1="502" x2="634" y2="502" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGrn2)"/>
+
+  <rect x="639" y="454" width="206" height="98" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="742" y="476" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#14532d">3. 空集转二值 FALSE 再取反</text>
+  <text x="742" y="499" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" fill="#166534">子查询结果 = ∅ (0 行)</text>
+  <text x="742" y="519" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace" font-size="12" font-weight="700" fill="#15803d">EXISTS(∅) = FALSE</text>
+  <text x="742" y="540" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#14532d">NOT FALSE = TRUE → 输出 Bieber!</text>
+
+  <rect x="46" y="570" width="799" height="106" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="62" y="594" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">工程黄金铁律（反半连接 Anti-Join 规范）：</text>
+  <text x="62" y="618" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.8" fill="#334155">1. 凡表达「在子表中不存在的记录」（如未选课学生、零学生空课 Slide 37、未下单用户），一律首选 NOT EXISTS（编译为 Hash Anti-Join）；</text>
+  <text x="62" y="641" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="10.8" fill="#334155">2. 若被迫维护遗留的 NOT IN 子查询，必须确认子查询列具有严格的 NOT NULL 约束，或在子查询内显式追加 WHERE sid IS NOT NULL 防御脏值。</text>
+  <text x="62" y="663" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12" fill="#475569">3. 本机 SQLite 实测核验：查询 12b（NOT IN）返回空集 `[]`，查询 12c（NOT EXISTS）精确返回 `[(53688, 'Bieber')]`。</text>
+</svg>
