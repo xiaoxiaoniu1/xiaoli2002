@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <style>
+      .title { font: 700 22px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 13px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #475569; }
+      .card-title { font: 700 16px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #0F172A; }
+      .sec-label { font: 700 14px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #1E293B; }
+      .body { font: 400 13px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #1E293B; }
+      .body-bold { font: 700 13px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #0F172A; }
+      .small { font: 400 12px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #475569; }
+      .small-bold { font: 700 12px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #0F172A; }
+      .mono { font: 500 12px 'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace; fill: #0F172A; }
+      .mono-sm { font: 500 11px 'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace; fill: #1E293B; }
+      .badge-txt { font: 700 12px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <pattern id="hatch-pad" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#FEE2E2"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#FCA5A5" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="750" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="30" y="38" class="title">元组 64 位字对齐列重排（48B → 32B）与数值编码对比（补充示意）</text>
+<text x="30" y="58" class="subtitle">上半部分复现 Python 字节对齐实测（6 列载荷 24B + 8B Header）；下半部分对比 IEEE-754 浮点舍入与 Base-10000 定点数</text>
+  <rect x="30" y="76" width="1140" height="318" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="30" y="76" width="1140" height="32" rx="10" fill="#EFF6FF"/>
+  <rect x="30" y="98" width="1140" height="10" fill="#EFF6FF"/>
+  <line x1="30" y1="108" x2="1170" y2="108" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="48" y="98" class="sec-label" fill="#1D4ED8">一、64 位字（8 字节）自然对齐对比：列顺序如何决定 Padding 浪费与页内行数</text>
+<text x="48" y="132" class="body-bold" fill="#B91C1C">A. 声明顺序（Naive = 48 字节：24B 载荷 + 8B Header + 16B Padding ｜ 4KB 页装 77 行）</text><text x="160.0" y="148" text-anchor="middle" class="mono-sm" fill="#64748B">Word 0 [0..7]</text><text x="336.0" y="148" text-anchor="middle" class="mono-sm" fill="#64748B">Word 1 [8..15]</text><text x="512.0" y="148" text-anchor="middle" class="mono-sm" fill="#64748B">Word 2 [16..23]</text><text x="688.0" y="148" text-anchor="middle" class="mono-sm" fill="#64748B">Word 3 [24..31]</text><text x="864.0" y="148" text-anchor="middle" class="mono-sm" fill="#64748B">Word 4 [32..39]</text><text x="1040.0" y="148" text-anchor="middle" class="mono-sm" fill="#64748B">Word 5 [40..47]</text><rect x="72.0" y="152" width="154.0" height="52" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/><text x="149.0" y="183" text-anchor="middle" class="mono-sm">Meta (7B)</text><rect x="226.0" y="152" width="22.0" height="52" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.3"/><text x="237.0" y="183" text-anchor="middle" class="mono-sm">N</text><rect x="248.0" y="152" width="22.0" height="52" fill="#D1FAE5" stroke="#059669" stroke-width="1.3"/><text x="259.0" y="183" text-anchor="middle" class="mono-sm">a</text><rect x="270.0" y="152" width="154.0" height="52" fill="url(#hatch-pad)" stroke="#EF4444" stroke-width="1.3"/><text x="347.0" y="183" text-anchor="middle" class="mono-sm">PAD (7B)</text><rect x="424.0" y="152" width="176.0" height="52" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/><text x="512.0" y="183" text-anchor="middle" class="mono-sm">amount_cents (8B)</text><rect x="600.0" y="152" width="44.0" height="52" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.3"/><text x="622.0" y="183" text-anchor="middle" class="mono-sm">st</text><rect x="644.0" y="152" width="132.0" height="52" fill="url(#hatch-pad)" stroke="#EF4444" stroke-width="1.3"/><text x="710.0" y="183" text-anchor="middle" class="mono-sm">PAD (6B)</text><rect x="776.0" y="152" width="176.0" height="52" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/><text x="864.0" y="183" text-anchor="middle" class="mono-sm">created_ts (8B, NULL留空)</text><rect x="952.0" y="152" width="22.0" height="52" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/><text x="963.0" y="183" text-anchor="middle" class="mono-sm">r</text><rect x="974.0" y="152" width="66.0" height="52" fill="url(#hatch-pad)" stroke="#EF4444" stroke-width="1.3"/><text x="1007.0" y="183" text-anchor="middle" class="mono-sm">PAD</text><rect x="1040.0" y="152" width="88.0" height="52" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.3"/><text x="1084.0" y="183" text-anchor="middle" class="mono-sm">acct_id (4B)</text><line x1="72.0" y1="150" x2="72.0" y2="206" stroke="#0F172A" stroke-width="1.8"/><line x1="248.0" y1="150" x2="248.0" y2="206" stroke="#0F172A" stroke-width="1.8"/><line x1="424.0" y1="150" x2="424.0" y2="206" stroke="#0F172A" stroke-width="1.8"/><line x1="600.0" y1="150" x2="600.0" y2="206" stroke="#0F172A" stroke-width="1.8"/><line x1="776.0" y1="150" x2="776.0" y2="206" stroke="#0F172A" stroke-width="1.8"/><line x1="952.0" y1="150" x2="952.0" y2="206" stroke="#0F172A" stroke-width="1.8"/><line x1="1128.0" y1="150" x2="1128.0" y2="206" stroke="#0F172A" stroke-width="1.8"/><text x="72" y="224" class="small">缩写说明：N = 1B NULL 位图（0x08） ｜ a = is_active (1B) ｜ st = status_code (2B) ｜ r = retry_count (1B) ｜ 斜线区 = 字节对齐填充（共 16B）</text><text x="48" y="258" class="body-bold" fill="#047857">B. 按对齐降序重排（Reordered = 32 字节：24B 载荷 + 8B Header + 0B Padding ｜ 4KB 页装 112 行，+45.5%）</text><text x="160.0" y="278" text-anchor="middle" class="mono-sm" fill="#64748B">Word 0 [0..7]</text><text x="336.0" y="278" text-anchor="middle" class="mono-sm" fill="#64748B">Word 1 [8..15]</text><text x="512.0" y="278" text-anchor="middle" class="mono-sm" fill="#64748B">Word 2 [16..23]</text><text x="688.0" y="278" text-anchor="middle" class="mono-sm" fill="#64748B">Word 3 [24..31]</text><rect x="72.0" y="282" width="154.0" height="52" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/><text x="149.0" y="313" text-anchor="middle" class="mono-sm">Meta (7B)</text><rect x="226.0" y="282" width="22.0" height="52" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.3"/><text x="237.0" y="313" text-anchor="middle" class="mono-sm">N</text><rect x="248.0" y="282" width="176.0" height="52" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/><text x="336.0" y="313" text-anchor="middle" class="mono-sm">amount_cents (8B)</text><rect x="424.0" y="282" width="176.0" height="52" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/><text x="512.0" y="313" text-anchor="middle" class="mono-sm">created_ts (8B, NULL留空)</text><rect x="600.0" y="282" width="88.0" height="52" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.3"/><text x="644.0" y="313" text-anchor="middle" class="mono-sm">acct_id (4B)</text><rect x="688.0" y="282" width="44.0" height="52" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.3"/><text x="710.0" y="313" text-anchor="middle" class="mono-sm">st</text><rect x="732.0" y="282" width="22.0" height="52" fill="#D1FAE5" stroke="#059669" stroke-width="1.3"/><text x="743.0" y="313" text-anchor="middle" class="mono-sm">a</text><rect x="754.0" y="282" width="22.0" height="52" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/><text x="765.0" y="313" text-anchor="middle" class="mono-sm">r</text><line x1="72.0" y1="280" x2="72.0" y2="336" stroke="#0F172A" stroke-width="1.8"/><line x1="248.0" y1="280" x2="248.0" y2="336" stroke="#0F172A" stroke-width="1.8"/><line x1="424.0" y1="280" x2="424.0" y2="336" stroke="#0F172A" stroke-width="1.8"/><line x1="600.0" y1="280" x2="600.0" y2="336" stroke="#0F172A" stroke-width="1.8"/><line x1="776.0" y1="280" x2="776.0" y2="336" stroke="#0F172A" stroke-width="1.8"/>
+  <rect x="784.0" y="282" width="344.0" height="52" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="956.0" y="305" text-anchor="middle" class="body-bold" fill="#047857">彻底消除 16B Padding 浪费！</text>
+  <text x="956.0" y="324" text-anchor="middle" class="small" fill="#065F46">元组体积缩小 33.3%，每页多存 35 行</text>
+  <text x="72" y="356" class="small">注：NULL 位图（0x02）标记第 2 列 created_ts 为 NULL，但元组体中仍为其保留 8B 定长槽位，以支持原地 UPDATE 与固定偏移寻址。</text>
+  <text x="72" y="376" class="small">依赖关系：数据独立性允许物理存储按对齐降序重排，逻辑查询 SELECT * 时再由 System Catalog 按声明顺序投影返回。</text>
+
+  <!-- Left Card: IEEE-754 -->
+  <rect x="30" y="414" width="555" height="316" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+  <rect x="30" y="414" width="555" height="34" rx="10" fill="#FEF2F2"/>
+  <rect x="30" y="438" width="555" height="10" fill="#FEF2F2"/>
+  <line x1="30" y1="448" x2="585" y2="448" stroke="#FECACA" stroke-width="1"/>
+  <text x="48" y="437" class="card-title" fill="#991B1B">二、IEEE-754 二进制浮点（FLOAT / DOUBLE）</text>
+
+  <!-- 64-bit bar -->
+  <text x="48" y="474" class="small-bold">64 位双精度布局（binary64）：十进制 0.1 = 0.0001100110011...₂ 无限循环</text>
+  <rect x="48" y="486" width="56" height="40" rx="4" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="76" y="504" text-anchor="middle" class="mono-sm" fill="#991B1B">符号</text>
+  <text x="76" y="519" text-anchor="middle" class="mono-sm">1b</text>
+
+  <rect x="108" y="486" width="132" height="40" rx="4" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="174" y="504" text-anchor="middle" class="mono-sm" fill="#9A3412">指数 Exponent</text>
+  <text x="174" y="519" text-anchor="middle" class="mono-sm">11 bits</text>
+
+  <rect x="244" y="486" width="322" height="40" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="405" y="504" text-anchor="middle" class="mono-sm" fill="#1E40AF">尾数 Mantissa（截断近似十进制小数）</text>
+  <text x="405" y="519" text-anchor="middle" class="mono-sm">52 bits</text>
+
+  <!-- Concrete Drift Box -->
+  <rect x="48" y="542" width="518" height="122" rx="8" fill="#FFF5F5" stroke="#FECACA"/>
+  <text x="62" y="564" class="mono-sm" fill="#0F172A">0.1 + 0.2 = 0.30000000000000004441</text>
+  <text x="62" y="582" class="mono-sm" fill="#DC2626">            hex: 0x3fd3333333333334</text>
+  <text x="62" y="604" class="mono-sm" fill="#0F172A">字面量 0.3 = 0.29999999999999998890</text>
+  <text x="62" y="622" class="mono-sm" fill="#1D4ED8">            hex: 0x3fd3333333333333（末位差 1 ULP）</text>
+  <text x="62" y="648" class="small-bold" fill="#991B1B">32 位 FLOAT 账本累加 10,000 × $19.99 = $199,885.31（误差 -$14.69）</text>
+
+  <text x="48" y="688" class="body-bold" fill="#047857">优势：CPU 硬件 FPU 单指令执行，吞吐极高</text>
+  <text x="48" y="710" class="small">适用：科学计算、传感器读数、机器学习特征；严禁用于金融账目</text>
+
+  <!-- Right Card: PostgreSQL Base-10000 NUMERIC -->
+  <rect x="615" y="414" width="555" height="316" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+  <rect x="615" y="414" width="555" height="34" rx="10" fill="#ECFDF5"/>
+  <rect x="615" y="438" width="555" height="10" fill="#ECFDF5"/>
+  <line x1="615" y1="448" x2="1170" y2="448" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="633" y="437" class="card-title" fill="#065F46">三、定点数 NUMERIC / DECIMAL（PostgreSQL Base-10000）</text>
+
+  <text x="633" y="474" class="small-bold">软件结构体（NumericVar）：元数据头 + 万进制 int16 数字数组</text>
+  <!-- Struct Boxes -->
+  <rect x="633" y="486" width="96" height="40" rx="4" fill="#F1F5F9" stroke="#64748B"/>
+  <text x="681" y="503" text-anchor="middle" class="mono-sm">ndigits</text>
+  <text x="681" y="519" text-anchor="middle" class="mono-sm" fill="#1D4ED8">2</text>
+
+  <rect x="735" y="486" width="96" height="40" rx="4" fill="#F1F5F9" stroke="#64748B"/>
+  <text x="783" y="503" text-anchor="middle" class="mono-sm">weight</text>
+  <text x="783" y="519" text-anchor="middle" class="mono-sm" fill="#1D4ED8">1</text>
+
+  <rect x="837" y="486" width="84" height="40" rx="4" fill="#F1F5F9" stroke="#64748B"/>
+  <text x="879" y="503" text-anchor="middle" class="mono-sm">dscale</text>
+  <text x="879" y="519" text-anchor="middle" class="mono-sm" fill="#1D4ED8">2</text>
+
+  <rect x="927" y="486" width="76" height="40" rx="4" fill="#F1F5F9" stroke="#64748B"/>
+  <text x="965" y="503" text-anchor="middle" class="mono-sm">sign</text>
+  <text x="965" y="519" text-anchor="middle" class="mono-sm" fill="#047857">POS(+)</text>
+
+  <rect x="1009" y="486" width="142" height="40" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+  <text x="1080" y="503" text-anchor="middle" class="mono-sm" fill="#065F46">digits[] (Base 10⁴)</text>
+  <text x="1080" y="519" text-anchor="middle" class="mono-sm" fill="#065F46">[1999, 0]</text>
+
+  <!-- Exact Calc Box -->
+  <rect x="633" y="542" width="518" height="122" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="647" y="566" class="body-bold" fill="#065F46">精确还原 $199,900.00（10,000 笔 × $19.99）：</text>
+  <text x="647" y="592" class="mono" fill="#0F172A">Value = (1999 × 10000¹ + 0 × 10000⁰) / 10²</text>
+  <text x="647" y="614" class="mono" fill="#047857">      = 199,900.00（零舍入误差）</text>
+  <text x="647" y="646" class="mono-sm" fill="#065F46">NUMERIC(10,2): 0.10 + 0.20 == 0.30 → Exact True</text>
+
+  <text x="633" y="688" class="body-bold" fill="#B45309">代价：无原生通用 CPU 指令，加减乘除须靠软件多分支循环实现</text>
+  <text x="633" y="710" class="small">适用：货币、财务结算、税率等零误差场景（变长存储且算力开销显著高于 FLOAT）</text>
+</svg>

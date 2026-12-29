@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <defs>
+    <style>
+      .title { font: 700 22px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 13px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #475569; }
+      .card-title { font: 700 16px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #0F172A; }
+      .sec-label { font: 700 14px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #1E293B; }
+      .body { font: 400 13px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #1E293B; }
+      .body-bold { font: 700 13px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #0F172A; }
+      .small { font: 400 12px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #475569; }
+      .small-bold { font: 700 12px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #0F172A; }
+      .mono { font: 500 12px 'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace; fill: #0F172A; }
+      .mono-sm { font: 500 11px 'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace; fill: #1E293B; }
+      .badge-txt { font: 700 12px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <pattern id="hatch-pad" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#FEE2E2"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#FCA5A5" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="680" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="30" y="38" class="title">LSM Compaction 策略对比与 RUM 三大放大权衡（补充示意）</text>
+<text x="30" y="58" class="subtitle">没有免费的午餐（No Free Lunch）：在写放大（WA）、读放大（RA）与空间放大（SA）三者间只能取二舍一</text>
+  <rect x="30" y="76" width="555" height="328" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="30" y="76" width="555" height="34" rx="10" fill="#FEF3C7"/>
+  <rect x="30" y="100" width="555" height="10" fill="#FEF3C7"/>
+  <line x1="30" y1="110" x2="585" y2="110" stroke="#FDE68A" stroke-width="1"/>
+  <text x="48" y="99" class="card-title" fill="#92400E">策略一：Size-Tiered / Universal Compaction</text>
+
+  <!-- Tier 0 -->
+  <text x="48" y="138" class="small-bold" fill="#B45309">Tier 0（多个体积相近、键区间重叠的小 SSTable）</text>
+  <rect x="48" y="148" width="112" height="34" rx="6" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="104" y="170" text-anchor="middle" class="mono-sm">10MB [A..Z]</text>
+  <rect x="172" y="148" width="112" height="34" rx="6" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="228" y="170" text-anchor="middle" class="mono-sm">10MB [A..Z]</text>
+  <rect x="296" y="148" width="112" height="34" rx="6" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="352" y="170" text-anchor="middle" class="mono-sm">10MB [A..Z]</text>
+  <rect x="420" y="148" width="112" height="34" rx="6" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="476" y="170" text-anchor="middle" class="mono-sm">10MB [A..Z]</text>
+
+  <!-- Merge arrow -->
+  <line x1="290" y1="184" x2="290" y2="216" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <text x="304" y="206" class="small" fill="#9A3412">攒够 k=4 个同量级文件后一次性归并</text>
+
+  <!-- Tier 1 -->
+  <rect x="48" y="222" width="240" height="36" rx="6" fill="#FED7AA" stroke="#C2410C" stroke-width="1.5"/>
+  <text x="168" y="245" text-anchor="middle" class="mono">Tier 1: 40MB [A..Z]</text>
+  <rect x="304" y="222" width="240" height="36" rx="6" fill="#FED7AA" stroke="#C2410C" stroke-dasharray="4,3"/>
+  <text x="424" y="245" text-anchor="middle" class="mono">待凑齐下一个 40MB...</text>
+
+  <!-- Takeaways -->
+  <rect x="48" y="274" width="519" height="114" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="62" y="297" class="body-bold" fill="#047857">✓ 优势：写放大最低（WA ↓），写入吞吐极高</text>
+  <text x="62" y="319" class="small">• 每个数据段仅在达到合并阈值时才重写一次，适合写密集负载</text>
+  <text x="62" y="343" class="body-bold" fill="#DC2626">✗ 代价：空间放大高（SA ↑，瞬间可达 ~2×）+ 读放大高（RA ↑）</text>
+  <text x="62" y="365" class="small">• 合并大文件时新旧副本并存需双倍磁盘；同层重叠导致读查多文件</text>
+  <text x="62" y="381" class="small">• 典型采用：Apache Cassandra、ScyllaDB、RocksDB Universal 模式</text>
+
+  <rect x="615" y="76" width="555" height="328" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="615" y="76" width="555" height="34" rx="10" fill="#DBEAFE"/>
+  <rect x="615" y="100" width="555" height="10" fill="#DBEAFE"/>
+  <line x1="615" y1="110" x2="1170" y2="110" stroke="#93C5FD" stroke-width="1"/>
+  <text x="633" y="99" class="card-title" fill="#1E40AF">策略二：Leveled Compaction（RocksDB / LevelDB 默认）</text>
+
+  <!-- L1 -->
+  <text x="633" y="138" class="small-bold" fill="#1D4ED8">L1（总容量上限 10MB，键区间严格互不重叠）</text>
+  <rect x="633" y="148" width="150" height="32" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="708" y="169" text-anchor="middle" class="mono-sm">SST [A..H]</text>
+  <rect x="795" y="148" width="150" height="32" rx="6" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="870" y="169" text-anchor="middle" class="mono-sm" fill="#1E3A8A">挑出 [I..P]</text>
+  <rect x="957" y="148" width="150" height="32" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="1032" y="169" text-anchor="middle" class="mono-sm">SST [Q..Z]</text>
+
+  <!-- Merge arrow -->
+  <line x1="870" y1="182" x2="870" y2="216" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="884" y="205" class="small" fill="#1E40AF">只与 L2 中区间重叠的文件归并</text>
+
+  <!-- L2 -->
+  <text x="633" y="216" class="small-bold" fill="#065F46">L2（上限 100MB = 10×L1，互不重叠）</text>
+  <rect x="633" y="224" width="118" height="34" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="692" y="246" text-anchor="middle" class="mono-sm">[A..G]</text>
+  <rect x="761" y="224" width="118" height="34" rx="6" fill="#BBF7D0" stroke="#059669" stroke-width="2"/>
+  <text x="820" y="246" text-anchor="middle" class="mono-sm">[H..L] 参与</text>
+  <rect x="889" y="224" width="118" height="34" rx="6" fill="#BBF7D0" stroke="#059669" stroke-width="2"/>
+  <text x="948" y="246" text-anchor="middle" class="mono-sm">[M..R] 参与</text>
+  <rect x="1017" y="224" width="118" height="34" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="1076" y="246" text-anchor="middle" class="mono-sm">[S..Z]</text>
+
+  <!-- Takeaways -->
+  <rect x="633" y="274" width="519" height="114" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+  <text x="647" y="297" class="body-bold" fill="#047857">✓ 优势：空间放大极低（SA ≈ 1.11×）+ 读放大可控（RA ↓）</text>
+  <text x="647" y="319" class="small">• 每层容量按 10× 增长，约 90% 数据位于最底层；每层至多查 1 个文件</text>
+  <text x="647" y="343" class="body-bold" fill="#DC2626">✗ 代价：写放大最高（WA ↑，单条记录生命周期可被重写数十次）</text>
+  <text x="647" y="365" class="small">• 1 个 L1 文件常与多个 L2 文件重叠，反复读出并重写整批 L2 SSTable</text>
+  <text x="647" y="381" class="small">• 典型采用：RocksDB、LevelDB、CockroachDB（Pebble）、TiKV</text>
+
+  <rect x="30" y="424" width="1140" height="236" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="30" y="424" width="1140" height="34" rx="10" fill="#0F172A"/>
+  <text x="48" y="447" class="badge-txt" style="font-size:14px">RUM 猜想（Read / Update-Write / Memory-Space Amplification）横向对照表</text>
+
+  <!-- Table Header -->
+  <rect x="30" y="458" width="1140" height="34" fill="#F1F5F9"/>
+  <line x1="30" y1="492" x2="1170" y2="492" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="48" y="480" class="body-bold">存储架构 / 策略</text>
+  <text x="275" y="480" class="body-bold">写放大（WA）</text>
+  <text x="505" y="480" class="body-bold">读放大（RA）</text>
+  <text x="735" y="480" class="body-bold">空间放大（SA）</text>
+  <text x="955" y="480" class="body-bold">典型系统与核心优势</text>
+
+  <!-- Row 1: B+Tree -->
+  <line x1="30" y1="548" x2="1170" y2="548" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="48" y="518" class="body-bold" fill="#334155">B+Tree 原地更新页</text>
+  <text x="48" y="536" class="small">（Slotted Page / IOT）</text>
+  <text x="275" y="518" class="body" fill="#B45309">中高（随机 4KB–16KB）</text>
+  <text x="275" y="536" class="small">改 1 字节也要重写整页</text>
+  <text x="505" y="518" class="body" fill="#047857">低（固定树高 3–4 层）</text>
+  <text x="505" y="536" class="small">点查与范围扫描均稳定</text>
+  <text x="735" y="518" class="body" fill="#B45309">中等（~1.3× – 2×）</text>
+  <text x="735" y="536" class="small">页分裂导致内部碎片</text>
+  <text x="955" y="518" class="body">PostgreSQL / InnoDB</text>
+  <text x="955" y="536" class="small">读稳定、适合通用 OLTP</text>
+
+  <!-- Row 2: LSM Size-Tiered -->
+  <line x1="30" y1="604" x2="1170" y2="604" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="48" y="574" class="body-bold" fill="#B45309">LSM · Size-Tiered</text>
+  <text x="48" y="592" class="small">（Universal 合并）</text>
+  <text x="275" y="574" class="body" fill="#047857">低（O(log N) 批顺序写）</text>
+  <text x="275" y="592" class="small">最大化写入吞吐量</text>
+  <text x="505" y="574" class="body" fill="#DC2626">高（同层多文件重叠）</text>
+  <text x="505" y="592" class="small">依赖 Bloom 缓解点查</text>
+  <text x="735" y="574" class="body" fill="#DC2626">高（可达 2× 以上）</text>
+  <text x="735" y="592" class="small">合并瞬间需双倍空间</text>
+  <text x="955" y="574" class="body">Cassandra / HBase</text>
+  <text x="955" y="592" class="small">日志流与写密集型存储</text>
+
+  <!-- Row 3: LSM Leveled -->
+  <text x="48" y="630" class="body-bold" fill="#1D4ED8">LSM · Leveled</text>
+  <text x="48" y="648" class="small">（分层互不重叠归并）</text>
+  <text x="275" y="630" class="body" fill="#DC2626">高（单层至多 ~10× 重写）</text>
+  <text x="275" y="648" class="small">消耗 SSD 写入寿命与 CPU</text>
+  <text x="505" y="630" class="body" fill="#047857">较低（每层 ≤1 文件）</text>
+  <text x="505" y="648" class="small">L1+ 二分 + Bloom 短路</text>
+  <text x="735" y="630" class="body" fill="#047857">极低（约 1.11×）</text>
+  <text x="735" y="648" class="small">近 90% 数据在最底层</text>
+  <text x="955" y="630" class="body">RocksDB / TiKV / Pebble</text>
+  <text x="955" y="648" class="small">读写均衡、严控磁盘成本</text>
+</svg>
