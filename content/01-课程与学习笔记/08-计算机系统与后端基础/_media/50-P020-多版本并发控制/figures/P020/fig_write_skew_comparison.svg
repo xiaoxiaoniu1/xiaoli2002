@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .sec-title { font-size: 16px; font-weight: 700; }
+      .label { font-size: 13px; fill: #1e293b; font-weight: 600; }
+      .small { font-size: 12px; fill: #475569; }
+      .badge { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 12px; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="580" rx="12" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="font title">写偏斜（Write Skew）解剖：串行合法结果 vs 快照隔离（SI）并发异常</text>
+  <text x="28" y="60" class="font subtitle">据 Jim Gray 课堂黑白弹珠案例重绘：两个事务读取同一历史快照并修改不相交行集，各自合法、通过 First-Committer-Wins，合并后破坏全局不变量</text>
+
+  <!-- Top Panel: Serial Execution -->
+  <rect x="24" y="78" width="1072" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="78" width="1072" height="34" rx="10" fill="#ecfdf5"/>
+  <rect x="24" y="102" width="1072" height="10" fill="#ecfdf5"/>
+  <text x="40" y="101" class="font sec-title" fill="#166534">A. 可串行化执行（Serializable）：无论谁先谁后，最终四颗弹珠必然同色</text>
+
+  <!-- Initial State (Serial) -->
+  <rect x="44" y="132" width="144" height="122" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="116" y="152" text-anchor="middle" class="font label">初始状态 (TS=0)</text>
+  <circle cx="96" cy="182" r="15" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="136" cy="182" r="15" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="96" cy="220" r="15" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <circle cx="136" cy="220" r="15" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="116" y="248" text-anchor="middle" class="font small">M1,M2 黑 / M3,M4 白</text>
+
+  <!-- Path 1: T1 -> T2 -->
+  <line x1="188" y1="168" x2="278" y2="168" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="233" y="158" text-anchor="middle" class="font small" fill="#166534">T1: 白→黑</text>
+  <rect x="284" y="130" width="150" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="314" cy="152" r="10" fill="#1e293b"/><circle cx="342" cy="152" r="10" fill="#1e293b"/>
+  <circle cx="314" cy="176" r="10" fill="#1e293b"/><circle cx="342" cy="176" r="10" fill="#1e293b"/>
+  <text x="394" y="160" text-anchor="middle" class="font small">T1 提交后</text>
+  <text x="394" y="177" text-anchor="middle" class="font label">4 颗全黑</text>
+
+  <line x1="434" y1="162" x2="528" y2="162" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="481" y="152" text-anchor="middle" class="font small" fill="#166534">T2: 黑→白</text>
+  <rect x="534" y="130" width="184" height="62" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <circle cx="564" cy="152" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="592" cy="152" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="564" cy="176" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="592" cy="176" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="660" y="158" text-anchor="middle" class="font label" fill="#166534">合法终态 1</text>
+  <text x="660" y="177" text-anchor="middle" class="font small" fill="#166534">全部变白 (T1→T2)</text>
+
+  <!-- Path 2: T2 -> T1 -->
+  <line x1="188" y1="226" x2="278" y2="226" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="233" y="216" text-anchor="middle" class="font small" fill="#166534">T2: 黑→白</text>
+  <rect x="284" y="200" width="150" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="314" cy="220" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="342" cy="220" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="314" cy="244" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="342" cy="244" r="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="394" y="228" text-anchor="middle" class="font small">T2 提交后</text>
+  <text x="394" y="245" text-anchor="middle" class="font label">4 颗全白</text>
+
+  <line x1="434" y1="231" x2="528" y2="231" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="481" y="221" text-anchor="middle" class="font small" fill="#166534">T1: 白→黑</text>
+  <rect x="534" y="200" width="184" height="62" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <circle cx="564" cy="220" r="10" fill="#1e293b"/><circle cx="592" cy="220" r="10" fill="#1e293b"/>
+  <circle cx="564" cy="244" r="10" fill="#1e293b"/><circle cx="592" cy="244" r="10" fill="#1e293b"/>
+  <text x="660" y="228" text-anchor="middle" class="font label" fill="#166534">合法终态 2</text>
+  <text x="660" y="247" text-anchor="middle" class="font small" fill="#166534">全部变黑 (T2→T1)</text>
+
+  <!-- Invariant Callout on Right of Top Panel -->
+  <rect x="744" y="130" width="332" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <text x="760" y="155" class="font label" fill="#0f172a">关键观察：后执行者能看见前者的写结果</text>
+  <text x="760" y="180" class="font small">• 无论按 T1→T2 还是 T2→T1 串行执行，</text>
+  <text x="760" y="200" class="font small">  第二个事务都会把 4 颗同色弹珠一并翻转。</text>
+  <text x="760" y="224" class="font small">• 因此，任何可串行化调度都不可能产生</text>
+  <text x="760" y="244" class="font label" fill="#166534">  “2 黑 + 2 白” 的混合终态。</text>
+
+  <!-- Bottom Panel: Snapshot Isolation Concurrent Execution -->
+  <rect x="24" y="292" width="1072" height="266" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="24" y="292" width="1072" height="34" rx="10" fill="#fef2f2"/>
+  <rect x="24" y="316" width="1072" height="10" fill="#fef2f2"/>
+  <text x="40" y="315" class="font sec-title" fill="#991b1b">B. 快照隔离（Snapshot Isolation）并发执行：写集不相交绕过 First-Committer-Wins → Write Skew</text>
+
+  <!-- Shared Snapshot TS=0 -->
+  <rect x="44" y="366" width="144" height="126" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="116" y="388" text-anchor="middle" class="font label">共享快照 (TS=0)</text>
+  <circle cx="96" cy="418" r="15" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="136" cy="418" r="15" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="96" cy="456" r="15" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <circle cx="136" cy="456" r="15" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="116" y="484" text-anchor="middle" class="font small">T1 与 T2 同时开启</text>
+
+  <!-- T1 branch -->
+  <line x1="188" y1="402" x2="262" y2="378" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="268" y="340" width="290" height="90" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="282" y="362" class="font label" fill="#9a3412">Txn #1（仅写集合：{M3, M4}）</text>
+  <text x="282" y="383" class="font small">读 TS=0 快照：发现 M3, M4 为白</text>
+  <text x="282" y="402" class="font small">执行 UPDATE：将 M3, M4 改为黑</text>
+  <text x="282" y="421" class="font small" fill="#b45309">提交检查：M3, M4 无他人修改 → COMMIT ✓</text>
+
+  <!-- T2 branch -->
+  <line x1="188" y1="454" x2="262" y2="480" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="268" y="444" width="290" height="90" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="282" y="466" class="font label" fill="#1e40af">Txn #2（仅写集合：{M1, M2}）</text>
+  <text x="282" y="487" class="font small">读 TS=0 快照：发现 M1, M2 为黑</text>
+  <text x="282" y="506" class="font small">执行 UPDATE：将 M1, M2 改为白</text>
+  <text x="282" y="525" class="font small" fill="#1d4ed8">提交检查：M1, M2 无他人修改 → COMMIT ✓</text>
+
+  <!-- Merge arrows -->
+  <line x1="558" y1="385" x2="628" y2="416" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="558" y1="489" x2="628" y2="452" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Anomalous Final State -->
+  <rect x="634" y="364" width="174" height="142" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="658" y="352" width="126" height="22" rx="11" fill="#dc2626"/>
+  <text x="721" y="367" text-anchor="middle" class="font badge">非串行异常终态！</text>
+  <circle cx="696" cy="404" r="15" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="746" cy="404" r="15" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="696" cy="444" r="15" fill="#1e293b" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="746" cy="444" r="15" fill="#1e293b" stroke="#dc2626" stroke-width="2"/>
+  <text x="721" y="478" text-anchor="middle" class="font label" fill="#991b1b">M1,M2 变白 / M3,M4 变黑</text>
+  <text x="721" y="496" text-anchor="middle" class="font small" fill="#b91c1c">上下反转，仍为 2 白 2 黑</text>
+
+  <!-- SSI Explanation box -->
+  <rect x="826" y="344" width="250" height="190" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="842" y="368" class="font label" fill="#854d0e">为何 SI 拦不住？SSI 怎么破？</text>
+  <text x="842" y="392" class="font small">1. 写集不相交：</text>
+  <text x="848" y="410" class="font mono" fill="#991b1b">W(T1) ∩ W(T2) = ∅</text>
+  <text x="842" y="432" class="font small">   First-Committer-Wins 只检写-写冲突。</text>
+  <text x="842" y="456" class="font small">2. 存在双向 rw 反依赖环：</text>
+  <text x="848" y="474" class="font mono" fill="#854d0e">T1 --rw--> T2 --rw--> T1</text>
+  <text x="842" y="496" class="font small">3. PostgreSQL SSI 追踪 SIREAD 锁，</text>
+  <text x="842" y="514" class="font small">   检测到相邻 rw 危险结构即中止其一。</text>
+</svg>

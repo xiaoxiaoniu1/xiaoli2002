@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 550" width="1120" height="550">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .sec-title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .label { font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .small { font-size: 12px; fill: #334155; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 12px; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="550" rx="12" fill="#f8fafc"/>
+  <text x="28" y="38" class="font title">MVCC 垃圾回收（GC）安全边界：Low Watermark 水位线与三种回收机制</text>
+  <text x="28" y="60" class="font subtitle">据课堂 Tuple-Level / Transaction-Level GC 案例重绘：活跃事务 T1(TS=12) 决定全局最低水位线，长事务未提交将钉死后续全部历史版本</text>
+
+  <!-- Timeline Box -->
+  <rect x="24" y="78" width="1072" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Reclaimable vs Pinned Shaded Zones -->
+  <rect x="44" y="96" width="386" height="218" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-dasharray="4,3"/>
+  <text x="58" y="118" class="font label" fill="#166534">可安全回收区（end-ts ≤ Low Watermark = 12）</text>
+
+  <rect x="430" y="96" width="646" height="218" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-dasharray="4,3"/>
+  <text x="446" y="118" class="font label" fill="#92400e">必须保留区（仍可能被活跃事务 T1@12 或 T2@25 读取）</text>
+
+  <!-- Low Watermark Vertical Line at x=430 (TS=12) -->
+  <line x1="430" y1="86" x2="430" y2="326" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/>
+  <rect x="350" y="302" width="160" height="22" rx="11" fill="#dc2626"/>
+  <text x="430" y="317" text-anchor="middle" class="font small" style="fill:#ffffff;font-weight:700;">Low Watermark = 12</text>
+
+  <!-- Time Axis -->
+  <line x1="60" y1="274" x2="1050" y2="274" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="1032" y="264" class="font small" style="font-weight:700;">TS</text>
+  <!-- Ticks -->
+  <line x1="80" y1="269" x2="80" y2="279" stroke="#334155" stroke-width="1.5"/><text x="80" y="294" text-anchor="middle" class="font mono">0</text>
+  <line x1="225" y1="269" x2="225" y2="279" stroke="#334155" stroke-width="1.5"/><text x="225" y="294" text-anchor="middle" class="font mono">5</text>
+  <line x1="370" y1="269" x2="370" y2="279" stroke="#334155" stroke-width="1.5"/><text x="370" y="294" text-anchor="middle" class="font mono">10</text>
+  <line x1="515" y1="269" x2="515" y2="279" stroke="#334155" stroke-width="1.5"/><text x="515" y="294" text-anchor="middle" class="font mono">15</text>
+  <line x1="660" y1="269" x2="660" y2="279" stroke="#334155" stroke-width="1.5"/><text x="660" y="294" text-anchor="middle" class="font mono">20</text>
+  <line x1="805" y1="269" x2="805" y2="279" stroke="#334155" stroke-width="1.5"/><text x="805" y="294" text-anchor="middle" class="font mono">25</text>
+  <line x1="950" y1="269" x2="950" y2="279" stroke="#334155" stroke-width="1.5"/><text x="950" y="294" text-anchor="middle" class="font mono">30</text>
+
+  <!-- Tuple Version Lifespans (matching classroom slide t2875!) -->
+  <!-- A100: [1, 9) -> x=109 to x=341 -->
+  <rect x="109" y="136" width="232" height="28" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="225" y="154" text-anchor="middle" class="font mono" fill="#14532d">A100 [1, 9) → 死版本，可回收 ✓</text>
+
+  <!-- B100: [1, 9) -> x=109 to x=341 -->
+  <rect x="109" y="172" width="232" height="28" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="225" y="190" text-anchor="middle" class="font mono" fill="#14532d">B100 [1, 9) → 死版本，可回收 ✓</text>
+
+  <!-- B101: [10, 20) -> x=370 to x=660 -->
+  <rect x="370" y="172" width="290" height="28" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="515" y="190" text-anchor="middle" class="font mono" fill="#78350f">B101 [10, 20) → T1@12 可见，禁回收 ✗</text>
+
+  <!-- B102: [20, inf) -> x=660 to x=1020 -->
+  <rect x="664" y="172" width="356" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="842" y="190" text-anchor="middle" class="font mono" fill="#1e3a8a">B102 [20, ∞) → 当前最新主版本（T2@25 可见）</text>
+
+  <!-- Active Transactions Pins -->
+  <rect x="430" y="218" width="196" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="528" y="234" text-anchor="middle" class="font label" fill="#991b1b">活跃长事务 Txn #1</text>
+  <text x="528" y="249" text-anchor="middle" class="font mono" fill="#b91c1c">start_ts = 12 (钉住水位!)</text>
+
+  <rect x="805" y="218" width="180" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="895" y="234" text-anchor="middle" class="font label" fill="#3730a3">活跃事务 Txn #2</text>
+  <text x="895" y="249" text-anchor="middle" class="font mono" fill="#4338ca">start_ts = 25</text>
+
+  <!-- Bottom 3 Cards: 3 GC Mechanisms Comparison -->
+  <rect x="24" y="346" width="344" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="346" width="344" height="32" rx="10" fill="#f1f5f9"/>
+  <rect x="24" y="368" width="344" height="10" fill="#f1f5f9"/>
+  <text x="40" y="367" class="font sec-title">1. Background Vacuuming（后台扫表）</text>
+  <text x="40" y="398" class="font small">• 机制：独立后台线程定期扫描堆页。</text>
+  <text x="40" y="420" class="font small">• 优化：Dirty Block Bitmap 仅扫脏页。</text>
+  <text x="40" y="442" class="font small">• 适用：任意存储（Append/Time-Travel/Delta）。</text>
+  <text x="40" y="464" class="font small">• 风险：长事务阻塞清理引发严重表膨胀；</text>
+  <text x="40" y="484" class="font small">  Postgres 还需靠它防 32 位 XID 回绕。</text>
+  <text x="40" y="512" class="font mono" fill="#475569">代表：PostgreSQL / MySQL InnoDB / Oracle</text>
+
+  <rect x="388" y="346" width="344" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="388" y="346" width="344" height="32" rx="10" fill="#f1f5f9"/>
+  <rect x="388" y="368" width="344" height="10" fill="#f1f5f9"/>
+  <text x="404" y="367" class="font sec-title">2. Cooperative Cleaning（协作清理）</text>
+  <text x="404" y="398" class="font small">• 机制：工作线程查链时顺手摘除死版本。</text>
+  <text x="404" y="420" class="font small">• 强约束：仅适用于 O2N（从旧到新）链。</text>
+  <text x="404" y="442" class="font small">• 致命短板：“积灰角落（Dusty Corners）”——</text>
+  <text x="404" y="464" class="font small">  冷行若从此不再被查询，旧版本永远泄漏，</text>
+  <text x="404" y="484" class="font small">  实战仍须搭配后台保底 Vacuum。</text>
+  <text x="404" y="512" class="font mono" fill="#475569">代表：Microsoft Hekaton（SQL Server 内存表）</text>
+
+  <rect x="752" y="346" width="344" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="752" y="346" width="344" height="32" rx="10" fill="#f1f5f9"/>
+  <rect x="752" y="368" width="344" height="10" fill="#f1f5f9"/>
+  <text x="768" y="367" class="font sec-title">3. Transaction-Level GC（事务/纪元级）</text>
+  <text x="768" y="398" class="font small">• 机制：每个事务自建旧版本回收清单</text>
+  <text x="768" y="420" class="font small">  （如 Epoch 纪元分组，例 TS&lt;10 → {A2, B6}）。</text>
+  <text x="768" y="442" class="font small">• 优势：完全免除全表扫描，一旦 Low Watermark</text>
+  <text x="768" y="464" class="font small">  越过该纪元，整批旧版本一次性释放。</text>
+  <text x="768" y="484" class="font small">• 代价：需维护纪元分组与写集元信息。</text>
+  <text x="768" y="512" class="font mono" fill="#475569">代表：HyPer / Umbra / BusTub</text>
+</svg>
