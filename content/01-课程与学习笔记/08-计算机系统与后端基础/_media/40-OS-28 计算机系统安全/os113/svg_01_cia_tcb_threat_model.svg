@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 710" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .sec-hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .card-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 15.5px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12.6px; fill: #334155; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; font-size: 12px; fill: #0f172a; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1220" height="710" rx="12"/>
+  <text class="title" x="34" y="40">信息安全三要素 (CIA)、单向陷门密码学原语与可信计算基 (TCB) 边界</text>
+  <text class="subtitle" x="34" y="62">上半部：课堂 CIA 三元组与单向陷门函数 f(x)=y 的正反双向应用 ｜ 下半部：操作系统可信计算基 (TCB) 信任链与跨层渗透路径（补充示意）</text>
+
+  <text class="sec-hdr" x="34" y="96">一、安全目标三元组（CIA Triad）与密码学 / 操作系统支撑机制</text>
+
+  <!-- Card C: x=34, w=368 -->
+  <rect x="34" y="110" width="368" height="210" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="50" y="124" width="74" height="22" rx="5" fill="#2563eb"/>
+  <text class="badge" x="87" y="139" text-anchor="middle">保密性 C</text>
+  <text class="card-title" x="134" y="141" fill="#1d4ed8">Confidentiality（防越权读取）</text>
+  <text class="body" x="50" y="168">• 核心定义：不想给别人看的数据，未授权者看不到</text>
+  <text class="body" x="50" y="191">• 陷门正向用：Alice 公开 f，Bob 发密文 y = f(m)</text>
+  <text class="mono" x="60" y="212">仅持陷门 t 的 Alice 可逆向解出明文 m</text>
+  <text class="body" x="50" y="236">• OS 机制：进程虚拟地址空间隔离、文件读权限拒止</text>
+  <text class="body" x="50" y="259" fill="#b91c1c">• 典型失守：快速格式化仅清元数据、HTTP 明文嗅探、</text>
+  <text class="body" x="60" y="280" fill="#b91c1c">Meltdown 乱序缓存侧信道、DRAM 冷启动冻结提取</text>
+
+  <!-- Card I: x=426, w=368 -->
+  <rect x="426" y="110" width="368" height="210" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="442" y="124" width="74" height="22" rx="5" fill="#059669"/>
+  <text class="badge" x="479" y="139" text-anchor="middle">完整性 I</text>
+  <text class="card-title" x="526" y="141" fill="#047857">Integrity（防越权篡改与伪造）</text>
+  <text class="body" x="442" y="168">• 核心定义：不想让别人改的状态，未授权者改不了</text>
+  <text class="body" x="442" y="191">• 陷门反向用（数字签名）：令 c = SHA256(file)</text>
+  <text class="mono" x="452" y="212">Alice 用 t 求 f(r)=c；任何人算 f(r) 即可验签</text>
+  <text class="body" x="442" y="236">• OS 机制：只读代码页 (W^X)、/etc/shadow 仅 root 可写</text>
+  <text class="body" x="442" y="259" fill="#b91c1c">• 典型失守：8086 实模式任意改指令/加壳病毒、教务 XSS</text>
+  <text class="body" x="452" y="280" fill="#b91c1c">劫持会话改成绩、栈溢出篡改返回地址、供应链投毒</text>
+
+  <!-- Card A: x=818, w=368 -->
+  <rect x="818" y="110" width="368" height="210" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="834" y="124" width="74" height="22" rx="5" fill="#d97706"/>
+  <text class="badge" x="871" y="139" text-anchor="middle">可用性 A</text>
+  <text class="card-title" x="918" y="141" fill="#b45309">Availability（防服务瘫痪）</text>
+  <text class="body" x="834" y="168">• 核心定义：合法用户的正常服务请求不能被恶意阻断</text>
+  <text class="body" x="834" y="191">• 分布式冗余：区块链全网副本达成高可用（无保密性）</text>
+  <text class="mono" x="844" y="212">Fork 炸弹 :(){ :|: &amp; };: 耗尽 PID 与 CPU</text>
+  <text class="body" x="834" y="236">• OS 机制：cgroup / rlimit 配额、公平调度、哈希随机种子</text>
+  <text class="body" x="834" y="259" fill="#b91c1c">• 典型失守：DDoS 洪泛、算法复杂度攻击（构造同桶碰撞键</text>
+  <text class="body" x="844" y="280" fill="#b91c1c">令哈希表从 O(1) 退化至单次插入 O(n) 锁死服务端）</text>
+
+  <!-- Section 2: TCB -->
+  <text class="sec-hdr" x="34" y="356">二、威胁模型与可信计算基（Trusted Computing Base, TCB）：你能信任谁？</text>
+
+  <rect x="34" y="374" width="1152" height="304" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+  <text class="card-title" x="54" y="402" fill="#475569">TCB 外部：不可信用户态进程与外部输入（允许存在漏洞或恶意代码，必须被隔离！）</text>
+  <text class="body" x="54" y="424">普通应用进程、浏览器渲染进程、处理外部网页与邮件的 AI Agent 工具子进程 —— 一切共享对象访问必须经由受控系统调用 (Syscall)</text>
+
+  <rect x="54" y="442" width="1112" height="218" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="8,5"/>
+  <rect x="74" y="431" width="300" height="22" rx="4" fill="#dc2626"/>
+  <text class="badge" x="224" y="446" text-anchor="middle">可信计算基 (TCB) 边界：任一层失守即全盘崩溃</text>
+
+  <!-- 3 Pillars: each w=344 -->
+  <rect x="74" y="466" width="344" height="176" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+  <text class="card-title" x="90" y="492" fill="#991b1b">① 特权守护进程与构建供应链</text>
+  <text class="body" x="90" y="516">• setuid root 程序 (/bin/passwd, sudo)</text>
+  <text class="body" x="90" y="538">• 核心守护进程与基础库 (sshd, systemd)</text>
+  <text class="body" x="90" y="560">• 编译器与包管理器 (gcc, npm, 构建脚本)</text>
+  <text class="body" x="90" y="586" fill="#b91c1c">⚡ 渗透案例：Thompson 编译器自繁殖后门；</text>
+  <text class="body" x="90" y="606" fill="#b91c1c">xz-utils (Jia Tan) 借 liblzma 劫持 sshd；</text>
+  <text class="body" x="90" y="626" fill="#b91c1c">npm plain-crypto-js 安装钩子窃取密钥</text>
+
+  <rect x="438" y="466" width="344" height="176" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text class="card-title" x="454" y="492" fill="#1e40af">② 操作系统内核 (OS Kernel)</text>
+  <text class="body" x="454" y="516">• 页表映射与虚拟内存隔离 (CR3 / KPTI)</text>
+  <text class="body" x="454" y="538">• 访问控制裁决 (UID/GID, ACL, AppArmor)</text>
+  <text class="body" x="454" y="560">• 系统调用过滤与审计 (seccomp-bpf, LSM)</text>
+  <text class="body" x="454" y="586" fill="#1e3a8a">🛡️ 设计铁律：最小特权原则 + 极小化 TCB</text>
+  <text class="body" x="454" y="606" fill="#b91c1c">⚡ 渗透案例：Tenex check_password 跨页</text>
+  <text class="body" x="454" y="626" fill="#b91c1c">计时侧信道；内核态内存破坏直接提权</text>
+
+  <rect x="802" y="466" width="344" height="176" rx="8" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
+  <text class="card-title" x="818" y="492" fill="#5b21b6">③ 固件、CPU 微架构与物理硬件</text>
+  <text class="body" x="818" y="516">• Ring 0/3 特权级、MMU 页表位 (U/S, NX)</text>
+  <text class="body" x="818" y="538">• Intel CET 硬件影子栈与间接分支追踪</text>
+  <text class="body" x="818" y="560">• BIOS/UEFI 固件、微码与物理 DRAM 颗粒</text>
+  <text class="body" x="818" y="586" fill="#b91c1c">⚡ 渗透案例：CIH 刷毁 BIOS；Meltdown /</text>
+  <text class="body" x="818" y="606" fill="#b91c1c">Inception 推测执行缓存泄密；显示器电磁</text>
+  <text class="body" x="818" y="626" fill="#b91c1c">辐射窃听与液氮冷冻内存条 (Cold Boot)</text>
+</svg>

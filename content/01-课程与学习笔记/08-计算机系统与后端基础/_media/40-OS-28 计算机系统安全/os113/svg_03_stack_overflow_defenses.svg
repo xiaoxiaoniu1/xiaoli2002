@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 15.2px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12.5px; fill: #334155; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; font-size: 11.9px; fill: #0f172a; }
+      .addr { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; font-size: 11.8px; fill: #475569; font-weight: 600; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1240" height="760" rx="12"/>
+  <text class="title" x="34" y="38">vulnerable.c 栈帧字节级内存布局、exploit.py 控制流劫持与现代四重防线拦截点</text>
+  <text class="subtitle" x="34" y="60">左侧：关闭保护 (-fno-stack-protector -z execstack -no-pie) 下 80 字节载荷篡改 Saved RIP ｜ 右侧：Canary + W^X (NX) + ASLR + CET 立体防御（据课堂源码与实测重绘）</text>
+
+  <!-- Left Panel -->
+  <rect x="32" y="80" width="570" height="652" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <text class="hdr" x="50" y="108" fill="#1e293b">一、无保护栈帧与 exploit.py (80 B + '\n') 字节级覆写</text>
+  <text class="addr" x="50" y="132">▲ 高地址 (栈底方向，scanf("%s", buf) 向上越界写入 ▲)</text>
+
+  <text class="mono" x="255" y="156" text-anchor="middle" font-weight="700">正常栈帧对象</text>
+  <text class="mono" x="462" y="156" text-anchor="middle" font-weight="700" fill="#b91c1c">exploit.py 写入字节</text>
+
+  <rect x="165" y="166" width="180" height="38" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text class="body" x="255" y="190" text-anchor="middle">调用者栈帧 (__libc_start_main)</text>
+  <rect x="365" y="166" width="194" height="38" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="4,3"/>
+  <text class="mono" x="462" y="190" text-anchor="middle" fill="#991b1b">'\x00' (scanf 末尾补零)</text>
+
+  <text class="addr" x="50" y="232">[rbp + 0x08]</text>
+  <text class="addr" x="50" y="248">offset +72..79</text>
+  <rect x="165" y="208" width="180" height="54" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text class="hdr" x="255" y="232" text-anchor="middle" fill="#991b1b">Saved RIP (8 B)</text>
+  <text class="body" x="255" y="252" text-anchor="middle" fill="#991b1b">函数返回地址</text>
+  <rect x="365" y="208" width="194" height="54" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+  <text class="badge" x="462" y="231" text-anchor="middle">pack("&lt;Q", buf_addr)</text>
+  <text class="badge" x="462" y="251" text-anchor="middle">小端序 8B 直指 buf[0]!</text>
+
+  <text class="addr" x="50" y="290">[rbp + 0x00]</text>
+  <text class="addr" x="50" y="306">offset +64..71</text>
+  <rect x="165" y="266" width="180" height="50" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+  <text class="body" x="255" y="296" text-anchor="middle" font-weight="700">Saved RBP (8 B)</text>
+  <rect x="365" y="266" width="194" height="50" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <text class="mono" x="462" y="296" text-anchor="middle">b"B" * 8 (0x42...42)</text>
+
+  <text class="addr" x="50" y="344">[rbp - 0x05]</text>
+  <text class="addr" x="50" y="360">offset +59..63</text>
+  <rect x="165" y="320" width="180" height="48" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text class="body" x="255" y="349" text-anchor="middle">buf[59..63] (5 B)</text>
+  <rect x="365" y="320" width="194" height="48" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4"/>
+  <text class="mono" x="462" y="349" text-anchor="middle">b"A" * 5 (对齐补齐)</text>
+
+  <text class="addr" x="50" y="418">[rbp - 0x20]</text>
+  <text class="addr" x="50" y="434">offset +32..58</text>
+  <rect x="165" y="372" width="180" height="114" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text class="body" x="255" y="424" text-anchor="middle">buf[32..58] (27 B)</text>
+  <text class="body" x="255" y="446" text-anchor="middle">局部字符数组</text>
+  <rect x="365" y="372" width="194" height="114" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+  <text class="hdr" x="462" y="398" text-anchor="middle" fill="#854d0e">SHELLCODE (27 B)</text>
+  <text class="mono" x="462" y="420" text-anchor="middle">xor rsi,rsi; push rsi</text>
+  <text class="mono" x="462" y="440" text-anchor="middle">movabs rdi,"/bin//sh"</text>
+  <text class="mono" x="462" y="460" text-anchor="middle">rax=59; rdx=0; syscall</text>
+
+  <text class="addr" x="50" y="532">[rbp - 0x40]</text>
+  <text class="addr" x="50" y="548">offset +0..31</text>
+  <rect x="165" y="490" width="180" height="84" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text class="hdr" x="255" y="528" text-anchor="middle" fill="#0369a1">buf[0..31] (32 B)</text>
+  <text class="mono" x="255" y="550" text-anchor="middle">rsp / buf 起始地址</text>
+  <rect x="365" y="490" width="194" height="84" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/>
+  <text class="hdr" x="462" y="525" text-anchor="middle" fill="#166534">NOP Sled (32 B)</text>
+  <text class="mono" x="462" y="548" text-anchor="middle">b"\x90" * 32 (滑入代码)</text>
+
+  <path d="M 559 235 C 590 235, 590 532, 562 532" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-crimson)"/>
+
+  <text class="addr" x="50" y="598">▼ 低地址 (栈顶 %rsp) ｜ 注：PTY 须开 raw 模式防 tty 吞掉 0x0f，载荷不含空白符</text>
+  <rect x="50" y="612" width="530" height="104" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="body" x="64" y="636" font-weight="700">控制流劫持三步曲：</text>
+  <text class="body" x="64" y="658">1. printf("%p", buf) 泄露出栈上 buf_addr，scanf("%s") 不查边界连续写入 80 字节；</text>
+  <text class="body" x="64" y="680">2. main 执行 leave; ret 时，CPU 从 [rbp+8] 弹出攻击者伪造的 buf_addr 送入 %rip；</text>
+  <text class="body" x="64" y="702">3. %rip 落入栈上 NOP 滑板并滑向 27B Shellcode，触发 syscall 59 变身为 /bin/sh！</text>
+
+  <!-- Right Panel: x=622, w=586 -->
+  <rect x="622" y="80" width="586" height="652" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <text class="hdr" x="642" y="108" fill="#1e293b">二、现代编译器、OS 与硬件四重纵深防线及攻防演化</text>
+
+  <rect x="642" y="126" width="546" height="138" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="658" y="140" width="132" height="22" rx="5" fill="#059669"/>
+  <text class="badge" x="724" y="155" text-anchor="middle">防线 ① Stack Canary</text>
+  <text class="hdr" x="802" y="157" fill="#065f46">栈金丝雀 (-fstack-protector)</text>
+  <text class="body" x="658" y="182">• 插入位置：紧贴 [rbp - 0x08]（挡在局部数组 buf 与 Saved RBP/RIP 之间）</text>
+  <text class="mono" x="658" y="204">入口：mov rax, [___stack_chk_guard] → mov [rbp-8], rax</text>
+  <text class="mono" x="658" y="224">返回前：cmp rax, [rbp-8] → jne ___stack_chk_fail (SIGABRT!)</text>
+  <text class="body" x="658" y="248" fill="#047857">• 实测效果：连续溢出写返回地址必先踩碎随机金丝雀（含 0x00 字节），当场熔断！</text>
+
+  <rect x="642" y="278" width="546" height="148" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="658" y="292" width="132" height="22" rx="5" fill="#2563eb"/>
+  <text class="badge" x="724" y="307" text-anchor="middle">防线 ② NX / W^X</text>
+  <text class="hdr" x="802" y="309" fill="#1e40af">数据页不可执行与 ROP 反制</text>
+  <text class="body" x="658" y="334">• 硬件机制：页表项 PTE 第 63 位设 NX=1；栈与堆可写不可执行，代码段只读可执行</text>
+  <text class="body" x="658" y="356">• 拦截时机：即使 %rip 被劫持跳入 buf[0]，CPU 取指瞬间触发 #PF 页保护异常崩溃</text>
+  <text class="body" x="658" y="380" fill="#b91c1c">• 攻击者反制 —— 面向返回编程 (ROP)：不注入新代码，在现成 libc 代码段搜寻片段</text>
+  <text class="mono" x="668" y="402" fill="#991b1b">[pop rdi; ret] → ["/bin/sh"] → [pop rsi; ret] → [execve]</text>
+
+  <rect x="642" y="440" width="546" height="130" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="658" y="454" width="132" height="22" rx="5" fill="#d97706"/>
+  <text class="badge" x="724" y="469" text-anchor="middle">防线 ③ ASLR + PIE</text>
+  <text class="hdr" x="802" y="471" fill="#92400e">地址空间布局随机化</text>
+  <text class="body" x="658" y="496">• 内核与加载器协作：每次启动随机化栈基址、libc 映射区、堆与 PIE 可执行文件基址</text>
+  <text class="body" x="658" y="518">• 拦截原理：攻击者既不知 buf_addr，也不知 Gadget 与 execve 地址，盲猜 64 位高熵</text>
+  <text class="body" x="668" y="538">地址直接 SIGSEGV（课堂 demo 因故意 printf("%p", buf) 泄露栈地址才得以绕过）</text>
+  <text class="body" x="658" y="558" fill="#b45309">• 残余风险：一旦存在指针打印或越界读等 Info Leak 漏洞，随机基址偏移即被推算</text>
+
+  <rect x="642" y="584" width="546" height="132" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+  <rect x="658" y="598" width="132" height="22" rx="5" fill="#7c3aed"/>
+  <text class="badge" x="724" y="613" text-anchor="middle">防线 ④ CFI / CET</text>
+  <text class="hdr" x="802" y="615" fill="#5b21b6">控制流完整性与硬件影子栈</text>
+  <text class="body" x="658" y="640">• Hardware Shadow Stack：call 时除数据栈外，向普通写指令不可触达的硬件影子栈</text>
+  <text class="body" x="668" y="660">同步压入真实返回地址；ret 时双栈比对不一致立即触发 #CP 控制保护异常！</text>
+  <text class="body" x="658" y="684">• Indirect Branch Tracking (endbr64)：合法函数入口放置 endbr64 锚点，拦截跳往</text>
+  <text class="body" x="668" y="704">指令中间拼凑 Gadget 的间接跳转 (call/jmp reg)，从硬件底层终结 ROP / JOP</text>
+</svg>

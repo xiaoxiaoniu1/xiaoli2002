@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 730" width="100%">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; fill: #475569; }
+      .hdr { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 15px; font-weight: 700; }
+      .body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 12.5px; fill: #334155; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; font-size: 11.8px; fill: #0f172a; }
+      .th { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .td { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .badge { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1240" height="730" rx="12"/>
+  <text class="title" x="34" y="38">访问控制矩阵 (ACM) 的正交分解：ACL 按列切分 vs Capability/程序按行切分 vs BPF 函数</text>
+  <text class="subtitle" x="34" y="60">理想安全模型 M(Subject, Object) → Rights 过于庞大稀疏；操作系统通过低秩身份分组、按列/按行/按程序切片与内核字节码函数实现高效裁决（据课堂原理重绘）</text>
+
+  <!-- Matrix Table -->
+  <rect x="160" y="78" width="920" height="198" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <rect x="160" y="78" width="920" height="34" rx="10" fill="#e2e8f0"/>
+  <text class="th" x="265" y="100" text-anchor="middle">主体 Subject / 客体 Object</text>
+  <text class="th" x="465" y="100" text-anchor="middle">/etc/shadow</text>
+  <text class="th" x="650" y="100" text-anchor="middle">/var/www/index.html</text>
+  <text class="th" x="835" y="100" text-anchor="middle">/home/alice/key.pem</text>
+  <text class="th" x="998" y="100" text-anchor="middle">ICMP Raw Socket</text>
+
+  <line x1="375" y1="78" x2="375" y2="276" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="555" y1="78" x2="555" y2="276" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="745" y1="78" x2="745" y2="276" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="920" y1="78" x2="920" y2="276" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="160" y1="152" x2="1080" y2="152" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="160" y1="193" x2="1080" y2="193" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="160" y1="234" x2="1080" y2="234" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <rect x="378" y="114" width="174" height="158" fill="#eef2ff" opacity="0.55"/>
+  <rect x="163" y="236" width="914" height="37" fill="#f0fdfa" opacity="0.7"/>
+
+  <text class="td" x="176" y="137">root (uid=0)</text>
+  <text class="td" x="465" y="137" text-anchor="middle" fill="#059669">rw-</text>
+  <text class="td" x="650" y="137" text-anchor="middle" fill="#059669">rw-</text>
+  <text class="td" x="835" y="137" text-anchor="middle" fill="#059669">rw-</text>
+  <text class="td" x="998" y="137" text-anchor="middle" fill="#059669">ALL CAPS</text>
+
+  <text class="td" x="176" y="178">alice (uid=1000)</text>
+  <text class="td" x="465" y="178" text-anchor="middle" fill="#dc2626">--- (EACCES)</text>
+  <text class="td" x="650" y="178" text-anchor="middle" fill="#059669">r--</text>
+  <text class="td" x="835" y="178" text-anchor="middle" fill="#059669">rw- (owner)</text>
+  <text class="td" x="998" y="178" text-anchor="middle" fill="#dc2626">EPERM</text>
+
+  <text class="td" x="176" y="219">/bin/passwd (+s)</text>
+  <text class="td" x="465" y="219" text-anchor="middle" fill="#d97706">rw- (euid=0!)</text>
+  <text class="td" x="650" y="219" text-anchor="middle">---</text>
+  <text class="td" x="835" y="219" text-anchor="middle">---</text>
+  <text class="td" x="998" y="219" text-anchor="middle">---</text>
+
+  <text class="td" x="176" y="260">/usr/bin/nginx | ping</text>
+  <text class="td" x="465" y="260" text-anchor="middle" fill="#dc2626">DENY (AppArmor)</text>
+  <text class="td" x="650" y="260" text-anchor="middle" fill="#0d9488">r-- (仅限网页目录)</text>
+  <text class="td" x="835" y="260" text-anchor="middle" fill="#dc2626">DENY (不可见)</text>
+  <text class="td" x="998" y="260" text-anchor="middle" fill="#0d9488">CAP_NET_RAW</text>
+
+  <path d="M 465 276 L 222 332" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  <path d="M 620 276 L 620 332" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <path d="M 860 276 L 1018 332" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- 3 Bottom Cards: each w=378, gaps=21 (32, 431, 830) -->
+  <rect x="32" y="338" width="378" height="360" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <rect x="48" y="352" width="110" height="22" rx="5" fill="#4f46e5"/>
+  <text class="badge" x="103" y="367" text-anchor="middle">按列切分 (客体)</text>
+  <text class="hdr" x="168" y="369" fill="#3730a3">ACL 访问控制列表</text>
+  <text class="body" x="48" y="396">• 存储位置：权限随客体存放（inode mode / xattr）</text>
+  <text class="body" x="48" y="418">• UNIX 低秩压缩：所有进程归并为 3 类整数身份</text>
+  <text class="mono" x="58" y="439">owner(uid) | group(gid) | other → 9-bit rwx</text>
+  <text class="body" x="48" y="463">• POSIX ACL (acl(5))：基于扩展属性突破 3 类限制，</text>
+  <text class="body" x="58" y="483">支持为任意指定用户或审计组单独配置读写权限</text>
+  <rect x="48" y="500" width="346" height="182" rx="7" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text class="hdr" x="60" y="523" fill="#b91c1c">受控提权隧道：setuid 四元组状态机</text>
+  <text class="mono" x="60" y="545">-rwsr-xr-x 1 root root /bin/passwd</text>
+  <text class="body" x="60" y="567">• ruid=1000 (发起者) ｜ euid=0 (内核验权身份)</text>
+  <text class="body" x="60" y="588">• suid=0 (高权限备份，供临时降权后安全恢复)</text>
+  <text class="body" x="60" y="612" fill="#991b1b">⚠️ 致命缺陷（环境权限 Ambient Authority）：</text>
+  <text class="body" x="60" y="632" fill="#991b1b">进程自动继承用户全部权限，易遭混淆代理人欺骗；</text>
+  <text class="body" x="60" y="652" fill="#991b1b">setuid 程序一旦出现内存漏洞即直接白送 root！</text>
+
+  <!-- Middle Card -->
+  <rect x="431" y="338" width="378" height="360" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.8"/>
+  <rect x="447" y="352" width="124" height="22" rx="5" fill="#0d9488"/>
+  <text class="badge" x="509" y="367" text-anchor="middle">按行/程序/行为切分</text>
+  <text class="hdr" x="581" y="369" fill="#115e59">Capability 与程序沙箱</text>
+  <text class="body" x="447" y="396">• 对象能力 (Object Capability)：以文件描述符 fd 为代表</text>
+  <text class="mono" x="457" y="417">open() 验权一次 → 内核发放不可伪造令牌 fd</text>
+  <text class="body" x="447" y="440">• 持有令牌即拥有权限：可将只读 fd 传给无权限子进程，</text>
+  <text class="body" x="457" y="460">无需暴露路径或赋予全局账号，根治混淆代理人！</text>
+  <text class="body" x="447" y="484">• Linux Capabilities：把全能 root 拆成数十把独立钥匙</text>
+  <text class="mono" x="457" y="505">ping 仅持 CAP_NET_RAW，无需完整 uid=0 特权</text>
+  <rect x="447" y="522" width="346" height="160" rx="7" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text class="hdr" x="459" y="545" fill="#0f766e">主语翻转：AppArmor / SELinux (MAC)</text>
+  <text class="body" x="459" y="568">• 洞见：风险往往出在被攻破的 Program 而非 User</text>
+  <text class="mono" x="459" y="590">正交投影：Program(/usr/bin/nginx) × Object</text>
+  <text class="body" x="459" y="613">• 即使进程以 root 或你的 uid 运行，凡不在该程序</text>
+  <text class="body" x="459" y="633">白名单 Profile 内的文件（如 ~/.ssh）一律从其</text>
+  <text class="body" x="459" y="653">视图中抹除，构成强制访问控制 (MAC) 沙箱上限</text>
+
+  <!-- Right Card -->
+  <rect x="830" y="338" width="378" height="360" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="846" y="352" width="118" height="22" rx="5" fill="#d97706"/>
+  <text class="badge" x="905" y="367" text-anchor="middle">函数化动态裁决</text>
+  <text class="hdr" x="974" y="369" fill="#92400e">seccomp 与 LSM BPF</text>
+  <text class="body" x="846" y="396">• 终极追问：既然矩阵存不下，能否直接在内核里运行</text>
+  <text class="body" x="856" y="416">一个纯函数实时计算每次访问请求的合法性？</text>
+  <rect x="846" y="432" width="346" height="72" rx="6" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.2"/>
+  <text class="mono" x="858" y="456">bool allow = bpf_prog(task_ctx,</text>
+  <text class="mono" x="858" y="476">                      syscall_nr, args[]);</text>
+  <text class="mono" x="858" y="495">// 返回 ALLOW | ERRNO(EPERM) | KILL_PROCESS</text>
+  <text class="body" x="846" y="528">• seccomp-bpf (seccomp(2))：进程自缚手脚（单向不可</text>
+  <text class="body" x="856" y="548">逆收紧），如浏览器渲染进程禁用 execve/openat</text>
+  <text class="body" x="846" y="574">• LSM BPF (Linux 5.7+) &amp; Landlock：在内核安全钩子</text>
+  <text class="body" x="856" y="594">挂载已验证安全的 eBPF 程序，实现按调用栈、参数</text>
+  <text class="body" x="856" y="614">语义与状态机的零拷贝细粒度访问控制与实时阻断</text>
+  <text class="body" x="846" y="644" fill="#92400e">• 运行时可观测审计：auditd / Cilium Tetragon 监控</text>
+  <text class="body" x="856" y="664" fill="#92400e">偏离预期行为基线的异常系统调用并当场熔断</text>
+</svg>
