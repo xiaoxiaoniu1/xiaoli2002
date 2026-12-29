@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" width="980" height="490">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="490" fill="#f8fafc" rx="12"/>
+  <text x="490" y="34" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#0f172a">Block Nested Loop Join：B 页缓冲池布局与“小表作外表”I/O 对比</text>
+  <text x="490" y="56" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#475569">据课堂经典参数重绘（R：M = 1000 页，S：N = 500 页，缓冲池 B = 102 页，单次 I/O = 0.1 ms）</text>
+
+  <!-- Memory Buffer Pool Box -->
+  <rect x="34" y="76" width="912" height="178" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="54" y="102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#1e293b">内存缓冲池（Buffer Pool，共 B = 102 页）</text>
+
+  <!-- B-2 Outer Buffer -->
+  <rect x="54" y="116" width="490" height="118" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="299" y="140" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">外表块缓存区：B − 2 = 100 页</text>
+  <!-- Page grid inside B-2 -->
+  <g transform="translate(74, 152)">
+    <rect x="0" y="0" width="52" height="30" rx="4" fill="#bfdbfe" stroke="#2563eb"/>
+    <text x="26" y="20" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#1e3a8a">P1</text>
+    <rect x="60" y="0" width="52" height="30" rx="4" fill="#bfdbfe" stroke="#2563eb"/>
+    <text x="86" y="20" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#1e3a8a">P2</text>
+    <rect x="120" y="0" width="52" height="30" rx="4" fill="#bfdbfe" stroke="#2563eb"/>
+    <text x="146" y="20" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#1e3a8a">P3</text>
+    <text x="218" y="20" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#2563eb">· · ·</text>
+    <rect x="264" y="0" width="60" height="30" rx="4" fill="#bfdbfe" stroke="#2563eb"/>
+    <text x="294" y="20" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#1e3a8a">P99</text>
+    <rect x="332" y="0" width="66" height="30" rx="4" fill="#bfdbfe" stroke="#2563eb"/>
+    <text x="365" y="20" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#1e3a8a">P100</text>
+    <text x="412" y="20" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#1e40af">驻留</text>
+  </g>
+  <text x="299" y="206" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#1e40af">一次批量读入外表一整块（100 页），内表全表扫描完毕后再换下一块</text>
+  <text x="299" y="224" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#3b82f6">工程提示：可对内存中的 100 页外表块建临时内存哈希表，将 CPU 匹配降至 O(1)</text>
+
+  <!-- 1 Inner Buffer -->
+  <rect x="572" y="116" width="176" height="118" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="660" y="140" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#047857">内表输入页：1 页</text>
+  <rect x="614" y="154" width="92" height="32" rx="4" fill="#a7f3d0" stroke="#059669"/>
+  <text x="660" y="175" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#065f46">内表第 j 页</text>
+  <text x="660" y="206" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#065f46">逐页顺序流式滑过</text>
+  <text x="660" y="223" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#065f46">与左侧 100 页匹配</text>
+
+  <!-- 1 Output Buffer -->
+  <rect x="774" y="116" width="152" height="118" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="850" y="140" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#b45309">输出缓冲页：1 页</text>
+  <rect x="802" y="154" width="96" height="32" rx="4" fill="#fde68a" stroke="#d97706"/>
+  <text x="850" y="175" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#92400e">匹配元组</text>
+  <text x="850" y="206" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#92400e">暂存连接结果</text>
+  <text x="850" y="223" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#92400e">满页后发往上层</text>
+
+  <!-- Matching arrows between buffers -->
+  <line x1="546" y1="170" x2="570" y2="170" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)" marker-start="url(#arr-blue)"/>
+  <line x1="750" y1="170" x2="772" y2="170" stroke="#d97706" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+  <!-- Bottom Comparison Cards -->
+  <!-- Left Card: R as Outer -->
+  <rect x="34" y="274" width="444" height="192" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="34" y="274" width="444" height="34" rx="10" fill="#fef2f2"/>
+  <rect x="34" y="298" width="444" height="10" fill="#fef2f2"/>
+  <text x="54" y="297" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#b91c1c">方案 A：选较大表 R（1000 页）作外表</text>
+
+  <text x="54" y="332" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#334155">1. 外表 R 切块数：⌈1000 / 100⌉ = <tspan font-weight="700" fill="#b91c1c">10 块</tspan></text>
+  <text x="54" y="356" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#334155">2. 每块触发 1 次 S（500 页）全表扫描 → 共扫 <tspan font-weight="700" fill="#b91c1c">10 轮</tspan></text>
+  <rect x="54" y="372" width="404" height="44" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="256" y="399" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="14" font-weight="700" fill="#9f1239">1000 + 10 × 500 = 6,000 I/Os (0.60 s)</text>
+  <text x="54" y="440" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#64748b">说明：公式 M + ⌈M/(B−2)⌉·N 中，左侧常数项是外表页数 M，</text>
+  <text x="54" y="457" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#64748b">而乘积项约等于 M·N/(B−2) 对称，因此谁页数大谁让总 I/O 更高！</text>
+
+  <!-- Right Card: S as Outer -->
+  <rect x="502" y="274" width="444" height="192" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="502" y="274" width="444" height="34" rx="10" fill="#ecfdf5"/>
+  <rect x="502" y="298" width="444" height="10" fill="#ecfdf5"/>
+  <text x="522" y="297" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#047857">方案 B：选较小表 S（500 页）作外表（最优）</text>
+
+  <text x="522" y="332" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#334155">1. 外表 S 切块数：⌈500 / 100⌉ = <tspan font-weight="700" fill="#047857">5 块</tspan></text>
+  <text x="522" y="356" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#334155">2. 每块触发 1 次 R（1000 页）全表扫描 → 仅扫 <tspan font-weight="700" fill="#047857">5 轮</tspan></text>
+  <rect x="522" y="372" width="404" height="44" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="724" y="399" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="14" font-weight="700" fill="#065f46">500 + 5 × 1000 = 5,500 I/Os (0.55 s)</text>
+  <text x="522" y="440" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#065f46">关键准则：衡量“谁是小表”必须看<tspan font-weight="700">物理页数</tspan>（M vs N），而非元组数！</text>
+  <text x="522" y="457" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#475569">若外表能整表装入内存（N ≤ B−2），总代价直接降至 M + N = 1,500 I/Os。</text>
+</svg>

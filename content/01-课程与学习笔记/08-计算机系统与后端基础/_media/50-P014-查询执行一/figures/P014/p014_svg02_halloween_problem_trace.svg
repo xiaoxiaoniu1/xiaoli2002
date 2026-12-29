@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; rx: 12; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .txt { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #334155; }
+      .txt-sm { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+      .code { font-family: "Menlo", "SF Mono", "Consolas", monospace; font-size: 13px; fill: #0f172a; }
+      .sql-box { fill: #1e293b; rx: 8; }
+      .sql-txt { font-family: "Menlo", "SF Mono", "Consolas", monospace; font-size: 13.5px; fill: #f8fafc; }
+      .leaf { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.6; rx: 6; }
+      .leaf-hi { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.2; rx: 6; }
+      .leaf-ghost { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.4; stroke-dasharray: 5,4; rx: 6; }
+      .leaf-new { fill: #fef3c7; stroke: #d97706; stroke-width: 2.2; rx: 6; }
+      .leaf-ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 2; rx: 6; }
+      .step-badge { fill: #dc2626; rx: 12; }
+      .fix-badge { fill: #059669; rx: 12; }
+      .badge-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .cursor-arrow { stroke: #2563eb; stroke-width: 3; fill: none; marker-end: url(#arr-blue); }
+      .move-arrow { stroke: #d97706; stroke-width: 2.6; fill: none; stroke-dasharray: 6,3; marker-end: url(#arr-orange); }
+      .danger-box { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.6; rx: 10; }
+      .fix-box { fill: #ecfdf5; stroke: #10b981; stroke-width: 1.6; rx: 10; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="760" class="bg"/>
+  <text x="36" y="42" class="title">万圣节问题（Halloween Problem）：B+ 树索引原地更新导致的游标重访异常与修复（据课堂例子重绘）</text>
+  <text x="36" y="66" class="subtitle">1976 年 IBM System R 团队在万圣节当天发现：当 UPDATE 修改了正在被扫描的索引键且新键落到游标右侧时，同一条记录会被反复加薪</text>
+
+  <!-- SQL Banner -->
+  <rect x="36" y="82" width="1208" height="44" class="sql-box"/>
+  <text x="56" y="109" class="sql-txt">CREATE INDEX idx_salary ON people(salary);   UPDATE people SET salary = salary + 100 WHERE salary &lt; 1100;</text>
+
+  <!-- TOP HALF: 3-STEP BUGGY TRACE -->
+  <rect x="36" y="140" width="1208" height="352" class="card"/>
+  <text x="56" y="168" class="h2" fill="#b91c1c">异常复现：未隔离修改时，沿 idx_salary 叶子链表从左向右扫描（假设 4 条记录，游标按 salary 升序前进）</text>
+
+  <!-- STEP 1 -->
+  <rect x="56" y="186" width="368" height="286" class="danger-box"/>
+  <rect x="70" y="198" width="90" height="24" class="step-badge"/>
+  <text x="84" y="215" class="badge-txt">第 1 步</text>
+  <text x="172" y="215" class="h3">游标命中 (999, Andy)</text>
+  <text x="70" y="242" class="txt-sm">索引叶子按 salary 升序排列，条件 salary &lt; 1100：</text>
+
+  <rect x="70" y="264" width="80" height="54" class="leaf"/>
+  <text x="84" y="287" class="code">950</text>
+  <text x="84" y="306" class="txt-sm">Bob(已扫)</text>
+
+  <rect x="158" y="264" width="84" height="54" class="leaf-hi"/>
+  <text x="172" y="287" class="code" fill="#b91c1c">999</text>
+  <text x="172" y="306" class="txt-sm" fill="#991b1b">Andy ★</text>
+
+  <rect x="250" y="264" width="76" height="54" class="leaf"/>
+  <text x="262" y="287" class="code">1050</text>
+  <text x="262" y="306" class="txt-sm">Cara</text>
+
+  <rect x="334" y="264" width="76" height="54" class="leaf"/>
+  <text x="346" y="287" class="code">1200</text>
+  <text x="346" y="306" class="txt-sm">Dan</text>
+
+  <path d="M 200 354 L 200 324" class="cursor-arrow"/>
+  <text x="154" y="374" class="h3" fill="#1d4ed8">扫描游标位置</text>
+
+  <text x="70" y="404" class="txt">1. 子算子 IndexScan 吐出 (999, Andy)</text>
+  <text x="70" y="426" class="txt">2. 满足 999 &lt; 1100，Update 算子将其</text>
+  <text x="70" y="448" class="txt">   薪水原地改为 999 + 100 = 1099。</text>
+
+  <!-- STEP 2 -->
+  <rect x="456" y="186" width="368" height="286" class="danger-box"/>
+  <rect x="470" y="198" width="90" height="24" class="step-badge"/>
+  <text x="484" y="215" class="badge-txt">第 2 步</text>
+  <text x="572" y="215" class="h3">索引重插将 Andy 甩到游标右侧</text>
+  <text x="470" y="238" class="txt-sm">维护索引有序性：删除旧键 999，插入新键 1099：</text>
+
+  <rect x="470" y="286" width="76" height="50" class="leaf-ghost"/>
+  <text x="482" y="308" class="code" fill="#64748b">999</text>
+  <text x="482" y="326" class="txt-sm">已删除</text>
+
+  <rect x="554" y="286" width="76" height="50" class="leaf"/>
+  <text x="566" y="308" class="code">1050</text>
+  <text x="566" y="326" class="txt-sm">Cara</text>
+
+  <rect x="638" y="286" width="88" height="50" class="leaf-new"/>
+  <text x="650" y="308" class="code" fill="#b45309">1099</text>
+  <text x="650" y="326" class="txt-sm" fill="#92400e">Andy(新)</text>
+
+  <rect x="734" y="286" width="76" height="50" class="leaf"/>
+  <text x="746" y="308" class="code">1200</text>
+  <text x="746" y="326" class="txt-sm">Dan</text>
+
+  <!-- Curved move arrow -->
+  <path d="M 508 284 Q 595 248 678 282" class="move-arrow"/>
+  <text x="546" y="261" class="txt-sm" fill="#b45309" font-weight="600">向右搬迁至 1099</text>
+
+  <path d="M 508 366 L 508 340" class="cursor-arrow"/>
+  <text x="470" y="384" class="h3" fill="#1d4ed8">游标仍在 999 处</text>
+
+  <text x="470" y="408" class="txt">1. removeFromIndex(idx, 999, Andy)</text>
+  <text x="470" y="430" class="txt">2. insertIntoIndex(idx, 1099, Andy)</text>
+  <text x="470" y="452" class="txt" fill="#b91c1c">关键祸根：新位置 1099 落在游标尚未扫过的前方！</text>
+
+  <!-- STEP 3 -->
+  <rect x="856" y="186" width="368" height="286" class="danger-box"/>
+  <rect x="870" y="198" width="90" height="24" class="step-badge"/>
+  <text x="884" y="215" class="badge-txt">第 3 步</text>
+  <text x="972" y="215" class="h3">游标右移再次命中 Andy！</text>
+  <text x="870" y="242" class="txt-sm">扫过 Cara(1050→1150) 后，游标遇到 (1099, Andy)：</text>
+
+  <rect x="870" y="264" width="84" height="54" class="leaf-hi"/>
+  <text x="882" y="287" class="code" fill="#b91c1c">1099</text>
+  <text x="882" y="306" class="txt-sm" fill="#991b1b">Andy ★★</text>
+
+  <rect x="962" y="264" width="76" height="54" class="leaf"/>
+  <text x="974" y="287" class="code">1150</text>
+  <text x="974" y="306" class="txt-sm">Cara</text>
+
+  <rect x="1046" y="264" width="88" height="54" class="leaf-new"/>
+  <text x="1058" y="287" class="code" fill="#b45309">1199!</text>
+  <text x="1058" y="306" class="txt-sm" fill="#92400e">二次加薪</text>
+
+  <rect x="1142" y="264" width="68" height="54" class="leaf"/>
+  <text x="1152" y="287" class="code">1200</text>
+  <text x="1152" y="306" class="txt-sm">Dan</text>
+
+  <path d="M 912 354 L 912 324" class="cursor-arrow"/>
+  <text x="868" y="374" class="h3" fill="#1d4ed8">再次命中 1099 &lt; 1100</text>
+
+  <text x="870" y="404" class="txt">• 结果错误：Andy 被连加两次薪 (999→1099→1199)</text>
+  <text x="870" y="426" class="txt">• 极端后果：若无上界条件 (如 SET salary = salary*1.1</text>
+  <text x="870" y="448" class="txt">  不限上限)，游标永远追着新键跑，陷入无限死循环！</text>
+
+  <!-- BOTTOM HALF: 3 SOLUTIONS -->
+  <rect x="36" y="510" width="1208" height="228" class="card"/>
+  <text x="56" y="538" class="h2" fill="#047857">三类工业级防线：如何彻底切断“边扫边移”的循环因果链？</text>
+
+  <!-- Fix 1 -->
+  <rect x="56" y="556" width="372" height="164" class="fix-box"/>
+  <rect x="70" y="568" width="108" height="24" class="fix-badge"/>
+  <text x="80" y="585" class="badge-txt">解法 1 · 课堂核心</text>
+  <text x="188" y="585" class="h3">追踪已修改 Record ID</text>
+  <text x="70" y="614" class="txt">• Update 算子维护当前查询的 seen_rids 集合</text>
+  <text x="70" y="636" class="txt">  （哈希表或可溢出磁盘的临时结构）。</text>
+  <text x="70" y="658" class="txt">• 当游标在 1099 处再次遇到 Andy 的 RID 时，</text>
+  <text x="70" y="680" class="txt">  查表命中并直接跳过，保持流式执行。</text>
+  <text x="70" y="704" class="txt-sm">代价：十亿行全表更新时，RID 集合本身需防内存溢出。</text>
+
+  <!-- Fix 2 -->
+  <rect x="454" y="556" width="372" height="164" class="fix-box"/>
+  <rect x="468" y="568" width="108" height="24" class="fix-badge"/>
+  <text x="480" y="585" class="badge-txt">解法 2 · 常见计划</text>
+  <text x="586" y="585" class="h3">插入流水线阻塞 (Spool 物化)</text>
+  <text x="468" y="614" class="txt">• 在 IndexScan 与 Update 之间插入物化算子</text>
+  <text x="468" y="636" class="txt">  (Eager Spool / Sort)：</text>
+  <text x="468" y="658" class="txt">• 先把所有满足 salary &lt; 1100 的 RID 全部扫完</text>
+  <text x="468" y="680" class="txt">  暂存，再统一执行修改，读写阶段彻底分离。</text>
+  <text x="468" y="704" class="txt-sm">应用：SQL Server / MySQL 优化器在检测到冲突索引时自动插入。</text>
+
+  <!-- Fix 3 -->
+  <rect x="852" y="556" width="372" height="164" class="fix-box"/>
+  <rect x="866" y="568" width="108" height="24" class="fix-badge"/>
+  <text x="878" y="585" class="badge-txt">解法 3 · 现代引擎</text>
+  <text x="984" y="585" class="h3">MVCC 快照 / 命令 ID 隔离</text>
+  <text x="866" y="614" class="txt">• UPDATE 不覆盖旧版本，而是写入带当前</text>
+  <text x="866" y="636" class="txt">  Command ID (cid) 的新元组版本。</text>
+  <text x="866" y="658" class="txt">• 扫描只读取“语句开始前已可见”的旧版本，</text>
+  <text x="866" y="680" class="txt">  天然忽略本条语句刚写入的 (1099, Andy)。</text>
+  <text x="866" y="704" class="txt-sm">应用：PostgreSQL 利用 xmin / cmin 可见性规则天然免疫。</text>
+</svg>

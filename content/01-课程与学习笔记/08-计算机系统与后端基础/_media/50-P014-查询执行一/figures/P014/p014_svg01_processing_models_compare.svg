@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; rx: 12; }
+      .hdr-vol { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 8; }
+      .hdr-mat { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; rx: 8; }
+      .hdr-vec { fill: #ecfdf5; stroke: #10b981; stroke-width: 1.5; rx: 8; }
+      .hdr-dir { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.5; rx: 8; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .txt { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #334155; }
+      .txt-sm { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #475569; }
+      .code { font-family: "Menlo", "SF Mono", "Consolas", monospace; font-size: 12px; fill: #0f172a; }
+      .op-box { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; rx: 7; }
+      .op-vec { fill: #d1fae5; stroke: #059669; stroke-width: 1.5; rx: 7; }
+      .op-push { fill: #ede9fe; stroke: #7c3aed; stroke-width: 1.5; rx: 7; }
+      .badge-bad { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.2; rx: 6; }
+      .badge-good { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; rx: 6; }
+      .badge-warn { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.2; rx: 6; }
+      .bad-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #991b1b; }
+      .good-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #166534; }
+      .warn-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #854d0e; }
+      .ctrl-arrow { stroke: #1e293b; stroke-width: 2; fill: none; marker-end: url(#arrow-dark); }
+      .data-arrow { stroke: #dc2626; stroke-width: 2.2; fill: none; marker-end: url(#arrow-red); }
+      .vec-arrow { stroke: #059669; stroke-width: 2.8; fill: none; marker-end: url(#arrow-green); }
+      .push-arrow { stroke: #7c3aed; stroke-width: 2.5; fill: none; marker-end: url(#arrow-purple); }
+    </style>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="760" class="bg"/>
+  <text x="40" y="44" class="title">三大查询处理模型与 Pull / Push 执行方向对照（据 CMU 15-445 课堂例子重绘）</text>
+  <text x="40" y="68" class="subtitle">同一查询 SELECT R.id, S.cdate FROM R JOIN S ON R.id = S.id WHERE S.value &gt; 100 在不同引擎中的控制流、数据流与硬件局部性</text>
+
+  <!-- Legend -->
+  <line x1="920" y1="42" x2="960" y2="42" class="ctrl-arrow"/>
+  <text x="970" y="46" class="txt-sm">控制流 (调用)</text>
+  <line x1="1080" y1="42" x2="1120" y2="42" class="data-arrow"/>
+  <text x="1130" y="46" class="txt-sm">数据流 (返回元组/批次)</text>
+
+  <!-- COLUMN 1: ITERATOR / VOLCANO -->
+  <rect x="30" y="88" width="390" height="430" class="card"/>
+  <rect x="46" y="102" width="358" height="48" class="hdr-vol"/>
+  <text x="60" y="124" class="h2" fill="#1d4ed8">1. 火山 / 迭代器模型 (Iterator)</text>
+  <text x="60" y="142" class="txt-sm">PostgreSQL · MySQL · SQLite · BusTub</text>
+
+  <!-- Operators -->
+  <rect x="115" y="168" width="220" height="44" class="op-box"/>
+  <text x="130" y="187" class="h3">π 投影 (Projection)</text>
+  <text x="130" y="204" class="code">t = child.Next()</text>
+
+  <rect x="115" y="246" width="220" height="48" class="op-box"/>
+  <text x="130" y="265" class="h3">⋈ 哈希连接 (HashJoin)</text>
+  <text x="130" y="283" class="code">probe(right.Next())</text>
+
+  <rect x="115" y="328" width="220" height="44" class="op-box"/>
+  <text x="130" y="347" class="h3">σ 过滤 (Filter) + Scan(S)</text>
+  <text x="130" y="364" class="code">if val&gt;100: emit(1 tuple)</text>
+
+  <!-- Arrows -->
+  <path d="M 165 212 L 165 244" class="ctrl-arrow"/>
+  <text x="60" y="233" class="code">Next() ×N</text>
+  <path d="M 285 246 L 285 214" class="data-arrow"/>
+  <text x="295" y="233" class="txt-sm" fill="#b91c1c">每次 1 行</text>
+
+  <path d="M 165 294 L 165 326" class="ctrl-arrow"/>
+  <text x="60" y="315" class="code">Next() ×N</text>
+  <path d="M 285 328 L 285 296" class="data-arrow"/>
+  <text x="295" y="315" class="txt-sm" fill="#b91c1c">每次 1 行</text>
+
+  <!-- Summary badges -->
+  <rect x="46" y="390" width="358" height="52" class="badge-good"/>
+  <text x="58" y="410" class="good-txt">优势：天然流水线 + 极简输出控制（LIMIT 即停）</text>
+  <text x="58" y="430" class="txt-sm">磁盘 I/O 占主导时，逐行调用开销可忽略，最易调试。</text>
+
+  <rect x="46" y="452" width="358" height="52" class="badge-bad"/>
+  <text x="58" y="472" class="bad-txt">瓶颈：每行一次虚函数跳转 (vtable) + 分支预测失败</text>
+  <text x="58" y="492" class="txt-sm">指令缓存 (I-Cache) 冷、破坏寄存器驻留、难触发 SIMD。</text>
+
+  <!-- COLUMN 2: MATERIALIZATION -->
+  <rect x="445" y="88" width="390" height="430" class="card"/>
+  <rect x="461" y="102" width="358" height="48" class="hdr-mat"/>
+  <text x="475" y="124" class="h2" fill="#b45309">2. 物化模型 (Materialization)</text>
+  <text x="475" y="142" class="txt-sm">MonetDB · VoltDB · H-Store · HyRise</text>
+
+  <rect x="530" y="168" width="220" height="44" class="op-box"/>
+  <text x="545" y="187" class="h3">π 投影 (Projection)</text>
+  <text x="545" y="204" class="code">out = child.Output()</text>
+
+  <rect x="530" y="246" width="220" height="48" class="op-box"/>
+  <text x="545" y="265" class="h3">⋈ 哈希连接 (HashJoin)</text>
+  <text x="545" y="283" class="code">return full_join_table</text>
+
+  <rect x="530" y="328" width="220" height="44" class="op-box"/>
+  <text x="545" y="347" class="h3">σ 过滤 + Scan(S)</text>
+  <text x="545" y="364" class="code">out=[全量匹配行]; return</text>
+
+  <path d="M 580 212 L 580 244" class="ctrl-arrow"/>
+  <text x="476" y="233" class="code">Output() ×1</text>
+  <path d="M 700 246 L 700 214" class="data-arrow"/>
+  <text x="710" y="233" class="txt-sm" fill="#b91c1c">整张中间表</text>
+
+  <path d="M 580 294 L 580 326" class="ctrl-arrow"/>
+  <text x="476" y="315" class="code">Output() ×1</text>
+  <path d="M 700 328 L 700 296" class="data-arrow"/>
+  <text x="710" y="315" class="txt-sm" fill="#b91c1c">整张中间表</text>
+
+  <rect x="461" y="390" width="358" height="52" class="badge-good"/>
+  <text x="473" y="410" class="good-txt">优势：函数调用次数降至 O(算子数)，适合内存 OLTP</text>
+  <text x="473" y="430" class="txt-sm">点查/短事务只触碰极少元组，无协调开销，可下推 LIMIT。</text>
+
+  <rect x="461" y="452" width="358" height="52" class="badge-bad"/>
+  <text x="473" y="472" class="bad-txt">瓶颈：OLAP 大表中间结果集引发内存爆炸 / 写盘溢出</text>
+  <text x="473" y="492" class="txt-sm">十亿行表哪怕仅匹配 2 行，子算子仍可能物化巨型缓冲。</text>
+
+  <!-- COLUMN 3: VECTORIZATION / BATCH -->
+  <rect x="860" y="88" width="390" height="430" class="card"/>
+  <rect x="876" y="102" width="358" height="48" class="hdr-vec"/>
+  <text x="890" y="124" class="h2" fill="#047857">3. 向量化 / 批处理模型 (Vectorized)</text>
+  <text x="890" y="142" class="txt-sm">DuckDB · ClickHouse · Snowflake · Velox</text>
+
+  <rect x="945" y="168" width="220" height="44" class="op-vec"/>
+  <text x="960" y="187" class="h3">π 投影 (列向量批处理)</text>
+  <text x="960" y="204" class="code">batch = child.Next()</text>
+
+  <rect x="945" y="246" width="220" height="48" class="op-vec"/>
+  <text x="960" y="265" class="h3">⋈ 哈希连接 (批量探测)</text>
+  <text x="960" y="283" class="code">if |out| &gt;= 1024: emit</text>
+
+  <rect x="945" y="328" width="220" height="44" class="op-vec"/>
+  <text x="960" y="347" class="h3">σ 过滤 + Scan(S)</text>
+  <text x="960" y="364" class="code">tight for-loop (SIMD!)</text>
+
+  <path d="M 995 212 L 995 244" class="ctrl-arrow"/>
+  <text x="880" y="233" class="code">Next() ×N/1024</text>
+  <path d="M 1115 246 L 1115 214" class="vec-arrow"/>
+  <text x="1125" y="233" class="txt-sm" fill="#047857">列批(≈1024行)</text>
+
+  <path d="M 995 294 L 995 326" class="ctrl-arrow"/>
+  <text x="880" y="315" class="code">Next() ×N/1024</text>
+  <path d="M 1115 328 L 1115 296" class="vec-arrow"/>
+  <text x="1125" y="315" class="txt-sm" fill="#047857">列批+Null位图</text>
+
+  <rect x="876" y="390" width="358" height="52" class="badge-good"/>
+  <text x="888" y="410" class="good-txt">优势：虚函数开销摊薄千倍 + 批次恰好驻留 L1/L2 Cache</text>
+  <text x="888" y="430" class="txt-sm">紧密数组循环无分支依赖，释放乱序执行与硬件 SIMD 潜力。</text>
+
+  <rect x="876" y="452" width="358" height="52" class="badge-warn"/>
+  <text x="888" y="472" class="warn-txt">适用边界：现代分析型 OLAP 霸主（源自 MonetDB/X100）</text>
+  <text x="888" y="492" class="txt-sm">每批按列组织并附带独立 Null Bitmap，批大小随硬件可调。</text>
+
+  <!-- BOTTOM PANEL: PULL VS PUSH & OPERATOR FUSION -->
+  <rect x="30" y="536" width="1220" height="202" class="card"/>
+  <rect x="46" y="550" width="1188" height="38" class="hdr-dir"/>
+  <text x="62" y="575" class="h2" fill="#5b21b6">执行方向正交维度：自顶向下拉取 (Pull-Based)  vs  自底向上推送 + 算子融合 (Push-Based + Operator Fusion)</text>
+
+  <!-- Left: Pull -->
+  <rect x="46" y="602" width="560" height="120" class="op-box"/>
+  <text x="64" y="625" class="h3">自顶向下拉取 (Top-to-Bottom / Pull) —— 最常见</text>
+  <text x="64" y="648" class="txt">• 根算子调用 child.Next()，父算子阻塞等待子算子吐出元组/批次。</text>
+  <text x="64" y="670" class="txt">• 控制流简单，LIMIT 只需在根节点停止拉取即可提前短路。</text>
+  <text x="64" y="692" class="txt">• 代价：即使向量化，算子边界仍有虚函数/控制流切换开销。</text>
+  <text x="64" y="712" class="txt-sm">典型系统：PostgreSQL、MySQL、SQLite、早期 DuckDB。</text>
+
+  <!-- Right: Push -->
+  <rect x="630" y="602" width="604" height="120" class="op-push"/>
+  <text x="648" y="625" class="h3" fill="#5b21b6">自底向上推送 (Bottom-to-Top / Push) —— HyPer / Umbra / Snowflake / 现代 DuckDB</text>
+  <text x="648" y="648" class="txt">• 由 Scheduler 驱动流水线，将同一流水线内算子融合成紧凑循环 (Operator Fusion)：</text>
+  <text x="648" y="671" class="code" fill="#4c1d95">for t2 in S: if evalPred(t2) &amp;&amp; probeHT(t2): emit(proj(t1 ⋈ t2))</text>
+  <text x="648" y="693" class="txt">• 元组全程驻留 CPU 寄存器与 L1 Cache，消除跨算子跳转；解耦调度器更易并行。</text>
+  <text x="648" y="712" class="txt-sm">代价：Sort-Merge Join 等需双端协同拉取的算子实现更复杂，中间结果规模较难精确节流。</text>
+</svg>

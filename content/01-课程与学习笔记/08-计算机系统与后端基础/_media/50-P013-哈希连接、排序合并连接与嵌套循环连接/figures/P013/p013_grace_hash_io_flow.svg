@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 550" width="1020" height="550">
+  <defs>
+    <marker id="g-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="g-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="g-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="sh3" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1020" height="550" fill="#f8fafc" rx="12"/>
+  <text x="510" y="34" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#0f172a">GRACE Hash Join：两阶段分区探测的 3(M + N) 页 I/O 闭环与溢出防线</text>
+  <text x="510" y="56" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#475569">据课堂 GRACE 分区哈希连接与递归分区机制重绘（以 M = 1000, N = 500, B = 100 为例，共 4,500 次 I/O ≈ 0.45 s）</text>
+
+  <!-- Phase 1 Panel -->
+  <rect x="26" y="76" width="320" height="316" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8" filter="url(#sh3)"/>
+  <rect x="26" y="76" width="320" height="36" rx="10" fill="#eff6ff"/>
+  <rect x="26" y="102" width="320" height="10" fill="#eff6ff"/>
+  <text x="186" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#1d4ed8">Phase 1：分区阶段（Partition）</text>
+
+  <!-- Disk Input R & S -->
+  <rect x="44" y="130" width="96" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="92" y="154" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">磁盘表 R</text>
+  <text x="92" y="174" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#1d4ed8">M = 1000 页</text>
+
+  <rect x="44" y="218" width="96" height="58" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="92" y="242" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#065f46">磁盘表 S</text>
+  <text x="92" y="262" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" fill="#047857">N = 500 页</text>
+
+  <!-- h1 circle -->
+  <circle cx="192" cy="202" r="24" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="192" y="208" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" font-weight="700" fill="#b91c1c">h₁</text>
+
+  <line x1="142" y1="159" x2="170" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#g-blue)"/>
+  <line x1="142" y1="247" x2="170" y2="218" stroke="#059669" stroke-width="2" marker-end="url(#g-green)"/>
+
+  <!-- Output buffers B-1 -->
+  <rect x="234" y="126" width="96" height="156" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="282" y="146" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#92400e">B−1 个写缓冲</text>
+  <rect x="246" y="156" width="72" height="22" rx="3" fill="#fde68a" stroke="#d97706"/>
+  <text x="282" y="171" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#78350f">Bucket 0</text>
+  <rect x="246" y="184" width="72" height="22" rx="3" fill="#fde68a" stroke="#d97706"/>
+  <text x="282" y="199" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11" fill="#78350f">Bucket 1</text>
+  <text x="282" y="224" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#b45309">⋮</text>
+  <rect x="246" y="234" width="72" height="22" rx="3" fill="#fde68a" stroke="#d97706"/>
+  <text x="282" y="249" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" fill="#78350f">Bucket k−1</text>
+  <text x="282" y="274" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="10.5" fill="#b45309">满页顺序刷盘</text>
+
+  <line x1="216" y1="194" x2="232" y2="175" stroke="#d97706" stroke-width="1.8" marker-end="url(#g-amber)"/>
+  <line x1="216" y1="210" x2="232" y2="235" stroke="#d97706" stroke-width="1.8" marker-end="url(#g-amber)"/>
+
+  <!-- Phase 1 IO badge -->
+  <rect x="44" y="302" width="284" height="74" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="186" y="324" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">Phase 1 页 I/O 账单：2(M + N)</text>
+  <text x="186" y="346" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">① 顺序读原表 R、S：<tspan font-weight="700" fill="#2563eb">1 × (M + N)</tspan> = 1,500</text>
+  <text x="186" y="366" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">② 满页写分区落盘：<tspan font-weight="700" fill="#d97706">1 × (M + N)</tspan> = 1,500</text>
+
+  <!-- Arrow from Phase 1 to Disk Partitions -->
+  <line x1="348" y1="202" x2="386" y2="202" stroke="#d97706" stroke-width="2.5" marker-end="url(#g-amber)"/>
+  <text x="367" y="192" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="700" fill="#b45309">刷盘</text>
+
+  <!-- Middle: Disk Partitions -->
+  <rect x="390" y="76" width="214" height="316" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.8" filter="url(#sh3)"/>
+  <rect x="390" y="76" width="214" height="36" rx="10" fill="#fffbeb"/>
+  <rect x="390" y="102" width="214" height="10" fill="#fffbeb"/>
+  <text x="497" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#b45309">磁盘成对分区（k ≤ B−1）</text>
+
+  <g transform="translate(408, 128)">
+    <!-- Pair 0 -->
+    <rect x="0" y="0" width="76" height="32" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="38" y="21" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#1e3a8a">R₀</text>
+    <rect x="102" y="0" width="76" height="32" rx="4" fill="#d1fae5" stroke="#059669"/>
+    <text x="140" y="21" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#065f46">S₀</text>
+    <text x="89" y="21" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#64748b">⋈</text>
+
+    <!-- Pair 1 highlighted -->
+    <rect x="-6" y="42" width="190" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <rect x="0" y="48" width="76" height="32" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="38" y="69" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#1e3a8a">R₁</text>
+    <rect x="102" y="48" width="76" height="32" rx="4" fill="#a7f3d0" stroke="#047857"/>
+    <text x="140" y="69" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#065f46">S₁</text>
+    <text x="89" y="69" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#dc2626">⋈</text>
+
+    <!-- Pair 2 -->
+    <rect x="0" y="96" width="76" height="32" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="38" y="117" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#1e3a8a">R₂</text>
+    <rect x="102" y="96" width="76" height="32" rx="4" fill="#d1fae5" stroke="#059669"/>
+    <text x="140" y="117" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="12" font-weight="700" fill="#065f46">S₂</text>
+    <text x="89" y="117" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#64748b">⋈</text>
+
+    <text x="89" y="150" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#64748b">⋮</text>
+
+    <!-- Pair k-1 -->
+    <rect x="0" y="162" width="76" height="32" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="38" y="183" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">Rₖ₋₁</text>
+    <rect x="102" y="162" width="76" height="32" rx="4" fill="#d1fae5" stroke="#059669"/>
+    <text x="140" y="183" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="700" fill="#065f46">Sₖ₋₁</text>
+    <text x="89" y="183" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#64748b">⋈</text>
+  </g>
+  <text x="497" y="354" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#475569">同键必同桶：只需配对 (Rᵢ, Sᵢ)</text>
+  <text x="497" y="372" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#475569">跨桶永无匹配，彻底缩小搜索空间</text>
+
+  <!-- Arrow from Disk Partitions to Phase 2 -->
+  <line x1="606" y1="202" x2="644" y2="202" stroke="#059669" stroke-width="2.5" marker-end="url(#g-green)"/>
+  <text x="625" y="192" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="700" fill="#047857">逐对读</text>
+
+  <!-- Phase 2 Panel -->
+  <rect x="648" y="76" width="346" height="316" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8" filter="url(#sh3)"/>
+  <rect x="648" y="76" width="346" height="36" rx="10" fill="#ecfdf5"/>
+  <rect x="648" y="102" width="346" height="10" fill="#ecfdf5"/>
+  <text x="821" y="100" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14.5" font-weight="700" fill="#047857">Phase 2：探测阶段（Probe）</text>
+
+  <!-- Build HT on R_i -->
+  <rect x="668" y="130" width="144" height="148" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="740" y="152" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">① Build 内存哈希表</text>
+  <rect x="684" y="164" width="112" height="28" rx="4" fill="#bfdbfe" stroke="#2563eb"/>
+  <text x="740" y="182" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">HT(Rᵢ) ≤ B−2页</text>
+  <text x="740" y="212" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#1e40af">用新哈希函数 h₂</text>
+  <text x="740" y="230" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#1e40af">整块载入内存</text>
+  <text x="740" y="250" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#475569">（选 Rᵢ/Sᵢ 较小者建表）</text>
+
+  <!-- Probe with S_i -->
+  <rect x="832" y="130" width="144" height="148" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="904" y="152" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#047857">② Probe 流式探测</text>
+  <rect x="848" y="164" width="112" height="28" rx="4" fill="#a7f3d0" stroke="#059669"/>
+  <text x="904" y="182" text-anchor="middle" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="700" fill="#065f46">逐页流扫 Sᵢ</text>
+  <text x="904" y="212" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#065f46">命中后须做完整</text>
+  <text x="904" y="230" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11.5" fill="#065f46">键值相等校验</text>
+  <text x="904" y="250" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="11" fill="#475569">（可叠加 Bloom Filter）</text>
+
+  <line x1="830" y1="178" x2="814" y2="178" stroke="#059669" stroke-width="2" marker-end="url(#g-green)"/>
+
+  <!-- Phase 2 IO badge -->
+  <rect x="668" y="302" width="308" height="74" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="822" y="324" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#065f46">Phase 2 页 I/O 账单：1(M + N)</text>
+  <text x="822" y="346" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" fill="#334155">③ 逐对重读全部分区：<tspan font-weight="700" fill="#047857">1 × (M + N)</tspan> = 1,500</text>
+  <text x="822" y="366" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="700" fill="#065f46">总计 = 2(M+N) + (M+N) = 3(M+N) = 4,500 I/Os</text>
+
+  <!-- Bottom Two Overflow Defenses -->
+  <rect x="26" y="410" width="472" height="118" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="46" y="436" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#b45309">溢出防线 1：分区装不下内存 → 独立哈希 h₂ 递归分区</text>
+  <text x="46" y="460" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#78350f">• 触发条件：数据倾斜或表太大，导致某分区 |Rᵢ| &gt; B − 2 页。</text>
+  <text x="46" y="482" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#78350f">• 解决方式：换用与 h₁ 独立（不同种子）的哈希函数 <tspan font-weight="700">h₂</tspan>，只对溢出对</text>
+  <text x="58" y="502" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#78350f">(Rᵢ, Sᵢ) 二次切分为 1′, 1″, 1‴…，直到子分区装进内存后再探测。</text>
+
+  <rect x="522" y="410" width="472" height="118" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.8"/>
+  <text x="542" y="436" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="700" fill="#b91c1c">溢出防线 2：单键海量重复 → 自动回退 Block NLJ</text>
+  <text x="542" y="460" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#7f1d1d">• 触发条件：同一连接键（如 NULL 或热点 ID）自身就超过 B − 2 页。</text>
+  <text x="542" y="482" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#7f1d1d">• 为什么 h₂ 无效：相同键经任何确定性哈希函数仍必然落入同一桶！</text>
+  <text x="542" y="502" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12.5" fill="#7f1d1d">• 解决方式：停止递归，对该分区直接切换 <tspan font-weight="700">Block NLJ</tspan> 顺序扫描保底。</text>
+</svg>
