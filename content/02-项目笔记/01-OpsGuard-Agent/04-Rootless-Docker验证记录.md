@@ -4,9 +4,12 @@
 
 # Rootless Docker实际验证记录
 
+> [!tip] 现在学到哪一步才需要看这里
+> `c4d08b4` 的 [离线修复演示](https://github.com/xiaoxiaoniu1/opsguard-agent/blob/c4d08b4026e45dc0c7dbb4833081fdb7666d7dbe/agent/demo.py) 在临时 Git 仓里运行 pytest，[健康检查用例](https://github.com/xiaoxiaoniu1/opsguard-agent/blob/c4d08b4026e45dc0c7dbb4833081fdb7666d7dbe/tests/test_remediation.py) 通过模拟命令回执和探针结果验证判断逻辑。这两项都能在本机完成。要验证容器是否真的启动、目标服务是否真的恢复，再查下面的环境记录。
+
 实测：2026-10-21 14:02–14:07（Asia/Shanghai）。账户`xli`，主机`node1`。[[02-项目实战笔记/OpsGuard-Agent/03-服务器与复现条件|服务器与复现条件]] · [[02-项目实战笔记/OpsGuard-Agent/01-项目学习主线|完整学习主线]]
 
-**结论：当前node1账户下，标准Rootless路径未跑通容器。引擎可以启动，但容器创建和用户级systemd启动都被cgroup权限拦住；此前“具备主要前置条件”不能当作运行成功。** 本次未验证其他计算节点的Rootless运行能力，结果不泛化为整个集群都不可用。
+**2026-10-21 实测结论　当时 node1 账户下，标准Rootless路径未跑通容器。引擎可以启动，但容器创建和用户级systemd启动都被cgroup权限拦住；此前“具备主要前置条件”不能当作运行成功。** 本次未验证其他计算节点的Rootless运行能力，结果不泛化为整个集群都不可用。
 
 ## 实际结果
 
