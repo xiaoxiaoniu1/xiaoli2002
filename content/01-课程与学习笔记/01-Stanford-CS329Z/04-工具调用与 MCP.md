@@ -194,20 +194,20 @@ RAG 最迷人的卖点是“附带可点击的引用链接 `[1][2]`”。但 Diy
 
 讲师将纯 LLM 的全部短板浓缩成**三大盲区 × 九项短板**，并与智能体工具能力一一配对——同时点明，在业界关于“智能体（Agent）和普通大模型究竟差在哪”的争论中，**是否具备工具调用能力是最具区分度的核心标志之一**（[00:21:00–00:23:39](https://www.bilibili.com/video/BV19oWg67EKK/?p=4&t=1260)）：
 
-| LLM 三大盲区（无法做到什么） | 智能体对应工具解法（Agents 能做什么） |
-| :--- | :--- |
-| **算不准（What LLMs can't compute）** | |
-| 1. 大规模精确算术（Arithmetic at scale） | `→ Calculator, code interpreter`（计算器、代码解释器） |
-| 2. 多步严格逻辑演绎（Multi-step logical deduction） | `→ Symbolic solver, verifier`（符号求解器、验证器） |
-| 3. 精确可验证操作（Exact, verifiable operations） | `→ Deterministic execution`（确定性程序执行） |
-| **没见过（What LLMs never saw in training）** | |
-| 4. 长尾冷门事实（Long-tail facts） | `→ Web search, retrieval`（网页搜索、检索） |
-| 5. 截止日期后的新事件（Post-cutoff events） | `→ Live APIs, news feeds`（实时 API、新闻流、如帕洛阿尔托今日天气） |
-| 6. 私有/专有数据（Private and proprietary data） | `→ RAG over internal corpora`（企业内网语料 RAG） |
-| **触不到（What LLMs can't reach）** | |
-| 7. 非语言接口（APIs、数据库） | `→ Function calling, MCP`（函数调用、MCP 协议） |
-| 8. 物理世界（The physical world） | `→ Browsers, robots`（浏览器操控、机器人） |
-| 9. 实时状态（时间、价格、传感器） | `→ Clocks, sensors, market data`（时钟、传感器、实时行情） |
+| LLM 三大盲区（无法做到什么）                          | 智能体对应工具解法（Agents 能做什么）                           |
+| :---------------------------------------- | :----------------------------------------------- |
+| **算不准（What LLMs can't compute）**          |                                                  |
+| 1. 大规模精确算术（Arithmetic at scale）           | `→ Calculator, code interpreter`（计算器、代码解释器）      |
+| 2. 多步严格逻辑演绎（Multi-step logical deduction） | `→ Symbolic solver, verifier`（符号求解器、验证器）         |
+| 3. 精确可验证操作（Exact, verifiable operations）  | `→ Deterministic execution`（确定性程序执行）             |
+| **没见过（What LLMs never saw in training）**  |                                                  |
+| 4. 长尾冷门事实（Long-tail facts）                | `→ Web search, retrieval`（网页搜索、检索）               |
+| 5. 截止日期后的新事件（Post-cutoff events）          | `→ Live APIs, news feeds`（实时 API、新闻流、如帕洛阿尔托今日天气） |
+| 6. 私有/专有数据（Private and proprietary data）  | `→ RAG over internal corpora`（企业内网语料 RAG）        |
+| **触不到（What LLMs can't reach）**            |                                                  |
+| 7. 非语言接口（APIs、数据库）                        | `→ Function calling, MCP`（函数调用、MCP 协议）           |
+| 8. 物理世界（The physical world）               | `→ Browsers, robots`（浏览器操控、机器人）                  |
+| 9. 实时状态（时间、价格、传感器）                        | `→ Clocks, sensors, market data`（时钟、传感器、实时行情）    |
 
 ![为什么需要工具：LLM 三大盲区与智能体工具能力九项一一对照](figures/l04_why_tools_mapping.png)
 [00:21:00–00:23:39](https://www.bilibili.com/video/BV19oWg67EKK/?p=4&t=1260) 读图要点：左侧三组 9 条穷尽了纯语言模型的边界，右侧 9 支箭头精准指向了整个 AI 智能体工程的技术版图。
